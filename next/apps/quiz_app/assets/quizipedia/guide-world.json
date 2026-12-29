@@ -16447,5 +16447,1222 @@
       "clue": "Стальная «воронка» с отверстием, прикрывавшая руку турнирного всадника.",
       "clueEn": "A pierced steel funnel that shielded the hand of a jousting rider."
     }
+  ],
+  "artists": [
+    {
+      "ru": "Леонардо да Винчи",
+      "en": "Leonardo da Vinci",
+      "text": "Итальянский художник и учёный (1452–1519) писал мягкими дымчатыми переходами света и тени, которые называют сфумато. Его самые знаменитые работы: «Мона Лиза» и «Тайная вечеря», созданная на стене миланской трапезной. Он заполнил тысячи листов чертежами и заметками по анатомии и механике, причём часто писал зеркально, справа налево. На гравюре 1786 года, выполненной по рисункам Вацлава Холлара, мастер изображён в берете и с длинной бородой.",
+      "english": "This Italian painter and scholar (1452–1519) modelled faces with soft, smoky transitions of light and shade known as sfumato. His most famous works are the Mona Lisa and The Last Supper, painted on a refectory wall in Milan. He filled thousands of pages with designs and notes on anatomy and mechanics, often in mirror writing that runs from right to left. The 1786 print, made after drawings by Wenceslaus Hollar, shows him wearing a cap and a long flowing beard.",
+      "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+      "clue": "Автор самой знаменитой загадочной улыбки, писавший заметки зеркально.",
+      "clueEn": "The painter of the most famous enigmatic smile, who wrote in mirror script."
+    },
+    {
+      "ru": "Микеланджело",
+      "en": "Michelangelo",
+      "text": "Скульптор, живописец, архитектор и поэт из Италии (1475–1564) наделял свои фигуры могучими телами и напряжённым движением. Он изваял «Давида» из огромной мраморной глыбы и расписал потолок Сикстинской капеллы, хотя считал себя прежде всего скульптором. В преклонные годы он руководил строительством собора Святого Петра в Риме. Этот портрет, написанный, вероятно, около 1544 года его другом Даниеле да Вольтеррой, показывает мастера с тёмной бородой.",
+      "english": "A sculptor, painter, architect and poet from Italy (1475–1564), he gave his figures powerful bodies and tense, twisting movement. He carved David from a huge block of marble and painted the Sistine Chapel ceiling, though he saw himself above all as a sculptor. Late in life he directed the building of Saint Peter's Basilica in Rome. This portrait, painted probably around 1544 by his friend Daniele da Volterra, shows the master with a dark beard.",
+      "source": "https://en.wikipedia.org/wiki/Michelangelo",
+      "clue": "Расписал потолок Сикстинской капеллы, хотя считал себя скульптором.",
+      "clueEn": "He painted the Sistine ceiling although he saw himself as a sculptor."
+    },
+    {
+      "ru": "Рафаэль",
+      "en": "Raphael",
+      "text": "Ясные композиции, спокойные лица и плавные линии сделали этого итальянца (1483–1520) образцом гармонии для многих поколений художников. В Ватикане он расписал папские покои, где находится «Афинская школа», а в Дрездене хранится его «Сикстинская мадонна». Он прожил всего тридцать семь лет и был похоронен в римском Пантеоне. Перед нами его собственный алтарный образ, созданный около 1504 года: Мадонна с Младенцем на троне в окружении святых.",
+      "english": "Clear compositions, calm faces and flowing lines made this Italian (1483–1520) a model of harmony for generations of artists. In the Vatican he decorated the papal rooms that hold The School of Athens, while Dresden keeps his Sistine Madonna. He lived only thirty-seven years and was buried in the Pantheon in Rome. Shown here is his own altarpiece from about 1504, with the Madonna and Child enthroned among saints and God the Father in the arch above.",
+      "source": "https://en.wikipedia.org/wiki/Raphael",
+      "clue": "Мастер гармонии из Урбино, расписавший покои папы в Ватикане.",
+      "clueEn": "A master of harmony from Urbino who frescoed the pope's Vatican rooms."
+    },
+    {
+      "ru": "Тициан",
+      "en": "Titian",
+      "text": "Крупнейший мастер венецианской школы (около 1488–1576) строил картину прежде всего цветом, а в поздние годы писал широкими, свободными мазками. Среди его известнейших работ алтарное «Вознесение Марии» в венецианской церкви Фрари и «Венера Урбинская». Его портреты заказывали император Карл V и король Филипп II. На гравюре Агостино Карраччи 1587 года старый художник изображён в тёмной шапочке и одежде с широким меховым воротником.",
+      "english": "The greatest master of the Venetian school (about 1488–1576) built his pictures chiefly out of colour, and in old age he painted with broad, free strokes. His best-known works include the Assumption of the Virgin in the Frari church in Venice and the Venus of Urbino. Emperor Charles V and King Philip II sought portraits from him. Agostino Carracci's engraving of 1587 shows the aged painter in a dark skullcap and a coat with a broad fur collar.",
+      "source": "https://en.wikipedia.org/wiki/Titian",
+      "clue": "Венецианский колорист, писавший портреты императора Карла V.",
+      "clueEn": "The Venetian colourist who painted portraits of Emperor Charles V."
+    },
+    {
+      "ru": "Джотто",
+      "en": "Giotto",
+      "text": "Флорентийский живописец (около 1267–1337) вернул фигурам объём и вес, а их лицам живые чувства, отойдя от плоской византийской манеры. Его главный труд: фрески капеллы Скровеньи в Падуе с историями Марии и Христа. В 1334 году ему поручили руководить строительством флорентийского собора, и он начал знаменитую колокольню. Его собственная работа «Поклонение волхвов», возможно около 1320 года, написана темперой на дереве с золотым фоном.",
+      "english": "This Florentine painter (about 1267–1337) gave figures volume and weight and their faces real feeling, moving away from the flat Byzantine manner. His great achievement is the fresco cycle of the Scrovegni Chapel in Padua, telling the lives of Mary and Christ. In 1334 he was put in charge of works at Florence Cathedral and began its famous bell tower. His own Adoration of the Magi, possibly from about 1320, is painted in tempera on wood with a gold ground.",
+      "source": "https://en.wikipedia.org/wiki/Giotto",
+      "clue": "Флорентиец, вернувший фигурам объём и начавший соборную колокольню.",
+      "clueEn": "A Florentine who gave figures weight and began a cathedral bell tower."
+    },
+    {
+      "ru": "Сандро Боттичелли",
+      "en": "Sandro Botticelli",
+      "text": "Изящные удлинённые фигуры, чёткий контур и развевающиеся ткани отличают манеру этого флорентийца (около 1445–1510). Для круга семьи Медичи он работал над мифологическими сценами, самые известные из которых «Весна» и «Рождение Венеры». Прозвище, под которым он вошёл в историю, связывают со словом «бочонок». В его «Благовещении», написанном около 1485 года, ангел с лилией преклоняет колени перед Марией в строгом интерьере с колоннами.",
+      "english": "Graceful elongated figures, crisp outlines and fluttering drapery mark the manner of this Florentine (about 1445–1510). Working for the circle of the Medici family, he produced mythological scenes, the best known being Primavera and The Birth of Venus. The nickname by which history knows him is linked to an Italian word for a little barrel. In his Annunciation of about 1485, an angel holding a lily kneels before Mary in a severe interior of columns.",
+      "source": "https://en.wikipedia.org/wiki/Sandro_Botticelli",
+      "clue": "Флорентиец, изобразивший богиню любви, плывущую на раковине.",
+      "clueEn": "The Florentine who showed the goddess of love arriving on a shell."
+    },
+    {
+      "ru": "Фра Анджелико",
+      "en": "Fra Angelico",
+      "text": "Монах доминиканского ордена и живописец (около 1395–1455) писал светлыми чистыми красками, с золотом и тихой, сосредоточенной набожностью. Во флорентийском монастыре Сан-Марко он украсил фресками кельи братьев, и там же находится его известное «Благовещение». В 1982 году папа Иоанн Павел II причислил его к лику блаженных. Его работа «Святой епископ», созданная около 1425 года, изображает старца в митре с посохом и поднятой для благословения рукой.",
+      "english": "A Dominican friar and painter (about 1395–1455), he worked in clear, luminous colours with touches of gold and a quiet, focused devotion. At the convent of San Marco in Florence he frescoed the friars' cells, and his well-known Annunciation is there too. Pope John Paul II beatified him in 1982. His panel A Bishop Saint, made around 1425, shows an elderly man in a mitre holding a crozier and raising his right hand in blessing against a dark disc.",
+      "source": "https://en.wikipedia.org/wiki/Fra_Angelico",
+      "clue": "Монах-доминиканец, украсивший фресками кельи своего монастыря.",
+      "clueEn": "A Dominican friar who painted frescoes in the cells of his convent."
+    },
+    {
+      "ru": "Андреа Мантенья",
+      "en": "Andrea Mantegna",
+      "text": "Жёсткие, словно высеченные из камня формы, смелая перспектива и любовь к римским древностям выдают руку этого североитальянского мастера (около 1431–1506). Много лет он служил придворным художником семьи Гонзага в Мантуе и расписал там Камеру дельи Спози с нарисованным окном в небо на потолке. Ещё он был выдающимся гравёром. Его «Поклонение пастухов», созданное вскоре после 1450 года, показывает Святое семейство на фоне подробного пейзажа.",
+      "english": "Hard forms that seem carved from stone, daring perspective and a love of Roman antiquity reveal the hand of this northern Italian master (about 1431–1506). For many years he served the Gonzaga family as court painter in Mantua, where he decorated the Camera degli Sposi with an illusionistic opening to the sky on the ceiling. He was also an outstanding engraver. His Adoration of the Shepherds, painted shortly after 1450, sets the Holy Family in a detailed landscape.",
+      "source": "https://en.wikipedia.org/wiki/Andrea_Mantegna",
+      "clue": "Придворный художник Мантуи, нарисовавший на потолке окно в небо.",
+      "clueEn": "A Mantuan court painter who opened an illusory window in a ceiling."
+    },
+    {
+      "ru": "Джованни Беллини",
+      "en": "Giovanni Bellini",
+      "text": "Мягкий тёплый свет, глубокий цвет и пейзажи, пронизанные воздухом, принесли этому венецианцу (около 1430–1516) славу одного из создателей местной школы живописи. Он происходил из семьи художников и приходился шурином Андреа Мантенье. Известны его «Портрет дожа Леонардо Лоредана» и алтарь в церкви Сан-Дзаккария. В работе конца 1480-х годов «Мадонна с Младенцем» рядом с красным занавесом виден город у гор, а внизу стоит подпись мастера.",
+      "english": "Warm soft light, deep colour and airy landscapes made this Venetian (about 1430–1516) one of the founders of his city's school of painting. He came from a family of artists and was the brother-in-law of Andrea Mantegna. He is known for the Portrait of Doge Leonardo Loredan and the altarpiece in the church of San Zaccaria. In his Madonna and Child of the late 1480s the Virgin sits before a red curtain, with a town and mountains beside it, and his signature below.",
+      "source": "https://en.wikipedia.org/wiki/Giovanni_Bellini",
+      "clue": "Венецианец, шурин Мантеньи, прославившийся нежными мадоннами.",
+      "clueEn": "A Venetian, Mantegna's brother-in-law, famed for his tender Madonnas."
+    },
+    {
+      "ru": "Корреджо",
+      "en": "Correggio",
+      "text": "Антонио Аллегри, известный по названию родного городка, в первой трети XVI века работал главным образом в Парме. Его узнают по нежной светотени, грациозным движениям и смелым ракурсам, предвосхитившим барокко. В куполе Пармского собора он написал «Вознесение Марии» так, что фигуры будто уносятся ввысь по спирали; знаменита и его «Ночь» с сиянием, идущим от Младенца. На гравюре Карло делла Рокка по оригиналу Доссо Досси он показан в профиль.",
+      "english": "Antonio Allegri, known by the name of his home town, worked mainly in Parma in the first third of the sixteenth century. He is recognised by tender light and shade, graceful movement and daring foreshortening that anticipated the Baroque. In the dome of Parma Cathedral he painted the Assumption so that figures seem to spiral upwards, and his Night, lit by the glow of the Child, is also famous. Carlo della Rocca's engraving after Dosso Dossi shows him in profile.",
+      "source": "https://en.wikipedia.org/wiki/Correggio",
+      "clue": "Мастер из Пармы, чьи фигуры в куполе будто кружатся и улетают в небо.",
+      "clueEn": "A master of Parma whose dome figures seem to whirl up into the sky."
+    },
+    {
+      "ru": "Паоло Веронезе",
+      "en": "Paolo Veronese",
+      "text": "Прозвище этот живописец (1528–1588) получил по родной Вероне, а прославился в Венеции огромными праздничными полотнами с пышной архитектурой и переливающимися тканями. Самое известное из них, «Брак в Кане», хранится в Лувре. За вольности в картине на тему Тайной вечери его вызвали на суд инквизиции, после чего он сменил название на «Пир в доме Левия». Здесь его кисти принадлежит портрет скульптора Алессандро Виттории со статуэткой в руках.",
+      "english": "This painter (1528–1588) took his nickname from his native Verona and won fame in Venice with vast festive canvases full of grand architecture and shimmering fabrics. The best known, The Wedding at Cana, hangs in the Louvre. The liberties he took in a Last Supper brought him before the Inquisition, after which he renamed it The Feast in the House of Levi. The picture here is his portrait of the sculptor Alessandro Vittoria holding a statuette.",
+      "source": "https://en.wikipedia.org/wiki/Paolo_Veronese",
+      "clue": "Венецианский мастер пиров, отвечавший перед инквизицией за картину.",
+      "clueEn": "A Venetian painter of banquets who had to defend a canvas to the Inquisition."
+    },
+    {
+      "ru": "Тинторетто",
+      "en": "Tintoretto",
+      "text": "Бурное движение, резкие контрасты света и стремительная кисть отличают этого венецианца (1518 или 1519–1594). Его прозвище означает «маленький красильщик», потому что отец занимался окраской тканей. Многие годы мастер украшал здание братства Скуола ди Сан-Рокко, а для Дворца дожей создал гигантский «Рай». На его полотне, вероятно 1577 года, дож Альвизе Мочениго стоит на коленях перед Спасителем, а рядом ждут святые; за колоннами видна лагуна.",
+      "english": "Turbulent movement, sharp contrasts of light and a rapid brush set this Venetian (1518 or 1519–1594) apart. His nickname means the little dyer, after his father's trade of colouring cloth. For many years he decorated the building of the Scuola di San Rocco, and for the Doge's Palace he produced a gigantic Paradise. In his canvas, probably of 1577, Doge Alvise Mocenigo kneels before the Redeemer while saints wait nearby and the lagoon appears beyond the columns.",
+      "source": "https://en.wikipedia.org/wiki/Tintoretto",
+      "clue": "Венецианец, чьё прозвище напоминает о ремесле отца-красильщика.",
+      "clueEn": "A Venetian whose nickname recalls his father's work as a dyer."
+    },
+    {
+      "ru": "Аньоло Бронзино",
+      "en": "Bronzino",
+      "text": "Гладкая, почти эмалевая поверхность, холодное изящество и невозмутимые лица сделали этого флорентийца (1503–1572) одним из главных портретистов маньеризма. Ученик Понтормо, он стал придворным художником герцога Козимо I Медичи и писал также стихи. Среди известных работ «Аллегория с Венерой и Амуром» и портрет Элеоноры Толедской с сыном. На картине его кисти сам Козимо предстаёт в блестящих латах, положив руку на шлем.",
+      "english": "A smooth, almost enamel-like surface, cool elegance and unruffled faces made this Florentine (1503–1572) one of the leading portraitists of Mannerism. A pupil of Pontormo, he became court painter to Duke Cosimo I de' Medici and also wrote poetry. His well-known works include An Allegory with Venus and Cupid and the portrait of Eleanor of Toledo with her son. In the painting here, by his hand, Cosimo himself appears in gleaming armour, resting a hand on his helmet.",
+      "source": "https://en.wikipedia.org/wiki/Bronzino",
+      "clue": "Придворный портретист Медичи с холодной, гладкой как эмаль манерой.",
+      "clueEn": "The Medici court portraitist with a cool, enamel-smooth manner."
+    },
+    {
+      "ru": "Аннибале Карраччи",
+      "en": "Annibale Carracci",
+      "text": "Уроженец Болоньи (1560–1609) вместе с братом Агостино и двоюродным братом Лодовико основал академию, где учили много рисовать с натуры. Он соединил наблюдение жизни с уроками Рафаэля и венецианцев и стал одним из зачинателей барокко. Его главный труд: росписи галереи палаццо Фарнезе в Риме на сюжеты о любви богов. Гравюра Франческо Бартолоцци 1796 года, подражающая карандашному рисунку, воспроизводит автопортрет молодого художника.",
+      "english": "Born in Bologna (1560–1609), he founded an academy with his brother Agostino and his cousin Ludovico where constant drawing from life was taught. He joined close observation with the lessons of Raphael and the Venetians and became a pioneer of the Baroque. His great work is the ceiling of the gallery in the Palazzo Farnese in Rome, with the loves of the gods. Francesco Bartolozzi's print of 1796, imitating a chalk drawing, reproduces his youthful self-portrait.",
+      "source": "https://en.wikipedia.org/wiki/Annibale_Carracci",
+      "clue": "Болонец, основавший с родственниками академию и расписавший дворец Фарнезе.",
+      "clueEn": "A Bolognese who co-founded an academy and painted the Farnese gallery."
+    },
+    {
+      "ru": "Артемизия Джентилески",
+      "en": "Artemisia Gentileschi",
+      "text": "Дочь живописца Орацио Джентилески (1593 – после 1653) переняла от отца и Караваджо резкий свет и драматизм, а героинями её полотен часто становились сильные женщины. Она первой из женщин была принята во флорентийскую Академию рисунка и переписывалась с Галилеем. Особенно известна её «Юдифь, обезглавливающая Олоферна». Здесь мы видим собственную картину художницы «Эсфирь перед Артаксерксом»: царица в золотистом платье лишается чувств перед троном.",
+      "english": "The daughter of the painter Orazio Gentileschi (1593 – after 1653) took from him and from Caravaggio a harsh light and a sense of drama, and strong women often became the heroines of her canvases. She was the first woman admitted to the Florentine Academy of Drawing and corresponded with Galileo. Her Judith Beheading Holofernes is especially famous. Shown is her own Esther before Ahasuerus, where the queen in a golden gown swoons before the throne.",
+      "source": "https://en.wikipedia.org/wiki/Artemisia_Gentileschi",
+      "clue": "Художница, первой из женщин принятая во флорентийскую академию.",
+      "clueEn": "The first woman admitted to the Florentine Academy of Drawing."
+    },
+    {
+      "ru": "Гвидо Рени",
+      "en": "Guido Reni",
+      "text": "Идеальная красота, мягкие светлые тона и взгляды, обращённые к небу, принесли этому болонцу (1575–1642) огромную славу в XVII веке. Он учился в академии семьи Карраччи и много работал в Риме. Самая известная его фреска «Аврора» изображает колесницу солнца, перед которой летит богиня зари; она украшает потолок в римском палаццо Паллавичини-Роспильози. Гравированный портрет 1801 года работы Гальгано Чиприани выполнен с живописного оригинала самого Рени.",
+      "english": "Ideal beauty, soft pale tones and eyes raised to heaven brought this Bolognese (1575–1642) enormous fame in the seventeenth century. He trained at the academy of the Carracci family and worked a great deal in Rome. His best-known fresco, Aurora, shows the chariot of the sun preceded by the flying goddess of dawn on a ceiling of the Palazzo Pallavicini-Rospigliosi. The engraved portrait of 1801 by Galgano Cipriani was made after a painting by Reni himself.",
+      "source": "https://en.wikipedia.org/wiki/Guido_Reni",
+      "clue": "Болонский мастер, написавший на римском потолке богиню зари.",
+      "clueEn": "A Bolognese master who painted the goddess of dawn on a Roman ceiling."
+    },
+    {
+      "ru": "Сальватор Роза",
+      "en": "Salvator Rosa",
+      "text": "Живописец, гравёр, поэт-сатирик и актёр из Неаполя (1615–1673) прославился дикими пейзажами со скалами, сломанными деревьями и разбойничьего вида фигурами. Позднее романтики видели в нём образец непокорного гения; рассказы о том, что он жил среди бандитов, остаются легендой. Писал он и батальные сцены, а также картины о колдовстве. На автопортрете около 1647 года художник в тёмном венке задумчиво выводит пером надпись на черепе.",
+      "english": "A painter, etcher, satirical poet and actor from Naples (1615–1673), he became famous for wild landscapes with crags, broken trees and figures that look like brigands. The Romantics later saw in him a model of the rebellious genius, though stories that he lived among bandits remain legend. He also painted battle scenes and pictures of witchcraft. In his self-portrait of about 1647 the artist, crowned with a dark wreath, thoughtfully writes with a quill on a skull.",
+      "source": "https://en.wikipedia.org/wiki/Salvator_Rosa",
+      "clue": "Неаполитанец, поэт-сатирик и певец диких скалистых пейзажей.",
+      "clueEn": "A Neapolitan satirist and poet who painted wild, craggy landscapes."
+    },
+    {
+      "ru": "Розальба Каррьера",
+      "en": "Rosalba Carriera",
+      "text": "Венецианская художница (1673–1757) сделала пастель модной во всей Европе: лёгкие бархатистые штрихи передавали у неё сияние кожи, кружево и мех. Начинала она с миниатюр на крышках табакерок, в 1720 году с успехом работала в Париже, а путешественники из разных стран спешили заказать ей портрет. В старости она потеряла зрение. Здесь её пастель 1730–1731 годов: виконт Бойн в маскарадном наряде с треуголкой, кружевной накидкой и отодвинутой белой маской.",
+      "english": "This Venetian woman (1673–1757) made pastel fashionable all over Europe, using light velvety strokes to capture glowing skin, lace and fur. She began with miniatures on snuffbox lids, worked in Paris with great success in 1720, and travellers from many countries hurried to sit for her. In old age she lost her sight. Her pastel of 1730–31 shows Viscount Boyne in masquerade dress, with a tricorn hat, a lace veil and a white mask pushed aside.",
+      "source": "https://en.wikipedia.org/wiki/Rosalba_Carriera",
+      "clue": "Венецианка, которая ввела в Европе моду на пастельные портреты.",
+      "clueEn": "A Venetian woman who set Europe's fashion for pastel portraits."
+    },
+    {
+      "ru": "Каналетто",
+      "en": "Canaletto",
+      "text": "Джованни Антонио Каналь (1697–1768) писал Венецию с такой точностью, что его виды с каналами, гондолами и залитыми солнцем дворцами охотно увозили домой британские путешественники. Он начинал как театральный декоратор вместе с отцом и при построении видов пользовался камерой-обскурой. С 1746 года художник около девяти лет работал главным образом в Англии. Его рисунок пером 1752 года показывает восточный фасад замка Уорик с башнями и гуляющими людьми.",
+      "english": "Giovanni Antonio Canal (1697–1768) painted Venice so precisely that British travellers eagerly carried home his views of canals, gondolas and sunlit palaces. He began as a theatrical scene painter alongside his father and used the camera obscura when planning views. From 1746 he spent about nine years working mainly in England. His pen drawing of 1752, finished with grey wash, shows the east front of Warwick Castle with its towers and people strolling on the grass.",
+      "source": "https://en.wikipedia.org/wiki/Canaletto",
+      "clue": "Венецианец, чьи точные виды каналов увозили домой британцы.",
+      "clueEn": "A Venetian whose precise canal views British travellers took home."
+    },
+    {
+      "ru": "Джованни Баттиста Тьеполо",
+      "en": "Giovanni Battista Tiepolo",
+      "text": "Светлое небо, парящие в облаках фигуры и театральный размах отличают этого венецианского мастера фрески (1696–1770). Он расписал свод над парадной лестницей в резиденции князя-епископа в Вюрцбурге, один из крупнейших плафонов в мире, а последние годы провёл в Мадриде на службе у испанского короля. Его полотно 1729 года «Триумф Мария» изображает римское шествие: перед колесницей полководца ведут пленного царя Югурту в цепях.",
+      "english": "Bright skies, figures floating among clouds and theatrical sweep mark this Venetian master of fresco (1696–1770). He painted the vault above the grand staircase of the prince-bishop's Residence in Wurzburg, one of the largest ceiling paintings in the world, and spent his last years in Madrid serving the Spanish king. His canvas of 1729, The Triumph of Marius, shows a Roman procession in which the captive king Jugurtha walks in chains before the general's chariot.",
+      "source": "https://en.wikipedia.org/wiki/Giovanni_Battista_Tiepolo",
+      "clue": "Венецианский виртуоз фресок, расписавший лестницу в Вюрцбурге.",
+      "clueEn": "A Venetian fresco virtuoso who painted a great staircase in Wurzburg."
+    },
+    {
+      "ru": "Джованни Баттиста Пиранези",
+      "en": "Giovanni Battista Piranesi",
+      "text": "Венецианец по происхождению, Пиранези (1720-1778) прославил в офортах Рим. Глубокие тени, резкие ракурсы и крошечные фигурки рядом с громадами руин делают античные камни ещё величественнее. Самые известные его серии: «Виды Рима» и фантастические «Темницы» с бесконечными лестницами и мостами. Похоронен гравёр в римской церкви, которую сам перестроил. Здесь его портрет в виде античного бюста, гравированный Франческо Поланцани в 1750 году.",
+      "english": "A Venetian by origin, Piranesi (1720-1778) made Rome famous through his etchings. Deep shadows, steep viewpoints and tiny figures beside colossal ruins make the ancient stones look even grander. His best-known series are the Views of Rome and the imaginary Prisons with their endless stairs and bridges. He is buried in a Roman church that he himself remodelled. Here he appears as an antique bust in a portrait engraved by Francesco Polanzani in 1750.",
+      "source": "https://en.wikipedia.org/wiki/Giovanni_Battista_Piranesi",
+      "clue": "Гравёр XVIII века, придумавший мрачные темницы и воспевший римские руины.",
+      "clueEn": "The etcher of gloomy imaginary prisons and towering Roman ruins."
+    },
+    {
+      "ru": "Антонио Канова",
+      "en": "Antonio Canova",
+      "text": "Мрамор под резцом этого итальянского скульптора (1757-1822) казался тёплым и мягким. Мастер неоклассицизма любил плавные контуры, спокойные позы и тончайшую полировку, оглядываясь на античные образцы. Среди самых знаменитых его работ «Амур и Психея» и «Три грации». После падения Наполеона Канова добивался в Париже возвращения вывезенных из Италии шедевров. На бронзовой медали Франческо Путинати, отлитой или отчеканенной около 1822 года, он изображён в профиль.",
+      "english": "Under the chisel of this Italian sculptor (1757-1822), marble seemed warm and soft. A master of Neoclassicism, he favoured flowing outlines, calm poses and a very fine polish, looking back to ancient models. Psyche Revived by Cupid's Kiss and The Three Graces are among his most celebrated works. After Napoleon's fall Canova went to Paris to win back works of art that had been taken from Italy. A bronze medal by Francesco Putinati, about 1822, shows him in profile.",
+      "source": "https://en.wikipedia.org/wiki/Antonio_Canova",
+      "clue": "Скульптор-неоклассик, создавший из мрамора знаменитых трёх граций.",
+      "clueEn": "A Neoclassical sculptor who carved a famous marble group of Three Graces."
+    },
+    {
+      "ru": "Ян ван Эйк",
+      "en": "Jan van Eyck",
+      "text": "Придворный художник бургундского герцога Филиппа Доброго (около 1390-1441) писал так, что можно разглядеть ворсинки меха и блики на металле. Прозрачные слои масла дали ему редкую глубину цвета, хотя рассказ, будто он изобрёл масляную живопись, всего лишь легенда. Его шедевры: Гентский алтарь, начатый братом Хубертом, и «Портрет четы Арнольфини». На снимке его узкие створки «Распятие» и «Страшный суд», написанные около 1440 года и теперь хранящиеся в Нью-Йорке.",
+      "english": "Court painter to Duke Philip the Good of Burgundy, this Netherlander (about 1390-1441) painted so closely that you can pick out hairs of fur and glints on metal. Thin layers of oil gave his colours rare depth, though the story that he invented oil painting is only a legend. His masterpieces are the Ghent Altarpiece, begun by his brother Hubert, and the Arnolfini Portrait. Shown are his narrow panels The Crucifixion and The Last Judgment, painted around 1440.",
+      "source": "https://en.wikipedia.org/wiki/Jan_van_Eyck",
+      "clue": "Нидерландец XV века, один из творцов знаменитого алтаря в Генте.",
+      "clueEn": "A 15th-century Netherlander, co-creator of a famous altarpiece in Ghent."
+    },
+    {
+      "ru": "Иероним Босх",
+      "en": "Hieronymus Bosch",
+      "text": "Фантазия этого нидерландца (около 1450-1516) населила доски гибридными чудищами, исполинскими плодами и странными механизмами. Псевдоним он взял по родному городу Хертогенбосу, а в семье носили фамилию ван Акен, и несколько поколений родни занимались живописью. Самые известные его творения: триптихи «Сад земных наслаждений» и «Воз сена». В «Поклонении волхвов» из музея Метрополитен, написанном около 1475 года, Мария с младенцем принимает дары среди руин.",
+      "english": "This Netherlandish painter (about 1450-1516) filled his panels with hybrid monsters, giant fruit and odd devices. He took his professional name from his home town, 's-Hertogenbosch; the family name was van Aken, and his relatives were painters for generations. His most famous works are the triptychs The Garden of Earthly Delights and The Haywain. In his Adoration of the Magi at the Metropolitan, painted around 1475, Mary and the Child receive gifts amid ruins.",
+      "source": "https://en.wikipedia.org/wiki/Hieronymus_Bosch",
+      "clue": "Автор причудливых адских видений и «Сада земных наслаждений».",
+      "clueEn": "Painter of bizarre hellish visions and The Garden of Earthly Delights."
+    },
+    {
+      "ru": "Питер Брейгель Старший",
+      "en": "Pieter Bruegel the Elder",
+      "text": "Деревенские свадьбы, пословицы и смену времён года этот фламандский мастер XVI века наблюдал с высоты, рассыпая по пейзажу десятки маленьких фигур. Ему принадлежат «Охотники на снегу» и «Нидерландские пословицы». Ранний биограф Карел ван Мандер рассказывал, что художник переодевался крестьянином и ходил на чужие свадьбы, отсюда и прозвище «Мужицкий». Лист «Деревенская ярмарка» из серии «Большие пейзажи» награвирован братьями Дутекум по его рисунку.",
+      "english": "Village weddings, proverbs and the turning seasons: this 16th-century Flemish master viewed them from on high, scattering dozens of small figures about. He painted Hunters in the Snow and Netherlandish Proverbs. His early biographer Karel van Mander told how he dressed as a peasant to slip into country weddings, hence the nickname Peasant. The print Rustic Market from the Large Landscapes series was etched and engraved by the Doetecum brothers after his design.",
+      "source": "https://en.wikipedia.org/wiki/Pieter_Bruegel_the_Elder",
+      "clue": "Фламандец, прозванный «Мужицким» за сцены крестьянской жизни.",
+      "clueEn": "A Flemish master nicknamed the Peasant for his scenes of village life."
+    },
+    {
+      "ru": "Альбрехт Дюрер",
+      "en": "Albrecht Dürer",
+      "text": "Немецкий художник из Нюрнберга (1471-1528) соединил точность северной школы с итальянским интересом к пропорциям. Его резцовые гравюры и ксилографии с тончайшей штриховкой расходились по всей Европе под монограммой из букв A и D. Знамениты «Меланхолия» и «Носорог», причём живого носорога автор так и не видел. На листе 1493 года, нарисованном пером, молодой Дюрер изобразил самого себя, а рядом собственную руку и смятую подушку.",
+      "english": "The German artist from Nuremberg (1471-1528) joined northern precision with an Italian interest in proportion. His engravings and woodcuts, shaded with the finest lines, travelled all over Europe under a monogram of the letters A and D. Melencolia I and The Rhinoceros are famous, although he never saw a living rhino. On a pen-and-ink sheet of 1493 the young Dürer drew himself, and beside the face he added a study of his hand and a crumpled pillow.",
+      "source": "https://en.wikipedia.org/wiki/Albrecht_Dürer",
+      "clue": "Мастер из Нюрнберга, нарисовавший носорога, которого не видел.",
+      "clueEn": "A Nuremberg master who drew a rhinoceros he had never seen."
+    },
+    {
+      "ru": "Лукас Кранах Старший",
+      "en": "Lucas Cranach the Elder",
+      "text": "Десятилетиями он служил саксонским курфюрстам в Виттенберге, держал большую мастерскую, аптеку и дружил с Мартином Лютером, чьи портреты расходились во множестве копий. Немецкого живописца (1472-1553) узнают по чётким силуэтам, нарядным костюмам и гладким фонам; подписывался он значком крылатой змейки. Среди известных работ «Мадонна под яблоней». В музее Метрополитен хранится его портрет рыжебородого Лукаса Шпильхаузена 1532 года на голубом фоне.",
+      "english": "For decades he served the Electors of Saxony in Wittenberg, ran a large workshop and an apothecary, and was a friend of Martin Luther, whose portraits left his studio in many copies. This German (1472-1553) is known by crisp outlines, rich costumes and smooth backgrounds; he signed with a winged serpent. The Virgin and Child under an Apple Tree is one of his well-known works. His 1532 portrait at the Met shows the red-bearded Lukas Spielhausen against pale blue.",
+      "source": "https://en.wikipedia.org/wiki/Lucas_Cranach_the_Elder",
+      "clue": "Саксонский придворный живописец, друг Лютера с крылатой змейкой в подписи.",
+      "clueEn": "Saxon court painter and friend of Luther who signed with a winged serpent."
+    },
+    {
+      "ru": "Ганс Гольбейн Младший",
+      "en": "Hans Holbein the Younger",
+      "text": "Уроженец Аугсбурга (1497/1498-1543) работал в Базеле, а потом перебрался в Англию и стал придворным художником Генриха VIII. Лица, мех, шёлк и бумаги он передавал с невозмутимой, почти осязаемой точностью. На картине «Послы» внизу растянут странный предмет, который сбоку оказывается черепом. Благодаря его портретам мы хорошо представляем тюдоровский двор. Здесь работа самого Гольбейна: кёльнский купец Дерик Берк в чёрном берете, с запиской в руке, 1536 год.",
+      "english": "Born in Augsburg, this master (1497/1498-1543) worked in Basel and then moved to England, where he became an artist to Henry VIII. He rendered faces, fur, silk and papers with a calm, almost touchable precision. In The Ambassadors a strange stretched shape at the bottom turns into a skull when viewed from the side. His portraits give us a vivid idea of the Tudor court. Shown here is his own 1536 painting of Derick Berck of Cologne, in a black cap and holding a note.",
+      "source": "https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger",
+      "clue": "Портретист Генриха VIII, спрятавший в картине растянутый череп.",
+      "clueEn": "Henry VIII's portraitist, who hid a stretched skull in a painting."
+    },
+    {
+      "ru": "Хендрик Гольциус",
+      "en": "Hendrick Goltzius",
+      "text": "В младенчестве он обжёг правую руку, и она осталась искривлённой, но именно ею нидерландец (1558-1617) вырезал на меди поразительно уверенные линии. Штрих то утолщается, то истончается, и мышцы, меха и кружева кажутся объёмными. Его «Большой Геркулес» с преувеличенной мускулатурой стал символом маньеризма, а ближе к сорока годам мастер всерьёз занялся живописью. Перед нами портрет самого Гольциуса в пышном воротнике, гравированный Яном Мюллером около 1617 года.",
+      "english": "As a small child he burned his right hand, which stayed crooked, yet with it this Dutchman (1558-1617) cut astonishingly confident lines into copper. His strokes swell and taper so that muscles, fur and lace seem to stand out from the page. The Great Hercules, with its exaggerated muscles, became an emblem of Mannerism, and at around forty he turned seriously to painting. This is a portrait of Goltzius himself in a frilled ruff, engraved by Jan Muller around 1617.",
+      "source": "https://en.wikipedia.org/wiki/Hendrik_Goltzius",
+      "clue": "Гравёр-виртуоз из Харлема с изувеченной в детстве правой рукой.",
+      "clueEn": "A virtuoso Haarlem engraver whose right hand was burned in childhood."
+    },
+    {
+      "ru": "Ян Брейгель Старший",
+      "en": "Jan Brueghel the Elder",
+      "text": "Сын Питера Брейгеля (1568-1625) получил прозвище «Бархатный» за нежную, гладкую манеру письма. Он составлял пышные букеты из цветов, распускающихся в разное время года, и писал крошечные, тщательно выписанные пейзажи. Работал он и вдвоём с Рубенсом: в картине «Земной рай с грехопадением» каждый написал свою часть. Офорт ван Дейка изображает Яна в широком гофрированном воротнике, а латинская подпись называет его антверпенским живописцем цветов и сельских видов.",
+      "english": "A son of Pieter Bruegel, he (1568-1625) earned the nickname Velvet for his soft, smooth handling of paint. He composed lavish bouquets of flowers that bloom in different seasons and painted tiny, minutely finished landscapes. He teamed up with Rubens: in The Garden of Eden with the Fall of Man each painted his own share. An etching by Anthony van Dyck shows Jan in a wide pleated ruff, and the Latin caption calls him an Antwerp painter of flowers and country views.",
+      "source": "https://en.wikipedia.org/wiki/Jan_Brueghel_the_Elder",
+      "clue": "«Бархатный» живописец пышных букетов, сын знаменитого отца.",
+      "clueEn": "The Velvet painter of lavish bouquets, son of an even more famous father."
+    },
+    {
+      "ru": "Франс Снейдерс",
+      "en": "Frans Snyders",
+      "text": "Горы дичи, омары, корзины фруктов и свирепые своры на охоте: антверпенский мастер (1579-1657) сделал натюрморт большим, шумным и полным движения. Его животные шерстисты, пернаты и удивительно живы, поэтому коллеги приглашали его писать зверей в свои картины. Орла в «Прикованном Прометее» Рубенса написал именно он. Гравюра по портрету кисти Антониса ван Дейка, завершённая Якобом Нефсом, показывает щегольского Снейдерса, опирающегося на спинку стула.",
+      "english": "Heaps of game, lobsters, baskets of fruit and fierce hounds on the hunt: this Antwerp master (1579-1657) made still life large, noisy and full of movement. His animals are so furry, feathered and alive that fellow painters asked him to add beasts to their pictures. The eagle in Rubens's Prometheus Bound is his work. A print after Anthony van Dyck's portrait, finished by the engraver Jacob Neeffs, shows an elegant Snyders resting his hands on the back of a chair.",
+      "source": "https://en.wikipedia.org/wiki/Frans_Snyders",
+      "clue": "Антверпенец, писавший горы дичи и сцены охоты, а для Рубенса орла.",
+      "clueEn": "Antwerp painter of game larders and hunts who gave Rubens an eagle."
+    },
+    {
+      "ru": "Питер Пауль Рубенс",
+      "en": "Peter Paul Rubens",
+      "text": "Художник и дипломат в одном лице, фламандец (1577-1640) вёл переговоры между Испанией и Англией и был возведён в рыцари. Бурное движение, сияющие тона кожи и щедрые формы сделали его главой барокко на севере Европы. Огромная мастерская помогала выполнять заказы королей, а «Снятие со креста» до сих пор украшает собор Антверпена. На картине около 1635 года он сам гуляет по саду с женой Еленой Фоурмен и маленьким сыном Франсом.",
+      "english": "Painter and diplomat in one, this Fleming (1577-1640) took part in talks between Spain and England and was knighted. Surging movement, glowing flesh tones and generous forms made him the leader of the Baroque in northern Europe. A huge workshop helped him fill orders from kings, and The Descent from the Cross still hangs in Antwerp Cathedral. In a painting of about 1635 he himself walks in a garden with his wife Helena Fourment and their little son Frans.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Paul_Rubens",
+      "clue": "Фламандский гений барокко, писавший для королей и бывший дипломатом.",
+      "clueEn": "A Flemish Baroque giant who painted for kings and served as a diplomat."
+    },
+    {
+      "ru": "Антонис ван Дейк",
+      "en": "Anthony van Dyck",
+      "text": "Вундеркинд из Антверпена (1599-1641) ещё юношей помогал Рубенсу, а славу снискал портретами знати в Генуе и Лондоне. Его модели стоят непринуждённо и величаво, с тонкими кистями рук и переливающимися шелками. Придворным живописцем Карла I он стал в 1632 году и написал монарха сразу в трёх ракурсах. Остроконечную бородку с тех пор по-английски называют его именем. Перед нами автопортрет около 1620-1621 годов: юный художник облокотился на постамент.",
+      "english": "A prodigy from Antwerp (1599-1641), he assisted Rubens while still very young and won fame with portraits of the nobility in Genoa and London. His sitters stand with easy grandeur, slender hands and shimmering silks. He became court painter to Charles I in 1632 and portrayed the king from three angles on one canvas. In English a pointed beard still bears his name. This is a self-portrait of about 1620-1621, in which the youthful artist leans on a stone plinth.",
+      "source": "https://en.wikipedia.org/wiki/Anthony_van_Dyck",
+      "clue": "Портретист Карла I, чьим именем называют остроконечную бородку.",
+      "clueEn": "Charles I's portraitist, whose name lives on in a pointed beard style."
+    },
+    {
+      "ru": "Рембрандт",
+      "en": "Rembrandt",
+      "text": "Свет у этого голландца (1606-1669) выхватывает из полумрака лицо, руку или блеск ткани, а краска местами лежит густыми бугорками. Родом из Лейдена, он добился успеха в Амстердаме и оставил десятки автопортретов, честно показав, как меняется человек с годами. Самая известная картина, «Ночной дозор», на деле изображает не ночь: впечатление создали потемневшие слои лака. Здесь автопортрет 1660 года, где пожилой мастер смотрит на зрителя из-под тёмного берета.",
+      "english": "In this Dutchman's art (1606-1669) light pulls a face, a hand or a gleam of cloth out of the gloom, while the paint rises in places in thick ridges. Born in Leiden, he found success in Amsterdam and left dozens of self-portraits that frankly record the changes of age. His best-known canvas, The Night Watch, is not really a night scene: darkened varnish gave that impression. Here, in a self-portrait of 1660, the ageing master looks out from under a dark beret.",
+      "source": "https://en.wikipedia.org/wiki/Rembrandt",
+      "clue": "Голландский мастер светотени, написавший «Ночной дозор».",
+      "clueEn": "The Dutch master of light and shadow who painted The Night Watch."
+    },
+    {
+      "ru": "Франс Халс",
+      "en": "Frans Hals",
+      "text": "Мазки у него быстрые, открытые и будто небрежные, зато лица вот-вот заговорят или рассмеются. Родившийся в Антверпене художник (около 1582-1666) почти всю жизнь провёл в Харлеме, где писал горожан, музыкантов и шумные пиры стрелковых гильдий. Его «Весёлый кавалер» известен далеко за пределами Нидерландов. В XIX веке такую свободную кисть высоко оценили импрессионисты. На небольшой доске, вероятно 1650-х годов, Халс изобразил себя в чёрной шляпе вполоборота.",
+      "english": "His strokes are quick, open and seemingly careless, yet his faces seem ready to talk or laugh. Born in Antwerp, the painter (about 1582-1666) spent most of his life in Haarlem, painting townspeople, musicians and lively banquets of the civic guard. The Laughing Cavalier is known far beyond the Netherlands. The Impressionists later admired such freedom. On a small panel, probably of the 1650s, Hals shows himself half turned, in a black hat.",
+      "source": "https://en.wikipedia.org/wiki/Frans_Hals",
+      "clue": "Харлемский портретист, автор «Весёлого кавалера» с лихим мазком.",
+      "clueEn": "Haarlem portraitist of dashing brushwork who painted The Laughing Cavalier."
+    },
+    {
+      "ru": "Ян Вермеер",
+      "en": "Johannes Vermeer",
+      "text": "Тишина, дневной свет из окна и женщина, занятая простым делом: таков узнаваемый мир художника из Делфта (1632-1675). Картин он оставил немного, меньше сорока известных, зато не жалел дорогого ультрамарина из лазурита. Всемирную славу получили «Девушка с жемчужной серёжкой» и «Молочница», хотя по-настоящему его оценили лишь в XIX веке. Полотно «Спящая служанка», написанное около 1656-1657 годов, показывает девушку, задремавшую у стола под пёстрым ковром.",
+      "english": "Silence, daylight from a window and a woman absorbed in a simple task define the world of this painter from Delft (1632-1675). Fewer than forty of his pictures are known, yet he was lavish with costly ultramarine from lapis lazuli. Girl with a Pearl Earring and The Milkmaid became world famous, though real recognition came in the 19th century. A Maid Asleep, painted about 1656-1657, shows a young woman dozing at a table draped with a bright carpet.",
+      "source": "https://en.wikipedia.org/wiki/Johannes_Vermeer",
+      "clue": "Художник из Делфта, создатель «Девушки с жемчужной серёжкой».",
+      "clueEn": "The Delft painter who created Girl with a Pearl Earring."
+    },
+    {
+      "ru": "Ян Стен",
+      "en": "Jan Steen",
+      "text": "В Голландии до сих пор называют беспорядочный дом «хозяйством» этого художника. Уроженец Лейдена (около 1626-1679) писал шумные семейные праздники, трактиры и школы, где каждый предмет намекает на мораль, а юмор соседствует с наблюдательностью. Он был из семьи пивоваров и позже сам получил разрешение держать трактир. Среди любимых зрителями картин «Праздник святого Николая». В «Беспутном семействе» около 1663-1664 годов хозяева пируют, а кошка подбирается к окороку.",
+      "english": "The Dutch still name a chaotic home after this painter's households. A native of Leiden (about 1626-1679), he painted noisy family feasts, taverns and schoolrooms where objects hint at a moral and humour meets sharp observation. Born to a family of brewers, he later got a licence to run a tavern. The Feast of Saint Nicholas is much loved. In The Dissolute Household, about 1663-1664, the hosts revel while a cat closes in on the ham.",
+      "source": "https://en.wikipedia.org/wiki/Jan_Steen",
+      "clue": "Голландец, чьи весёлые кутерьмы в доме вошли в поговорку.",
+      "clueEn": "A Dutchman whose rowdy painted households became a proverb."
+    },
+    {
+      "ru": "Якоб ван Рёйсдал",
+      "en": "Jacob van Ruisdael",
+      "text": "Могучие деревья, тяжёлые облака и тревожный свет на дюнах придают пейзажам этого мастера из Харлема (1628/1629-1682) почти драматическую силу. Обыкновенная равнина у него выглядит величественно, а небо часто занимает большую часть холста. Хрестоматийны «Мельница в Вейке» и «Еврейское кладбище». Позже он переехал в Амстердам. «Пейзаж с деревней вдали» помечен 1646 годом: совсем юный художник уже уверенно написал раскидистый дуб, путника и шпиль церкви.",
+      "english": "Mighty trees, heavy clouds and restless light on the dunes give this Haarlem landscapist (1628/1629-1682) an almost dramatic force. He makes a plain look majestic, often under a vast sky. The Windmill at Wijk bij Duurstede and The Jewish Cemetery are classics. He later moved to Amsterdam. Landscape with a Village in the Distance is dated 1646: still in his teens, he confidently painted a spreading oak, a traveller and a church spire.",
+      "source": "https://en.wikipedia.org/wiki/Jacob_van_Ruisdael",
+      "clue": "Харлемский пейзажист могучих дубов и мельницы у городка Вейк.",
+      "clueEn": "A Haarlem landscapist of mighty oaks and a famous windmill at Wijk."
+    },
+    {
+      "ru": "Вацлав Холлар",
+      "en": "Wenceslaus Hollar",
+      "text": "Уроженец Праги (1607-1677) странствовал по Германии, поступил на службу к графу Арунделу и надолго связал судьбу с Англией. Офортной иглой этот гравёр запечатлел множество вещей: города, костюмы, меховые муфты, раковины. Его панорама Лондона 1647 года сохранила облик города до Великого пожара. На этом автопортрете, выпущенном Йоханнесом Мейссенсом, который назвал себя автором живописного оригинала, Холлар показывает небольшое изображение рядом с инструментами.",
+      "english": "Born in Prague, this printmaker (1607-1677) wandered through Germany, entered the service of the Earl of Arundel and tied much of his life to England. With a fine needle he etched countless subjects: cities, costumes, fur muffs, shells. His 1647 panorama shows London as it looked before the Great Fire. In this self-portrait, issued by Johannes Meyssens, who signed as painter of the original, Hollar holds up a small picture beside the tools of his trade.",
+      "source": "https://en.wikipedia.org/wiki/Wenceslaus_Hollar",
+      "clue": "Пражский офортист, запечатлевший Лондон до Великого пожара.",
+      "clueEn": "A Prague-born etcher who recorded London before the Great Fire."
+    },
+    {
+      "ru": "Мария Сибилла Мериан",
+      "en": "Maria Sibylla Merian",
+      "text": "Ещё девочкой она наблюдала за гусеницами, а в 1699 году отправилась из Нидерландов в Суринам изучать насекомых в природе. Художница и натуралист из Франкфурта (1647-1717) рисовала бабочку вместе с гусеницей, куколкой и кормовым растением. Главный её труд, «Метаморфозы насекомых Суринама», вышел в 1705 году. На акварели 1693 года, написанной на тонком пергаменте, она изобразила цветущие каперсы, дрок и жука.",
+      "english": "Even as a girl she watched caterpillars, and in 1699 she sailed from the Netherlands to Suriname to study insects in the wild. The artist and naturalist from Frankfurt (1647-1717) drew a butterfly together with its caterpillar, pupa and food plant. Her great book, Metamorphosis of the Insects of Suriname, appeared in 1705. This watercolour on vellum, dated 1693, shows a flowering caper branch, yellow gorse and a beetle.",
+      "source": "https://en.wikipedia.org/wiki/Maria_Sibylla_Merian",
+      "clue": "Художница-натуралистка, уехавшая в Суринам изучать превращения бабочек.",
+      "clueEn": "An artist-naturalist who sailed to Suriname to study insect metamorphosis."
+    },
+    {
+      "ru": "Антон Рафаэль Менгс",
+      "en": "Anton Raphael Mengs",
+      "text": "Немецкий живописец XVIII века Антон Рафаэль Менгс работал в Дрездене, Риме и Мадриде и стал одним из провозвестников неоклассицизма. Его манера отличается ясным рисунком, гладкой эмалевой поверхностью и оглядкой на Рафаэля и античность. Самая известная его фреска, «Парнас», украшает виллу Альбани в Риме. Имена Антон и Рафаэль отец дал ему в честь Корреджо и Рафаэля. Здесь перед нами автопортрет 1776 года: художник в сером плаще держит папку.",
+      "english": "The eighteenth-century German painter Anton Raphael Mengs worked in Dresden, Rome and Madrid and was a herald of Neoclassicism. His manner is marked by clear drawing, a smooth enamel-like surface and a constant look back to Raphael and antiquity. His most famous fresco, Parnassus, adorns the Villa Albani in Rome. His father named him Anton and Raphael after Correggio and Raphael. This is a self-portrait of 1776: the artist, in a grey cloak, holds a portfolio.",
+      "source": "https://en.wikipedia.org/wiki/Anton_Raphael_Mengs",
+      "clue": "Друг Винкельмана, расписавший потолок «Парнасом» на римской вилле.",
+      "clueEn": "Friend of Winckelmann who painted a Parnassus ceiling in a Roman villa."
+    },
+    {
+      "ru": "Ангелика Кауфман",
+      "en": "Angelica Kauffman",
+      "text": "Уроженка Швейцарии Ангелика Кауфман (1741–1807) ещё ребёнком прославилась портретами, а позже покорила Лондон и Рим. Она писала мягкие, изящные сцены из античной истории и литературы, нередко с героинями в центре. Среди известных работ есть «Корнелия, мать Гракхов» и портрет Гёте. В 1768 году она стала одной из двух женщин среди основателей Королевской академии художеств. Этот офорт 1770 года музей называет её автопортретом: девушка склонилась на большую книгу.",
+      "english": "Swiss-born Angelica Kauffman (1741–1807) was praised for portraits as a child and later conquered London and Rome. She painted soft, graceful scenes from ancient history and literature, often with heroines at their centre. She painted Cornelia, Mother of the Gracchi, and a portrait of Goethe. In 1768 she was one of two women among the founders of the Royal Academy of Arts. The museum titles this 1770 etching a self-portrait: a young woman leans on a large book.",
+      "source": "https://en.wikipedia.org/wiki/Angelica_Kauffman",
+      "clue": "Одна из двух женщин среди основателей лондонской академии художеств.",
+      "clueEn": "One of two women among the founders of London's Royal Academy."
+    },
+    {
+      "ru": "Эль Греко",
+      "en": "El Greco",
+      "text": "Грек с острова Крит, учившийся мастерству в Венеции и Риме, нашёл своё место в испанском Толедо и остался там до смерти в 1614 году. Эль Греко узнают по вытянутым фигурам, холодным вспыхивающим краскам и беспокойным небесам. Его шедевр «Погребение графа Оргаса» по-прежнему находится в толедской церкви Санто-Томе. Свои картины он часто подписывал настоящим именем греческими буквами. Перед нами его работа около 1600 года: кардинал Ниньо де Гевара в круглых очках.",
+      "english": "A Greek from Crete who trained his hand in Venice and Rome, he found his place in Toledo, Spain, and stayed until his death in 1614. El Greco is recognised by elongated figures, cold flickering colours and restless skies. His masterpiece, The Burial of the Count of Orgaz, still hangs in the Toledo church of Santo Tomé. He often signed pictures with his real name in Greek letters. This is his own work of about 1600: Cardinal Niño de Guevara wearing round spectacles.",
+      "source": "https://en.wikipedia.org/wiki/El_Greco",
+      "clue": "Критянин из Толедо, любивший вытянутые фигуры и грозовые небеса.",
+      "clueEn": "A Cretan in Toledo who loved stretched figures and stormy skies."
+    },
+    {
+      "ru": "Диего Веласкес",
+      "en": "Diego Velázquez",
+      "text": "Придворный живописец Филиппа IV, севилец Диего Веласкес (1599–1660) писал королей, шутов и карликов с одинаковым достоинством. Вблизи его свободные мазки кажутся небрежными, а на расстоянии превращаются в шёлк, волосы и воздух. Самые знаменитые полотна мастера: «Менины» и «Сдача Бреды». Незадолго до смерти он был принят в рыцарский орден Сантьяго. На картине его кисти, написанной в 1651–1654 годах, изображена инфанта Мария Тереза, будущая королева Франции.",
+      "english": "Painter to Philip IV, Diego Velázquez of Seville (1599–1660) portrayed kings, jesters and dwarfs with equal dignity. Up close his free brushstrokes look careless, but from afar they turn into silk, hair and air. His most celebrated canvases are Las Meninas and The Surrender of Breda. Shortly before his death he was admitted to the knightly Order of Santiago. His painting of 1651–1654 shown here depicts the Infanta María Teresa, the future queen of France.",
+      "source": "https://en.wikipedia.org/wiki/Diego_Velázquez",
+      "clue": "Придворный мастер Филиппа IV, изобразивший себя рядом с инфантой.",
+      "clueEn": "Court master of Philip IV who painted himself beside a little infanta."
+    },
+    {
+      "ru": "Франсиско де Сурбаран",
+      "en": "Francisco de Zurbarán",
+      "text": "Монахи в белых рясах, выступающие из густой тьмы, принесли славу испанцу Франсиско де Сурбарану (1598–1664). Он работал главным образом в Севилье для монастырей и церквей, соединяя резкий боковой свет с почти осязаемой плотностью тканей и предметов. Известны его «Святой Серапион» и натюрморт с лимонами, апельсинами и розой. В Мадриде он участвовал в украшении дворца Буэн-Ретиро. Здесь показана его картина «Юная Дева Мария»: девочка молится над вышиванием.",
+      "english": "White-robed monks emerging from deep darkness brought fame to the Spaniard Francisco de Zurbarán (1598–1664). Working mainly in Seville for monasteries and churches, he joined sharp side light to an almost tangible weight of cloth and objects. His Saint Serapion and his still life with lemons, oranges and a rose are well known. In Madrid he helped decorate the Buen Retiro Palace. Shown here is his painting The Young Virgin: a girl pauses over her embroidery to pray.",
+      "source": "https://en.wikipedia.org/wiki/Francisco_de_Zurbarán",
+      "clue": "Севильский мастер, писавший монахов в белом на фоне густой тьмы.",
+      "clueEn": "Seville master of white-robed monks standing out against deep darkness."
+    },
+    {
+      "ru": "Бартоломе Эстебан Мурильо",
+      "en": "Bartolomé Esteban Murillo",
+      "text": "Нежные мадонны и босоногие уличные мальчишки сделали севильца Бартоломе Эстебана Мурильо одним из самых любимых живописцев Испании XVII века. Поздняя его манера мягка и воздушна: контуры тают в тёплой золотистой дымке. Среди знаменитых полотен «Мальчики, едящие виноград и дыню» и многочисленные «Непорочные зачатия». В 1660 году он помог основать в родном городе художественную академию. Гравюра Бланшара, созданная около 1842 года, повторяет его автопортрет.",
+      "english": "Tender Madonnas and barefoot street boys made Bartolomé Esteban Murillo of Seville a much loved painter of seventeenth-century Spain. His late manner is soft and airy, with outlines melting into a warm golden haze. Among his famous canvases are Boys Eating Grapes and Melon and many versions of the Immaculate Conception. In 1660 he helped found an art academy in his native city. The engraving by Blanchard shown here, made around 1842, reproduces his self-portrait.",
+      "source": "https://en.wikipedia.org/wiki/Bartolomé_Esteban_Murillo",
+      "clue": "Севилец, прославившийся кроткими мадоннами и уличными мальчишками.",
+      "clueEn": "A Sevillian famed for gentle Madonnas and ragged street boys."
+    },
+    {
+      "ru": "Франсиско Гойя",
+      "en": "Francisco Goya",
+      "text": "Арагонец Франсиско Гойя (1746–1828) прошёл путь от весёлых эскизов для шпалер до мрачных видений, расписанных прямо по стенам собственного дома. Свободный мазок и беспощадная наблюдательность отличают и «Семью Карла IV», и «Третье мая 1808 года». В серии офортов «Капричос» он высмеял суеверия и пороки общества, а последние годы провёл в Бордо. Рисунок красным мелом около 1797–1798 годов изображает самого художника в профиль и высоком цилиндре.",
+      "english": "Francisco Goya (1746–1828), born in Aragon, went from cheerful tapestry designs to dark visions painted on the walls of his own house. Free brushwork and merciless observation mark both The Family of Charles IV and The Third of May 1808. In the etchings of Los Caprichos he mocked superstition and the vices of society, and he spent his last years in Bordeaux. This red chalk drawing of about 1797–1798 shows the artist in profile with a tall hat.",
+      "source": "https://en.wikipedia.org/wiki/Francisco_Goya",
+      "clue": "Автор офортов о сне разума, рождающем чудовищ.",
+      "clueEn": "Maker of the etching in which the sleep of reason breeds monsters."
+    },
+    {
+      "ru": "Хуан Грис",
+      "en": "Juan Gris",
+      "text": "Мадридец Хуан Грис (1887–1927) переехал в Париж в 1906 году и поселился в знаменитом доме «Бато-Лавуар» по соседству с Пикассо. Его кубизм ясен и выстроен: чёткие плоскости, звонкий цвет, имитация дерева и обрывки газетных заголовков. Среди известных работ есть «Портрет Пабло Пикассо» и натюрморт «Завтрак». Настоящее имя художника было Хосе Викториано Гонсалес. На его полотне 1913 года «Натюрморт с гитарой» инструмент лежит среди бокалов и газеты.",
+      "english": "Madrid-born Juan Gris (1887–1927) moved to Paris in 1906 and lived in the Bateau-Lavoir studios near Picasso. His Cubism is lucid and carefully built, with crisp planes, ringing colour, imitation wood grain and scraps of newspaper titles. He painted a Portrait of Pablo Picasso and the still life called Breakfast. The painter's real name was José Victoriano González. In his 1913 canvas Still Life with a Guitar the instrument lies among glasses and a newspaper.",
+      "source": "https://en.wikipedia.org/wiki/Juan_Gris",
+      "clue": "Испанский кубист из Парижа с ясными плоскостями и ярким цветом.",
+      "clueEn": "Spanish Cubist in Paris known for crisp planes and bright colour."
+    },
+    {
+      "ru": "Никола Пуссен",
+      "en": "Nicolas Poussin",
+      "text": "Хотя Никола Пуссен родился в Нормандии, почти вся его зрелая жизнь (он умер в 1665 году) прошла в Риме. Его картины построены как спектакль: выверенные жесты, фигуры, напоминающие античные статуи, и строгая архитектура. К самым известным относятся «Аркадские пастухи» и цикл «Времена года». Перед сложными сценами он расставлял восковые фигурки в маленьком ящике и изучал свет. Его полотно «Похищение сабинянок» показывает смятение, начавшееся по знаку Ромула.",
+      "english": "Although Nicolas Poussin was born in Normandy, he spent most of his career in Rome and died there in 1665. His pictures are staged like theatre, with measured gestures, statue-like figures and austere architecture. Best known are The Arcadian Shepherds and the cycle of The Four Seasons. Before complex scenes he arranged small wax figures in a box to study the light. His Abduction of the Sabine Women shows the turmoil unleashed at a signal from Romulus.",
+      "source": "https://en.wikipedia.org/wiki/Nicolas_Poussin",
+      "clue": "Нормандец в Риме, расставлявший восковые фигурки перед работой.",
+      "clueEn": "A Norman in Rome who arranged wax figurines before painting a scene."
+    },
+    {
+      "ru": "Клод Лоррен",
+      "en": "Claude Lorrain",
+      "text": "Уроженец Лотарингии Клод Желле, прозванный Лорреном, почти всю жизнь провёл в Риме и умер там в 1682 году. Его пейзажи узнают по низкому солнцу, мягко тающим далям и гаваням, где мифологические герои кажутся маленькими. Известна, например, картина «Отплытие царицы Савской». Чтобы защититься от подделок, он зарисовывал свои композиции в особый альбом, названный «Книгой истины». На его полотне троянки поджигают корабли, устав от долгих скитаний.",
+      "english": "Claude Gellée of Lorraine, known as Claude Lorrain, made his career in Rome, dying in 1682. His landscapes are recognised by a low sun, softly dissolving distances and harbours where mythological heroes look small. One example is The Embarkation of the Queen of Sheba. To guard against forgeries he recorded his compositions in the Liber Veritatis, or Book of Truth. In his canvas shown here the Trojan women, weary of wandering, set their ships alight.",
+      "source": "https://en.wikipedia.org/wiki/Claude_Lorrain",
+      "clue": "Пейзажист низкого солнца и гаваней, ведший «Книгу истины».",
+      "clueEn": "Painter of low suns and harbours who kept a Book of Truth."
+    },
+    {
+      "ru": "Жак Калло",
+      "en": "Jacques Callot",
+      "text": "Лотарингский гравёр Жак Калло (1592–1635) умел разместить на небольшом листе целые толпы крошечных, но живых фигур. Он учился в Италии, служил при дворе Медичи, а потом вернулся в родной Нанси. Его прославили большая «Ярмарка в Импрунете» и серия «Большие бедствия войны». Для тонких линий он применял твёрдый лак и особую иглу с косым срезом. На листе Абраама Босса около 1636 года бюст Калло помещён в пышное надгробие с обращением к потомкам.",
+      "english": "The Lorraine printmaker Jacques Callot (1592–1635) could fit crowds of tiny, lively figures onto a small sheet. He trained in Italy, served the Medici court and then returned to his native Nancy. The Fair at Impruneta and The Great Miseries of War made him famous. For fine lines he used a hard varnish and a special needle with a slanted tip. In Abraham Bosse's print of about 1636, his bust sits in an ornate tomb bearing a message to posterity.",
+      "source": "https://en.wikipedia.org/wiki/Jacques_Callot",
+      "clue": "Гравёр из Нанси, изобразивший бедствия войны толпами крошечных фигур.",
+      "clueEn": "Etcher from Nancy who showed the miseries of war in tiny figures."
+    },
+    {
+      "ru": "Антуан Ватто",
+      "en": "Antoine Watteau",
+      "text": "Изящные компании в парках, музыка и тихая грусть составляют мир Антуана Ватто (1684–1721), уроженца Валансьена. Его лёгкий переливчатый мазок и рисунки тремя мелками во многом определили вкус рококо. За «Паломничество на остров Киферу» академия приняла его в свои ряды, придумав для него жанр «галантных празднеств». Известен и большой печальный «Пьеро». Этот офорт 1727 года выполнил молодой Франсуа Буше по автопортрету Ватто: тот держит папку и кисть.",
+      "english": "Elegant companies in parks, music and a quiet sadness make up the world of Antoine Watteau (1684–1721), a native of Valenciennes. His light shimmering touch and drawings in three chalks did much to shape Rococo taste. Admitting him for The Pilgrimage to Cythera, the Academy described his genre as the fête galante. His large, wistful Pierrot is famous too. This etching of 1727 was made by the young François Boucher after a self-portrait with portfolio and brush.",
+      "source": "https://en.wikipedia.org/wiki/Antoine_Watteau",
+      "clue": "Создатель жанра галантных празднеств с музыкой в тенистых парках.",
+      "clueEn": "The painter who gave rise to the fête galante with music in shady parks."
+    },
+    {
+      "ru": "Франсуа Буше",
+      "en": "François Boucher",
+      "text": "Любимец маркизы де Помпадур, парижанин Франсуа Буше (1703–1770) воплотил рококо в его самом нарядном виде. Он писал розово-голубые мифологии и пасторали, придумывал шпалеры, театральные декорации и модели для фарфора. В 1765 году стал первым живописцем короля. Широко известны «Триумф Венеры» и портреты его покровительницы. В картине 1734 года он по итальянским впечатлениям соединил руины Палатина, пастухов и коров в вымышленный пейзаж.",
+      "english": "A favourite of Madame de Pompadour, the Parisian François Boucher (1703–1770) embodied Rococo at its gayest. He painted pink and blue mythologies and pastorals and designed tapestries, stage sets and porcelain models. In 1765 he became the King's First Painter. The Triumph of Venus and his portraits of his patroness are widely known. In this 1734 canvas he drew on memories of Italy to blend ruins on the Palatine, herdsmen and cattle into an imaginary landscape.",
+      "source": "https://en.wikipedia.org/wiki/François_Boucher",
+      "clue": "Любимый живописец мадам де Помпадур, мастер розовых пасторалей.",
+      "clueEn": "Madame de Pompadour's favourite painter, master of rosy pastorals."
+    },
+    {
+      "ru": "Жан Батист Симеон Шарден",
+      "en": "Jean Siméon Chardin",
+      "text": "Пока современники увлекались пышными сюжетами, Жан Батист Симеон Шарден (1699–1779) всматривался в кухонную утварь, фрукты и тихие домашние занятия. Густая зернистая краска и мягкий свет придают простым вещам удивительный вес. Славу ему принёс «Скат», а среди жанровых сцен любят «Молитву перед обедом». В старости он мастерски освоил пастель. В его натюрморте «Серебряная супница» кошка подбирается к столу с зайцем и куропаткой.",
+      "english": "While his contemporaries favoured showy subjects, Jean Siméon Chardin (1699–1779) gazed closely at kitchen vessels, fruit and quiet household tasks. Thick, grainy paint and soft light give plain things a remarkable weight. The Ray made his name, and among his domestic scenes Saying Grace is much loved. In old age he became a master of pastel. In his still life The Silver Tureen a cat creeps towards a ledge where a hare and a partridge lie beside the gleaming vessel.",
+      "source": "https://en.wikipedia.org/wiki/Jean_Siméon_Chardin",
+      "clue": "Парижский поэт тихих натюрмортов с медными котлами и фруктами.",
+      "clueEn": "Parisian poet of quiet still lifes with copper pots and fruit."
+    },
+    {
+      "ru": "Жан Оноре Фрагонар",
+      "en": "Jean-Honoré Fragonard",
+      "text": "Стремительная кисть Жана Оноре Фрагонара (1732–1806), уроженца Граса, словно не знала пауз. Он учился у Буше и писал игривые сцены, густые сады и так называемые фантазийные портреты, будто созданные одним порывом. Самая знаменитая его картина, «Качели», хранится в лондонском собрании Уоллеса. После революции мода изменилась, и художник служил в музее Лувра. Офорт Шарля Ле Карпантье 1808 года показывает седого мастера в овале среди густой листвы.",
+      "english": "The rapid brush of Jean-Honoré Fragonard (1732–1806), born in Grasse, seemed never to pause. A pupil of Boucher, he painted playful scenes, lush gardens and so-called fantasy portraits that look dashed off in one burst. His most famous picture, The Swing, belongs to the Wallace Collection in London. After the Revolution fashion changed, and he worked for the museum at the Louvre. Charles Le Carpentier's etching of 1808 shows him white-haired, framed by foliage.",
+      "source": "https://en.wikipedia.org/wiki/Jean-Honoré_Fragonard",
+      "clue": "Автор картины, где дама в розовом взлетает на качелях над садом.",
+      "clueEn": "He painted a lady in pink flying high on a swing in a lush garden."
+    },
+    {
+      "ru": "Аделаида Лабий-Гийар",
+      "en": "Adélaïde Labille-Guiard",
+      "text": "Парижанка Аделаида Лабий-Гийар (1749–1803) начинала с миниатюр и пастелей, а затем стала признанной портретисткой в масле. Её отличают точное сходство и великолепно переданные шелка, кружева и перья. В 1783 году её приняли в Королевскую академию в один день с Виже-Лебрен, позже она писала тётушек Людовика XVI и отстаивала права художниц. На большом автопортрете 1785 года она сидит у мольберта в голубом атласе, а за спиной стоят две ученицы.",
+      "english": "The Parisian Adélaïde Labille-Guiard (1749–1803) began with miniatures and pastels and then became an admired portraitist in oils. Her hallmarks are a faithful likeness and superbly rendered silks, lace and feathers. In 1783 she entered the Royal Academy on the same day as Vigée Le Brun, later painted the aunts of Louis XVI and championed women artists. In this large self-portrait of 1785 she sits at her easel in blue satin, with two pupils standing behind her.",
+      "source": "https://en.wikipedia.org/wiki/Adélaïde_Labille-Guiard",
+      "clue": "Портретистка, изобразившая себя у мольберта с двумя ученицами.",
+      "clueEn": "Portraitist who showed herself at the easel with two of her pupils."
+    },
+    {
+      "ru": "Элизабет Виже-Лебрен",
+      "en": "Élisabeth Vigée Le Brun",
+      "text": "Любимая портретистка Марии-Антуанетты, Элизабет Виже-Лебрен (1755–1842) умела придать модели свежесть и естественную грацию. Её кисти принадлежат «Мария-Антуанетта с детьми» и нежный автопортрет с дочерью. Покинув Францию в 1789 году, она много лет работала в Италии, Австрии и России, а под конец жизни издала увлекательные воспоминания. Офорт графа де Паруа повторяет её автопортрет: шляпа с пером, палитра и кисти в руке.",
+      "english": "Marie Antoinette's favourite portraitist, Élisabeth Vigée Le Brun (1755–1842), gave her sitters freshness and natural grace. Her works include Marie Antoinette and Her Children and a tender self-portrait with her daughter. After leaving France in 1789 she worked in Italy, Austria and Russia, and late in life she published lively memoirs. The etching by the Comte de Paroy repeats one of her self-portraits, with a feathered hat, a palette and brushes in hand.",
+      "source": "https://en.wikipedia.org/wiki/Élisabeth_Vigée_Le_Brun",
+      "clue": "Любимая портретистка Марии-Антуанетты, работавшая и в России.",
+      "clueEn": "Marie Antoinette's favourite portraitist, who later worked in Russia."
+    },
+    {
+      "ru": "Жак Луи Давид",
+      "en": "Jacques-Louis David",
+      "text": "Глава французского неоклассицизма Жак Луи Давид (1748–1825) писал так, будто высекал фигуры из камня: чёткий контур, скупой фон, героический жест. Его «Клятва Горациев» и «Смерть Марата» стали символами эпохи. Он участвовал в революции, позже сделался первым живописцем Наполеона, а после реставрации Бурбонов уехал в Брюссель. Гравюра Эжена Буржуа 1814 года по портрету работы Руже показывает художника с орденом Почётного легиона.",
+      "english": "The leader of French Neoclassicism, Jacques-Louis David (1748–1825), painted as if carving in stone, with firm contours, bare backgrounds and heroic gestures. The Oath of the Horatii and The Death of Marat became emblems of their age. He took part in the Revolution, later became First Painter to Napoleon, and after the Bourbon restoration moved to Brussels. Eugène Bourgeois's engraving of 1814, after a portrait by Rouget, shows him wearing the Legion of Honour.",
+      "source": "https://en.wikipedia.org/wiki/Jacques-Louis_David",
+      "clue": "Автор клятвы трёх римских братьев и придворный мастер Наполеона.",
+      "clueEn": "Painter of three Roman brothers' oath and court artist to Napoleon."
+    },
+    {
+      "ru": "Жан Огюст Доминик Энгр",
+      "en": "Jean-Auguste-Dominique Ingres",
+      "text": "Для Жана Огюста Доминика Энгра (1780–1867), ученика Давида, рисунок был основой всего искусства. Плавные линии, фарфоровая гладкость письма и смелые вольности с анатомией отличают его «Большую одалиску» и «Портрет господина Бертена». Он превосходно играл на скрипке, отсюда французское выражение «скрипка Энгра», означающее любимое увлечение. Полотно мадам Эке, написанное в 1850–1860 годах, воспроизводит его юношеский автопортрет у мольберта.",
+      "english": "For Jean-Auguste-Dominique Ingres (1780–1867), a pupil of David, drawing was the foundation of all art. Flowing lines, a porcelain-smooth finish and bold liberties with anatomy distinguish his Grande Odalisque and Portrait of Monsieur Bertin. He was a keen violinist, hence the French phrase violon d'Ingres for a cherished hobby. The canvas by Madame Héquet, painted between 1850 and 1860, reproduces his youthful self-portrait, at the easel with chalk and cloth.",
+      "source": "https://en.wikipedia.org/wiki/Jean-Auguste-Dominique_Ingres",
+      "clue": "Мастер безупречной линии, чья скрипка стала символом увлечения.",
+      "clueEn": "Master of pure line whose violin became a byword for a hobby."
+    },
+    {
+      "ru": "Теодор Жерико",
+      "en": "Théodore Géricault",
+      "text": "Страстный наездник и один из зачинателей французского романтизма, Теодор Жерико (1791–1824) прожил всего тридцать два года. Его живопись полна движения, густых теней и могучих тел, а лошадей он писал с особым знанием. Огромный «Плот „Медузы“», основанный на недавнем кораблекрушении, потряс Салон 1819 года. Готовясь к нему, художник расспрашивал выживших и заказал макет плота. Здесь его лицо написано другом, живописцем Орасом Верне.",
+      "english": "A passionate horseman and one of the founders of French Romanticism, Théodore Géricault (1791–1824) lived just 32 years. His painting is full of movement, deep shadow and powerful bodies, and he painted horses with special knowledge. His enormous Raft of the Medusa, based on a recent shipwreck, shook the Salon of 1819. While preparing it he questioned survivors and had a model of the raft built. Here his face has been painted by a friend, the artist Horace Vernet.",
+      "source": "https://en.wikipedia.org/wiki/Théodore_Géricault",
+      "clue": "Романтик и лошадник, написавший огромный плот с выжившими.",
+      "clueEn": "Romantic horse lover who painted a huge raft crowded with survivors."
+    },
+    {
+      "ru": "Эжен Делакруа",
+      "en": "Eugène Delacroix",
+      "text": "Вождь французского романтизма (1798-1863) писал бурно и ярко, предпочитая горячий цвет и движение строгому контуру. Самая известная его картина, «Свобода, ведущая народ», откликнулась на Июльскую революцию 1830 года. Поездка в Марокко в 1832 году наполнила его альбомы зарисовками, которые питали живопись мастера ещё десятки лет. Здесь художника с пышными волосами и высоким чёрным шейным платком изобразил в офорте Феликс Бракмон.",
+      "english": "The leader of French Romanticism (1798-1863) painted with turbulent energy, putting rich colour and movement above crisp outline. His most famous canvas, Liberty Leading the People, responded to the July Revolution of 1830. A journey to Morocco in 1832 filled his sketchbooks with studies that fed his painting for decades. In this etching by Félix Bracquemond he appears with thick wavy hair and a high black neckcloth.",
+      "source": "https://en.wikipedia.org/wiki/Eugène_Delacroix",
+      "clue": "Романтик, написавший Свободу с флагом на парижской баррикаде.",
+      "clueEn": "The Romantic who painted Liberty raising a flag on a Paris barricade."
+    },
+    {
+      "ru": "Камиль Коро",
+      "en": "Camille Corot",
+      "text": "Француз Камиль Коро (1796-1875) прославился пейзажами в серебристой дымке, где кроны деревьев словно растворяются в мягком свете. Таково «Воспоминание о Мортфонтене», хранящееся в Лувре. Живописец был известен щедростью: когда стареющий Домье оказался в нужде, Коро помог ему сохранить дом. В поздние годы он много писал и фигуры, и пример тому перед нами: его «Сивилла», женщина в венке с тёмно-красным цветком в руке.",
+      "english": "The French painter Camille Corot (1796-1875) won fame for landscapes wrapped in silvery haze, where foliage seems to melt into soft light. Souvenir of Mortefontaine in the Louvre is a fine example. He was known for generosity: when the ageing Daumier fell on hard times, Corot helped him keep a home. In later years he also painted many figures, and the work shown is one of them: his Sibylle, a wreathed woman holding a dark red flower.",
+      "source": "https://en.wikipedia.org/wiki/Jean-Baptiste-Camille_Corot",
+      "clue": "Мастер серебристых туманных пейзажей, предшественник импрессионистов.",
+      "clueEn": "A master of silvery, misty landscapes who paved the way for Impressionism."
+    },
+    {
+      "ru": "Жан-Франсуа Милле",
+      "en": "Jean-François Millet",
+      "text": "Выросший в крестьянской семье в Нормандии, Жан-Франсуа Милле (1814-1875) сделал главными героями живописи тех, кто работает на земле. Фигуры в его «Сборщицах колосьев» и «Анжелюсе» просты, весомы и почти торжественны. Много лет он жил в деревне Барбизон, а его картины потом увлечённо копировал Ван Гог. На карточке собственная работа Милле, «Осенний пейзаж со стаей индеек»: пастушка, голое дерево и хмурое небо.",
+      "english": "Raised in a farming family in Normandy, Jean-François Millet (1814-1875) made people who work the land the heroes of his art. The figures in The Gleaners and The Angelus are plain, weighty and almost solemn. He lived for many years in the village of Barbizon, and Van Gogh later copied his compositions with passion. The picture is Millet's own Autumn Landscape with a Flock of Turkeys: a keeper, a bare tree and a brooding sky.",
+      "source": "https://en.wikipedia.org/wiki/Jean-François_Millet",
+      "clue": "Крестьянский сын, воспевший сборщиц колосьев и вечернюю молитву в поле.",
+      "clueEn": "A farmer's son who painted gleaners and an evening prayer in the fields."
+    },
+    {
+      "ru": "Оноре Домье",
+      "en": "Honoré Daumier",
+      "text": "Никто во Франции XIX века не высмеивал власть и мещанство так метко, как Оноре Домье (1808-1879). Он создал тысячи литографий, где характер схвачен одним изгибом носа или брюшка. За карикатуру «Гаргантюа», изображавшую короля Луи-Филиппа обжорой, художник угодил в тюрьму. Писал он и картины, среди них «Вагон третьего класса». Карандашный портрет 1861 года с гривой седых волос и бакенбардами выполнил Этьен Каржа.",
+      "english": "Nobody in nineteenth-century France mocked power and bourgeois manners as sharply as Honoré Daumier (1808-1879). He produced thousands of lithographs that catch a character in the curve of a nose or a paunch. A caricature called Gargantua, showing King Louis-Philippe as a glutton, landed him in prison. He painted too, The Third-Class Carriage among his works. This 1861 pencil portrait, with flowing hair and side whiskers, is by Étienne Carjat.",
+      "source": "https://en.wikipedia.org/wiki/Honoré_Daumier",
+      "clue": "Великий карикатурист, поплатившийся свободой за короля-обжору.",
+      "clueEn": "A great caricaturist jailed for drawing the king as a greedy giant."
+    },
+    {
+      "ru": "Гюстав Курбе",
+      "en": "Gustave Courbet",
+      "text": "Глава реализма Гюстав Курбе (1819-1877) отказывался писать ангелов и античных богов, выбирая то, что видел своими глазами. «Похороны в Орнане» показали обычных горожан в размере, который прежде полагался героям истории. В 1855 году он открыл в Париже собственный павильон, чтобы выставляться независимо от официального жюри. Ранний рисунок мелом представляет самого художника: он глядит вверх и указывает на что-то поднятой рукой.",
+      "english": "The champion of Realism, Gustave Courbet (1819-1877), refused to paint angels or ancient gods and chose what he could see with his own eyes. A Burial at Ornans showed ordinary townspeople on a scale once reserved for heroes of history. In 1855 he opened his own pavilion in Paris to exhibit independently of the official jury. This early chalk drawing is a self-portrait: he gazes upward and points at something with a raised arm.",
+      "source": "https://en.wikipedia.org/wiki/Gustave_Courbet",
+      "clue": "Реалист, устроивший в 1855 году в Париже собственный павильон.",
+      "clueEn": "A Realist who set up his own pavilion in Paris to defy the jury in 1855."
+    },
+    {
+      "ru": "Роза Бонёр",
+      "en": "Rosa Bonheur",
+      "text": "Лошадей, быков и овец французская художница Роза Бонёр (1822-1899) писала с редким знанием анатомии и живой силой. Огромная «Конная ярмарка» принесла ей международную славу и теперь висит в музее Метрополитен. Чтобы спокойно делать наброски на рынках и бойнях, она получила в полиции разрешение носить брюки. Бронзовый медальон 1878 года работы Ипполита Пейроля показывает её в профиль, с короткими волнистыми волосами.",
+      "english": "The French artist Rosa Bonheur (1822-1899) painted horses, oxen and sheep with a rare grasp of anatomy and vigorous life. Her huge canvas The Horse Fair brought international fame and now hangs in the Metropolitan Museum. So that she could sketch undisturbed at markets and slaughterhouses, she obtained a police permit to wear trousers. A bronze medallion of 1878 by Hippolyte Peyrol shows her in profile with short, wavy hair.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Bonheur",
+      "clue": "Художница-анималистка, прославившаяся полотном о конской ярмарке.",
+      "clueEn": "A woman painter of animals, famed for a vast scene of a horse market."
+    },
+    {
+      "ru": "Эдуард Мане",
+      "en": "Édouard Manet",
+      "text": "Парижанина Эдуарда Мане (1832-1883) считают мостом между старой живописью и импрессионизмом. Он клал краску широкими плоскостями, смело сталкивал чёрное со светлым и писал современную жизнь без прикрас. «Завтрак на траве» и «Олимпия» вызвали громкие скандалы, а «Бар в „Фоли-Бержер“» стал его поздним шедевром. Перед нами офорт друга и соперника художника, Эдгара Дега: бородатый Мане, погрудно, в тёмном сюртуке.",
+      "english": "The Parisian Édouard Manet (1832-1883) is often seen as the bridge from older painting to Impressionism. He laid on paint in broad flat areas, set black boldly against light and showed modern life without polish. Luncheon on the Grass and Olympia caused loud scandals, while A Bar at the Folies-Bergère became his late masterpiece. The etching shown is by his friend and rival Edgar Degas: a bearded Manet, bust-length, in a dark coat.",
+      "source": "https://en.wikipedia.org/wiki/Édouard_Manet",
+      "clue": "Автор «Олимпии», чьи картины будоражили парижскую публику.",
+      "clueEn": "The painter of Olympia, whose canvases scandalised the Paris public."
+    },
+    {
+      "ru": "Анри Фантен-Латур",
+      "en": "Henri Fantin-Latour",
+      "text": "Тихие букеты, написанные с поразительной точностью и мягким светом, принесли Анри Фантен-Латуру (1836-1904) особый успех у английских коллекционеров. Другая сторона его таланта видна в групповых портретах: в «Мастерской в квартале Батиньоль» вокруг мольберта Мане собрались молодые художники и писатели. Любил он и фантазии на темы музыки Вагнера. Это ранний автопортрет около 1858 года, где лицо в профиль выступает из глубокой тени.",
+      "english": "Quiet bouquets painted with remarkable precision and gentle light made Henri Fantin-Latour (1836-1904) especially popular with English collectors. Another side of his gift appears in group portraits: A Studio at Les Batignolles gathers young painters and writers around Manet at his easel. He also loved fantasies inspired by the music of Wagner. The picture is an early self-portrait of about 1858, his face in profile emerging from deep shadow.",
+      "source": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+      "clue": "Французский мастер изысканных букетов и групповых портретов друзей.",
+      "clueEn": "A French painter of refined flower pieces and group portraits of friends."
+    },
+    {
+      "ru": "Эдгар Дега",
+      "en": "Edgar Degas",
+      "text": "Балерины за кулисами, скачки, прачки и модистки: Эдгар Дега (1834-1917) ловил движение с неожиданных точек зрения, словно случайный свидетель. Он участвовал в выставках импрессионистов, но предпочитал работать в мастерской и высоко ценил рисунок. Его «Маленькая четырнадцатилетняя танцовщица» поразила зрителей настоящей тканевой юбкой. На автопортрете середины 1850-х годов ему чуть за двадцать: серьёзный взгляд и светлая рабочая блуза.",
+      "english": "Ballerinas backstage, horse races, laundresses and milliners: Edgar Degas (1834-1917) caught movement from unexpected angles, like a chance onlooker. He showed at the Impressionist exhibitions yet preferred studio work and prized drawing highly. His Little Fourteen-Year-Old Dancer startled viewers by wearing a real fabric skirt. In this self-portrait from the mid-1850s he is barely past twenty, with a grave gaze and a pale working smock.",
+      "source": "https://en.wikipedia.org/wiki/Edgar_Degas",
+      "clue": "Живописец балерин и скачек, любивший неожиданные ракурсы.",
+      "clueEn": "A painter of ballet dancers and racehorses who loved unusual viewpoints."
+    },
+    {
+      "ru": "Клод Моне",
+      "en": "Claude Monet",
+      "text": "Картина «Впечатление. Восходящее солнце» невольно дала имя целому направлению, а её автор, Клод Моне (1840-1926), остался самым последовательным импрессионистом. Короткими мазками он передавал дрожание воздуха и воды, писал сериями стога и Руанский собор при разном освещении. В Живерни художник устроил сад с прудом, где родились знаменитые «Кувшинки». Здесь его полотно 1871 года «Дома на реке Ахтерзаан», привезённое из Нидерландов.",
+      "english": "Impression, Sunrise unwittingly named a whole movement, and its maker, Claude Monet (1840-1926), remained the most devoted Impressionist of all. With short strokes he rendered the shimmer of air and water, painting haystacks and Rouen Cathedral in series under changing light. At Giverny he created a garden with a pond that gave rise to the famous Water Lilies. Shown here is his Houses on the Achterzaan, painted in the Netherlands in 1871.",
+      "source": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "clue": "Художник кувшинок и стогов, чья картина дала имя импрессионизму.",
+      "clueEn": "Painter of water lilies and haystacks whose sunrise named a movement."
+    },
+    {
+      "ru": "Огюст Ренуар",
+      "en": "Auguste Renoir",
+      "text": "В юности он расписывал фарфор, и, быть может, оттуда лёгкость и перламутровое сияние его красок. Огюст Ренуар (1841-1919) стал одним из создателей импрессионизма и охотнее других писал радость: танцы, застолья, детей и солнечные блики на лицах. Самые известные примеры: «Бал в Мулен де ла Галетт» и «Завтрак гребцов». Бронзовый бюст работы скульптора Аристида Майоля изображает уже пожилого художника в мягкой шляпе и с бородкой.",
+      "english": "As a youth he decorated porcelain, which may help explain the lightness and pearly glow of his colour. Auguste Renoir (1841-1919) was one of the founders of Impressionism and painted joy more readily than most: dancing, shared meals, children and flecks of sunlight on faces. Dance at Le Moulin de la Galette and Luncheon of the Boating Party are the best-known examples. This bronze bust by Aristide Maillol shows him in old age, bearded and wearing a soft hat.",
+      "source": "https://en.wikipedia.org/wiki/Pierre-Auguste_Renoir",
+      "clue": "Бывший расписчик фарфора, воспевший танцы и завтрак гребцов.",
+      "clueEn": "A former porcelain decorator who painted sunlit dances and boating lunches."
+    },
+    {
+      "ru": "Камиль Писсарро",
+      "en": "Camille Pissarro",
+      "text": "Уроженец карибского острова Сент-Томас, Камиль Писсарро (1830-1903) стал во Франции старшим наставником импрессионистов. Только он участвовал во всех восьми их выставках. Он любил деревенские дороги, огороды и крестьян, а под конец жизни писал из окон оживлённые парижские бульвары, в том числе Монмартр в разную погоду. На бронзовой плакетке Александра Шарпантье мастер показан в профиль, в берете и с длинной патриаршей бородой.",
+      "english": "Born on the Caribbean island of St Thomas, Camille Pissarro (1830-1903) became the elder mentor of the Impressionists in France. He alone took part in all eight of their exhibitions. He loved country lanes, kitchen gardens and peasants, and late in life painted busy Paris streets from upper windows, including the Boulevard Montmartre in varied weather. A bronze plaquette by Alexandre Charpentier shows him in profile with a beret and a long patriarchal beard.",
+      "source": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+      "clue": "Единственный участник всех восьми выставок импрессионистов.",
+      "clueEn": "The only artist who exhibited at all eight Impressionist shows."
+    },
+    {
+      "ru": "Альфред Сислей",
+      "en": "Alfred Sisley",
+      "text": "Родившийся в Париже в британской семье, Альфред Сислей (1839-1899) почти всю жизнь писал французские пейзажи. Из всех импрессионистов он, пожалуй, вернее прочих держался чистого пейзажа: высокое небо, река, снег, деревенская улица. Серия видов наводнения в Пор-Марли удивляет спокойствием, с каким показана разлившаяся вода. Картина 1876 года «Вид на Марли-ле-Руа из Кёр-Волана» принадлежит его кисти: осенний сад и городок вдали.",
+      "english": "Born in Paris to British parents, Alfred Sisley (1839-1899) spent nearly all his life painting the French countryside. Of all the Impressionists he perhaps stayed most faithful to pure landscape: tall skies, rivers, snow and village streets. His views of the flood at Port-Marly are striking for the calm with which they show the swollen water. The canvas here is his View of Marly-le-Roi from Coeur-Volant of 1876: an autumn garden and a distant town.",
+      "source": "https://en.wikipedia.org/wiki/Alfred_Sisley",
+      "clue": "Британец во Франции, писавший наводнение в Пор-Марли.",
+      "clueEn": "A Briton at home in France who painted the flood at Port-Marly."
+    },
+    {
+      "ru": "Берта Моризо",
+      "en": "Berthe Morisot",
+      "text": "Лёгкие, будто летящие мазки и светлая гамма отличают Берту Моризо (1841-1895), одну из основательниц импрессионизма. Она писала женщин, детей, сады и комнаты, полные воздуха; нежная «Колыбель» показывает её сестру Эдму над спящим младенцем. В 1874 году художница выставилась на первой экспозиции группы, а позже вышла замуж за Эжена Мане. Офорт, где она смотрит прямо на зрителя из-под тёмной шляпки, создал Эдуард Мане.",
+      "english": "Light, seemingly airborne brushstrokes and a pale palette mark the work of Berthe Morisot (1841-1895), a founding member of Impressionism. She painted women, children, gardens and airy rooms; her tender picture The Cradle shows her sister Edma watching over a sleeping baby. In 1874 she exhibited in the group's first show, and she later married Eugène Manet. The etching in which she looks straight out from beneath a dark hat is by Édouard Manet.",
+      "source": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+      "clue": "Художница из круга импрессионистов, автор нежной «Колыбели».",
+      "clueEn": "A woman of the Impressionist circle who painted The Cradle."
+    },
+    {
+      "ru": "Поль Сезанн",
+      "en": "Paul Cézanne",
+      "text": "Яблоки на смятой скатерти у этого художника кажутся прочными, как камни. Поль Сезанн (1839-1906), родом из Экс-ан-Прованса, строил форму плотными цветовыми мазками и снова и снова писал гору Сент-Виктуар. Пикассо и Матисс видели в нём предтечу нового искусства, а серия «Игроки в карты» стала одной из самых знаменитых его работ. В офорте 1874 года Камиль Писсарро изобразил друга сидящим, в картузе, с густой бородой и в широком плаще.",
+      "english": "Apples on a rumpled cloth look as solid as stones in this painter's hands. Paul Cézanne (1839-1906), a native of Aix-en-Provence, built form with firm patches of colour and painted Mont Sainte-Victoire again and again. Picasso and Matisse saw in him a forerunner of modern art, and The Card Players series is among his most celebrated work. In an etching of 1874 Camille Pissarro drew his friend seated, with a cap, a thick beard and a wide cloak.",
+      "source": "https://en.wikipedia.org/wiki/Paul_Cézanne",
+      "clue": "Уроженец Прованса, без устали писавший гору Сент-Виктуар и яблоки.",
+      "clueEn": "A son of Provence who painted one mountain and many apples tirelessly."
+    },
+    {
+      "ru": "Винсент ван Гог",
+      "en": "Vincent van Gogh",
+      "text": "Всего за десять лет работы нидерландец Винсент ван Гог (1853-1890) создал около двух тысяч картин и рисунков. Его узнают по густой краске, вихрящимся мазкам и напряжённым сочетаниям жёлтого с синим; так написаны «Подсолнухи» и «Звёздная ночь». Брат Тео постоянно поддерживал его деньгами, а их переписка стала бесценным источником. Этот автопортрет в соломенной шляпе 1887 года сделан в Париже, а на обороте холста есть «Чистильщица картофеля».",
+      "english": "In only about ten years of work the Dutchman Vincent van Gogh (1853-1890) made some two thousand paintings and drawings. He is recognised by thick paint, swirling strokes and tense pairings of yellow and blue, as in Sunflowers and The Starry Night. His brother Theo supported him steadily, and their letters are a priceless source. This self-portrait in a straw hat was painted in Paris in 1887, and the reverse of the canvas bears The Potato Peeler.",
+      "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+      "clue": "Нидерландец, писавший подсолнухи и вихри звёздного неба.",
+      "clueEn": "A Dutchman who painted sunflowers and a swirling night sky."
+    },
+    {
+      "ru": "Поль Гоген",
+      "en": "Paul Gauguin",
+      "text": "Прежде чем целиком уйти в искусство, Поль Гоген (1848-1903) служил на парижской бирже. Плоские пятна насыщенного цвета и чёткие контуры сделали его одним из вождей постимпрессионизма. В 1891 году француз уехал на Таити и позднее написал там огромное полотно «Откуда мы пришли? Кто мы? Куда мы идём?». Показанный лист принадлежит самому Гогену: это угольные этюды «Таитянские лица», где одна голова дана анфас, а другие в профиль.",
+      "english": "Before giving himself wholly to art, Paul Gauguin (1848-1903) worked on the Paris stock exchange. Flat areas of intense colour and firm outlines made him a leader of Post-Impressionism. In 1891 the Frenchman left for Tahiti, where he later painted the vast canvas Where Do We Come From? What Are We? Where Are We Going? The sheet shown is Gauguin's own charcoal study Tahitian Faces, with one head seen from the front and others in profile.",
+      "source": "https://en.wikipedia.org/wiki/Paul_Gauguin",
+      "clue": "Бывший биржевой служащий, уехавший писать на Таити.",
+      "clueEn": "A former stockbroker who sailed off to paint in Tahiti."
+    },
+    {
+      "ru": "Жорж Сёра",
+      "en": "Georges Seurat",
+      "text": "Вместо смешивания красок на палитре Жорж Сёра (1859-1891) ставил на холст мелкие точки чистого цвета, чтобы они соединялись в глазу зрителя. Этот метод, названный пуантилизмом, виден в большой картине «Воскресный день на острове Гранд-Жатт». Прожил француз всего тридцать один год. Бархатистые рисунки карандашом конте ценятся не меньше живописи, и перед нами один из них: портрет друга, художника Амана-Жана, за работой.",
+      "english": "Instead of mixing paints on a palette, Georges Seurat (1859-1891) placed tiny dots of pure colour on the canvas so that they would blend in the viewer's eye. The method, known as pointillism, shines in his large picture A Sunday on La Grande Jatte. The Frenchman lived only thirty-one years. His velvety conté crayon drawings are prized as highly as the paintings, and this is one of them: a portrait of his friend, the painter Aman-Jean, at work.",
+      "source": "https://en.wikipedia.org/wiki/Georges_Seurat",
+      "clue": "Изобретатель живописи точками, прославивший воскресенье на острове.",
+      "clueEn": "The pioneer of dot painting, famed for a Sunday scene on an island."
+    },
+    {
+      "ru": "Поль Синьяк",
+      "en": "Paul Signac",
+      "text": "Страстный яхтсмен, Поль Синьяк (1863-1935) исходил под парусом множество гаваней и привозил из плаваний сверкающие морские виды. Вслед за Сёра он писал раздельными мазками, а после смерти друга возглавил неоимпрессионизм и объяснил его принципы в книге о пути от Делакруа. Позже точки у него превратились в крупные мозаичные штрихи. Картина «Мол в Кассисе, опус 198» 1889 года написана им самим: белый берег, синяя вода и паруса.",
+      "english": "A passionate yachtsman, Paul Signac (1863-1935) sailed into many harbours and brought back glittering seascapes. Following Seurat he painted in separate touches, and after his friend's death he led Neo-Impressionism, explaining its principles in a book tracing the path from Delacroix. Later his dots grew into larger, mosaic-like strokes. The Jetty at Cassis, Opus 198, of 1889 is his own painting: a pale shore, blue water and white sails in the distance.",
+      "source": "https://en.wikipedia.org/wiki/Paul_Signac",
+      "clue": "Яхтсмен-пуантилист, соратник Сёра и певец морских гаваней.",
+      "clueEn": "A sailing pointillist, Seurat's ally and a painter of bright harbours."
+    },
+    {
+      "ru": "Анри де Тулуз-Лотрек",
+      "en": "Henri de Toulouse-Lautrec",
+      "text": "Отпрыск старинного аристократического рода из Альби, Анри де Тулуз-Лотрек (1864-1901) стал летописцем ночного Монмартра. Танцовщиц и певиц он рисовал стремительной линией и крупными пятнами цвета, а его афиша «Мулен Руж. Ла Гулю» 1891 года превратила уличную рекламу в искусство. Портрет в технике акватинты выполнил в 1893 году Шарль Морен: художник показан в профиль, в котелке, пенсне и пальто с поднятым воротником.",
+      "english": "Born into an old aristocratic family from Albi, Henri de Toulouse-Lautrec (1864-1901) became the chronicler of Montmartre nightlife. He drew dancers and singers with a swift line and bold patches of colour, and his 1891 poster Moulin Rouge: La Goulue turned street advertising into art. This aquatint portrait of 1893 is by Charles Maurin, showing him in profile with a bowler hat, pince-nez and a coat with the collar turned up.",
+      "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec",
+      "clue": "Аристократ, чьи афиши прославили кабаре Монмартра.",
+      "clueEn": "An aristocrat whose posters made the cabarets of Montmartre famous."
+    },
+    {
+      "ru": "Анри Руссо",
+      "en": "Henri Rousseau",
+      "text": "Французский самоучка (1844-1910) долго служил на парижской таможне, за что получил прозвище Таможенник, и всерьёз занялся живописью уже взрослым человеком. Его узнают по чётким контурам, плоским формам и листве, выписанной листок за листком. Самые известные полотна, «Спящая цыганка» и «Сон», полны загадочной тишины. Над ним нередко посмеивались, но Пикассо устроил в его честь банкет. Здесь показана его картина «Берега Бьевры близ Бисетра».",
+      "english": "This self-taught Frenchman (1844-1910) spent years in the Paris toll service, which earned him the nickname Le Douanier, and took up serious painting only as an adult. Crisp outlines, flat shapes and foliage painted leaf by leaf give him away. His best-known canvases, The Sleeping Gypsy and The Dream, are full of mysterious stillness. People often mocked him, but Picasso held a banquet in his honour. Shown here is his painting The Banks of the Bièvre near Bicêtre.",
+      "source": "https://en.wikipedia.org/wiki/Henri_Rousseau",
+      "clue": "Самоучка с таможни, писавший джунгли и спящую цыганку.",
+      "clueEn": "A self-taught toll officer who painted jungles and a sleeping gypsy."
+    },
+    {
+      "ru": "Одилон Редон",
+      "en": "Odilon Redon",
+      "text": "Французский символист (1840-1916) первую половину пути отдал своим «чёрным»: рисункам углём и литографиям, где парят огромные глаза и странные существа с человеческими лицами. Позже его искусство словно вспыхнуло цветом, и пастели с маслом наполнились мифами, видениями и букетами. Среди известных работ есть «Циклоп», застенчиво глядящий из-за холма. Перед нами его поздний натюрморт «Букет в китайской вазе», где цветы горят на терракотовом фоне.",
+      "english": "A French Symbolist (1840-1916), he devoted the first half of his career to his noirs, charcoal drawings and lithographs haunted by giant eyes and strange creatures with human faces. Later his art burst into colour, and his pastels and oils filled with myths, visions and bouquets. Among his known works is The Cyclops, peering shyly from behind a hill. Before us is his late still life Bouquet in a Chinese Vase, where the blooms glow against a terracotta ground.",
+      "source": "https://en.wikipedia.org/wiki/Odilon_Redon",
+      "clue": "Мастер чёрных рисунков с парящими глазами, потом влюбившийся в цвет.",
+      "clueEn": "Maker of dark drawings with floating eyes who later fell for colour."
+    },
+    {
+      "ru": "Гюстав Моро",
+      "en": "Gustave Moreau",
+      "text": "Парижский живописец XIX века (1826-1898) стал одним из предтеч символизма, населяя картины героями мифов и Библии. Его манера узнаётся по сумрачным гротам, мерцающим краскам и узорам, похожим на ювелирную работу. Прославили его «Эдип и Сфинкс» и «Явление», а в мастерской он учил Матисса и Руо. Свой дом с тысячами работ художник завещал государству под музей. На этой акварели, «Сфинкс в гроте», у ног чудовища лежат поэт, царь и воин.",
+      "english": "This Parisian painter (1826-1898) became a forerunner of Symbolism, filling pictures with figures from myth and the Bible. Shadowy grottoes, gleaming colour and ornament as fine as jewellery mark his manner. Oedipus and the Sphinx and The Apparition made his name, and in his studio he taught Matisse and Rouault. He left the state his house and thousands of works as a museum. In this watercolour, Sphinx in a Grotto, a poet, king and warrior lie below the creature.",
+      "source": "https://en.wikipedia.org/wiki/Gustave_Moreau",
+      "clue": "Парижский символист с самоцветной палитрой, учитель Матисса.",
+      "clueEn": "A Paris Symbolist with a jewel-like palette who taught Matisse."
+    },
+    {
+      "ru": "Огюст Роден",
+      "en": "Auguste Rodin",
+      "text": "Великий французский скульптор (1840-1917) трижды не смог поступить в Школу изящных искусств и долго зарабатывал как мастер-декоратор. Он вернул скульптуре живую, беспокойную поверхность, на которой играет свет, и не боялся выдавать фрагмент за законченную вещь. «Мыслитель» и «Поцелуй» выросли из замыслов для грандиозных «Врат ада». Здесь мастер изображён в профиль, с длинной бородой, на мраморном рельефе работы Виктора Петера, созданном около 1900 года.",
+      "english": "The great French sculptor (1840-1917) failed three times to enter the École des Beaux-Arts and long earned his living as a decorative craftsman. He gave sculpture back a living, restless surface that plays with light, and dared to present a fragment as a finished work. The Thinker and The Kiss both grew out of ideas for his vast Gates of Hell. Here the master appears in profile, long beard and all, on a marble relief carved by Victor Peter around 1900.",
+      "source": "https://en.wikipedia.org/wiki/Auguste_Rodin",
+      "clue": "Ваятель, чей мыслящий бронзовый человек известен всему миру.",
+      "clueEn": "The sculptor whose bronze man lost in thought is known worldwide."
+    },
+    {
+      "ru": "Эдуар Вюйар",
+      "en": "Édouard Vuillard",
+      "text": "Французский художник (1868-1940) входил в группу «Наби», молодых бунтарей, ценивших декоративное пятно цвета выше точного копирования натуры. Он любил тесные комнаты, где узоры обоев, платьев и скатертей почти растворяют людей. Много лет он жил вместе с матерью-портнихой, и её мастерская стала одним из главных его сюжетов. На раннем «Автопортрете с Варокье» 1889 года рыжебородый автор держит кисти, а за плечом, будто тень в зеркале, стоит его приятель.",
+      "english": "This Frenchman (1868-1940) belonged to the Nabis, young rebels who prized decorative colour over copying nature. He loved close rooms where the patterns of wallpaper, dresses and tablecloths almost swallow the people. For many years he lived with his mother, a dressmaker, and her workroom became one of his chief subjects. In the early Self-Portrait with Waroquy of 1889 the red-bearded painter holds his brushes while his friend looms behind like a shade in a mirror.",
+      "source": "https://en.wikipedia.org/wiki/Édouard_Vuillard",
+      "clue": "Художник из группы «Наби», прятавший людей среди узоров комнат.",
+      "clueEn": "A Nabi painter who let people melt into the patterns of their rooms."
+    },
+    {
+      "ru": "Анри Матисс",
+      "en": "Henri Matisse",
+      "text": "Француз (1869-1954), поначалу готовившийся стать юристом, возглавил фовистов, чьи чистые яркие краски в 1905 году ошеломили парижскую публику. Его стихия: певучая линия, крупные цветовые плоскости и радость узора, как в знаменитом «Танце». На склоне лет он «рисовал ножницами», вырезая фигуры из раскрашенной гуашью бумаги. На фотогравюре Элвина Лэнгдона Коберна, снятой в 1913 году, бородатый живописец стоит у стремянки с палитрой и кистями.",
+      "english": "This Frenchman (1869-1954), first trained for the law, led the Fauves, whose vivid colours stunned Paris in 1905. His element was a singing line, broad planes of colour and a delight in pattern, as in the famous Dance. Late in life he drew with scissors, cutting shapes out of paper painted with gouache. In Alvin Langdon Coburn's photogravure, taken in 1913, the bearded painter stands beside a stepladder with his palette and brushes in the crook of his arm.",
+      "source": "https://en.wikipedia.org/wiki/Henri_Matisse",
+      "clue": "Вождь фовистов, на склоне лет «рисовавший ножницами».",
+      "clueEn": "Leader of the Fauves who in old age drew with a pair of scissors."
+    },
+    {
+      "ru": "Амедео Модильяни",
+      "en": "Amedeo Modigliani",
+      "text": "Итальянец из Ливорно (1884-1920) перебрался в Париж и стал одной из легенд Монпарнаса. Его портреты не спутать с чужими: вытянутые шеи, овальные лица, миндалевидные глаза, нередко без зрачков, и плавный тёмный контур. Несколько лет он увлечённо высекал из камня узкие головы, а затем вернулся к живописи и много раз писал Жанну Эбютерн. Здесь представлена его картина 1919 года «Цветочница»: рыжеволосая девушка в чёрном сидит, сложив руки на коленях.",
+      "english": "An Italian from Livorno (1884-1920), he moved to Paris and became one of the legends of Montparnasse. His portraits are unmistakable, with stretched necks, oval faces, almond eyes often left without pupils and a flowing dark outline. For some years he carved slender stone heads, then returned to painting and portrayed Jeanne Hébuterne many times. Shown is his 1919 canvas Flower Vendor, in which a red-haired young woman in black sits with her hands in her lap.",
+      "source": "https://en.wikipedia.org/wiki/Amedeo_Modigliani",
+      "clue": "Итальянец с Монпарнаса, писавший лица с лебедиными шеями.",
+      "clueEn": "A Montparnasse Italian who gave his sitters swan-like necks."
+    },
+    {
+      "ru": "Умберто Боччони",
+      "en": "Umberto Boccioni",
+      "text": "Ведущий художник и теоретик итальянского футуризма (1882-1916) мечтал передать скорость, шум и энергию современного города. На полотне «Город поднимается» люди и кони сливаются в вихрь мазков. В скульптуре он добивался того, чтобы тело и воздух вокруг него перетекали друг в друга. Его шагающую фигуру сегодня можно увидеть на итальянской монете в 20 евроцентов. Это и есть «Уникальные формы непрерывности в пространстве», отлитые в бронзе в 1950 году.",
+      "english": "The leading artist and theorist of Italian Futurism (1882-1916) longed to capture the speed, noise and energy of the modern city. In the canvas The City Rises, men and horses merge into a whirlwind of brushstrokes. In sculpture he tried to make a body and the air around it flow into each other. His striding figure can be seen today on Italy's 20 euro cent coin. That work is shown here, Unique Forms of Continuity in Space, modelled in 1913 and cast in bronze in 1950.",
+      "source": "https://en.wikipedia.org/wiki/Umberto_Boccioni",
+      "clue": "Футурист, чей шагающий силуэт попал на итальянские евроценты.",
+      "clueEn": "A Futurist whose striding figure ended up on Italian euro cents."
+    },
+    {
+      "ru": "Эдвард Мунк",
+      "en": "Edvard Munch",
+      "text": "Норвежец (1863-1944) превратил в живопись тревогу, одиночество и тоску, став предвестником экспрессионизма. Волнистые линии, резкие цвета и лица, похожие на маски, особенно сильны в его «Крике», существующем в нескольких вариантах. Художник много работал и в графике, снова и снова возвращаясь к любимым мотивам, а своё наследие оставил городу Осло. На литографии 1908-1909 годов он изобразил самого себя с сигарой, окутанного извивами дыма.",
+      "english": "This Norwegian (1863-1944) painted anxiety, loneliness and longing and became a herald of Expressionism. Wavy lines, harsh colours and mask-like faces are at their most powerful in The Scream, which exists in several versions. He was also a prolific printmaker who returned again and again to favourite motifs, and he left his artworks to the city of Oslo. In this lithograph of 1908-1909, Self-Portrait with a Cigar, he shows himself wreathed in curling smoke.",
+      "source": "https://en.wikipedia.org/wiki/Edvard_Munch",
+      "clue": "Норвежец, чья кричащая фигура стала символом тревоги.",
+      "clueEn": "A Norwegian whose screaming figure became an emblem of anxiety."
+    },
+    {
+      "ru": "Густав Климт",
+      "en": "Gustav Klimt",
+      "text": "Сын гравёра по золоту (1862-1918), он стал первым президентом Венского сецессиона, объединения художников, порвавших с академической рутиной. Мерцающие орнаменты, сусальное золото и лица, выплывающие из узоров, прославили его «Поцелуй» и портрет Адели Блох-Бауэр. Ещё до «золотого периода» он умел писать почти невесомо. Доказательство тому этот портрет 1899 года: Серена Ледерер, одна из главных его покровительниц, стоит в белом платье на светлом фоне.",
+      "english": "The son of a gold engraver (1862-1918), he became the first president of the Vienna Secession, a group of artists who broke with academic routine. Shimmering ornament, gold leaf and faces surfacing from patterns made The Kiss and his portrait of Adele Bloch-Bauer famous. Before his golden period he could already paint with almost weightless delicacy. Proof is this 1899 portrait by him of Serena Lederer, a chief patron, in a white dress against a pale ground.",
+      "source": "https://en.wikipedia.org/wiki/Gustav_Klimt",
+      "clue": "Венский мастер, покрывавший картины сусальным золотом.",
+      "clueEn": "A Viennese master who covered his paintings in gold leaf."
+    },
+    {
+      "ru": "Эгон Шиле",
+      "en": "Egon Schiele",
+      "text": "Австрийский экспрессионист (1890-1918) ещё юношей сблизился с Климтом, который поддержал его, но быстро нашёл собственный путь. Ломаная нервная линия, угловатые позы, выразительные кисти рук и пристальный взгляд делают его листы мгновенно узнаваемыми. Он писал портреты, пейзажи с тесными домиками городка Крумау и картину «Смерть и дева». Прожил он лишь 28 лет и умер во время эпидемии испанки. Перед нами его автопортрет 1911 года акварелью и гуашью.",
+      "english": "An Austrian Expressionist (1890-1918), he grew close as a youth to Klimt, who encouraged him, but soon found a path of his own. A jagged, nervous line, angular poses, eloquent hands and a piercing stare make his sheets instantly recognisable. He painted portraits, views of the crowded houses of the town of Krumau and the canvas Death and the Maiden. He died at just 28, during the Spanish flu epidemic. Here is his self-portrait of 1911 in watercolour and gouache.",
+      "source": "https://en.wikipedia.org/wiki/Egon_Schiele",
+      "clue": "Венский экспрессионист с ломаной линией, младший друг Климта.",
+      "clueEn": "A Viennese Expressionist with a jagged line, a young protege of Klimt."
+    },
+    {
+      "ru": "Кете Кольвиц",
+      "en": "Käthe Kollwitz",
+      "text": "Немецкая художница (1867-1945) посвятила гравюру и скульптуру людям, которых редко замечало парадное искусство: ткачам, крестьянам, матерям. Славу ей принесли циклы «Восстание ткачей» и «Крестьянская война» с их суровой светотенью. Гибель сына на Первой мировой отозвалась в памятнике «Скорбящие родители», а в 1919 году её приняли в Прусскую академию художеств. На этом офорте с акватинтой 1912 года она изобразила собственное задумчивое лицо крупным планом.",
+      "english": "This German artist (1867-1945) devoted her prints and sculpture to people whom grand art rarely noticed: weavers, peasants, mothers. The cycles A Weavers' Revolt and Peasants' War, with their stern light and shadow, made her name. Her son's death in the First World War found expression in the memorial The Grieving Parents, and in 1919 she joined the Prussian Academy of Arts. In this etching and aquatint of 1912 she portrayed her own pensive face in close-up.",
+      "source": "https://en.wikipedia.org/wiki/Käthe_Kollwitz",
+      "clue": "Немецкая художница-график, воспевшая ткачей и скорбящих матерей.",
+      "clueEn": "A German printmaker who gave voice to weavers and grieving mothers."
+    },
+    {
+      "ru": "Франц Марк",
+      "en": "Franz Marc",
+      "text": "Мюнхенский художник (1880-1916) вместе с Кандинским основал объединение «Синий всадник». Главными героями он сделал животных, считая их чище и ближе к природе, чем человек, и давал краскам духовный смысл: отсюда знаменитые синие кони. К лучшим его полотнам относят и тревожную «Судьбу животных». Жизнь мастера оборвалась под Верденом в Первую мировую. Здесь показана его гравюра на дереве «Школа верховой езды» 1913 года с вздыбленными конями и наездницей.",
+      "english": "A Munich painter (1880-1916), he founded the Blue Rider group together with Kandinsky. He made animals his heroes, believing them purer and closer to nature than people, and gave colours a spiritual meaning, hence his famous blue horses. The ominous Fate of the Animals also ranks among his finest canvases. His life was cut short near Verdun in the First World War. Here is his 1913 woodcut The Riding School, a tumble of rearing horses with a rider in their midst.",
+      "source": "https://en.wikipedia.org/wiki/Franz_Marc",
+      "clue": "Немецкий певец синих коней, соратник Кандинского.",
+      "clueEn": "The German painter of blue horses and a comrade of Kandinsky."
+    },
+    {
+      "ru": "Василий Кандинский",
+      "en": "Wassily Kandinsky",
+      "text": "Уроженец Москвы (1866-1944) изучал право и лишь в тридцать лет уехал в Мюнхен учиться живописи. Он стал одним из первопроходцев абстрактного искусства, сравнивая краски и формы с музыкой: отсюда названия «Композиция» и «Импровизация». Позже художник преподавал в Баухаусе, а последние годы провёл во Франции. Это его цветная литография «Маленькие миры I» 1922 года, где острые треугольники, дуги и косые полосы кружатся словно в невесомости.",
+      "english": "Born in Moscow (1866-1944), he studied law and only at thirty left for Munich to learn painting. He became one of the pioneers of abstract art and likened colours and forms to music, hence titles such as Composition and Improvisation. Later he taught at the Bauhaus and spent his final years in France. This is his colour lithograph Small Worlds I of 1922, in which sharp triangles, arcs and slanting bars whirl as though weightless.",
+      "source": "https://en.wikipedia.org/wiki/Wassily_Kandinsky",
+      "clue": "Юрист из Москвы, ставший в Мюнхене пионером абстракции.",
+      "clueEn": "A lawyer from Moscow who became a pioneer of abstraction in Munich."
+    },
+    {
+      "ru": "Пауль Клее",
+      "en": "Paul Klee",
+      "text": "Родившийся в Швейцарии немецкий художник (1879-1940) прекрасно играл на скрипке, и музыкальный ритм ощущается во многих его вещах. Поездка в Тунис в 1914 году открыла ему цвет. Детская простота знаков, мозаика клеток и тонкий юмор отличают «Щебечущую машину» и «Сенецио». Десять лет он преподавал в Баухаусе. Здесь его гуашь «Сады храма» 1920 года: лист разрезан на три части, где среди куполов и арок растут колючие растения.",
+      "english": "A German artist born in Switzerland (1879-1940), he was a fine violinist, and musical rhythm can be felt in many of his pieces. A trip to Tunisia in 1914 opened up colour to him. Childlike signs, mosaics of patches and sly humour distinguish Twittering Machine and Senecio. He taught at the Bauhaus for ten years. Here is his 1920 gouache Temple Gardens: the sheet was cut into three parts, where spiky plants grow among domes and arches.",
+      "source": "https://en.wikipedia.org/wiki/Paul_Klee",
+      "clue": "Скрипач из Баухауса, придумавший щебечущую машину.",
+      "clueEn": "A violinist of the Bauhaus who dreamed up a twittering machine."
+    },
+    {
+      "ru": "Бертель Торвальдсен",
+      "en": "Bertel Thorvaldsen",
+      "text": "Датский скульптор, сын резчика по дереву, около четырёх десятилетий работал в Риме и стал одним из вождей неоклассицизма. Его спокойные, ясные фигуры следуют античным образцам: таковы «Ясон с золотым руном» и статуя Христа в соборе Копенгагена. По его модели высечен и Люцернский лев. Умер он в 1844 году и покоится во дворе собственного музея. На портрете кисти Ораса Верне мастер в белой блузе опирается на подставку с вылепленным им бюстом самого Верне.",
+      "english": "This Danish sculptor, the son of a woodcarver, worked in Rome for some four decades and became a leader of Neoclassicism. His calm, lucid figures follow ancient models, as in Jason with the Golden Fleece and the statue of Christ in Copenhagen Cathedral. The Lion of Lucerne follows his model too. He died in 1844 and rests in the courtyard of his own museum. In Horace Vernet's portrait, the master in a white smock leans beside the bust he made of Vernet himself.",
+      "source": "https://en.wikipedia.org/wiki/Bertel_Thorvaldsen",
+      "clue": "Датчанин, изваявший в Риме Ясона и модель Люцернского льва.",
+      "clueEn": "A Dane in Rome who modelled Jason and the Lion of Lucerne."
+    },
+    {
+      "ru": "Уильям Хогарт",
+      "en": "William Hogarth",
+      "text": "Лондонский живописец и гравёр (1697-1764) высмеивал нравы своего века в сериях картин, которые читаются как роман по главам. «Карьера мота» и «Модный брак» полны метких деталей, а гравированные копии разошлись по всей стране. Защищая их от подделок, он добился закона об авторском праве на гравюры, прозванного его именем. Этот офорт Сэмюэла Айрленда, изданный в 1785 году, воспроизводит написанный маслом автопортрет Хогарта в пышном парике и с палитрой.",
+      "english": "A London painter and engraver (1697-1764), he mocked the manners of his age in picture series that read like chaptered novels. A Rake's Progress and Marriage A-la-Mode teem with telling details, and engraved versions spread across the country. To foil pirates he campaigned for a copyright law for engravings, nicknamed after him. This etching by Samuel Ireland, issued in 1785, reproduces an oil self-portrait in which Hogarth wears a full wig and holds a palette.",
+      "source": "https://en.wikipedia.org/wiki/William_Hogarth",
+      "clue": "Лондонский сатирик кисти и резца, рассказавший о карьере мота.",
+      "clueEn": "A London satirist in paint and print who traced a rake's downfall."
+    },
+    {
+      "ru": "Джошуа Рейнолдс",
+      "en": "Joshua Reynolds",
+      "text": "Английский портретист (1723-1792) в 1768 году стал первым президентом Королевской академии художеств и вскоре получил рыцарское звание. Он придавал заказным портретам величие исторической живописи, заимствуя позы у старых мастеров и античных статуй, как в «Саре Сиддонс в образе музы трагедии». Свои взгляды он изложил в знаменитых речах перед студентами. На овальной эмалевой миниатюре Томаса Пита 1792 года художник представлен в очках, парике и сливовом сюртуке.",
+      "english": "This English portraitist (1723-1792) became the first president of the Royal Academy in 1768 and was soon knighted. He lent commissioned likenesses the grandeur of history painting, borrowing poses from old masters and ancient statues, as in Sarah Siddons as the Tragic Muse. His celebrated discourses to students set out his ideas. In this oval enamel miniature painted by Thomas Peat in 1792, he appears in round spectacles, a powdered wig and a plum-coloured coat.",
+      "source": "https://en.wikipedia.org/wiki/Joshua_Reynolds",
+      "clue": "Первый президент лондонской Королевской академии художеств.",
+      "clueEn": "The first president of London's Royal Academy of Arts."
+    },
+    {
+      "ru": "Томас Гейнсборо",
+      "en": "Thomas Gainsborough",
+      "text": "Английский мастер (1727-1788) зарабатывал портретами, но душой тянулся к пейзажу. Лёгкие, перистые мазки заставляют шёлк, кружево и листву будто трепетать, что видно в «Голубом мальчике» и «Мистере и миссис Эндрюс». По рассказу Рейнолдса, его соперника, дома он составлял из камней, трав и кусочков зеркала крошечные ландшафты и писал с них. Здесь перед нами кисти самого Гейнсборо портрет королевы Шарлотты, супруги Георга III, в высоком кружевном чепце.",
+      "english": "This English master (1727-1788) made his living from portraits, but his heart was in landscape. Feathery strokes make silk, lace and leaves seem to quiver, as seen in The Blue Boy and Mr and Mrs Andrews. According to his rival Reynolds, he built tiny scenery at home from stones, herbs and bits of looking glass and painted from it. Before us is Gainsborough's own portrait of Queen Charlotte, wife of George III, wearing a tall lace-trimmed cap over her powdered hair.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Gainsborough",
+      "clue": "Автор «Голубого мальчика», мечтавший писать одни пейзажи.",
+      "clueEn": "Painter of The Blue Boy who would rather have painted landscapes."
+    },
+    {
+      "ru": "Уильям Тёрнер",
+      "en": "J. M. W. Turner",
+      "text": "Сын лондонского цирюльника (1775-1851) стал одним из величайших английских романтиков в пейзаже. Свет, туман, пар и морская буря растворяют у него очертания предметов, за что позднее в нём увидели предтечу импрессионистов. Среди знаменитых полотен «Последний рейс корабля «Отважный»» и «Дождь, пар и скорость». Огромное собрание своих работ он оставил британской нации. Это его акварель «Озеро Цуг» 1843 года, где над синей водой и горами разливается рассветное сияние.",
+      "english": "The son of a London barber (1775-1851) became a giant of English Romantic landscape. Light, mist, steam and storms at sea dissolve the outlines of things in his work, so he was later seen as a forerunner of Impressionism. His famous canvases include The Fighting Temeraire and Rain, Steam and Speed. He left a huge body of his work to the British nation. This is his 1843 watercolour The Lake of Zug, where a radiant glow spreads over blue water and mountains.",
+      "source": "https://en.wikipedia.org/wiki/J._M._W._Turner",
+      "clue": "Английский романтик, растворявший корабли и поезда в свете и тумане.",
+      "clueEn": "An English Romantic who dissolved ships and trains in light and mist."
+    },
+    {
+      "ru": "Джон Констебл",
+      "en": "John Constable",
+      "text": "Английский пейзажист (1776-1837) писал главным образом родные места на реке Стур в Суффолке и долго изучал облака прямо под открытым небом. Его манеру выдают свежая зелень, влажный воздух и быстрые мазки с белыми бликами. «Телега для сена», показанная в Париже в 1824 году, принесла ему золотую медаль и восхитила французов. На картине из Метрополитен-музея, его этюде «Сток-бай-Нейланд» около 1810-1811 годов, за деревьями встаёт церковная башня.",
+      "english": "This English landscape painter (1776-1837) mostly painted his home country along the River Stour in Suffolk and studied clouds at length in the open air. Fresh greens, moist air and quick strokes flecked with white give his manner away. The Hay Wain, shown in Paris in 1824, won him a gold medal and delighted French artists. The picture is his own oil study Stoke-by-Nayland of about 1810-1811, where a church tower rises beyond the trees.",
+      "source": "https://en.wikipedia.org/wiki/John_Constable",
+      "clue": "Певец суффолкских лугов и облаков, написавший воз на переправе через реку",
+      "clueEn": "Painter of Suffolk meadows and skies who showed a cart fording a river"
+    },
+    {
+      "ru": "Бенджамин Уэст",
+      "en": "Benjamin West",
+      "text": "Уроженец Пенсильвании (1738-1820) отправился учиться в Италию, а в 1763 году осел в Лондоне и стал придворным живописцем Георга III. Он прославился большими историческими полотнами, и в «Смерти генерала Вулфа» смело одел героев в современные мундиры вместо античных тог. После Рейнольдса художник возглавил Королевскую академию, а в его мастерской учились многие молодые американцы. Здесь его, молодого, в зелёном сюртуке изобразил в 1770 году Джеймс Смит.",
+      "english": "Born in Pennsylvania (1738-1820), he went to study in Italy, settled in London in 1763 and became history painter to King George III. He is famous for large historical canvases, and in The Death of General Wolfe he boldly dressed the figures in modern uniforms instead of ancient togas. He succeeded Reynolds as president of the Royal Academy, and many young Americans trained in his studio. Here James Smith portrays him as a young man in a green coat in 1770.",
+      "source": "https://en.wikipedia.org/wiki/Benjamin_West",
+      "clue": "Американец, возглавивший лондонскую академию и писавший для Георга III",
+      "clueEn": "An American who headed London's Royal Academy and painted for George III"
+    },
+    {
+      "ru": "Джон Синглтон Копли",
+      "en": "John Singleton Copley",
+      "text": "Самый искусный портретист колониального Бостона (1738-1815) поражал заказчиков тем, как осязаемо выходили у него шёлк, дерево и металл. В 1774 году он уехал в Европу и затем обосновался в Лондоне, где взялся за исторические сцены. Картина «Уотсон и акула» рассказывает о настоящем нападении в гаванской бухте, пережитом заказчиком в юности. Крошечный автопортрет 1769 года написан им акварелью на слоновой кости и оправлен в золотой овал.",
+      "english": "The most accomplished portraitist of colonial Boston (1738-1815) amazed his sitters with how tangible silk, wood and metal looked under his brush. He left for Europe in 1774 and then settled in London, where he turned to history scenes. Watson and the Shark records a real attack in Havana harbour that the man who commissioned it had survived as a youth. This tiny self-portrait of 1769 is his own watercolour on ivory, set in an oval gold frame.",
+      "source": "https://en.wikipedia.org/wiki/John_Singleton_Copley",
+      "clue": "Бостонский портретист, написавший нападение акулы на юношу в Гаване",
+      "clueEn": "A Boston portraitist who painted a shark attacking a youth in Havana"
+    },
+    {
+      "ru": "Гилберт Стюарт",
+      "en": "Gilbert Stuart",
+      "text": "Американец из Род-Айленда (1755-1828) учился в Лондоне у Бенджамина Уэста и стал ведущим портретистом молодой республики. Лица у него словно светятся изнутри: он накладывал прозрачные мазки и почти не пользовался жёсткими контурами. Незаконченная голова Джорджа Вашингтона 1796 года знакома миллионам, потому что по ней сделано изображение на долларовой купюре. На эскизном автопортрете около 1786 года прописано только лицо, а воротник едва намечен.",
+      "english": "An American from Rhode Island (1755-1828), he studied in London under Benjamin West and became the young republic's leading portraitist. His faces seem lit from within, built from translucent touches with hardly any hard outline. His unfinished head of George Washington from 1796 is known to millions because it served as the model for the one dollar bill. In this sketchy self-portrait of about 1786 only the face is worked up, while the collar is barely suggested.",
+      "source": "https://en.wikipedia.org/wiki/Gilbert_Stuart",
+      "clue": "Автор незаконченного лика первого президента с долларовой купюры",
+      "clueEn": "He left unfinished the presidential head seen on the dollar bill"
+    },
+    {
+      "ru": "Чарльз Уилсон Пил",
+      "en": "Charles Willson Peale",
+      "text": "Художник, натуралист и изобретатель (1741-1827) оставил целую галерею портретов героев Войны за независимость, включая Вашингтона с натуры. В Филадельфии он открыл музей, где картины соседствовали с чучелами животных и скелетом мастодонта. Сыновей он называл в честь великих мастеров: Рембрандт, Рафаэль, Рубенс, Тициан. Знаменита и его обманка «Группа на лестнице». На автопортрете около 1791 года он предстаёт с седыми кудрями и пышным белым бантом.",
+      "english": "A painter, naturalist and inventor (1741-1827), he left a whole gallery of portraits of Revolutionary War heroes, including Washington taken from life. In Philadelphia he opened a museum where paintings shared space with mounted animals and a mastodon skeleton. He named sons after great masters: Rembrandt, Raphaelle, Rubens and Titian. His illusionistic Staircase Group is famous too. His self-portrait of about 1791 shows grey curls and a lavish white bow.",
+      "source": "https://en.wikipedia.org/wiki/Charles_Willson_Peale",
+      "clue": "Живописец с музеем мастодонта, называвший сыновей в честь великих мастеров",
+      "clueEn": "A painter with a mastodon museum who named his sons after old masters"
+    },
+    {
+      "ru": "Джон Трамбулл",
+      "en": "John Trumbull",
+      "text": "Уроженец Коннектикута (1756-1843) служил в Континентальной армии, а потом учился в Лондоне у Бенджамина Уэста. Его стихия: многофигурные сцены революции с точными портретами участников. «Декларация независимости», повторённая в большом формате для ротонды Капитолия, известна и по обороту двухдолларовой купюры. В детстве он почти лишился зрения на один глаз. Гравюра Ашера Дюрана 1833 года передаёт портрет, который написали с пожилого мастера Уолдо и Джуэтт.",
+      "english": "A Connecticut painter (1756-1843), he served in the Continental Army, then studied under Benjamin West in London. He specialised in crowded Revolution scenes with faithful likenesses. His Declaration of Independence, enlarged for the Capitol Rotunda, also appears on the back of the two dollar bill. A childhood injury left him with little sight in one eye. Asher Durand's 1833 engraving, after a painting by Waldo and Jewett, shows him in old age.",
+      "source": "https://en.wikipedia.org/wiki/John_Trumbull",
+      "clue": "Ветеран-живописец, чьи полотна о революции украшают ротонду Капитолия",
+      "clueEn": "A veteran whose Revolution scenes hang in the Rotunda of the US Capitol"
+    },
+    {
+      "ru": "Джон Джеймс Одюбон",
+      "en": "John James Audubon",
+      "text": "Родившийся на Гаити и выросший во Франции натуралист и художник (1785-1851) задумал изобразить всех птиц Америки в натуральную величину. Он располагал добытые экземпляры на проволоке в живых позах и писал их акварелью на фоне растений. Свод «Птицы Америки» с 435 раскрашенными листами печатали в Британии с 1827 по 1838 год. На портрете около 1841 года он сидит с ружьём и собакой; музей связывает холст с его сыном Джоном Вудхаусом и неизвестным мастером.",
+      "english": "Born in Haiti and raised in France, this naturalist and artist (1785-1851) set out to picture the birds of America at life size. He wired specimens into lively poses and painted them in watercolour among their plants. The Birds of America, with 435 hand-coloured plates, was printed in Britain between 1827 and 1838. A portrait of about 1841 seats him with gun and dog; the museum links the canvas to his son John Woodhouse and an unidentified painter.",
+      "source": "https://en.wikipedia.org/wiki/John_James_Audubon",
+      "clue": "Натуралист, изобразивший пернатых Америки в натуральную величину",
+      "clueEn": "A naturalist who depicted America's feathered species at life size"
+    },
+    {
+      "ru": "Томас Коул",
+      "en": "Thomas Cole",
+      "text": "Уроженец английского Ланкашира (1801-1848) перебрался в США юношей и стал основателем пейзажной Школы реки Гудзон. Дикие горы, грозовые тучи и крошечные фигурки людей превращали у него природу в нравственную притчу. Цикл из пяти картин «Путь империи» прослеживает взлёт и гибель воображаемой державы, а «Оксбоу» показывает излучину реки Коннектикут. Дагеротип мастерской Мэтью Брэди, сделанный около 1845 года, сохранил его закутанным в тёмный плащ.",
+      "english": "Born in Lancashire, England (1801-1848), he moved to the United States as a youth and founded the Hudson River School of landscape painting. Wild mountains, storm clouds and tiny human figures turned nature into a moral parable in his hands. The five canvases of The Course of Empire trace the rise and fall of an imaginary state, and The Oxbow shows a bend of the Connecticut River. A daguerreotype by Mathew Brady, about 1845, shows him wrapped in a dark cloak.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Cole",
+      "clue": "Основатель школы реки Гудзон, показавший расцвет и гибель империи",
+      "clueEn": "Founder of the Hudson River School who traced an empire's rise and fall"
+    },
+    {
+      "ru": "Джордж Кэтлин",
+      "en": "George Catlin",
+      "text": "Юрист, сменивший право на кисть (1796-1872), в 1830-х объехал Великие равнины, чтобы запечатлеть жизнь коренных народов. Писал он быстро и прямо: выразительное лицо, тщательно переданный убор, едва намеченный фон. Собрание под названием «Индейская галерея» художник возил по Америке и Европе, а среди лучших холстов есть портрет вождя манданов Мато-Топе. Уильям Фиск в 1849 году изобразил его с палитрой, в замшевой рубахе, на фоне индейцев и типи.",
+      "english": "A lawyer who swapped the bar for the brush (1796-1872), he travelled the Great Plains in the 1830s to record Native life. He worked fast, with vivid faces, careful dress and barely sketched backgrounds. He toured his Indian Gallery through America and Europe, and among its finest works is a portrait of the Mandan chief Mato-Tope. William Fisk painted him in 1849 with a palette and buckskin shirt, with Native figures and tipis behind.",
+      "source": "https://en.wikipedia.org/wiki/George_Catlin",
+      "clue": "Бывший юрист, создавший галерею портретов народов Великих равнин",
+      "clueEn": "A former lawyer who built a portrait gallery of the peoples of the Plains"
+    },
+    {
+      "ru": "Альберт Бирштадт",
+      "en": "Albert Bierstadt",
+      "text": "Родившийся в Германии и выросший в Массачусетсе художник (1830-1902) открыл многим зрителям величие американского Запада. Он учился в Дюссельдорфе, а из экспедиций привозил этюды, по которым писал в мастерской огромные панорамы с сияющим светом и зеркальными озёрами. Среди самых известных полотно «Скалистые горы, пик Ландера» 1863 года. Вершине в Колорадо он дал имя Розали. Фотограф Наполеон Сарони снял его, бородатого, около 1870 года.",
+      "english": "Born in Germany and raised in Massachusetts, this painter (1830-1902) revealed the grandeur of the American West to many viewers. He trained in Düsseldorf and brought sketches back from expeditions, turning them in the studio into huge panoramas with glowing light and mirror lakes. The Rocky Mountains, Lander's Peak of 1863 is among his best known. He named a Colorado summit after a woman called Rosalie. Napoleon Sarony photographed him, full-bearded, about 1870.",
+      "source": "https://en.wikipedia.org/wiki/Albert_Bierstadt",
+      "clue": "Мастер огромных панорам Скалистых гор с сияющим театральным светом",
+      "clueEn": "Master of vast Rocky Mountain panoramas bathed in theatrical light"
+    },
+    {
+      "ru": "Джордж Иннесс",
+      "en": "George Inness",
+      "text": "Американский пейзажист (1825-1894) начинал с подробных видов в духе Школы реки Гудзон, но увлёкся французскими барбизонцами и пришёл к совсем иной живописи. Поздние его поля и рощи тонут в мягкой дымке, где контуры растворяются, а цвет передаёт настроение. Известна «Долина Лакаванны» с паровозом. Художник увлекался учением Сведенборга о духовном мире. Джордж Хили написал его в 1871 году в очках и с длинной бородой.",
+      "english": "An American landscape painter (1825-1894), he began with detailed views in the Hudson River manner, then fell for the French Barbizon school and changed completely. His late fields and groves sink into a soft haze where outlines melt and colour carries the mood. The Lackawanna Valley, with its steam train, is well known. He was drawn to Swedenborg's ideas about the spiritual world. George Healy painted him in spectacles and long beard in 1871.",
+      "source": "https://en.wikipedia.org/wiki/George_Inness",
+      "clue": "Пейзажист, растворявший поля в дымке и читавший Сведенборга",
+      "clueEn": "A landscapist who melted fields into haze and read Swedenborg"
+    },
+    {
+      "ru": "Уинслоу Хомер",
+      "en": "Winslow Homer",
+      "text": "Бостонец (1836-1910) начинал как гравёр-иллюстратор и в годы Гражданской войны посылал рисунки с фронта в журнал «Харперс уикли». Позже он поселился в Праутс-Нек на побережье Мэна и писал схватку человека с океаном: крупные формы, ясный свет, никакой сентиментальности. Его акварели с Багам и из Адирондака поражают свежестью, а «Гольфстрим» изображает моряка на разбитой лодке среди акул. На студийной фотографии 1863 года у него пышные усы.",
+      "english": "A Bostonian (1836-1910), he started out as an illustrator and during the Civil War sent drawings from the front to Harper's Weekly. Later he settled at Prouts Neck on the coast of Maine and painted people against the ocean in bold shapes, clear light and no sentimentality. His watercolours from the Bahamas and the Adirondacks are strikingly fresh, while The Gulf Stream shows a sailor on a wrecked boat among sharks. An 1863 studio photo catches his lavish moustache.",
+      "source": "https://en.wikipedia.org/wiki/Winslow_Homer",
+      "clue": "Бывший военный иллюстратор, писавший морские бури у берегов Мэна",
+      "clueEn": "A wartime illustrator who later painted the raging sea off Maine"
+    },
+    {
+      "ru": "Томас Икинс",
+      "en": "Thomas Eakins",
+      "text": "Художник из Филадельфии (1844-1916) ставил точное знание тела, перспективы и движения выше внешней красивости. Его портреты и сцены спорта суровы и правдивы, с глубокими тенями и сосредоточенными лицами. «Клиника Гросса» показывает хирурга за операцией перед студентами, а «Макс Шмитт в одиночной лодке» посвящён гребле. Он увлечённо снимал на камеру и изучал движение по кадрам. Платиновый отпечаток 1889-1894 годов, его автопортрет, сделан в мастерской.",
+      "english": "This Philadelphia artist (1844-1916) prized exact knowledge of the body and perspective above prettiness. His portraits and sporting scenes are sober and truthful, with deep shadows and absorbed faces. The Gross Clinic shows a surgeon operating before students, while Max Schmitt in a Single Scull celebrates rowing. He was a keen photographer who studied motion frame by frame. The platinum print of 1889-1894 is his own self-portrait, taken in a studio.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Eakins",
+      "clue": "Филадельфийский реалист, написавший хирурга перед студентами и гребцов",
+      "clueEn": "A Philadelphia realist who painted a surgeon at work and rowers"
+    },
+    {
+      "ru": "Джеймс Уистлер",
+      "en": "James McNeill Whistler",
+      "text": "Американец (1834-1903), работавший в основном в Лондоне и Париже, отстаивал искусство ради искусства и давал картинам музыкальные названия: симфонии, ноктюрны, аранжировки. Приглушённые тона и тонкий, почти прозрачный слой краски отличают его манеру, а самой знаменитой работой стал портрет матери. Он судился с критиком Рёскином, выиграл дело и получил всего фартинг. На сухой игле 1881 года Карло Пеллегрини, известный как Ape, изобразил его в цилиндре.",
+      "english": "An American (1834-1903) who worked mainly in London and Paris, he championed art for art's sake and gave pictures musical titles such as symphonies, nocturnes and arrangements. Muted tones and thin, almost transparent paint mark his manner, and his most famous work is the portrait of his mother. He sued the critic Ruskin for libel, won and was awarded just a farthing. Carlo Pellegrini, known as Ape, drew him in a top hat in this drypoint of 1881.",
+      "source": "https://en.wikipedia.org/wiki/James_McNeill_Whistler",
+      "clue": "Автор ноктюрнов и знаменитого портрета матери, судившийся с Рёскином",
+      "clueEn": "Painter of nocturnes and a famous portrait of his mother, who sued Ruskin"
+    },
+    {
+      "ru": "Мэри Кассат",
+      "en": "Mary Cassatt",
+      "text": "Художница из Пенсильвании (1844-1926) большую часть жизни провела во Франции и по приглашению Дега стала выставляться с импрессионистами. Её любимые темы: женщины за повседневными занятиями и матери с детьми, увиденные без слащавости. Ясный рисунок и плоские пятна цвета в гравюрах подсказаны японскими эстампами. Известны картины «Купание» и «Лодочная прогулка». На автопортрете 1878 года, написанном акварелью и гуашью, она в белом платье и шляпке с цветами.",
+      "english": "A painter from Pennsylvania (1844-1926), she spent most of her life in France and joined the Impressionists' shows at Degas's invitation. Her favourite subjects were women at everyday pursuits and mothers with children, seen without sweetness. The clear line and flat colour of her prints owe much to Japanese woodcuts. She painted The Child's Bath and The Boating Party. In her self-portrait of 1878, in watercolour and gouache, she wears white and a flowered bonnet.",
+      "source": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "clue": "Американка среди импрессионистов, писавшая матерей с детьми",
+      "clueEn": "An American woman among the Impressionists who painted mothers and children"
+    },
+    {
+      "ru": "Джон Сингер Сарджент",
+      "en": "John Singer Sargent",
+      "text": "Родившийся во Флоренции в семье американцев мастер (1856-1925) стал самым востребованным портретистом высшего света по обе стороны Атлантики. Широкие уверенные мазки у него мгновенно превращаются в атлас, кружево и блики. «Портрет мадам Икс» вызвал в Париже 1884 года скандал, после чего художник перебрался в Лондон. Он блистательно писал и акварелью. Фотогравюра Элвина Лэнгдона Коберна запечатлела его с бородой и в светлом костюме в 1907 году.",
+      "english": "Born in Florence to American parents, this master (1856-1925) became the most sought-after society portraitist on both sides of the Atlantic. His broad, confident strokes turn at once into satin, lace and glints of light. Portrait of Madame X caused a scandal in Paris in 1884, after which he moved to London. He was also a dazzling watercolourist. A photogravure by Alvin Langdon Coburn records him in 1907, bearded and dressed in a pale suit.",
+      "source": "https://en.wikipedia.org/wiki/John_Singer_Sargent",
+      "clue": "Светский портретист, чья дама в чёрном платье взбудоражила Париж",
+      "clueEn": "A society portraitist whose lady in a black gown shocked Paris"
+    },
+    {
+      "ru": "Уильям Меррит Чейз",
+      "en": "William Merritt Chase",
+      "text": "Уроженец Индианы (1849-1916) учился в Мюнхене, где перенял густую, стремительную манеру и любовь к тёмным фонам. Вернувшись в Америку, он писал и светлые пляжные пейзажи на Лонг-Айленде, натюрморты с рыбой и нарядные портреты. Его нью-йоркская мастерская, полная диковин, сама стала знаменитым сюжетом картин. Он был и влиятельным педагогом, у которого училась Джорджия О’Кифф. На автопортрете около 1875-1877 годов свет выхватывает из мрака половину лица.",
+      "english": "Born in Indiana (1849-1916), he studied in Munich, picking up a thick, rapid manner and dark backgrounds. Back in America he also painted sunny seaside views on Long Island, still lifes with fish and elegant portraits. His New York studio, crammed with curiosities, became a celebrated subject in itself. He was an influential teacher whose pupils included Georgia O'Keeffe. In his self-portrait of about 1875-1877 light picks half the face out of the gloom.",
+      "source": "https://en.wikipedia.org/wiki/William_Merritt_Chase",
+      "clue": "Учитель Джорджии О’Кифф с пышной мастерской, полной диковин",
+      "clueEn": "Teacher of Georgia O'Keeffe, known for a studio crammed with curios"
+    },
+    {
+      "ru": "Сесилия Бо",
+      "en": "Cecilia Beaux",
+      "text": "Филадельфийская портретистка (1855-1942) завоевала признание свободной, светоносной кистью, из-за которой её нередко сравнивали с Сарджентом. Белые ткани у неё переливаются множеством оттенков, а позы выглядят подсмотренными. Она первой из женщин стала постоянным преподавателем Пенсильванской академии изящных искусств. Одна из лучших её работ, «Сита и Сарита», изображает даму с чёрной кошкой на плече. Здесь перед нами автопортрет 1889-1894 годов в рыжеватых тонах.",
+      "english": "This Philadelphia portraitist (1855-1942) won acclaim for a free, luminous brush that often drew comparisons with Sargent. Her white fabrics shimmer with many hues, and her poses look caught unawares. She was the first woman to hold a regular teaching post at the Pennsylvania Academy of the Fine Arts. One of her finest works, Sita and Sarita, shows a lady with a black cat on her shoulder. What we see here is her own self-portrait of 1889-1894 in warm russet tones.",
+      "source": "https://en.wikipedia.org/wiki/Cecilia_Beaux",
+      "clue": "Филадельфийская портретистка, посадившая даме на плечо чёрную кошку",
+      "clueEn": "A Philadelphia portraitist who perched a black cat on a sitter's shoulder"
+    },
+    {
+      "ru": "Огастес Сент-Годенс",
+      "en": "Augustus Saint-Gaudens",
+      "text": "Скульптор, родившийся в Дублине и выросший в Нью-Йорке (1848-1907), обучался резьбе камей, а затем в Парижской школе изящных искусств. Его памятники соединяют живое сходство с благородной обобщённостью: таковы мемориал полковника Шоу в Бостоне и конный генерал Шерман в Нью-Йорке. По заказу Теодора Рузвельта он создал эскиз золотой монеты в двадцать долларов. Офорт Андерса Цорна 1897 года показывает бородатого мастера, а за его спиной женщину.",
+      "english": "A sculptor born in Dublin and raised in New York (1848-1907), he learned cameo cutting before studying at the École des Beaux-Arts in Paris. His monuments join lifelike portraiture with noble breadth, as in the Shaw Memorial in Boston and the equestrian General Sherman in New York. At Theodore Roosevelt's request he designed a twenty dollar gold coin. Anders Zorn's etching of 1897 shows the bearded sculptor leaning forward, with a woman in the shadows behind him.",
+      "source": "https://en.wikipedia.org/wiki/Augustus_Saint-Gaudens",
+      "clue": "Скульптор и резчик камей, придумавший золотую монету для Рузвельта",
+      "clueEn": "A cameo cutter turned sculptor who designed a gold coin for Roosevelt"
+    },
+    {
+      "ru": "Харриет Хосмер",
+      "en": "Harriet Hosmer",
+      "text": "Американская женщина-скульптор (1830-1908) в 1852 году уехала в Рим, где училась у англичанина Джона Гибсона и добилась международной славы. Она работала в духе неоклассицизма: гладкий белый мрамор, ясные силуэты и героини из истории и мифов. Особенно известны «Зенобия в цепях», пленная царица Пальмиры, и озорной «Пак» на шляпке гриба, повторённый десятки раз. На фотографии Джеймса Уоллеса Блэка 1864 года она стоит, опершись на перила.",
+      "english": "This American sculptor (1830-1908) left for Rome in 1852, studied with the Englishman John Gibson and won international fame. She worked in the Neoclassical spirit, with smooth white marble, clear silhouettes and heroines drawn from history and myth. Best known are Zenobia in Chains, the captive queen of Palmyra, and a mischievous Puck perched on a toadstool, repeated dozens of times. In James Wallace Black's photograph of 1864 she stands leaning on a balustrade.",
+      "source": "https://en.wikipedia.org/wiki/Harriet_Hosmer",
+      "clue": "Американка в Риме, изваявшая пленную царицу Пальмиры в цепях",
+      "clueEn": "An American in Rome who carved the captive queen of Palmyra in chains"
+    },
+    {
+      "ru": "Эдмония Льюис",
+      "en": "Edmonia Lewis",
+      "text": "Американка с африканскими и индейскими корнями, Эдмония Льюис (1844-1907) прославилась как скульптор в Риме, где высекала из белого мрамора гладкие неоклассические фигуры. Среди известных работ «Навеки свободные» и «Смерть Клеопатры». Огромная «Клеопатра» после выставки 1876 года надолго пропала и одно время служила надгробием лошади на ипподроме под Чикаго. На снимке Анри Роше, сделанном около 1870 года, художница сидит, закутавшись в бархатную накидку.",
+      "english": "An American of African and Native heritage, Edmonia Lewis (1844-1907) made her name as a sculptor in Rome, carving smooth neoclassical figures from white marble. Her best-known works include Forever Free and The Death of Cleopatra. After its display in 1876 the huge Cleopatra vanished for decades and at one point marked a horse's grave at a racetrack near Chicago. Henry Rocher's photograph of about 1870 shows her seated, wrapped in a velvet cloak.",
+      "source": "https://en.wikipedia.org/wiki/Edmonia_Lewis",
+      "clue": "Скульптор из США, чья мраморная царица Египта когда-то украшала ипподром.",
+      "clueEn": "A US sculptor whose marble queen of Egypt once ended up at a racetrack."
+    },
+    {
+      "ru": "Генри Оссава Таннер",
+      "en": "Henry Ossawa Tanner",
+      "text": "Ученик Томаса Икинса, американец Генри Оссава Таннер (1859-1937) в 1891 году уехал во Францию и провёл там большую часть жизни. Сначала он писал жанровые сцены, такие как «Урок игры на банджо», а затем прославился библейскими сюжетами с мягким, часто голубоватым светом. Его «Воскрешение Лазаря» в 1897 году купило французское государство. Фредерик Гутекунст снял художника примерно тогда же: в небольших овальных очках, со скрещёнными на груди руками.",
+      "english": "A pupil of Thomas Eakins, the American painter Henry Ossawa Tanner (1859-1937) left for France in 1891 and spent most of his life there. He began with genre scenes such as The Banjo Lesson and later won fame for biblical subjects bathed in soft, often bluish light. The French state bought his Raising of Lazarus in 1897. Frederick Gutekunst photographed him at about that time, wearing small oval spectacles, with his arms folded.",
+      "source": "https://en.wikipedia.org/wiki/Henry_Ossawa_Tanner",
+      "clue": "Живописец из США: библейские сцены в голубоватом свете и жизнь во Франции.",
+      "clueEn": "A US painter of biblical scenes in bluish light who settled in France."
+    },
+    {
+      "ru": "Чайльд Гассам",
+      "en": "Childe Hassam",
+      "text": "Яркие пятна краски, залитые солнцем улицы и полотнища на ветру сделали Чайльда Гассама (1859-1935) одним из главных американских импрессионистов. Уроженец окрестностей Бостона, он учился в Париже, а потом много писал Нью-Йорк и побережье Новой Англии. Особенно известна его серия с флагами времён Первой мировой войны. Перед подписью он нередко ставил значок в виде полумесяца. Здесь перед нами его офортный автопортрет 1920 года, густо заштрихованный.",
+      "english": "Bright dabs of paint, sunlit streets and banners in the wind made Childe Hassam (1859-1935) one of the leading American Impressionists. Born near Boston, he studied in Paris and then painted New York and the New England coast again and again. He is especially known for his series of flag-filled avenues from the First World War years. He often put a crescent mark before his signature. The picture is his densely hatched etched self-portrait of 1920.",
+      "source": "https://en.wikipedia.org/wiki/Childe_Hassam",
+      "clue": "Американский импрессионист, увешавший нью-йоркские авеню флагами.",
+      "clueEn": "An American Impressionist who filled New York avenues with flags."
+    },
+    {
+      "ru": "Роберт Генри",
+      "en": "Robert Henri",
+      "text": "Вокруг Роберта Генри (1865-1929) сложилась группа художников, прозванная «школой мусорных вёдер»: они писали будничный, шумный, небогатый город без прикрас. Сам он работал широким быстрым мазком, особенно в портретах, а к известным вещам относится пейзаж «Снег в Нью-Йорке». Генри был влиятельным педагогом, и его советы собраны в книге «Дух искусства». В шутливом автопортрете карандашом 1904 года он изобразил себя долговязым франтом с кистью у мольберта.",
+      "english": "Around Robert Henri (1865-1929) grew the circle later nicknamed the Ashcan School, painters who showed the everyday, noisy, far from wealthy city without polish. He himself worked with a broad, rapid brush, above all in portraits, and Snow in New York is among his well-known canvases. Henri was an influential teacher whose advice was gathered in the book The Art Spirit. His comic crayon self-portrait of 1904 shows a lanky figure with a brush at the easel.",
+      "source": "https://en.wikipedia.org/wiki/Robert_Henri",
+      "clue": "Американский педагог и вожак художников, писавших будни большого города.",
+      "clueEn": "An American teacher who led painters of gritty everyday city life."
+    },
+    {
+      "ru": "Джордж Беллоуз",
+      "en": "George Bellows",
+      "text": "В студенческие годы Джордж Беллоуз (1882-1925), родом из Огайо, увлекался бейсболом и баскетболом, но выбрал живопись и переехал в Нью-Йорк. Энергичный мазок и резкий свет отличают его боксёрские сцены, среди которых «У Шарки» и «Демпси и Фирпо». Он писал также стройки, порт и городскую толпу, а с 1916 года всерьёз занялся литографией. В этой технике выполнен автопортрет 1921 года: лысеющий мужчина в галстуке-бабочке сидит за работой в комнате.",
+      "english": "As a student George Bellows (1882-1925), a native of Ohio, was keen on baseball and basketball, yet he chose painting and moved to New York. Vigorous brushwork and harsh light mark his boxing scenes, among them Stag at Sharkey's and Dempsey and Firpo. He also painted building sites, docks and city crowds, and from 1916 took up lithography in earnest. His 1921 self-portrait in that medium shows a balding man in a bow tie, seated at work indoors.",
+      "source": "https://en.wikipedia.org/wiki/George_Bellows",
+      "clue": "Американец, прославившийся жаркими боксёрскими поединками на холсте.",
+      "clueEn": "An American famous for his fierce, sweaty boxing matches on canvas."
+    },
+    {
+      "ru": "Томас Наст",
+      "en": "Thomas Nast",
+      "text": "Родившийся в немецком Ландау и выросший в Нью-Йорке, Томас Наст (1840-1902) стал самым известным американским карикатуристом своего века. Его острые рисунки в журнале «Харперс уикли» били по коррупционной машине «босса» Твида. Он закрепил за республиканцами образ слона, популяризировал демократического осла и во многом создал облик американского Санта-Клауса. На фотографии около 1888 года создатель этих образов предстаёт с пышными усами и бородой.",
+      "english": "Born in Landau, Germany, and raised in New York, Thomas Nast (1840-1902) became the most famous American cartoonist of his century. His sharp drawings in Harper's Weekly hammered the corrupt political machine of Boss Tweed. He fixed the elephant as the Republican emblem, popularised the Democratic donkey and did much to shape the American image of Santa Claus. In a photograph of about 1888 the creator of those images appears with a luxuriant moustache and beard.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Nast",
+      "clue": "Карикатурист, подаривший американским республиканцам слона.",
+      "clueEn": "The cartoonist who gave American Republicans their elephant emblem."
+    },
+    {
+      "ru": "Хорас Пиппин",
+      "en": "Horace Pippin",
+      "text": "Самоучка из Пенсильвании Хорас Пиппин (1888-1946) вернулся с Первой мировой войны с тяжело раненной правой рукой и при письме поддерживал её левой. Плоские формы, чёткие контуры и крупные пятна чистого цвета делают его картины узнаваемыми с первого взгляда. Он писал войну, семейные сцены и историю, например «Джон Браун идёт на казнь». Небольшой «Автопортрет II» 1944 года показывает художника в тёмном пиджаке и полосатом галстуке на сине-зелёном фоне.",
+      "english": "A self-taught painter from Pennsylvania, Horace Pippin (1888-1946) came home from the First World War with a badly wounded right arm and supported it with his left hand while painting. Flat shapes, firm outlines and broad areas of clear colour make his pictures recognisable at once. He painted war, family life and history, as in John Brown Going to His Hanging. His small Self-Portrait II of 1944 shows him in a dark jacket and striped tie against blue-green.",
+      "source": "https://en.wikipedia.org/wiki/Horace_Pippin",
+      "clue": "Художник-самоучка и ветеран, помогавший раненой правой руке левой.",
+      "clueEn": "A self-taught veteran who steadied his wounded right arm to paint."
+    },
+    {
+      "ru": "Бабушка Мозес",
+      "en": "Grandma Moses",
+      "text": "Анна Мэри Робертсон Мозес (1860-1961), фермерская жена из штата Нью-Йорк, всерьёз взялась за кисть, когда ей было далеко за семьдесят. Коллекционер заметил её картинки в витрине аптеки, и вскоре о них узнала вся Америка. Заснеженные деревни, сенокос, сбор кленового сока и множество крошечных фигурок написаны ею по памяти, ясно и празднично. На фотографии Клары Сипрелл, снятой около 1950 года, старая художница в платье в горошек сидит в мягком свете.",
+      "english": "Anna Mary Robertson Moses (1860-1961), a farmer's wife from New York State, took up painting in earnest when she was well past seventy. A collector spotted her pictures in a drugstore window, and soon all America knew them. From memory she painted snowy villages, haymaking, maple sugaring and crowds of tiny figures, all clear and festive. Clara Sipprell's photograph of about 1950 shows the elderly artist in a polka dot dress, seated in soft light.",
+      "source": "https://en.wikipedia.org/wiki/Grandma_Moses",
+      "clue": "Фермерша, ставшая знаменитой художницей уже в глубокой старости.",
+      "clueEn": "A farm woman who became a celebrated painter in very old age."
+    },
+    {
+      "ru": "Фрида Кало",
+      "en": "Frida Kahlo",
+      "text": "После тяжёлой аварии в юности мексиканка Фрида Кало (1907-1954) начала писать лёжа, глядя в зеркало, и автопортрет стал её главным жанром. Прямой взгляд, сросшиеся брови, народные наряды, растения и животные складываются в личный, порой тревожный мир. Самые известные полотна включают «Две Фриды» и «Автопортрет с терновым ожерельем и колибри». Здесь же её в 1933 году написала Магда Пах: в оранжевом платье и крупном ожерелье с бирюзой.",
+      "english": "After a serious accident in her youth the Mexican painter Frida Kahlo (1907-1954) began to paint lying down, looking into a mirror, and self-portraiture became her chief genre. A direct gaze, joined brows, folk costume, plants and animals build up a private, sometimes unsettling world. Her most famous canvases include The Two Fridas and Self-Portrait with Thorn Necklace and Hummingbird. Here Magda Pach painted her in 1933 in an orange dress and a large turquoise necklace.",
+      "source": "https://en.wikipedia.org/wiki/Frida_Kahlo",
+      "clue": "Мексиканская художница, прославившаяся автопортретами со сросшимися бровями.",
+      "clueEn": "A Mexican painter famed for self-portraits with joined eyebrows."
+    },
+    {
+      "ru": "Кацусика Хокусай",
+      "en": "Katsushika Hokusai",
+      "text": "Свыше тридцати раз менял творческие имена японец Кацусика Хокусай (1760-1849), неутомимый рисовальщик и мастер гравюры укиё-э. Смелые композиции, упругая линия и насыщенный синий прославили серию «Тридцать шесть видов Фудзи» с «Большой волной в Канагаве». Перед нами его лист «Водопад Робэн в Ояме» из цикла о водопадах разных провинций, около 1827 года: паломники омываются под высокой белой струёй, прежде чем подняться на священную гору.",
+      "english": "The Japanese artist Katsushika Hokusai (1760-1849), a tireless draughtsman and master of the ukiyo-e print, changed his working name more than thirty times. Daring compositions, springy line and rich blue made his Thirty-Six Views of Mount Fuji famous, including The Great Wave off Kanagawa. Shown here is his Roben Waterfall at Oyama, from a series on waterfalls of the provinces, of about 1827: pilgrims wash beneath the tall white torrent before climbing the sacred mountain.",
+      "source": "https://en.wikipedia.org/wiki/Hokusai",
+      "clue": "Японский мастер, создавший гравюру с гигантской волной и далёкой горой.",
+      "clueEn": "The Japanese master behind a print of a giant wave and a distant peak."
+    },
+    {
+      "ru": "Утагава Хиросигэ",
+      "en": "Utagawa Hiroshige",
+      "text": "Дождь, снег, туман и лунные вечера передавал как мало кто другой Утагава Хиросигэ (1797-1858), уроженец Эдо и в молодости наследственный пожарный чиновник. Высокие точки зрения и мягкие цветовые переходы отличают его серию «Пятьдесят три станции Токайдо». В этом его листе 1857 года «Внезапный ливень над мостом Син-Охаси» из «Ста знаменитых видов Эдо» прохожие бегут под косыми струями. Винсент Ван Гог скопировал эту гравюру маслом.",
+      "english": "Few could render rain, snow, mist and moonlit evenings like Utagawa Hiroshige (1797-1858), born in Edo and in youth a hereditary fire warden. High viewpoints and soft gradations of colour distinguish his series The Fifty-Three Stations of the Tokaido. In this print of 1857, Sudden Shower over Shin-Ohashi Bridge, from One Hundred Famous Views of Edo, people hurry under slanting lines of rain. Vincent van Gogh copied this very image in oils.",
+      "source": "https://en.wikipedia.org/wiki/Hiroshige",
+      "clue": "Японский пейзажист, чей ливень над деревянным мостом копировал Ван Гог.",
+      "clueEn": "A Japanese landscapist whose rainy bridge was copied by Van Gogh."
+    },
+    {
+      "ru": "Китагава Утамаро",
+      "en": "Kitagawa Utamaro",
+      "text": "Изысканные красавицы с высокими причёсками принесли славу Китагаве Утамаро (около 1753-1806), одному из крупнейших мастеров японской гравюры. Он приближал лица крупным планом и тонкими различиями в жесте и взгляде передавал настроение своих героинь. Не менее тонко он изображал природу: его «Книга о насекомых» вышла в 1788 году. На этом его листе, напечатанном около 1796 года, две женщины отдыхают у ширмы, а кошка вцепилась в подол одной из них.",
+      "english": "Elegant beauties with tall hairstyles brought fame to Kitagawa Utamaro (about 1753-1806), one of the great masters of the Japanese print. He moved in close on faces and conveyed his sitters' moods through subtle differences of gesture and glance. He observed nature just as finely, and his illustrated Book of Insects appeared in 1788. In this print of his, made about 1796, two women rest beside a folding screen while a cat seizes the hem of one robe.",
+      "source": "https://en.wikipedia.org/wiki/Utamaro",
+      "clue": "Японский певец женской красоты, любивший крупные планы лиц.",
+      "clueEn": "The Japanese poet of female beauty who favoured close-up faces."
+    },
+    {
+      "ru": "Тосюсай Сяраку",
+      "en": "Tōshūsai Sharaku",
+      "text": "Всего около десяти месяцев в 1794-1795 годах выходили гравюры Тосюсая Сяраку, а затем он бесследно исчез из искусства. Кто скрывался за этим именем, достоверно неизвестно; версия об актёре театра но остаётся гипотезой. Его портреты артистов кабуки беспощадно выразительны: крючковатые носы, сжатые рты, напряжённые руки, нередко мерцающий слюдяной фон. Этот лист 1794 года изображает Итикаву Омэдзо в роли слуги Иппэя, выхватывающего меч.",
+      "english": "Prints by Toshusai Sharaku appeared for only about ten months in 1794 and 1795, after which he vanished from art without trace. Who stood behind the name is not known for certain, and the theory that he was a Noh actor remains a hypothesis. His portraits of Kabuki players are mercilessly expressive, with hooked noses, tight mouths, tense hands and often a shimmering mica ground. This sheet of 1794 shows Ichikawa Omezo as the servant Ippei, drawing a sword.",
+      "source": "https://en.wikipedia.org/wiki/Sharaku",
+      "clue": "Загадочный японец, меньше года рисовавший актёров кабуки и исчезнувший.",
+      "clueEn": "A mysterious Japanese who drew Kabuki actors briefly, then vanished."
+    },
+    {
+      "ru": "Судзуки Харунобу",
+      "en": "Suzuki Harunobu",
+      "text": "Около 1765 года Судзуки Харунобу (умер в 1770 году) стал первым большим мастером многоцветной японской гравюры, которую за богатство красок назвали «парчовыми картинами». Его хрупкие, грациозные юноши и девушки живут в тихом поэтичном мире, часто с намёком на старинные стихи. В этом листе его работы мальчик с бритой головой причёсывает сидящую женщину, а другая наблюдает. Подпись Кёсэн принадлежит любителю искусств, участвовавшему в заказе таких гравюр.",
+      "english": "Around 1765 Suzuki Harunobu, who died in 1770, became the first great master of the full-colour Japanese print, known for its richness as the brocade picture. His slender, graceful young men and women inhabit a quiet, poetic world, often with a nod to classical verse. In this print of his, a boy with a shaven head dresses a kneeling woman's hair while another looks on. The signature Kyosen belongs to an art lover involved in commissioning such prints.",
+      "source": "https://en.wikipedia.org/wiki/Suzuki_Harunobu",
+      "clue": "Японец, стоявший у истоков многокрасочных «парчовых картин».",
+      "clueEn": "A Japanese pioneer of the many-coloured prints called brocade pictures."
+    },
+    {
+      "ru": "Утагава Куниёси",
+      "en": "Utagawa Kuniyoshi",
+      "text": "Воины, чудовища и громадные скелеты буквально рвутся за края листа у Утагавы Куниёси (1797-1861), одного из самых изобретательных мастеров укиё-э. Успех ему принесла серия о героях романа «Речные заводи», а ещё он обожал кошек и часто их рисовал. Здесь перед нами его лист из серии о «ста стихотворениях», созданной вместе с Хиросигэ и Кунисадой: юный Усивакамару, будущий полководец Минамото-но Ёсицунэ, в пышном сине-зелёном одеянии.",
+      "english": "Warriors, monsters and enormous skeletons seem to burst the edges of the sheet in the work of Utagawa Kuniyoshi (1797-1861), one of the most inventive ukiyo-e masters. A series on heroes of the novel Water Margin made his name, and he also adored cats and drew them often. Shown is his leaf from a Hundred Poems series shared with Hiroshige and Kunisada: young Ushiwakamaru, the future general Minamoto no Yoshitsune, in a sumptuous blue-green robe.",
+      "source": "https://en.wikipedia.org/wiki/Utagawa_Kuniyoshi",
+      "clue": "Японский выдумщик: лихие самураи, чудовища и любимые кошки.",
+      "clueEn": "A Japanese inventor of wild warriors and monsters who adored cats."
+    }
   ]
 }

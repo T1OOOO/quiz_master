@@ -1130,6 +1130,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.biotech_outlined,
   ),
   _VarietyItem.guide(
+    id: 'artists',
+    title: 'Художники',
+    description: 'Живописцы, гравёры и скульпторы: портреты и работы',
+    section: 'Люди',
+    icon: Icons.palette_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'composers',
     title: 'Композиторы',
     description: 'Авторы симфоний, опер и балетов',

@@ -53088,5 +53088,1355 @@
     "offset": 1904282,
     "size": 59128,
     "sha256": "408ab3e433098bb45f90cb3ec827a64e0f1c991a90a01b8f400552aaee55d7f6"
+  },
+  "artists/Leonardo da Vinci": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Leonardo da Vinci, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/411913",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 64450,
+    "sha256": "1466d59c4edfb2719ba30722ee68630ddd8a628fc7e147e4f3ddbcfba35ac1ea"
+  },
+  "artists/Michelangelo": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Daniele da Volterra, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436771",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 64450,
+    "size": 12054,
+    "sha256": "603df4cd36583ca9292e1ba7ba6c8988244287bbfa073aa932163e537f5a2d70"
+  },
+  "artists/Raphael": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Raphael, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437372",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 76504,
+    "size": 52126,
+    "sha256": "9ba9f5202341da6427d4ad6864e54c20c931914285dbdc388352e5e07dcd2579"
+  },
+  "artists/Titian": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Agostino Carracci, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4f1fbdd60-ffa2-4391-af1a-de7514c928d8",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 128630,
+    "size": 56986,
+    "sha256": "5d37ac75050946276f40dcfa27a452347e6de206ff4b437e5124d4e470a7ef18"
+  },
+  "artists/Giotto": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Giotto di Bondone, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436504",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 185616,
+    "size": 67754,
+    "sha256": "443a671a06e105c47c033b33eda9ea84fe32cc633fbc27730d620fcf13846b72"
+  },
+  "artists/Sandro Botticelli": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Botticelli, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/459016",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 253370,
+    "size": 47060,
+    "sha256": "cc70799875664c2a3ee50b48e2b3a7924cc3ff9d63e2e5ac336b1fa9882467cc"
+  },
+  "artists/Fra Angelico": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Fra Angelico, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435576",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 300430,
+    "size": 74928,
+    "sha256": "4911e98f21c8a52dcd9f7957ca383105a4919b66acd02ce2250ae227e8c61319"
+  },
+  "artists/Andrea Mantegna": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Andrea Mantegna, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436966",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 375358,
+    "size": 46894,
+    "sha256": "c0d90ee35de130a2a3bcd32e9b9093ab9217fd3ecd96b199a1cd2c9c20a57a17"
+  },
+  "artists/Giovanni Bellini": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Giovanni Bellini, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435641",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 422252,
+    "size": 36862,
+    "sha256": "a9d79d20053ee73d765bfcf490dfa7a7089ada5da2ed32dd428873d6ab9ce7be"
+  },
+  "artists/Correggio": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Carlo della Rocca, Dosso Dossi, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4648e9ddc-013d-4a44-b7ce-b5be42d816cd",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 459114,
+    "size": 54894,
+    "sha256": "eceb3bf59c4d4676d4c035cd03e3cc6cbd15bfcd67bb553df95667bc6414e4a6"
+  },
+  "artists/Paolo Veronese": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Paolo Veronese, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437889",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 514008,
+    "size": 19052,
+    "sha256": "31b3fffe8087caa9cd2014c595a6cdf60f34c430de9eb466fc621e29c0086acd"
+  },
+  "artists/Tintoretto": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jacopo Tintoretto, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437819",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 533060,
+    "size": 30174,
+    "sha256": "f07cac2ec3dcb0229125aa3dc99b448da9528f4f814d504f49a99f0c8fe1997a"
+  },
+  "artists/Bronzino": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Bronzino, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435803",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 563234,
+    "size": 22934,
+    "sha256": "463680504f0dfef271ee4417b178f41b8ae87a18b4e07025dcd9c2f47bd01ded"
+  },
+  "artists/Annibale Carracci": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Francesco Bartolozzi, John Chamberlaine, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq48cb78625-8e0a-48fe-b56d-3585ddcc4f9d",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 586168,
+    "size": 50398,
+    "sha256": "39cd98b096ea5e79a9e017cb2c6974c9a07dc4f8c24fae1dc42a43bc8ccbae65"
+  },
+  "artists/Artemisia Gentileschi": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Artemisia Gentileschi, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436453",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 636566,
+    "size": 37926,
+    "sha256": "bc7a93b729f5ac1b8b04756b59ecf7853e40e81c281fca5ab0008a4b9aff58c0"
+  },
+  "artists/Guido Reni": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Galgano Cipriani, Raphael Morghen, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4648ebeb8-9c0b-4e2f-82c2-c67ac15d70ce",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 674492,
+    "size": 79922,
+    "sha256": "2fb8cdff746fadebcfbcef9862304aa97cd31eb654f30bab19c8d57840d8ee43"
+  },
+  "artists/Salvator Rosa": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Salvator Rosa, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437508",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 754414,
+    "size": 15812,
+    "sha256": "7643cb87b9f1dc7884dd279dcc21f1c92e1eba57a37a25c98c5a13650d8a10f7"
+  },
+  "artists/Rosalba Carriera": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Rosalba Carriera, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/438544",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 770226,
+    "size": 17516,
+    "sha256": "f1a538ed2a94243068dc95470052ac63ba424228f4fdff99664b4f93009c3573"
+  },
+  "artists/Canaletto": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Canaletto, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/459183",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 787742,
+    "size": 30478,
+    "sha256": "e2504f7e5b88cbd272a16235e2db0a6a2a804a1ddd4e166847a1e247b1ba3c9f"
+  },
+  "artists/Giovanni Battista Tiepolo": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Giovanni Battista Tiepolo, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437788",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 818220,
+    "size": 34136,
+    "sha256": "91288a1833b2f3cdec05fe833edb641d943cca3d6b4479586a0a1adee0ededb7"
+  },
+  "artists/Giovanni Battista Piranesi": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Francesco Polanzani, Giovanni Bouchard, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/412432",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 852356,
+    "size": 79458,
+    "sha256": "dd8785012df91252085ec89a3cbbc13eee4d79a868e02e819350602db392d10b"
+  },
+  "artists/Antonio Canova": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Francesco Putinati, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/204810",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 931814,
+    "size": 23928,
+    "sha256": "6841aadb0f323d364bfe5613370f49e6515784c60d4939b9efbc45363fdfa0ea"
+  },
+  "artists/Jan van Eyck": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jan van Eyck, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436282",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 955742,
+    "size": 86714,
+    "sha256": "a36727814d424064325949115f247566f8aa0fe21af499a1d824ec32dbfa95e7"
+  },
+  "artists/Hieronymus Bosch": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Hieronymus Bosch, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435724",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1042456,
+    "size": 46562,
+    "sha256": "946ce6ff88fa3627ece5e4af8c22054ce5cc26d62755665e64eb77424593b9d0"
+  },
+  "artists/Pieter Bruegel the Elder": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Pieter Bruegel the Elder, Johannes van Doetecum the elder, Lucas van Doetecum, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337342",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1089018,
+    "size": 86744,
+    "sha256": "d75d6e7b3cfe4a467da05c225367f9ff5dfad0db61cd7281b3b0ab388a3c3ccc"
+  },
+  "artists/Albrecht Dürer": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Albrecht Dürer, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/459214",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1175762,
+    "size": 35882,
+    "sha256": "fe9bcc878af3b864202318485d4e35ef2c45b51c949c5b4d2ef78671a7d3f919"
+  },
+  "artists/Lucas Cranach the Elder": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Lucas Cranach the Elder, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436033",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1211644,
+    "size": 23230,
+    "sha256": "0199567f814cb21e2504e8d066058e5bb890d85dacde44aae5776669684c3a0a"
+  },
+  "artists/Hans Holbein the Younger": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Hans Holbein the Younger, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436659",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1234874,
+    "size": 16314,
+    "sha256": "6aa67d96b42597bbcf21d7d5b2483f8202d41efc7d2fb3759aad9b0518e2fec3"
+  },
+  "artists/Hendrick Goltzius": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jan Muller, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/352338",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1251188,
+    "size": 71666,
+    "sha256": "2a2b2c3179a7d4b1eb3bfef650c72bdfc8895005e67df6e03fc3bc27e7a0185e"
+  },
+  "artists/Jan Brueghel the Elder": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Anthony van Dyck, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq45f4000ad-c09f-49e8-ab52-cdf3b7e72013",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1322854,
+    "size": 39838,
+    "sha256": "5cb1fb15a33c9d8b360ccb62d39be7f87c95e11355cfff932def7df204a0e5a3"
+  },
+  "artists/Frans Snyders": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Anthony van Dyck, Jacobus Neeffs, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4207d0698-ad3b-48fc-bc1f-0f6eada17fab",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1362692,
+    "size": 48442,
+    "sha256": "ab7e31e01ea67e8c8401ad591dfe8f920273cf431bbb6db308f554832cf345b2"
+  },
+  "artists/Peter Paul Rubens": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Peter Paul Rubens, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437532",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1411134,
+    "size": 32506,
+    "sha256": "3c5b2b88310ee9cc1683a7305bea09bf34835c958b254d498b77741e7744453c"
+  },
+  "artists/Anthony van Dyck": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Anthony van Dyck, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436258",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1443640,
+    "size": 11958,
+    "sha256": "9d94d7ec516cf0620bb199ecfe1beb4d6308518093ef4f777bdfdb2891b113d2"
+  },
+  "artists/Rembrandt": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Rembrandt, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437397",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1455598,
+    "size": 18108,
+    "sha256": "b0e292fc14e4a9aa2ce0e5cd806f55e162e638b24c3d78cddba6f16dabdcfb00"
+  },
+  "artists/Frans Hals": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Frans Hals, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436627",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1473706,
+    "size": 11640,
+    "sha256": "e65ac0223646defd9574d60397e81d0d66e9452521048f3f306516fb1250f99a"
+  },
+  "artists/Johannes Vermeer": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Johannes Vermeer, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437878",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1485346,
+    "size": 22322,
+    "sha256": "5fa67059ad280da9602b8d826ade9db86aa5f06c40d7537008ebe4435a656306"
+  },
+  "artists/Jan Steen": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jan Steen, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437747",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1507668,
+    "size": 31820,
+    "sha256": "6e9ed721106ba8d1630624366ff21abad736ad2c545239d1534f90531e191710"
+  },
+  "artists/Jacob van Ruisdael": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jacob van Ruisdael, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437545",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1539488,
+    "size": 37536,
+    "sha256": "fa909e2f75deb83f50e7cdac1065409d0734eeb111f19df07fb69c518fb9a0ea"
+  },
+  "artists/Wenceslaus Hollar": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Wenceslaus Hollar, Johannes Meyssens, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/398746",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1577024,
+    "size": 73950,
+    "sha256": "8e572a40eb89b99de0f333bfe4734cf42b35a084cb8dddeec92f1451eb30f9b9"
+  },
+  "artists/Maria Sibylla Merian": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Maria Sibylla Merian, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/399922",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1650974,
+    "size": 15106,
+    "sha256": "cfa70627b0587dd53937ad9db30267a82a902eb20605b3303fbbc56205a2c5aa"
+  },
+  "artists/Anton Raphael Mengs": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Anton Raphael Mengs, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/441115",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1666080,
+    "size": 9286,
+    "sha256": "aeb986f5350d172d8e775dec64220c7e94913ecf5ebe0c5eb0300e846d76e6e8"
+  },
+  "artists/Angelica Kauffman": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Angelica Kauffmann, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4820069f7-44a5-4e0f-8579-8915833c858e",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1675366,
+    "size": 77594,
+    "sha256": "e87a6e03546dfa87f1f545fd21b2d15dd0ff6818ae502703904b2896272980a9"
+  },
+  "artists/El Greco": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "El Greco, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436573",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1752960,
+    "size": 45932,
+    "sha256": "4222e14ff7eeb0872ded7968a7f4c85e97e4c13cd7825082a096f5938c39484b"
+  },
+  "artists/Diego Velázquez": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Velázquez, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437870",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1798892,
+    "size": 47682,
+    "sha256": "ff0543e75c33dbad55d48b16b68c0691e07562e7c84fcb1d025d568bb88c52c8"
+  },
+  "artists/Francisco de Zurbarán": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Francisco de Zurbarán, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437971",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1846574,
+    "size": 34236,
+    "sha256": "a5917c79e674dc795ce88a04edf740e11d5c7342bceacbdc880387bbba0fa429"
+  },
+  "artists/Bartolomé Esteban Murillo": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Auguste Blanchard fils aîné, Henry Gache, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/729216",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1880810,
+    "size": 32616,
+    "sha256": "83ec5fb1e291dbee9c8ab42024e77c95bf1cc91bb8f8cac912e917a5680a210e"
+  },
+  "artists/Francisco Goya": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Goya, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/334315",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1913426,
+    "size": 31898,
+    "sha256": "991b83255a6983b114deba92494ac76bd10fafdd7061319cb942d9c84a20f3a2"
+  },
+  "artists/Juan Gris": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Juan Gris, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/489983",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1945324,
+    "size": 38526,
+    "sha256": "79f9538516cce378f1504cab54e048cc1cb4c5320aa7a4d1e9772f7e5fab9c0b"
+  },
+  "artists/Nicolas Poussin": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Nicolas Poussin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437329",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1983850,
+    "size": 40362,
+    "sha256": "2a3e6c34e8d53c74d05245edc7bb9e5dc4b17b35aa1f3a17f86711ec73e419b9"
+  },
+  "artists/Claude Lorrain": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Claude Lorrain, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435908",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2024212,
+    "size": 28330,
+    "sha256": "ccc32c8087f4ec337d0812382b779ed32d80e6756988052d88c9809c39ee7804"
+  },
+  "artists/Jacques Callot": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Abraham Bosse, Jacques Fagnani, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/387441",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2052542,
+    "size": 47348,
+    "sha256": "a57e6628de09c28f64bd2f05e03ae0bcbf1064fe1b6f0ffa64aca2c888670845"
+  },
+  "artists/Antoine Watteau": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "François Boucher, Gabriel Huquier, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4975db88a-aad2-4b6c-9d66-e779c42d6d46",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2099890,
+    "size": 39430,
+    "sha256": "4a27bd0a72d258e0f0c9b49ee1a7be9809caee8e97f66b1b905b51050f7ad927"
+  },
+  "artists/François Boucher": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "François Boucher, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435737",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2139320,
+    "size": 30648,
+    "sha256": "9656cbef72719c6f7ab3c5d8dbab3bdd7d954edf6250164207b3aeeaec59dd75"
+  },
+  "artists/Jean Siméon Chardin": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jean Siméon Chardin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435887",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2169968,
+    "size": 16350,
+    "sha256": "04e92d2fbbf2bc826631cd2da32f269925b6884814bd8d94d335ec5b76e13130"
+  },
+  "artists/Jean-Honoré Fragonard": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Charles Louis François Le Carpentier, Marguerite Gérard, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/690287",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2186318,
+    "size": 84438,
+    "sha256": "f7aaae188db5763966b6c85dd95703c5db801f64ecf33f94a9a46e1761685d65"
+  },
+  "artists/Adélaïde Labille-Guiard": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Adélaïde Labille-Guiard, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436840",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2270756,
+    "size": 28202,
+    "sha256": "5fe8976f75cb33ed7651b68a119254514fad24945cb7f7ac281e6437641e77ce"
+  },
+  "artists/Élisabeth Vigée Le Brun": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jean Philippe Guy Le Gentil, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/385760",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2298958,
+    "size": 40450,
+    "sha256": "6fed70b52eed3aba69a504a5a82f469478c6c9e717375151f1252fc269609c8f"
+  },
+  "artists/Jacques-Louis David": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Eugène Bourgeois, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/399575",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2339408,
+    "size": 38216,
+    "sha256": "974a683acab7c8485f1594e2f53ab245a40ffe1ab8201496017207a2442caa1c"
+  },
+  "artists/Jean-Auguste-Dominique Ingres": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Madame Gustave Héquet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436709",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2377624,
+    "size": 15136,
+    "sha256": "a108172978fcc41b08ff3738743ecce65fc3fe696eebdfbc6e2d3181f6bc9f50"
+  },
+  "artists/Théodore Géricault": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Horace Vernet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/438033",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2392760,
+    "size": 38878,
+    "sha256": "5382d9bfa596309d8a019c812b56f9b193755ea4f682dcc23250c1468a63fc9a"
+  },
+  "artists/Eugène Delacroix": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Félix Bracquemond, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/384062",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2431638,
+    "size": 31466,
+    "sha256": "ecdf4d0b32835032d339a485707794eb2df7cfeca875d98a9923732a61dd73b8"
+  },
+  "artists/Camille Corot": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Camille Corot, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435984",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2463104,
+    "size": 28804,
+    "sha256": "54535bfadcf97e2018e6730e4c616beff1f19bf273a6125c617be4d888169c2d"
+  },
+  "artists/Jean-François Millet": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Jean-François Millet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437094",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2491908,
+    "size": 40638,
+    "sha256": "7feeff1dfbca4c64d1a3b3e4144ce9e467a97138366892b501a6f75caefd956c"
+  },
+  "artists/Honoré Daumier": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Étienne Carjat, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/343430",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2532546,
+    "size": 12338,
+    "sha256": "7595613e45a6a7e965ef0920a1405c973df10ee01e39f8755a355cb23efa0229"
+  },
+  "artists/Gustave Courbet": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Gustave Courbet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/459777",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2544884,
+    "size": 33292,
+    "sha256": "3a85f9d30f6f20f4d8bf4c373f38c838aa4e711ed3efdc2ce1327b7bba34d86d"
+  },
+  "artists/Rosa Bonheur": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "François-August-Hippolyte Peyrol, Alexis Rudier, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/209246",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2578176,
+    "size": 29864,
+    "sha256": "d1dfc2ead1c3477c598297875522e2197f6b5b12517a9db19a8422a991a5df23"
+  },
+  "artists/Édouard Manet": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Edgar Degas, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/358782",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2608040,
+    "size": 83826,
+    "sha256": "8f300c958add810f800ba31f21013aa7711fbe56e1be64c2e2de253c5859e73f"
+  },
+  "artists/Henri Fantin-Latour": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Henri Fantin-Latour, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436297",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2691866,
+    "size": 50636,
+    "sha256": "032d537b70c884db75a5cf4affec47c478d85af921bda37514ab605ede873448"
+  },
+  "artists/Edgar Degas": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Edgar Degas, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436158",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2742502,
+    "size": 36546,
+    "sha256": "2e472a8dc67ca557a524f7e255d24dfe3d66face120c698ee7221765260c0b12"
+  },
+  "artists/Claude Monet": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Claude Monet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/459107",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2779048,
+    "size": 35432,
+    "sha256": "299fde2013f0c4892c93e19afe8fe083b9ded5602e5249fc92a7ff0edf2438a8"
+  },
+  "artists/Auguste Renoir": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Aristide Maillol, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/201585",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2814480,
+    "size": 17236,
+    "sha256": "a78e72023808d64cc13f9b3c2ffcc59f212cd7c3ccce04ccb5593e9f41edfef9"
+  },
+  "artists/Camille Pissarro": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Alexandre-Louis-Marie Charpentier, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/188825",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2831716,
+    "size": 39070,
+    "sha256": "62947396d0fc5a514e765bc6bdda7a00c393d46b0b3fc24275f83f9fcc6810de"
+  },
+  "artists/Alfred Sisley": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Alfred Sisley, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437682",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2870786,
+    "size": 47240,
+    "sha256": "c453a14f71be5367ffdab12947012de5bfa8c4e9795cd625f5c85adcee2b6c22"
+  },
+  "artists/Berthe Morisot": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Édouard Manet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337556",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2918026,
+    "size": 56674,
+    "sha256": "1b1cb9c27a7c59f1cdf9eed69034a63cd82b8e74ab88a076856a01893f515078"
+  },
+  "artists/Paul Cézanne": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Camille Pissarro, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/358711",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2974700,
+    "size": 38022,
+    "sha256": "823999d1f089a156ad48b3502a77d4b118d465c685625db1ea0f4ff69acc58dc"
+  },
+  "artists/Vincent van Gogh": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Vincent van Gogh, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436532",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3012722,
+    "size": 105472,
+    "sha256": "5e3bc5c6aba4166d2d5c96131c432c4fca7203da2bc49186eaede7aa49b007cc"
+  },
+  "artists/Paul Gauguin": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Paul Gauguin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337172",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3118194,
+    "size": 37634,
+    "sha256": "811aa65dcc983979589a9208486daffc4d7355e75576298bfdb5e720cb7ffa27"
+  },
+  "artists/Georges Seurat": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Georges Seurat, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/339751",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3155828,
+    "size": 44078,
+    "sha256": "c3c45ebcde629d789b0faeb49d55bc5a78a97eff3ab010138b6d2cdcdcf03a71"
+  },
+  "artists/Paul Signac": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Paul Signac, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437671",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3199906,
+    "size": 69358,
+    "sha256": "d0b2d7b4e4862ae5a98f97a5d3c8c125a4533d5a28c48667f48307fcac36a7db"
+  },
+  "artists/Henri de Toulouse-Lautrec": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Auguste Delâtre, Charles Maurin, André Marty, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/633443",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3269264,
+    "size": 65322,
+    "sha256": "30aa266c88f0fbd7b6f3a42f2ef1f7c7dea37a0b5eccf5abd5a62cb82fcedf79"
+  },
+  "artists/Henri Rousseau": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Henri Rousseau, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437512",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3334586,
+    "size": 54426,
+    "sha256": "8a5953cdcece5e35e0e2c5b8646e1957dd15755d48e2d0bbde9805e8dd14b75d"
+  },
+  "artists/Odilon Redon": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Odilon Redon, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437378",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3389012,
+    "size": 19798,
+    "sha256": "8f64cc95ddf7ec7214afd063732a4581a986ad7441afab54861a6a96602ebf3f"
+  },
+  "artists/Gustave Moreau": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Gustave Moreau, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337812",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3408810,
+    "size": 44662,
+    "sha256": "59cbf61480912e915d3b2151e4b0b0ac63e1ca384da44c9c03cda08d4fc5bebc"
+  },
+  "artists/Auguste Rodin": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Victor Peter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/206912",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3453472,
+    "size": 12772,
+    "sha256": "6b0232fa45daf0fcdca1355b7616124301abde0de47ee541b79ce6c3df1421ca"
+  },
+  "artists/Édouard Vuillard": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Édouard Vuillard, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/488853",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3466244,
+    "size": 22816,
+    "sha256": "eec79aae2143fc4f605533a2f83c707052108fd4ce2ee2120a606a6904ef9c9c"
+  },
+  "artists/Henri Matisse": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Alvin Langdon Coburn, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4a5931d8a-f880-4233-8741-9e449bb70d99",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3489060,
+    "size": 22586,
+    "sha256": "67c1c35ab1fc9a942a971ce9f35ee7f9e04d58bf4717bf650074829bb58d1967"
+  },
+  "artists/Amedeo Modigliani": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Amedeo Modigliani, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/486759",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3511646,
+    "size": 29634,
+    "sha256": "f2567672298497cf591421f22006e64ddbb7d4e5f8654e76ae2629a3e12a350d"
+  },
+  "artists/Umberto Boccioni": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Umberto Boccioni, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/485540",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3541280,
+    "size": 15114,
+    "sha256": "63e40858ac753344edf59929c361bf248790f7da52d2855a3765fc54578e7087"
+  },
+  "artists/Edvard Munch": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Edvard Munch, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/360176",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3556394,
+    "size": 56860,
+    "sha256": "c8d7306f7fd2c3258674f56c01e38f9cd4456cbc06eb7dc51fb7601d96e1c672"
+  },
+  "artists/Gustav Klimt": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Gustav Klimt, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436820",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3613254,
+    "size": 6484,
+    "sha256": "50a9f62a4c5df181c1e948b91b64e2be5d9d774fc2a756e049e4cd84b29e5fab"
+  },
+  "artists/Egon Schiele": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Egon Schiele, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/483438",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3619738,
+    "size": 22182,
+    "sha256": "0ab461292a9bdcabe4dc887b47371230401592a36eac556079a6cc427839768f"
+  },
+  "artists/Käthe Kollwitz": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Käthe Kollwitz, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/360177",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3641920,
+    "size": 53352,
+    "sha256": "07a0eae34f0bc0b4d24c0706b1ede3eebd2678b79ad8b9cee766865e4c1f0efe"
+  },
+  "artists/Franz Marc": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Franz Marc, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/360179",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3695272,
+    "size": 68800,
+    "sha256": "3cbda2bd87b11e9e01e78624f4b43a772bc3b41319c43f12d83082a1d62dde80"
+  },
+  "artists/Wassily Kandinsky": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Vasily Kandinsky, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/359991",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3764072,
+    "size": 23660,
+    "sha256": "8dee19a2eb69aa38367651843588a1378f4c3b213d995463c52e72b2d94c7eb5"
+  },
+  "artists/Paul Klee": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Paul Klee, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/484870",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3787732,
+    "size": 55758,
+    "sha256": "ecc84fb4bb5c1286561c45a7b1bb5be245218f358f6fd4de8a014eeaf4cbf832"
+  },
+  "artists/Bertel Thorvaldsen": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Horace Vernet, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437887",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3843490,
+    "size": 21676,
+    "sha256": "c81fb9215332396cabf0efe4341bb5cf34250d13e561d489b2cb4f01c840f704"
+  },
+  "artists/William Hogarth": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Samuel Ireland, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/416895",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3865166,
+    "size": 104720,
+    "sha256": "96d28125df86a5aa166f2abd66d366c6480de5b5e4f9e3fc14a822c06319661d"
+  },
+  "artists/Joshua Reynolds": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Thomas Peat, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437264",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3969886,
+    "size": 21390,
+    "sha256": "4595f250871b70a202a9025003288468ad564329c5583bdfc813b35e036aeebf"
+  },
+  "artists/Thomas Gainsborough": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Thomas Gainsborough, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436432",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3991276,
+    "size": 18042,
+    "sha256": "ef06221dfa0c857145e34292c2f86fdb54a7c8b8cc053db14749a7f6450c6781"
+  },
+  "artists/J. M. W. Turner": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Joseph Mallord William Turner, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337499",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4009318,
+    "size": 27578,
+    "sha256": "1be54651a0e241a494045562c4387e90735f6ee842c0a4bffa526afe26655087"
+  },
+  "artists/John Constable": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "John Constable, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435923",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4036896,
+    "size": 41810,
+    "sha256": "297b12aa4c9fbdbc44ab14f295c14db8834ac3117a6b92b1bce02f79dc85a9ec"
+  },
+  "artists/Benjamin West": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "James Smith, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4d2971b3f-45cd-4a3c-a8de-402277942931",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4078706,
+    "size": 10592,
+    "sha256": "693115c44a6f4db03d57462c12e77885888cfec527e8836e6f5e41a3a3cea9db"
+  },
+  "artists/John Singleton Copley": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "John Singleton Copley, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/15026",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4089298,
+    "size": 22882,
+    "sha256": "8cadfe3342d02bdeb1fb2081b0a0b5be4c655ce51124152bf4b1517cd0575645"
+  },
+  "artists/Gilbert Stuart": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Gilbert Stuart, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/12678",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4112180,
+    "size": 49766,
+    "sha256": "855a1f027e80992c5dcb277944316ca16efcf0eba328daa47b1f9c80d79e9cf1"
+  },
+  "artists/Charles Willson Peale": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Charles Willson Peale, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm49b3a9f49-fb74-4f00-a376-0768a1341410",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4161946,
+    "size": 12666,
+    "sha256": "1d1f717bdbb69411323133605908ebeeee9ee67b0e38f9434a079841140aa8e3"
+  },
+  "artists/John Trumbull": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Asher Brown Durand, Samuel Lovett Waldo, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/395077",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4174612,
+    "size": 102066,
+    "sha256": "36016247c9dfbd683b8ee1bc0bc0ca43a6b10138165ed2ad03a3f860751a08ab"
+  },
+  "artists/John James Audubon": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "John Woodhouse Audubon, John James Audubon, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4450b11b9-860b-4269-988e-867c44a60733",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4276678,
+    "size": 24524,
+    "sha256": "b75b62475ad25e8afd19c23b9ff22227d25be6c018c4103e400c606e3c0a2a8f"
+  },
+  "artists/Thomas Cole": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Mathew B. Brady, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm470ab8cd1-dabd-4823-b8a8-795c277d50a9",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4301202,
+    "size": 35440,
+    "sha256": "51ee7b992f90d774c7d8e90afed05b050d5cbda0a76186d2785f3bd1816430e3"
+  },
+  "artists/George Catlin": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "William Fisk, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4946de3e2-2c31-441f-be27-34171e46f181",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4336642,
+    "size": 18210,
+    "sha256": "8e255f2cc9e3fc25b39956f21403554c8927f16116a144f561b39c26d82924dc"
+  },
+  "artists/Albert Bierstadt": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Napoleon Sarony, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm468fd8af3-153c-4741-941c-3ffc59d4aed5",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4354852,
+    "size": 16188,
+    "sha256": "3a49086757bfcd74b2db3ab31238a14e30bb868e8b8deddf88c7b8861e81afa1"
+  },
+  "artists/George Inness": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "George Peter Alexander Healy, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4e3b0004f-cd07-4b02-b8f5-72d266c31390",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4371040,
+    "size": 12304,
+    "sha256": "0a9bd3f64dd3896d8f0b588a5433f7f4bf88cf3c6dd2aba8a396d74dfc941ef2"
+  },
+  "artists/Winslow Homer": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Thomas A. Gray, Thomas Faris, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm47f734d83-20ad-4f66-a097-713b33a2fda6",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4383344,
+    "size": 12594,
+    "sha256": "e744947ba2052fdb870d38f5947827b8a89b4cf5d9b8b5d5a63f886db76770d2"
+  },
+  "artists/Thomas Eakins": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Thomas Eakins, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/271813",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4395938,
+    "size": 23166,
+    "sha256": "32748d54788178f15c57b6418721b89e7d3d6b23fc415e5667de5f4b4834bbd7"
+  },
+  "artists/James McNeill Whistler": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Carlo Pellegrini, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/372938",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4419104,
+    "size": 18122,
+    "sha256": "d91b780342476ba8e4cf85494a9eeda563e687ba2e39abe545c473680d0f11bf"
+  },
+  "artists/Mary Cassatt": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Mary Cassatt, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10409",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4437226,
+    "size": 26926,
+    "sha256": "d48d946ae0126e095b8a95c22c086f3210e8e3f4edbcee3bcfa3c58004347739"
+  },
+  "artists/John Singer Sargent": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Alvin Langdon Coburn, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4d255a176-0d92-4d18-9541-d65c3a200fc2",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4464152,
+    "size": 12254,
+    "sha256": "7a92a41db580ac3834b35fde73896a13206ef9a16603ed69a6a2ded4f255b12e"
+  },
+  "artists/William Merritt Chase": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "William Merritt Chase, Hirshhorn Museum and Sculpture Garden, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/py2494b7574-e9b8-4a9a-9147-7ac71aff9804",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4476406,
+    "size": 36962,
+    "sha256": "0d5d31b102a79e1969144e087eb863330fdbaab93fd89bcfd7142436d47079ca"
+  },
+  "artists/Cecilia Beaux": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Cecilia Beaux, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm42014fc4b-deb3-45e9-8242-b2cd4253b8b7",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4513368,
+    "size": 28594,
+    "sha256": "01d87c3a23cdddfa32135321a35e731a868782e5c26ae2e8bd4c09d6e6af0416"
+  },
+  "artists/Augustus Saint-Gaudens": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Anders Leonard Zorn, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4491b5a4d-0a3b-4541-95b6-953ef1356bf3",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4541962,
+    "size": 64050,
+    "sha256": "394ad39cfb546cdf7b87c9e14c736e80655044c85125cdd0654c2600512b43fe"
+  },
+  "artists/Harriet Hosmer": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "James Wallace Black, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4c19bced0-a05d-4582-bbe0-6e250de258f4",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4606012,
+    "size": 19776,
+    "sha256": "7823debac322b693f47db8c30d77980db6d3647b3a59377865a40795ff7b3c85"
+  },
+  "artists/Edmonia Lewis": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Henry Rocher, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4c372d48c-2cc3-4293-8f28-cbaf4ad447b2",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4625788,
+    "size": 15088,
+    "sha256": "6aa6c91b5f3e21a27e472799810707d073cd08c28073d49cec50e426fa567a78"
+  },
+  "artists/Henry Ossawa Tanner": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Frederick Gutekunst, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4b0739ad8-ee7b-4156-b02d-c142835f3f8e",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4640876,
+    "size": 13074,
+    "sha256": "b5cdaff45249853426dd08f23b6f54e7f932082b3ad3624015a5a6b324c2b6c3"
+  },
+  "artists/Childe Hassam": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Childe Hassam, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/366740",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4653950,
+    "size": 86236,
+    "sha256": "9f4518cff37d5f5a83d86f859d5ed23fab452a4a65caa8709adfbc5bbb12d4c4"
+  },
+  "artists/Robert Henri": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Robert Henri, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4ac69b89a-d4a4-4746-a292-1ff7e0e7bc6c",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4740186,
+    "size": 22602,
+    "sha256": "f4565ce90790e1d3635cfde9e1e3beac310c2ba027af4d9212ae1759fa84b674"
+  },
+  "artists/George Bellows": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "George Bellows, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/388526",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4762788,
+    "size": 66022,
+    "sha256": "c52688b4803ab263598f64ae658d9f7bb90c1f5f6a2d1e69edd51a0e665c6a2c"
+  },
+  "artists/Thomas Nast": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Thomas Nast, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/427474",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4828810,
+    "size": 9836,
+    "sha256": "b903a00b5250291734a1edb10ad7e7df7b5f602b913ad33aed129fe3466a59b1"
+  },
+  "artists/Horace Pippin": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Horace Pippin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/482605",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4838646,
+    "size": 32150,
+    "sha256": "33674841864002439f12e0ff2d1b7647361f5ffd6149d7543b4f6038617e08dd"
+  },
+  "artists/Grandma Moses": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Clara Sipprell, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm448861bc2-3ff0-4c61-bc1e-a8e5cdad6ee6",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4870796,
+    "size": 18520,
+    "sha256": "1404ca858e9e53ad2ed2ed7142415fba423a44b2e9f16a0e00988dcebaa51ff1"
+  },
+  "artists/Frida Kahlo": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Magda Pach, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4543bed0a-00ac-4525-9dd1-a93445f694ad",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4889316,
+    "size": 33520,
+    "sha256": "d5aea01a272f0cad77d3322ddca64f953b7dd3a2ed6169032f0f3ca8c187c2e0"
+  },
+  "artists/Katsushika Hokusai": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Katsushika Hokusai, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/36484",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4922836,
+    "size": 81950,
+    "sha256": "e53cefebe5d638040cf6e848b0970440ccd0e7b849c9fde7a3bf7135a90e8f36"
+  },
+  "artists/Utagawa Hiroshige": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Utagawa Hiroshige, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/36461",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5004786,
+    "size": 47098,
+    "sha256": "55e7b9fab086c8e0a269c9a151ff64009a3da94bf97f41125997ebab5f82127d"
+  },
+  "artists/Kitagawa Utamaro": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Kitagawa Utamaro, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/36621",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5051884,
+    "size": 41416,
+    "sha256": "2841712b579ac94a6b41288b11fdc4b0a9ef4b29fadc285ab45bdc557c2b1059"
+  },
+  "artists/Tōshūsai Sharaku": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Tōshūsai Sharaku, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/36673",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5093300,
+    "size": 29338,
+    "sha256": "3da7b668d8d09904ff0082e3ad1567e93c651f4b4181b721fc20f86d946ce0be"
+  },
+  "artists/Suzuki Harunobu": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Suzuki Harunobu, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/37145",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5122638,
+    "size": 42770,
+    "sha256": "99965f29907d285b61e7dea9de311bbee4d93dfeb8db7b504765bee9b51906cb"
+  },
+  "artists/Utagawa Kuniyoshi": {
+    "asset": "assets/quizipedia/guide-photos/artists.bin",
+    "author": "Utagawa Kuniyoshi, Utagawa Hiroshige, Utagawa Kunisada, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/36683",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5165408,
+    "size": 46778,
+    "sha256": "30e00f7961fb50a87bf91b78aafdca2eb16479ea381f8083374eb0f5b01ac5e0"
   }
 }
