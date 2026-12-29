@@ -58,6 +58,10 @@ void main() {
           contains(kind),
           reason: id,
         );
+        if (kind == 'dna') {
+          final answer = (row['options'] as List)[row['correct_answer'] as int];
+          expect(visual[2], answer, reason: id);
+        }
         if (kind == 'photo' || kind == 'element') {
           final path = kind == 'element' ? visual.last : visual[1];
           if (path != '')
