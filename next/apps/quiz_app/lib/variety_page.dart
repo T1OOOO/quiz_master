@@ -1186,6 +1186,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.chair_outlined,
   ),
   _VarietyItem.guide(
+    id: 'eastpaint',
+    title: 'Живопись Востока',
+    description: 'Ширмы, свитки и миниатюры Японии, Китая, Кореи и Индии',
+    section: 'Культура и досуг',
+    icon: Icons.landscape_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'mail',
+    title: 'Почта и марки',
+    description: 'Пёс Оуни, ключи с «Титаника», ящики разных стран',
+    section: 'Культура и досуг',
+    icon: Icons.markunread_mailbox_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'luxuries',
     title: 'Вещи высшего света',
     description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',
