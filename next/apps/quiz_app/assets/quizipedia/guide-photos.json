@@ -45424,5 +45424,365 @@
     "offset": 1882782,
     "size": 136524,
     "sha256": "6ec33ed3f762ab996b289e7530bc780ff68646fdd454a2eaf2f5856955b823bd"
+  },
+  "wonders/Antelope Canyon": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Lucas Löffler",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:USA_Antelope-Canyon.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 31402,
+    "sha256": "90b9a79c0fe1590b142c6785f5f930e9b0732e4f9cf30e1699da828d4a2a76fb"
+  },
+  "wonders/Atacama Desert": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Atacama.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 31402,
+    "size": 26752,
+    "sha256": "96ec2ead15d271254f0c65e4041dfdf0a63da03a610380fd6c5106030d9bda84"
+  },
+  "wonders/Bryce Canyon": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "King of Hearts",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 58154,
+    "size": 53654,
+    "sha256": "4cce83d260e1c22a0efa96740e0d443a4ba49b73c903b474afe3fc409d50bc31"
+  },
+  "wonders/Cappadocia": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Arian Zwegers from Brussels, Belgium",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 111808,
+    "size": 42830,
+    "sha256": "4851e69d6c0b74b405a2e7a13c6d1ee53bb79b8cf71f3ddea028094f6fb0b395"
+  },
+  "wonders/Cliffs of Moher": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cliffs-Of-Moher-OBriens-From-South.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 154638,
+    "size": 52288,
+    "sha256": "a1d88198d77a089b6fc7aa817060d0c2f581456ffd2634d68722b6ecb32c6721"
+  },
+  "wonders/Darvaza gas crater": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Tormod Sandtorv",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Darvasa_gas_crater_panorama.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 206926,
+    "size": 25384,
+    "sha256": "613f919404dafd36fc8aef3d976490ea5a973dc82987f6d10c4c2717134f1855"
+  },
+  "wonders/Dead Sea": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "لا روسا",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dead_Sea_beach_00.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 232310,
+    "size": 31678,
+    "sha256": "f70c13bceae96eb55f46db3216be6733723c52ac756b117d5ce208062f6a4dc5"
+  },
+  "wonders/Geirangerfjord": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Andreas Trepte",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "offset": 263988,
+    "size": 50780,
+    "sha256": "3c913c363a8edbc316c625124bc62f356e96802caae1e66f07f3446844b150f2"
+  },
+  "wonders/Giant's Causeway": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "code poet on flickr.",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 314768,
+    "size": 64740,
+    "sha256": "bcdb79c90753a111e762fb00b759d6f07c9bd07ee75daeb70cf4d43480212ea9"
+  },
+  "wonders/Grand Canyon": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Lennart Sikkema",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 379508,
+    "size": 59518,
+    "sha256": "49efab30a49cda5f90deb6f707b03a9884f1563b599fd017e3ab1e0b2f18a88d"
+  },
+  "wonders/Grand Prismatic Spring": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_south).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 439026,
+    "size": 53624,
+    "sha256": "c78a66b7c17b56dc76d184ac7beb23bdba4f160458592da97cfb3c107e6693e1"
+  },
+  "wonders/Great Barrier Reef": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "NASA/Kjell Lindgren",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-45_StoryOfWater,_Great_Barrier_Reef,_Australia.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 492650,
+    "size": 36732,
+    "sha256": "9cc7e16463ba35c458e2069513202fda26225df941158faf55f386e3dd79e300"
+  },
+  "wonders/Great Blue Hole": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "U.S. Geological Survey (USGS)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 529382,
+    "size": 49718,
+    "sha256": "32e26968b6b828f2630205e01c666c59f6f23ddf1263a5963e3e651b4352b9b5"
+  },
+  "wonders/Gullfoss": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Nickspix",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gullfoss_from_the_Air_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 579100,
+    "size": 44164,
+    "sha256": "fd195050206351d08beccb69f4bcd2c3a5404b1c2a8da8ec66edbbac5a69052c"
+  },
+  "wonders/Ha Long Bay": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Taewangkorea",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 623264,
+    "size": 30882,
+    "sha256": "5dd2d814ed7e4affa76ce4863c39d236d08e23dea65a80a89b3c49f3228f2ae9"
+  },
+  "wonders/Iguazu Falls": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Mariordo (Mario Roberto Durán Ortiz)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 654146,
+    "size": 59162,
+    "sha256": "a8b384fc0f6a71b43543202bb239b8b1daec0402efa700174db5e29545381802"
+  },
+  "wonders/Lake Baikal": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Jacques Descloitres, MODIS Land Rapid Response Team, NASA/GSFC",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Baikal.A2001296.0420.250m-NASA.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 713308,
+    "size": 102326,
+    "sha256": "0d1817d245821a8450543a9a52473774fc50c38722d42dd113299582219c80ae"
+  },
+  "wonders/Milford Sound": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Maros M r a z (Maros)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 815634,
+    "size": 12572,
+    "sha256": "5485cdcf4b2c377d3f7d9f5884f7a21420c37dec25e0f309830fbbd80d4b1155"
+  },
+  "wonders/Moeraki Boulders": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Beast from the Bush",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moeraki_Boulders.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 828206,
+    "size": 46432,
+    "sha256": "e54a43f41b4fb581a82fcadb2d829052d7f02428162bdabb70d8055c48587267"
+  },
+  "wonders/Monument Valley": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Domenico Convertini",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 874638,
+    "size": 46830,
+    "sha256": "4fd9e7d2b5f7c6b720141774d506c274f90a9cb4efe09c284563241faadc531d"
+  },
+  "wonders/Ngorongoro Crater": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Grahampurse",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ngorongoro-1001-2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 921468,
+    "size": 27828,
+    "sha256": "a7859f1932e1788fc2e93bd81c15c73fa90a483a306cd8abf513f7e59b05cf76"
+  },
+  "wonders/Niagara Falls": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Saffron Blaze",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 949296,
+    "size": 41410,
+    "sha256": "f13858b02cb378ba404e7ebed00fa732ed2c67dac2cbe30ce2b4d6f04f546887"
+  },
+  "wonders/Old Faithful": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yellowstone_National_Park_(WY,_USA),_Old_Faithful_Geyser_--_2022_--_2599.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 990706,
+    "size": 18814,
+    "sha256": "2bfcf8f08eb46a48197820d7d9df2cd9882f6ea36f8872eee4fed7f6aa6267b6"
+  },
+  "wonders/Pamukkale": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Biologg",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1009520,
+    "size": 28990,
+    "sha256": "b588316f2da62ea29167dd8cb8d0be88cff88a59f39c1f6979866263adbed92a"
+  },
+  "wonders/Perito Moreno Glacier": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Fernando",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1038510,
+    "size": 25696,
+    "sha256": "e9509270812a13d37655560d53095721dbc096e433d3c863ab0be8b9988ed239"
+  },
+  "wonders/Plitvice Lakes": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Zysko serhii",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_in_Plitvice_Lakes_National_Park.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1064206,
+    "size": 131200,
+    "sha256": "1c920dca4bb8f8df0148972567e9d8de642a1f343a0370fce4013de824228f92"
+  },
+  "wonders/Sahara": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Project Apollo Archive",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sahara_real_color.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1195406,
+    "size": 24212,
+    "sha256": "2b1e12e96aa1fb0c7f9bc78f9afb971825e8a8b8a34c240a668cbbd23c8ca39b"
+  },
+  "wonders/Salar de Uyuni": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Anouchka Unel",
+    "license": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Salar_Uyuni_au01.jpg",
+    "licenseUrl": "https://artlibre.org/licence/lal/en",
+    "offset": 1219618,
+    "size": 46384,
+    "sha256": "02b89a6e42e52a34aab9c8b4599cf62c550bf25a7a80afa143de5916e297f400"
+  },
+  "wonders/Socotra": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Unknown author, Wikimedia Commons",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Socotra_satview.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1266002,
+    "size": 40330,
+    "sha256": "885b3a69c6cbe272118a9811956bfb4ffc617cc17bc8800d59fbb7b7afa94bcb"
+  },
+  "wonders/Trolltunga": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trolltunga_2017.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1306332,
+    "size": 58186,
+    "sha256": "5a80f7e73571d6841e8b262b8daf911bc1191f0eb3506a2b018644218124cd89"
+  },
+  "wonders/Twelve Apostles": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Michael J Fromholtz",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_2011.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1364518,
+    "size": 47424,
+    "sha256": "9ce31a65cec573a13470432a252f9486d76b7bb717751bedc43cc75eb454dc85"
+  },
+  "wonders/Valley of Geysers": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Malupasic",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0_%D0%B3%D0%B5%D0%B9%D0%B7%D0%B5%D1%80%D0%BE%D0%B2_(2018).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1411942,
+    "size": 47672,
+    "sha256": "bc068be0d12ebc88a517ced8c3fba6ba26cb1abd7a5d8f3d96107dd8afdf8eeb"
+  },
+  "wonders/Victoria Falls": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1459614,
+    "size": 79022,
+    "sha256": "d21b28f0484fd54ed3d659dddfe4af2033e74aa75629e2ece0c269404d565868"
+  },
+  "wonders/Yosemite Valley": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 1538636,
+    "size": 45386,
+    "sha256": "cc8cfb6c5adccf35461ea2955de718ed513cdc8b7ca26f65bef5c0de3395b5ff"
+  },
+  "wonders/Zhangjiajie": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 1584022,
+    "size": 29316,
+    "sha256": "2dde887a2db9108a8a1bb96fec48492e2ea2a920959d8c9e65dc30aa8c650dbe"
+  },
+  "wonders/Zhangye Danxia": {
+    "asset": "assets/quizipedia/guide-photos/wonders.bin",
+    "author": "H2v5o68z",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhangye_National_Geopark_5.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 1613338,
+    "size": 46752,
+    "sha256": "162822ae64911beb320cbaebe0b47d3e5655205ddf1e985fdd1af49b775aa3bd"
   }
 }

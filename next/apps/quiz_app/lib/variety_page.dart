@@ -1144,6 +1144,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.emoji_nature_outlined,
   ),
   _VarietyItem.guide(
+    id: 'wonders',
+    title: 'Чудеса природы',
+    description: 'Каньоны, водопады, гейзеры, фьорды',
+    section: 'Природа',
+    icon: Icons.terrain_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'mountains',
     title: 'Горы и вулканы',
     description: 'Высочайшие вершины и огнедышащие горы',
