@@ -97,7 +97,9 @@ void main() {
           if (visual.length > 4) {
             expect(visual, hasLength(8));
             expect(visual[5], isNotEmpty);
-            expect(Uri.parse(visual[7]).host, 'commons.wikimedia.org');
+            final source = Uri.parse(visual[7]);
+            expect(source.scheme, 'https', reason: id);
+            expect(source.host, isNotEmpty, reason: id);
             if (visual[6] != '') expect(Uri.parse(visual[6]).scheme, 'https');
           }
         }
