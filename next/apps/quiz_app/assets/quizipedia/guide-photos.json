@@ -50556,5 +50556,157 @@
     "offset": 2904270,
     "size": 12618,
     "sha256": "ddc9b1088ffae8e10aa3dd3065058416b90ae06838c56be7c66b92634003ae1d"
+  },
+  "knots/Unknot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 0,
+    "size": 20124,
+    "sha256": "adb11b7bdaee5e3795d5bf55748dbe15b20d02ae179c599169e79a0cc813ec10"
+  },
+  "knots/Hopf link": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 20124,
+    "size": 25390,
+    "sha256": "c73cab7bc49fd0bfa4d93867ef631799b5d7174e283187fa094d0a2ca203f0f9"
+  },
+  "knots/Solomon's knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 45514,
+    "size": 39694,
+    "sha256": "fc5bdf78ad7ca21bbcfba6d4c2c0e824bf5f5d4ce9803fc433b9aed9abdcbe92"
+  },
+  "knots/Cinquefoil knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 85208,
+    "size": 35692,
+    "sha256": "4b384a64780276d1d316b64eec021415d38ec91dceed34fef3d84e8042857136"
+  },
+  "knots/Septafoil knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 120900,
+    "size": 37692,
+    "sha256": "09cb28f0bbe953a805a6eab3fbbcf69984f53b271974350dba0f37bed6658ff8"
+  },
+  "knots/Figure-eight knot in knot theory": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 158592,
+    "size": 39392,
+    "sha256": "25864c5df3c87a785c667c5e7ff5796ddbf69382b0d0a49fafd57f5cdb16abe9"
+  },
+  "knots/Three-twist knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 197984,
+    "size": 33072,
+    "sha256": "67ebd6fe9cf3490bcfb7ad805b00151318597efee1f75b32ec9a209f349c6b49"
+  },
+  "knots/Stevedore knot in knot theory": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 231056,
+    "size": 33368,
+    "sha256": "4ab1292931facd4b5847df4e26e0e0a892630c9ce8212a3c1b024a7bc90d9965"
+  },
+  "knots/Torus knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 264424,
+    "size": 42000,
+    "sha256": "3d409cf7680c90bcee7ee6a193229f1c6c0ed6d130f4e1bb72ce07e9a783ec89"
+  },
+  "knots/Carrick mat": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 306424,
+    "size": 46112,
+    "sha256": "525df6f80b115b043264ca39db8a1c78642afe043cead38c7a472643670aa94f"
+  },
+  "knots/Whitehead link": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 352536,
+    "size": 31218,
+    "sha256": "291ef8984fc889a8a0c5bb07351e35a9aab475decd7617f465138b09940574a0"
+  },
+  "knots/Triquetra": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 383754,
+    "size": 29612,
+    "sha256": "69f427da15ff564c219b238079f94af145d2c54e4211e4fb4f2a8d73eb23b588"
+  },
+  "knots/Bowen knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 413366,
+    "size": 29720,
+    "sha256": "9e00f1910296f63f9d1ee41cd314f198b4659f9162b57b2aeef199a921a9c292"
+  },
+  "knots/Endless knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 443086,
+    "size": 39626,
+    "sha256": "28dd26fd4aa49e5a2166de00f3f1a6ae5a2d7fcf829e43d65eb135a7be6fc113"
+  },
+  "knots/Stafford knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 482712,
+    "size": 27766,
+    "sha256": "ad2a72559253d012b78b471136d83030bb547f7cc63e227278c05d25568d7b17"
+  },
+  "knots/Savoy knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 510478,
+    "size": 18564,
+    "sha256": "41e849081884df51bb55fcc294af308b2bafa5b677191eb2a462a0e3d0d80d03"
+  },
+  "knots/Double overhand knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 529042,
+    "size": 28954,
+    "sha256": "482360a0e5390ee25d6a30f2bac98242c792fea7b5120a3580b731b1d093a5c4"
+  },
+  "knots/Overhand loop": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 557996,
+    "size": 45470,
+    "sha256": "6f04ca6e97057f0d81f240f141cc921ea8e7afd6601dca9d0c7f4bf3d79ec2a0"
+  },
+  "knots/Slip knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-213.bin",
+    "offset": 603466,
+    "size": 24568,
+    "sha256": "ac808698f03a6b12dad8692b8ea36e5ae751be01fb869d52907951c9f014f57b"
   }
 }

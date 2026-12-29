@@ -11748,6 +11748,177 @@
       "source": "https://en.wikipedia.org/wiki/Rope_splicing",
       "clue": "Соединение канатов вплетением прядей вместо узла, дело свайки и терпения.",
       "clueEn": "Joining ropes by weaving their strands rather than knotting, a job for a fid."
+    },
+    {
+      "ru": "Тривиальный узел",
+      "en": "Unknot",
+      "text": "На рисунке верёвочное кольцо легло восьмёркой с одним перекрестием, но это лишь видимость: стоит перевернуть одну половину, и получится обычный круг. Так в теории узлов выглядит самый простой случай, замкнутая петля, в которой на самом деле ничего не завязано. Коварство в том, что её можно запутать до неузнаваемости. Существуют алгоритмы, способные проверить, распутывается ли клубок без разрезания, но для сложных рисунков это нелёгкая задача.",
+      "english": "In the drawing a closed rope lies as a figure eight with one crossing, but that is only an appearance: flip one half over and you get a plain ring. In knot theory this is the simplest case of all, a closed loop with nothing actually tied in it. The catch is that such a loop can be tangled beyond recognition. Algorithms exist that decide whether a jumble can be undone without cutting, yet for complicated pictures this is no easy task.",
+      "source": "https://en.wikipedia.org/wiki/Unknot",
+      "clue": "Замкнутая петля, в которой на самом деле вообще ничего не завязано.",
+      "clueEn": "A closed loop in which nothing whatsoever is really tied."
+    },
+    {
+      "ru": "Зацепление Хопфа",
+      "en": "Hopf link",
+      "text": "Два кольца, на рисунке песочное и синее, продеты друг сквозь друга, как соседние звенья цепи, и разнять их можно только разрезав одно из них. Это простейший способ сцепить две замкнутые петли: всего два перекрестия. Фигура носит имя тополога Хайнца Хопфа, хотя математики задумывались о подобном сцеплении и раньше, например Гаусс. Такой же знак издавна служит гербом японской буддийской школы Будзан, а химики умеют делать сцепленные кольцами молекулы.",
+      "english": "Two rings, tan and blue in the drawing, pass through each other like neighbouring links of a chain, and only cutting one of them will set them free. This is the simplest way to join two closed loops, with just two crossings. It bears the name of the topologist Heinz Hopf, although Gauss and others had considered such linking earlier. The same sign is a crest of the Japanese Buddhist Buzan school, and chemists can build molecules interlocked this way.",
+      "source": "https://en.wikipedia.org/wiki/Hopf_link",
+      "clue": "Два кольца, продетые друг в друга, словно соседние звенья цепи.",
+      "clueEn": "Two rings threaded through each other like neighbouring chain links."
+    },
+    {
+      "ru": "Соломонов узел",
+      "en": "Solomon's knot",
+      "text": "Вопреки названию, здесь не один узел, а две отдельные замкнутые петли: вытянутые овалы, на рисунке песочный и синий, лежат крест-накрест и четырежды переплетаются, проходя то сверху, то снизу. Разъединить их, не разрезав, невозможно. Такой мотив украшал римские мозаики, встречается в древних синагогах и церквях, а также в искусстве народов Африки. Связь с царём Соломоном легендарна: это позднее название, а не свидетельство того, что он придумал орнамент.",
+      "english": "Despite the name, this is not one knot but two separate closed loops: long ovals, tan and blue in the drawing, lie crosswise and interlace four times, passing alternately over and under. They cannot be parted without cutting. The motif decorated Roman mosaics, appears in ancient synagogues and churches, and is also found in African art. The tie to King Solomon is legendary: the name came later and is no evidence that he devised the ornament.",
+      "source": "https://en.wikipedia.org/wiki/Solomon's_knot",
+      "clue": "Две вытянутые петли крест-накрест, переплетённые в четырёх местах.",
+      "clueEn": "Two long loops laid crosswise and interlaced in four places."
+    },
+    {
+      "ru": "Узел-пятилистник",
+      "en": "Cinquefoil knot",
+      "text": "Пятиконечная звезда из одной замкнутой верёвки пересекает саму себя пять раз, и меньшим числом перекрестий эту фигуру не нарисовать, как её ни тяни и ни крути. Имя ей дал цветок лапчатки с пятью лепестками, знакомый по гербам. Шнур здесь дважды обегает центр и пять раз ныряет внутрь и наружу, поэтому математики относят его к торическим. Чтобы превратить звезду в простое кольцо, пришлось бы как минимум дважды протащить верёвку сквозь саму себя.",
+      "english": "A five-pointed star made of one closed rope crosses itself five times, and no amount of pulling or twisting can draw this shape with fewer crossings. It is named after the five-petalled cinquefoil flower familiar from coats of arms. The cord circles the centre twice while weaving in and out five times, so mathematicians count it among the torus knots. To turn the star into a plain ring, the rope would have to pass through itself at least twice.",
+      "source": "https://en.wikipedia.org/wiki/Cinquefoil_knot",
+      "clue": "Звезда с пятью лепестками из одной замкнутой верёвки с пятью перекрестиями.",
+      "clueEn": "A five-lobed star of one closed rope that crosses itself five times."
+    },
+    {
+      "ru": "Узел-семилистник",
+      "en": "Septafoil knot",
+      "text": "Семь округлых лепестков и семь перекрестий: эта замкнутая верёвка похожа на кружевную розетку, но распустить её в обычное кольцо без ножниц нельзя. В математических таблицах она идёт первой среди узлов с семью пересечениями и обозначается 7₁. Всего таких простых узлов семь, и лишь у этого столь правильный звёздчатый вид. Он продолжает ряд, где перед ним стоят трилистник и пятилистник: каждый следующий получается добавлением ещё одного полного перекрута двух прядей.",
+      "english": "Seven rounded lobes and seven crossings: this closed rope looks like a lace rosette, yet without scissors it will never open into a plain ring. In mathematical tables it comes first among the knots with seven crossings and is labelled 7₁. There are seven prime knots of that size, and this one has the most regular star shape. It continues a series after the trefoil and the cinquefoil, each member arising from one more full twist of two strands.",
+      "source": "https://en.wikipedia.org/wiki/7₁_knot",
+      "clue": "Звезда из замкнутой верёвки с семью лепестками и семью перекрестиями.",
+      "clueEn": "A closed rope star with seven lobes and seven crossings."
+    },
+    {
+      "ru": "Восьмёрка в теории узлов",
+      "en": "Figure-eight knot in knot theory",
+      "text": "Три круглых витка, вложенных друг в друга на рисунке, скрывают единственный узел, которому достаточно ровно четырёх перекрестий. Математики получают его, соединив концы обычной морской восьмёрки. У него есть редкое свойство: не разрезая, его можно деформировать в собственное зеркальное отражение, чего не умеет более простой трилистник. В XIX веке этим свойством занимался Иоганн Листинг, один из основоположников топологии, и фигуру порой зовут узлом Листинга.",
+      "english": "The three nested round turns in the drawing hide the only knot that needs exactly four crossings. Mathematicians obtain it by joining the ends of the sailor's ordinary figure-eight. It has a rare talent: without any cutting it can be reshaped into its own mirror image, something the simpler trefoil cannot do. Johann Listing, one of the founders of topology, studied this property back in the nineteenth century, so it is sometimes called Listing's knot.",
+      "source": "https://en.wikipedia.org/wiki/Figure-eight_knot_(mathematics)",
+      "clue": "Замкнутый узел с четырьмя перекрестиями, равный своему отражению.",
+      "clueEn": "A closed four-crossing knot that can turn into its mirror image."
+    },
+    {
+      "ru": "Узел с тремя полуоборотами",
+      "en": "Three-twist knot",
+      "text": "Внизу две пряди закручены друг вокруг друга на три полуоборота, а наверху петли сцеплены замочком, и всё это одна замкнутая верёвка с пятью перекрестиями. Фигура входит в семейство твист-узлов и служит вторым представителем пятикрестных рядом со звёздчатым пятилистником. В отличие от него, она распускается в кольцо, если всего один раз пропустить шнур сквозь себя в замке наверху. Зеркальная копия при этом не совпадает с оригиналом, как левая и правая перчатки.",
+      "english": "At the bottom two strands twist around each other in three half-turns, at the top the loops hook into a clasp, and it is all one closed rope with five crossings. This twist knot is the second five-crossing type, alongside the star-shaped cinquefoil. Unlike that neighbour, it opens into a ring if the cord passes through itself just once at the upper clasp. Its mirror copy, however, is not the same knot, much as a left glove differs from a right one.",
+      "source": "https://en.wikipedia.org/wiki/Three-twist_knot",
+      "clue": "Три полуоборота внизу, замочек наверху и пять перекрестий на кольце.",
+      "clueEn": "Three half-twists below, a clasp on top and five crossings on a loop."
+    },
+    {
+      "ru": "Стивидорный узел в теории узлов",
+      "en": "Stevedore knot in knot theory",
+      "text": "Если соединить концы такелажного стопора, которым пользовались портовые грузчики, получится эта замкнутая фигура с шестью перекрестиями: четыре полуоборота внизу и замок наверху. Один проход шнура сквозь себя в замке превращает её в кольцо. Ещё удивительнее другое: в четырёхмерном пространстве она ограничивает гладкий диск без самопересечений. Такие узлы называют срезанными, и среди простых нетривиальных этот имеет наименьшее число перекрестий.",
+      "english": "Join the ends of the stopper knot once favoured by dock workers and you get this closed shape with six crossings: four half-twists below and a clasp above. One pass of the cord through itself at the clasp turns it into a ring. Stranger still, in four-dimensional space it bounds a smooth disc that never cuts through itself. Knots like this are called slice knots, and among nontrivial prime ones this has the fewest crossings.",
+      "source": "https://en.wikipedia.org/wiki/Stevedore_knot_(mathematics)",
+      "clue": "Замкнутая верёвка: четыре полуоборота, замочек и шесть перекрестий.",
+      "clueEn": "A closed rope with four half-twists, a clasp and six crossings."
+    },
+    {
+      "ru": "Торический узел",
+      "en": "Torus knot",
+      "text": "Представьте бублик, по поверхности которого пустили шнур, делающий три оборота в одном направлении и четыре в другом, прежде чем концы сомкнутся. Сам бублик на рисунке невидим, осталась лишь верёвка с восемью перекрестиями. Так устроен пример с числами 3 и 4 из большого семейства, где каждый член задаётся парой взаимно простых чисел. Этот знаменит тем, что его нельзя изобразить так, чтобы шнур всюду чередовал проходы сверху и снизу.",
+      "english": "Picture a doughnut with a cord laid on its surface, making three turns one way and four the other before the ends meet. The doughnut itself is invisible in the drawing, leaving only a rope with eight crossings. This is the example numbered 3 and 4 from a large family whose members are each set by a pair of coprime numbers. It is famous because no picture of it can make the cord pass alternately over and under all the way round.",
+      "source": "https://en.wikipedia.org/wiki/Torus_knot",
+      "clue": "Шнур, намотанный на невидимый бублик и замкнутый сам на себя.",
+      "clueEn": "A cord wound around an invisible doughnut and closed on itself."
+    },
+    {
+      "ru": "Коврик каррик",
+      "en": "Carrick mat",
+      "text": "Плоский плетёный круг из одного троса строго чередует проходы сверху и снизу и повторяет себя при повороте на четверть. По сути это морской узел каррик-бенд, у которого соединили концы. Моряки выкладывали такие коврики, нередко в несколько рядов, под блоки и на ступени, чтобы уберечь палубу от ударов и потёртостей, а сегодня из них делают подставки под горячее. Слабое место изделия в том, что незакреплённые пряди легко сдвигаются и узор теряет форму.",
+      "english": "This flat woven round of a single rope passes strictly over and under and looks the same after a quarter turn. It is essentially the sailor's carrick bend with its ends joined together. Seamen laid such mats, often with several parallel rounds, under blocks and on steps to protect the deck from knocks and chafing, and today they serve as table trivets. The weak point is that strands left unfastened shift easily, so the pattern loses its shape.",
+      "source": "https://en.wikipedia.org/wiki/Carrick_mat",
+      "clue": "Плоское симметричное плетение из одного троса, бережёт палубу от ударов.",
+      "clueEn": "A flat symmetrical weave of one rope that protects a deck from knocks."
+    },
+    {
+      "ru": "Зацепление Уайтхеда",
+      "en": "Whitehead link",
+      "text": "Песочная петля, перекрученная восьмёркой, и синий овал, продетый сквозь обе её половины, дают пять перекрестий и загадку для любознательных. Каждая из петель по отдельности ничем не завязана, а число зацепления, которым математики измеряют, сколько раз одна обвивает другую, равно нулю. И всё же разъединить их без разрезания нельзя. Британский математик Дж. Г. К. Уайтхед использовал эту конструкцию в 1930-х годах, изучая необычные трёхмерные пространства.",
+      "english": "A tan loop twisted into a figure eight and a blue oval threaded through both of its halves make five crossings and a puzzle for the curious. Taken alone, neither loop is knotted, and the linking number, which mathematicians use to measure how often one winds around the other, equals zero. Even so, they cannot be separated without cutting. The British mathematician J. H. C. Whitehead used this construction in the 1930s while studying unusual three-dimensional spaces.",
+      "source": "https://en.wikipedia.org/wiki/Whitehead_link",
+      "clue": "Перекрученная петля и овал: зацепление есть, а его счётчик равен нулю.",
+      "clueEn": "A twisted loop and an oval, linked although their linking number is zero."
+    },
+    {
+      "ru": "Трикветр",
+      "en": "Triquetra",
+      "text": "Три заострённые дуги сплетаются в фигуру, название которой по-латыни означает «трёхугольная». Если пряди чередуются сверху и снизу, как на рисунке, перед нами ещё и математический трилистник. Знак вырезали на скандинавских рунических камнях, им украшали рукописи Британских островов, среди которых знаменитая Келлская книга. Позднее в нём стали видеть образ христианской Троицы, а в наши дни он часто появляется на ювелирных изделиях в кельтском духе.",
+      "english": "Three pointed arcs weave into a figure whose Latin name means three-cornered. When the strands alternate over and under, as in the drawing, it is also the trefoil knot of mathematics. The sign was carved on Scandinavian runestones and decorated manuscripts of the British Isles, among them the celebrated Book of Kells. Later it came to be read as an image of the Christian Trinity, and nowadays it often appears on jewellery in the Celtic manner.",
+      "source": "https://en.wikipedia.org/wiki/Triquetra",
+      "clue": "Три сплетённые остроконечные дуги, знакомые по древним рукописям.",
+      "clueEn": "Three interlaced pointed arcs familiar from early manuscripts."
+    },
+    {
+      "ru": "Узел Боуэна",
+      "en": "Bowen knot",
+      "text": "Квадрат из непрерывного шнура с петелькой на каждом углу выглядит строго и нарядно. В геральдике его связывают с валлийским родом Боуэнов, в гербе которого он помещён, причём такие плетёные фигуры служили семьям личными знаками наряду с крестами и зверями. Свободных концов у эмблемы нет, её линия замкнута. Очень похожий петельный квадрат в скандинавских странах отмечает на дорожных указателях достопримечательности, а на клавиатурах Apple обозначает клавишу Command.",
+      "english": "A square of unbroken cord with a small loop at every corner looks both austere and festive. Heraldry links it to the Welsh family of Bowen, whose arms display it, and woven figures of this sort served families as personal marks alongside crosses and beasts. The emblem has no loose ends, since its line is closed. A very similar looped square marks places of interest on road signs in Nordic countries and labels the Command key on Apple keyboards.",
+      "source": "https://en.wikipedia.org/wiki/Bowen_knot",
+      "clue": "Геральдический квадрат из шнура с петелькой на каждом из четырёх углов.",
+      "clueEn": "A heraldic square of cord with a small loop at each of its four corners."
+    },
+    {
+      "ru": "Бесконечный узел",
+      "en": "Endless knot",
+      "text": "Шнур без начала и конца складывается в косую решётку, где линии то ныряют, то всплывают под прямым углом друг к другу. В тибетском буддизме это один из восьми благоприятных символов: его толкуют как взаимосвязь всего сущего и единство мудрости с состраданием. Узор вышивают на тканях, чеканят на металле и рисуют на стенах монастырей Гималаев и Монголии. На рисунке показан сокращённый вариант с семью перекрестиями, обычно плетение бывает гуще.",
+      "english": "A cord with no beginning or end folds into a slanted lattice where the lines dive and surface at right angles to one another. In Tibetan Buddhism it is one of the eight auspicious symbols, read as the interdependence of all things and the union of wisdom with compassion. The pattern is embroidered on cloth, worked in metal and painted on monasteries in the Himalayas and Mongolia. The drawing shows a reduced version with seven crossings; the weave is usually denser.",
+      "source": "https://en.wikipedia.org/wiki/Endless_knot",
+      "clue": "Узор-решётка без начала и конца, один из восьми благих знаков буддизма.",
+      "clueEn": "A lattice with no start or finish, one of Buddhism's eight good signs."
+    },
+    {
+      "ru": "Стаффордширский узел",
+      "en": "Stafford knot",
+      "text": "Две округлые петли сверху и два расходящихся вниз конца: этот простой узел, изящно расправленный на плоскости, стал визитной карточкой английского графства Стаффордшир. Его носил как личный знак знатный род Стаффордов, а позже он попал на гербы городов, эмблемы полков и даже вывески пивоварен. Местное предание уверяет, будто шериф придумал такую петлю, чтобы казнить трёх преступников разом, однако это легенда без исторических подтверждений.",
+      "english": "Two rounded loops on top and two ends spreading below: this simple overhand knot, neatly laid out flat, has become the calling card of the English county of Staffordshire. The noble Stafford family used it as their badge, and it later found its way onto town arms, regimental insignia and even brewery signs. A local tale claims that a sheriff invented the loop to hang three criminals at once, but that is legend with no historical support.",
+      "source": "https://en.wikipedia.org/wiki/Stafford_knot",
+      "clue": "Верёвочная эмблема английского графства и одного знатного рода.",
+      "clueEn": "The rope badge of an English county and of one noble family."
+    },
+    {
+      "ru": "Савойский узел",
+      "en": "Savoy knot",
+      "text": "Лежащая на боку восьмёрка с концами, уходящими влево и вправо, была любимой эмблемой Савойской династии, правившей сначала в предгорьях Альп, а с 1861 года во всей Италии. Узел чеканили на монетах, вышивали на знамёнах и включали в цепь высшего рыцарского ордена Благовещения, где он соседствует с загадочным девизом FERT. Это настоящий узел: соединив его концы, получим фигуру с четырьмя перекрестиями, а вовсе не простое кольцо.",
+      "english": "A figure eight lying on its side, with ends running left and right, was a favourite emblem of the House of Savoy, which ruled first in the Alpine foothills and from 1861 over all Italy. The knot was struck on coins, embroidered on banners and set into the collar of the highest knightly Order of the Annunziata, beside the puzzling motto FERT. It is a true knot: join its ends and you get a figure with four crossings, not a simple ring.",
+      "source": "https://en.wikipedia.org/wiki/Figure-eight_knot",
+      "clue": "Лежачая эмблема королевской династии, правившей объединённой Италией.",
+      "clueEn": "The sideways emblem of the royal dynasty that ruled united Italy."
+    },
+    {
+      "ru": "Двойной простой узел",
+      "en": "Double overhand knot",
+      "text": "Добавьте к самому обыкновенному узелку ещё один оборот, и он станет заметно толще и объёмнее. Такое утолщение не даёт концу верёвки выскользнуть из отверстия, а в туго затянутом виде напоминает маленький бочонок. Та же основа входит в двойной рыбацкий узел, которым соединяют два шнура. Слабая сторона в том, что после сильной нагрузки, особенно мокрый, он с трудом развязывается. А замкнув его концы, математик получит пятилистник.",
+      "english": "Give the most ordinary knot one extra turn and it grows noticeably thicker and bulkier. This lump stops the end of a rope from slipping through a hole, and when drawn tight it resembles a tiny barrel. The same form is a building block of the double fisherman's knot, which joins two cords. Its drawback is that after a heavy strain, especially when wet, it is very hard to untie. And if a mathematician joins its ends, the result is a cinquefoil.",
+      "source": "https://en.wikipedia.org/wiki/Double_overhand_knot",
+      "clue": "Стопорный узелок с лишним оборотом, толще самого обычного.",
+      "clueEn": "A stopper with one extra turn, fatter than the most basic tie."
+    },
+    {
+      "ru": "Простая петля",
+      "en": "Overhand loop",
+      "text": "Сложенный вдвое шнур завязывают самым элементарным способом, и на сгибе остаётся маленькое неподвижное ушко. За него можно подвесить ёлочную игрушку или бирку, а рыболовы издавна делали такие колечки на леске, чтобы соединять её части. Ушко не затягивается и не меняет размер под нагрузкой. Расплата за простоту: после рывка узел часто зажимается намертво, и развязать его трудно, особенно на тонкой нити, а сама верёвка в этом месте слабеет.",
+      "english": "A doubled cord is tied in the most elementary way, leaving a small fixed eye at the fold. A tree ornament or a label can hang from it, and anglers have long made such eyes in fishing line to join its parts. The eye neither slides closed nor changes size under load. The price of simplicity is that after a jerk the knot often jams solid and is hard to untie, particularly in fine thread, and the rope itself is weakened at that spot.",
+      "source": "https://en.wikipedia.org/wiki/Overhand_loop",
+      "clue": "Маленькое незатягивающееся ушко на конце сложенного вдвое шнура.",
+      "clueEn": "A small fixed eye made at the folded end of a doubled cord."
+    },
+    {
+      "ru": "Бегущий простой узел",
+      "en": "Slip knot",
+      "text": "Хитрость этого узелка в том, что в последний раз шнур продевают не концом, а сложенной петлёй. Потяните за свободный хвостик, и вся конструкция распустится за мгновение. С такой скользящей петли вязальщицы начинают набор на спицах или крючке, ею временно перехватывают свёртки и мешки. Та же лёгкость служит и главным недостатком: случайный рывок или зацепившаяся ветка способны развязать его в самый неподходящий момент.",
+      "english": "The trick of this little knot is that the final tuck is made with a folded loop rather than the end itself. Pull the free tail and the whole thing falls apart in an instant. Knitters and crocheters begin their first row with such a sliding loop, and it serves for tying up parcels and sacks for a while. That very ease is also its main flaw: a chance tug or a snagging twig can undo it at the worst possible moment.",
+      "source": "https://en.wikipedia.org/wiki/Slip_knot",
+      "clue": "Узелок со сложенной петлёй, который распускается одним рывком.",
+      "clueEn": "A knot with a tucked fold that comes undone with a single pull."
     }
   ],
   "patterns": [
