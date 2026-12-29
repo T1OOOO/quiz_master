@@ -1543,6 +1543,13 @@ const _varietyItems = <_VarietyItem>[
     section: 'Растения',
     icon: Icons.local_florist_outlined,
   ),
+  _VarietyItem.guide(
+    id: 'cacti',
+    title: 'Кактусы и суккуленты',
+    description: 'Опунция, алоэ, агава, живые камни',
+    section: 'Растения',
+    icon: Icons.local_florist_outlined,
+  ),
   _VarietyItem.play(
     id: 'rarePlants',
     title: 'Редкие растения',

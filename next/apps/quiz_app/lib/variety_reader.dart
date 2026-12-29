@@ -42,6 +42,7 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'cacti': 'Cacti and succulents',
   'chords': 'Chords and harmony',
   'verse': 'Verse and rhyme',
   'orbits': 'Celestial mechanics',
