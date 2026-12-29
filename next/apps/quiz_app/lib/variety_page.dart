@@ -1340,6 +1340,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.pin_outlined,
   ),
   _VarietyItem.guide(
+    id: 'chords',
+    title: 'Аккорды и гармония',
+    description: 'Трезвучия, септаккорды, кадансы, блюз',
+    section: 'Культура и досуг',
+    icon: Icons.piano_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'verse',
+    title: 'Стих и рифма',
+    description: 'Ямб, сонет, хайку, терцины, онегинская строфа',
+    section: 'Культура и досуг',
+    icon: Icons.format_quote_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'chess',
     title: 'Шахматные дебюты',
     description: 'Начала партий и быстрые маты',

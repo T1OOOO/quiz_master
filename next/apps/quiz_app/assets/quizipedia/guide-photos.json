@@ -43456,5 +43456,893 @@
     "offset": 1223380,
     "size": 12104,
     "sha256": "be42caffa4fb2969de45e1272b36e4d6decbf8e0912cf0c40a94c55fc9d9290d"
+  },
+  "chords/Major chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 0,
+    "size": 14156,
+    "sha256": "9530b2fb8095e3db801303020d5e5a0fe6b54ef953e570a9199f69e2edc90717"
+  },
+  "chords/Minor chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 14156,
+    "size": 14516,
+    "sha256": "62379455f031a5d419a306450df1df935cfcab4300aa0154436c6f2f386c6de0"
+  },
+  "chords/Diminished triad": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 28672,
+    "size": 13160,
+    "sha256": "5eea32953343b9eb439a934aee4182682fcc5d284a3270832c38b17034532d5c"
+  },
+  "chords/Augmented triad": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 41832,
+    "size": 13628,
+    "sha256": "73360f441cf998d859479de11179aaa4d8d1fe9709ad24775ee0e335f36ef277"
+  },
+  "chords/First inversion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 55460,
+    "size": 14120,
+    "sha256": "7a460094a4c4d28d2a15bd53cacc3e29161f42bc8885755811e1ba2b5081f2a8"
+  },
+  "chords/Second inversion": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 69580,
+    "size": 14348,
+    "sha256": "1f8318318742f43df3822fe6b6d09526b4fba47ca9f92a51e290a20742503c4c"
+  },
+  "chords/Suspended second chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 83928,
+    "size": 14486,
+    "sha256": "81ce27858296b006c0d81313cdcf0b3fec2b11ac37309bfe726c4a725a7375da"
+  },
+  "chords/Suspended fourth chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 98414,
+    "size": 13672,
+    "sha256": "6ccd4c416bf90f198d0e068ab9c720b58e28889022e2246e7d66e1440bc7840e"
+  },
+  "chords/Power chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 112086,
+    "size": 12184,
+    "sha256": "2863ee77231c491d1a46d012a2c02c3fc188739a9024b9204e7e1e1e2b356bba"
+  },
+  "chords/Sixth chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 124270,
+    "size": 15336,
+    "sha256": "0b15cf1e7b885fab1062e21f2fefccd8898e80f54e31beb3c1115e1976c018fc"
+  },
+  "chords/Minor sixth chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 139606,
+    "size": 15712,
+    "sha256": "e0605db22e3fbae8af49c077c9b282e32c33c74593c223bf567ae21535e43d6a"
+  },
+  "chords/Dominant seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 155318,
+    "size": 13902,
+    "sha256": "17d2dd28ef3df35d8757d89a281f99821fc3bee5d47cac2b632c4ae07d5e06c3"
+  },
+  "chords/Major seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 169220,
+    "size": 14104,
+    "sha256": "82996a0897a336a21a10c17fd9907a9b8b551d5db09c77303dc59e623725ef61"
+  },
+  "chords/Minor seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 183324,
+    "size": 15360,
+    "sha256": "4c8ee9435b8839fef9a0e499d408516e017f93665d6291567ebb75823804b0bc"
+  },
+  "chords/Half-diminished seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 198684,
+    "size": 15274,
+    "sha256": "ded26a6da4c7e28a5bff6f9da93dad7dacfa20e8962406e39cbd11ce84db45dd"
+  },
+  "chords/Diminished seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 213958,
+    "size": 16158,
+    "sha256": "9320b3c68e9bd03da3bab8bdde6ff59f9cc77a84334222e098aef9fb22e05a8c"
+  },
+  "chords/Minor major seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 230116,
+    "size": 14604,
+    "sha256": "3642d9ff2928593d8049eeae9f4ed866fa89ef4a2d549a90e6845573ad22dc6d"
+  },
+  "chords/Augmented seventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 244720,
+    "size": 14182,
+    "sha256": "75c4c2cc43a06897c992faeae76370307827aeda4b8e93974772bffc619b86cd"
+  },
+  "chords/Ninth chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 258902,
+    "size": 15926,
+    "sha256": "2e5795e6aad0b7de8788b16cbcd5846c8d2557c2eaabb1e609b7ebd226a1ba17"
+  },
+  "chords/Added ninth chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 274828,
+    "size": 14746,
+    "sha256": "2ec68ba2a89f0d59d631a405b9ae77cfbd7c468fd55827afffb8901f949781a5"
+  },
+  "chords/Six-nine chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 289574,
+    "size": 15870,
+    "sha256": "8b07474cfb79caf98ee548e09713ff9686ad21fbd5588a2d11d794a125372b8e"
+  },
+  "chords/Eleventh chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 305444,
+    "size": 16274,
+    "sha256": "dab60a15d069bbc6f29aef518cf02ed560bcfe58b9d5f34ca50135a3d9fb0aa3"
+  },
+  "chords/Thirteenth chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 321718,
+    "size": 15614,
+    "sha256": "6e25494aed70507fa8f3828dad7783c7641c556f6c9e7b3bbc9cbcfaef61405c"
+  },
+  "chords/Hendrix chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 337332,
+    "size": 14958,
+    "sha256": "b199a8f2004989acd49ff6284fbfb5c9324b5ba8ece51527e738d095ef08f89d"
+  },
+  "chords/Neapolitan chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 352290,
+    "size": 13894,
+    "sha256": "c098a5027c728f8e2913bbf2a4cd4d5d57110da5b3a535b32d3d356c99fbdacf"
+  },
+  "chords/Italian sixth": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 366184,
+    "size": 13248,
+    "sha256": "63ddbd91904271ee29a2fa9deb3c15304b6f06d2b9da7ac145889d8ee49d2a3a"
+  },
+  "chords/French sixth": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 379432,
+    "size": 15820,
+    "sha256": "2d3656a51122f3ff0beea0ffc631b13ce9959c182f3163ad5d0c10c3c040a48e"
+  },
+  "chords/German sixth": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 395252,
+    "size": 15846,
+    "sha256": "dc0bad01e61955b436f7ffdeaff2fff9c434f6a4c8aa7f94a9140b2fe434854c"
+  },
+  "chords/Tristan chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 411098,
+    "size": 16112,
+    "sha256": "3939786c49cec26fa0a44c0ad5c2c3091c9aafb4b24f7aedd0e767287b50e889"
+  },
+  "chords/Mystic chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 427210,
+    "size": 17488,
+    "sha256": "62ad539c4469e573b10bd13789146b5e4e1cf81c41329e1422dc959730ba9d3c"
+  },
+  "chords/Viennese trichord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 444698,
+    "size": 12906,
+    "sha256": "966ca5d7b6bb7b881e51558810de9da8fa977c80bc24a40b8d82c7f8ff49927d"
+  },
+  "chords/Quartal chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 457604,
+    "size": 14806,
+    "sha256": "c68e00795e97e7193eb719ceaed25370426354a29ab3e51ea69fc97eab36fff6"
+  },
+  "chords/Tone cluster": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 472410,
+    "size": 14956,
+    "sha256": "4682af36d3d526c06912b19639f3bbbd502374c548148dfb6826e61f443f3363"
+  },
+  "chords/So What chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 487366,
+    "size": 15778,
+    "sha256": "1fc84bedbd583c72a5e3e6ae7dc4653d60ca87512598b552a4cf9279262b4c5f"
+  },
+  "chords/Elektra chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 503144,
+    "size": 16210,
+    "sha256": "bb6090c718164d0a614d676a9e16e4158e368abe22ac81a812f318434dee7ee9"
+  },
+  "chords/Farben chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 519354,
+    "size": 15298,
+    "sha256": "cc7d2376c035543472eeec63cd99e941f4d5dad236fef1a469d80b03284307c8"
+  },
+  "chords/Dream chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 534652,
+    "size": 16018,
+    "sha256": "f1eff52bd0e13be2eb941720a6b3a96d0de995769584cc38920dbb053c89b233"
+  },
+  "chords/Petrushka chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 550670,
+    "size": 19506,
+    "sha256": "0cbb6e6bbab14e0f233dc98a70849e7c35e5ffc222333fcecb48f09d3072a0ca"
+  },
+  "chords/Authentic cadence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 570176,
+    "size": 7998,
+    "sha256": "14c22970048d8b25bb53bbcd54c1deb30cf9a92179d1b03fafdf738051158b2f"
+  },
+  "chords/Plagal cadence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 578174,
+    "size": 8148,
+    "sha256": "5b3efd7135f77378f2625b6cd404ce2d2037225a75a56e9a44fab460562977ae"
+  },
+  "chords/Deceptive cadence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 586322,
+    "size": 8460,
+    "sha256": "7db4b3e6ad69c31a2a8b3db66c614d952a252844505ee93f75cabd557df3e17f"
+  },
+  "chords/Half cadence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 594782,
+    "size": 8040,
+    "sha256": "897b3748aaf60f947d2394bf8128d247f415e5751b37cd512b6b9135a6d04b6b"
+  },
+  "chords/Picardy third": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 602822,
+    "size": 14448,
+    "sha256": "589e7ac0242026e6fde73feb566698abe4dc0d25bb7b940bdd7570e0ed0d87c2"
+  },
+  "chords/Twelve-bar blues": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 617270,
+    "size": 9762,
+    "sha256": "f4a6e5252521fdcd932cc46b636b196c9017dc085cd5c8b5fa09462f51f29223"
+  },
+  "chords/Pop-punk progression": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 627032,
+    "size": 15374,
+    "sha256": "183808026956e1b205a092ab3e201ca475ce2a9fc13c0725236f6ab5a5a87633"
+  },
+  "chords/Fifties progression": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 642406,
+    "size": 15376,
+    "sha256": "7366851ca18327b8afbc01c0a261ca768771aa9c5fabf36372cc4fbc69f99499"
+  },
+  "chords/Two-five-one progression": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 657782,
+    "size": 10516,
+    "sha256": "05bfaad32ce7d8580d1d164648e81732a9180cee8917bd9379f6434e06d5ab0e"
+  },
+  "chords/Andalusian cadence": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 668298,
+    "size": 15708,
+    "sha256": "a999e5635b5d7b1ce07d5dda28d2615d0971ec24ef2904561b3fe4ca833dbc6d"
+  },
+  "chords/Pachelbel progression": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 684006,
+    "size": 19260,
+    "sha256": "ae6521c848a52284e39cd10a163ec900348b1cbbe6af0d661900858d061671fd"
+  },
+  "chords/Royal road progression": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 703266,
+    "size": 15728,
+    "sha256": "e4925708b90fa0311645f21d93035d380b09daf90c8ac5ee357398f761124cb0"
+  },
+  "chords/Rhythm changes": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 718994,
+    "size": 18932,
+    "sha256": "636a46a38656c0d9205af33ef74b9e9b3f901193ece69b0b0662c81d254051a8"
+  },
+  "chords/Folia": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 737926,
+    "size": 19010,
+    "sha256": "c902bc772cd8cf211e02212356e06b370f55fe1955e3be76f2a3bcf0763694cf"
+  },
+  "chords/Tritone substitution": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 756936,
+    "size": 13414,
+    "sha256": "a7bd493993a63ad166fdc9f21288e9ade2b62fdefe4c66ce6349ce62a68a3513"
+  },
+  "chords/Circle of fifths": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 770350,
+    "size": 37370,
+    "sha256": "88d72f47d89dab670abfbdef11bc842878fc77bab9b1f85b57e4d512b9c2c39c"
+  },
+  "chords/Coltrane changes": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 807720,
+    "size": 13584,
+    "sha256": "6b5ced4f2fb3a88404dda108335ceaeb46be49767ec65b250946cb9d358ee9f5"
+  },
+  "chords/Open guitar chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 821304,
+    "size": 6872,
+    "sha256": "532c3d3bbf84cfbf0714e8fa99a339cc7c50dd9ee027772bf98a255f16753033"
+  },
+  "chords/Barre chord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/chords.bin",
+    "offset": 828176,
+    "size": 6316,
+    "sha256": "ca6789e3de937f763220fb8a6e5de7b4feebdc7f9321f3e3c7886eabe5d0a304"
+  },
+  "verse/Iamb": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 0,
+    "size": 7646,
+    "sha256": "44d4a981333ecae927e0dcf18931cc85cc5fb12e28a50a019f36608ee9118cea"
+  },
+  "verse/Trochee": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 7646,
+    "size": 7842,
+    "sha256": "be8b9c91d787a3d787b4d42bebf1d0bcab051ac93fa57e69f1e586ddc1dbfc16"
+  },
+  "verse/Dactyl": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 15488,
+    "size": 8562,
+    "sha256": "979d97e6fb415f75f488f8abb15986449b9da764b93f9372c36e00d143ab05e6"
+  },
+  "verse/Amphibrach": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 24050,
+    "size": 12930,
+    "sha256": "7318e4b721f9023d3770478ae18db15544f2a93cd7bb3535268c1c287b4da4b3"
+  },
+  "verse/Anapaest": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 36980,
+    "size": 13478,
+    "sha256": "dc59cf85169190732e9e7b3ed20434504a9c56c987bee1aba2d3bb50c2453fa8"
+  },
+  "verse/Spondee": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 50458,
+    "size": 7684,
+    "sha256": "199fbf85933bed695280e57e5278a398eeef5bb32ec3f8a51356eef12b1ff71e"
+  },
+  "verse/Pyrrhic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 58142,
+    "size": 6174,
+    "sha256": "c4a111f7d94a5d3cd874ad54e5dcd13ad0e408f64902b9c59a8057cd0cec20c6"
+  },
+  "verse/Iambic tetrameter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 64316,
+    "size": 2452,
+    "sha256": "21899543667af0c0edee8af3e20790c62c843b4b3dd6a822a903ed8aad2d7d7a"
+  },
+  "verse/Iambic pentameter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 66768,
+    "size": 2414,
+    "sha256": "f20f8163d717c65db82e4011e74fe229d9c1c3c976ad15257154be93276b9914"
+  },
+  "verse/Trochaic octameter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 69182,
+    "size": 1710,
+    "sha256": "e2fc4b5ae7553c2ac6b51d4d903d1aa1867ed2e055b37f523570cdec74c0c1c0"
+  },
+  "verse/Alexandrine": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 70892,
+    "size": 3634,
+    "sha256": "f02dd2fb9b0d384d6fc6e25a733f594e7d2cc1ad013dacaec02900560e831c86"
+  },
+  "verse/Dactylic hexameter": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 74526,
+    "size": 4772,
+    "sha256": "8e8ed5d66100a8249233c43bb3bedb4a4f65243e11fbdc4b940bd1bc015c2f7a"
+  },
+  "verse/Elegiac couplet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 79298,
+    "size": 4836,
+    "sha256": "46d298b95185bc69e0f46c525850187dc341d915dab0f4dfae26c3336f437c34"
+  },
+  "verse/Sapphic stanza": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 84134,
+    "size": 4604,
+    "sha256": "3585e5580e010d1db6bba38cf923544a73bd6a18b56f66802f181c4747979cbe"
+  },
+  "verse/Dolnik": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 88738,
+    "size": 3566,
+    "sha256": "79745727548aced42697874b4564f82ea9597dfe52e97ebab5d87c6c443dc9a8"
+  },
+  "verse/Common metre": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 92304,
+    "size": 3096,
+    "sha256": "584d81224acd8f7489aa586c7ff37b34a4c891e31c07887b7cff3b7db38b0612"
+  },
+  "verse/Haiku": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 95400,
+    "size": 3500,
+    "sha256": "4e058e71529c018697f235d92c482e182253c1649b0f4f28f40778065075a1fa"
+  },
+  "verse/Tanka": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 98900,
+    "size": 1220,
+    "sha256": "6443fc4bb769badbc5979bf93bfc7bd52e571306685e1beaa1aae911a1cd831f"
+  },
+  "verse/Cinquain": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 100120,
+    "size": 1568,
+    "sha256": "d5ca6c3f173824604fbf391d5623acbd0137b947c1db124ac0bee997c3075aab"
+  },
+  "verse/Shloka": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 101688,
+    "size": 2284,
+    "sha256": "6b5eaee17bed54539fe848154bdb43fef482ea12a8f36ed980624521e9178dab"
+  },
+  "verse/Blank verse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 103972,
+    "size": 1704,
+    "sha256": "7eb2df0900ec0f50b258ed7025797223b3de35dd5351c977b8616fe32008b13f"
+  },
+  "verse/Alliterative verse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 105676,
+    "size": 3094,
+    "sha256": "64e551b954d682b86457b6088efa24ec5e6d0e2c23fb2ed0c135701c971425ec"
+  },
+  "verse/Free verse": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 108770,
+    "size": 3710,
+    "sha256": "0b64222fc3c14e340289c6b96938481311147a47aebdabf8f0039022250ad92c"
+  },
+  "verse/Couplet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 112480,
+    "size": 3652,
+    "sha256": "080d05c1f5f8759ff38c55c9c7c303e5ee0a830dafbe3e9653fd53bb1f0c9e65"
+  },
+  "verse/Alternate rhyme": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 116132,
+    "size": 3680,
+    "sha256": "211f861b2e314b1abad3bb15005328352a90ce09846522c81279c0025fbb417e"
+  },
+  "verse/Enclosed rhyme": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 119812,
+    "size": 3696,
+    "sha256": "8227a5f23fc7786defc13a81d65032355d687ff99971a548325d46eb361c72b0"
+  },
+  "verse/Monorhyme": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 123508,
+    "size": 2862,
+    "sha256": "81f32d486a676d3e2602982a72090fc7a2b0767e5494fbade3da096ae9bfc1cb"
+  },
+  "verse/Ballad stanza": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 126370,
+    "size": 3042,
+    "sha256": "2855a40f044714cf4108e37794cfeef76718f0f3bef074fbeeec5b66dfc8df7b"
+  },
+  "verse/Terza rima": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 129412,
+    "size": 7120,
+    "sha256": "d910e20aff44c548a3cd34e9bde8ab0f8d4059bddf334bbfc3ac2ee466425cc7"
+  },
+  "verse/Ottava rima": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 136532,
+    "size": 6138,
+    "sha256": "b9890eb867bd9cf52fdfe8ca5812ee50d6cd0df5043724901dd629094f5c27b5"
+  },
+  "verse/Rhyme royal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 142670,
+    "size": 5712,
+    "sha256": "669b1d219d29c02ef34814d3ac72153a6ec6a3b9e25b0074d98da2815f5891ae"
+  },
+  "verse/Spenserian stanza": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 148382,
+    "size": 6428,
+    "sha256": "a5aa2a6055c8b1ca82e74e02fe923b7bfb478f11dce9a420bcacdb80d36221d9"
+  },
+  "verse/Onegin stanza": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 154810,
+    "size": 7604,
+    "sha256": "48a682e3818da6ff2a864ac154e0eb582907b53447f618a9c69d5ee7d57be965"
+  },
+  "verse/Petrarchan sonnet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 162414,
+    "size": 7424,
+    "sha256": "8a53bddd1bbe7e9fb93dec9dcb667f45dfe8725b96d18f99a2723082945f3ff6"
+  },
+  "verse/Shakespearean sonnet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 169838,
+    "size": 7362,
+    "sha256": "80e927df474cf6998e5d61385bc6f00473f404cb5629f2a69b8dc742bc607489"
+  },
+  "verse/Crown of sonnets": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 177200,
+    "size": 12780,
+    "sha256": "51b499ec1ed150e65dbe3879dc95857cce433a05ae4d0e8ab118acaaa0898ff8"
+  },
+  "verse/Limerick": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 189980,
+    "size": 3228,
+    "sha256": "769bd2b8a24219ca97e96c0f7a390ceb7cc1b707eabcf9d709925a8a29ee9881"
+  },
+  "verse/Ballade": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 193208,
+    "size": 10070,
+    "sha256": "6a6009f50d8f515428167075a6caf8d5e2979b6a1397a7abfbeb17ca17b93beb"
+  },
+  "verse/Rondeau": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 203278,
+    "size": 6678,
+    "sha256": "66f5711ef58a6654dc6d9ef2ba7d25add39e1bc8b38845eee1ae8b2df34534b0"
+  },
+  "verse/Triolet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 209956,
+    "size": 7398,
+    "sha256": "95ec0f3c711dcad4f56165b8971c965c59b7777b9f90091fbe5469400cdce738"
+  },
+  "verse/Villanelle": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 217354,
+    "size": 5130,
+    "sha256": "db91f82874be6ded1235df16c655e212fe0aa71ff9ada97be55f2b794e5972d2"
+  },
+  "verse/Sestina": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 222484,
+    "size": 49434,
+    "sha256": "14d198557d5992340c6922eb1a3e5405151f4343965d308257807384e6f8db13"
+  },
+  "verse/Pantoum": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 271918,
+    "size": 9364,
+    "sha256": "c66c32838bfda2130f7c90cdfd4bdd565f3a2ef87966aed06b17f70b7840c81a"
+  },
+  "verse/Rubai": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 281282,
+    "size": 3576,
+    "sha256": "cfba15f6a4b756b58fb1bb55d5ddf274a6955f56302d526423a32d9b48dc35ec"
+  },
+  "verse/Ghazal": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 284858,
+    "size": 5642,
+    "sha256": "fe047272bef5a4a8ff6c1e3d0c72059a6d37e2b182683044d218dda6787259f8"
+  },
+  "verse/Décima": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 290500,
+    "size": 7146,
+    "sha256": "ebf48e8050c75d05fbcae837ca1b4f394e4a8cad3a526d341ca37f16d710456a"
+  },
+  "verse/Burns stanza": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 297646,
+    "size": 3262,
+    "sha256": "c7525c5fd1675dbfb54153a64adb7efebf83685c103eb07cebc3cde40c121464"
+  },
+  "verse/Acrostic": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 300908,
+    "size": 5724,
+    "sha256": "cbd219dd044270d85777248fafaebb0118fb3561f3649c603c73751520acf926"
+  },
+  "verse/Enjambment": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 306632,
+    "size": 4364,
+    "sha256": "cc90f3366ccd14ab50167e801c395d9dfa5b21584ec9c5455d5ff72db6fd5e08"
+  },
+  "verse/Caesura": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 310996,
+    "size": 2168,
+    "sha256": "38640be96b19bb6ca1dba3a3a20f18b6e6a1b63ced8bef474a115cb6d5d1e9c2"
+  },
+  "verse/Lục bát": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 313164,
+    "size": 9734,
+    "sha256": "6446d795e16cddb1952cd0f700ee2875649ac5a1fa07e37370ba796771bbad26"
+  },
+  "verse/Concrete poetry": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 322898,
+    "size": 7668,
+    "sha256": "ba1f6f81f9624850daab2600d25f162bfad1236156b741fa8213597e7560e688"
+  },
+  "verse/Palindrome": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 330566,
+    "size": 13420,
+    "sha256": "93d2b1decc72d5f67f8e29cd5223c15ec42da527b0300f497eee8f88a9060bab"
+  },
+  "verse/Chastushka": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/verse.bin",
+    "offset": 343986,
+    "size": 4108,
+    "sha256": "95c1af16d35f58f3d78dd6d79b092f3e88fa00b866d3875985597c727d448227"
   }
 }

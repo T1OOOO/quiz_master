@@ -9127,5 +9127,1008 @@
       "clue": "Рисунок из линий и волн, изображающий встречу частиц.",
       "clueEn": "A sketch of lines and waves showing how particles interact."
     }
+  ],
+  "chords": [
+    {
+      "ru": "Мажорное трезвучие",
+      "en": "Major chord",
+      "text": "На круге из двенадцати нот ноты до, ми и соль соединены в треугольник, а внизу те же клавиши нажаты на фортепиано. Красным отмечен основной тон до, синим остальные два звука. Строится аккорд просто: от до отсчитывают четыре полутона вверх до ми, потом ещё три до соль. Звучит он ясно и устойчиво, поэтому им часто завершают песни и пьесы. На таких созвучиях держится большая часть европейской музыки.",
+      "english": "On a circle of the twelve notes, C, E and G are joined into a triangle, and the same keys are pressed on the piano below. The root C is marked red and the other two sounds blue. Building it is simple: count four semitones up from C to reach E, then three more to G. It sounds bright and settled, so songs and pieces very often come to rest on it. Much of European music stands on chords of exactly this shape.",
+      "source": "https://en.wikipedia.org/wiki/Major_chord",
+      "clue": "Светлое устойчивое созвучие из трёх нот, основа множества песен.",
+      "clueEn": "A bright, settled sound of three notes that underpins countless songs."
+    },
+    {
+      "ru": "Минорное трезвучие",
+      "en": "Minor chord",
+      "text": "Три ноты, до, ми-бемоль и соль, образуют на круге треугольник с красной вершиной на основном тоне и двумя синими. Внизу видно, что средняя клавиша здесь чёрная. Сначала отсчитывают три полутона, затем четыре, то есть порядок промежутков перевёрнут по сравнению с мажором. Такое звучание принято считать сумрачным, но это во многом привычка культуры: существуют весьма бойкие танцы, целиком выдержанные в миноре.",
+      "english": "Three notes, C, E-flat and G, form a triangle on the circle, with a red corner for the root and two blue ones. The keyboard underneath shows that the middle key is a black one. You count three semitones first and then four, which reverses the order of gaps found in the major triad. People tend to hear it as darker, yet that is largely cultural habit: there are very lively dances set entirely in minor keys.",
+      "source": "https://en.wikipedia.org/wiki/Minor_chord",
+      "clue": "Созвучие, в котором привыкли слышать грусть, хотя под него и пляшут.",
+      "clueEn": "A three-note sound often heard as sad, though people dance to it too."
+    },
+    {
+      "ru": "Уменьшённое трезвучие",
+      "en": "Diminished triad",
+      "text": "Здесь красная точка до и синие точки ми-бемоль и соль-бемоль дают на круге прямоугольный треугольник. На клавиатуре под ним нажаты одна белая и две чёрные клавиши. Аккорд складывают из двух малых терций, каждая по три полутона. Крайние звуки оказываются на расстоянии тритона, очень напряжённого интервала. Поэтому слух ждёт продолжения: созвучие словно повисло и просится перейти в другое, более спокойное.",
+      "english": "Here a red dot on C and blue dots on E-flat and G-flat make a right-angled triangle on the circle. One white and two black keys are pressed on the keyboard beneath it. The chord is stacked from two minor thirds, each three semitones wide. Its outer notes end up a tritone apart, a very tense interval. The ear therefore expects something to follow, as if the sound were hanging in the air and asking to move on to a calmer one.",
+      "source": "https://en.wikipedia.org/wiki/Diminished_triad",
+      "clue": "Тесное напряжённое созвучие, крайние звуки которого образуют тритон.",
+      "clueEn": "A tight, tense three-note sound whose outer notes clash as a tritone."
+    },
+    {
+      "ru": "Увеличенное трезвучие",
+      "en": "Augmented triad",
+      "text": "Ноты до, ми и соль-диез делят круг на три равные части, и получается правильный треугольник: одна вершина красная, две синие. Клавиши внизу отстоят друг от друга на одинаковое расстояние, по четыре полутона. Из-за этой симметрии у аккорда нет явной опоры, и он кажется парящим, зыбким. Ференц Лист начал свою «Фауст-симфонию» мелодией из таких трезвучий, создав ощущение поиска и неясности.",
+      "english": "The notes C, E and G-sharp cut the circle into three equal parts, giving a regular triangle with one red corner and two blue ones. The keys below are spaced evenly, four semitones apart. Because of this symmetry the chord has no obvious point of support, so it seems to float without settling. Franz Liszt opened his Faust Symphony with a theme made of such triads, which creates a mood of searching and doubt.",
+      "source": "https://en.wikipedia.org/wiki/Augmented_triad",
+      "clue": "Парящее созвучие, делящее октаву на три совершенно равные части.",
+      "clueEn": "A floating sound that splits the octave into three perfectly equal parts."
+    },
+    {
+      "ru": "Секстаккорд",
+      "en": "First inversion",
+      "text": "Треугольник на круге тот же, что у до-мажорного трезвучия, однако на клавиатуре внизу самой низкой стоит уже ми, за ней соль и до. Основной тон до по-прежнему красный, хотя переехал наверх, а две другие ноты синие. Получают такой аккорд, перенеся нижний звук на октаву выше, так что в басу оказывается терция. Опора становится мягче и легче, и композиторы пользуются этим, чтобы линия баса двигалась плавно.",
+      "english": "The triangle on the circle matches that of the C major triad, but on the keyboard below the lowest key is now E, followed by G and C. The root C stays red although it has moved to the top, while the other two notes are blue. You get this shape by lifting the bottom note an octave, which leaves the third of the chord in the bass. The footing feels softer and lighter, and composers use it to let the bass line move smoothly.",
+      "source": "https://en.wikipedia.org/wiki/Inversion_(music)",
+      "clue": "Трезвучие, перевёрнутое так, что в басу звучит его терция.",
+      "clueEn": "A triad turned over so that its third sounds in the bass."
+    },
+    {
+      "ru": "Квартсекстаккорд",
+      "en": "Second inversion",
+      "text": "Внизу клавиатуры нажаты соль, до и ми, причём самая низкая из них соль, квинта аккорда. На круге тот же треугольник, что и у исходного мажорного трезвучия, с красной точкой на до и синими на соль и ми. Квинта в басу делает опору шаткой, и слух ждёт, что верхние голоса куда-то сдвинутся. В классических концертах оркестр нередко замирает именно на этом аккорде перед сольной каденцией.",
+      "english": "Pressed on the keyboard are G, C and E, with G, the fifth of the chord, as the lowest. The circle shows the very triangle of the original major triad, with a red dot on C and blue ones on G and E. Having the fifth in the bass makes the footing shaky, so the ear waits for the upper voices to shift somewhere. In classical concertos the orchestra often pauses on precisely this chord just before the soloist launches into the cadenza.",
+      "source": "https://en.wikipedia.org/wiki/Second_inversion",
+      "clue": "Шаткое положение трезвучия с квинтой внизу, частое перед каденцией солиста.",
+      "clueEn": "An unsteady triad with its fifth below, often heard before a cadenza."
+    },
+    {
+      "ru": "Аккорд с задержанной секундой",
+      "en": "Suspended second chord",
+      "text": "В этом созвучии из нот до, ре и соль отсутствует терция, поэтому его нельзя назвать ни мажорным, ни минорным. На круге треугольник прижат двумя вершинами друг к другу: красная точка до соседствует с синей ре, а синяя соль стоит поодаль. Собирают его, заменив ми из обычного трезвучия на секунду. Получается прозрачное, воздушное звучание с лёгкой недосказанностью, которое очень любят гитаристы в рок-музыке.",
+      "english": "This combination of C, D and G has no third, so it cannot be called either major or minor. On the circle two corners of the triangle crowd together: the red dot on C sits close to the blue D, while the blue G stands farther off. You make it by replacing the E of an ordinary triad with the second note of the scale. The result is a clear, airy sound that leaves something unsaid, and rock guitarists are very fond of it.",
+      "source": "https://en.wikipedia.org/wiki/Suspended_chord",
+      "clue": "Воздушный аккорд, где место терции заняла соседняя с основным тоном нота.",
+      "clueEn": "An airy chord where the root's neighbour takes the place of the third."
+    },
+    {
+      "ru": "Аккорд с задержанной квартой",
+      "en": "Suspended fourth chord",
+      "text": "Нажатые клавиши здесь до, фа и соль, а треугольник на круге объединяет красный основной тон с двумя синими нотами. Вместо ми взята фа, отстоящая от до на пять полутонов. Она звучит так, будто задержалась и вот-вот шагнёт вниз, на терцию. Само название пришло из старинного контрапункта, где голос удерживал прежний звук, пока остальные уже сменились, и лишь потом разрешал возникшее трение.",
+      "english": "The keys pressed here are C, F and G, and the triangle on the circle links a red root with two blue notes. F, five semitones above C, has been taken instead of E. It sounds as though it has lingered and is about to step down to the third. The very name comes from old counterpoint, where one voice held on to its previous note while the others had already changed, and only afterwards resolved the friction this caused.",
+      "source": "https://en.wikipedia.org/wiki/Suspended_chord",
+      "clue": "Аккорд, в котором кварта томится и ждёт шага вниз.",
+      "clueEn": "A chord whose fourth lingers, waiting to step down."
+    },
+    {
+      "ru": "Пауэр-аккорд",
+      "en": "Power chord",
+      "text": "Всего две разные ноты: до и соль, а сверху до повторена октавой выше. Поэтому на круге вместо многоугольника видна лишь одна связь между красным основным тоном и синей квинтой, зато на клавиатуре нажаты три клавиши. Без терции звук не мажорный и не минорный и остаётся разборчивым даже при сильном перегрузе гитарного усилителя. Это хлеб рока, панка и металла; вспомните риф You Really Got Me группы The Kinks 1964 года.",
+      "english": "There are only two different notes, C and G, with C repeated an octave higher on top. So the circle shows a single link between the red root and the blue fifth instead of a polygon, while three keys are pressed on the keyboard. Lacking a third, the sound is neither major nor minor and stays clear even through a heavily distorted guitar amplifier. It is the bread and butter of rock, punk and metal; recall the 1964 riff of You Really Got Me by The Kinks.",
+      "source": "https://en.wikipedia.org/wiki/Power_chord",
+      "clue": "Голое созвучие без терции, любимое рок-гитаристами с перегрузом.",
+      "clueEn": "A bare sound without a third, favoured by distorted rock guitars."
+    },
+    {
+      "ru": "Секстаккорд с прибавленной секстой",
+      "en": "Sixth chord",
+      "text": "К нотам до, ми и соль добавлена ля, и на круге появляется четырёхугольник: красная вершина на до, остальные синие. Клавиатура показывает, что ля стоит всего на тон выше соль. Так обычное мажорное трезвучие получает тёплую, чуть беспечную окраску без резкого напряжения. Именно этим созвучием любили заканчивать пьесы оркестры эпохи свинга. О прибавленной сексте писал ещё французский теоретик и композитор Рамо.",
+      "english": "An A is added to C, E and G, and the circle gains a four-cornered figure with a red point on C and blue ones elsewhere. The keyboard shows that A lies just a whole tone above G. In this way a plain major triad takes on a warm, slightly carefree colour without any sharp tension. Swing-era bands liked to finish their numbers on exactly this sound. The idea of an added sixth was already discussed by the French theorist and composer Rameau.",
+      "source": "https://en.wikipedia.org/wiki/Sixth_chord",
+      "clue": "Мажор с прибавленной нотой ля, любимый финал свинговых оркестров.",
+      "clueEn": "A bright triad plus an extra note, a favourite ending of swing bands."
+    },
+    {
+      "ru": "Минорный аккорд с секстой",
+      "en": "Minor sixth chord",
+      "text": "Фигура на круге соединяет до, ми-бемоль, соль и ля, причём основной тон выделен красным, а три другие ноты синим. За основу взят минорный аккорд, и к нему приставлена большая секста от основного тона. Ми-бемоль и ля образуют тритон, поэтому к печали примешивается терпкая, загадочная нота. Такую краску легко услышать в джазе, в танго и в музыке к старым детективным фильмам нуар, где в кадре дождь и дым.",
+      "english": "The shape on the circle joins C, E-flat, G and A, with the root picked out in red and the other three notes in blue. A minor triad serves as the base, and a major sixth above the root is attached to it. E-flat and A form a tritone, so a tart, mysterious flavour mixes into the melancholy. You can readily hear this colour in jazz, in tango and in the scores of old film noir thrillers, full of rain and cigarette smoke.",
+      "source": "https://en.wikipedia.org/wiki/Sixth_chord",
+      "clue": "Грустный аккорд с терпкой добавкой, краска танго и фильмов нуар.",
+      "clueEn": "A wistful chord with a tart extra note, the hue of tango and film noir."
+    },
+    {
+      "ru": "Доминантсептаккорд",
+      "en": "Dominant seventh chord",
+      "text": "Четыре ноты соль, си, ре и фа выстроены от пятой ступени до-мажорной гаммы: соль отмечена красным, прочие синим. Это мажорное трезвучие, над которым надстроена ещё одна, малая терция. Между си и фа возникает тритон, и он с силой тянет слух к тонике до. Так заканчиваются бесчисленные классические пьесы. В блюзе же этот аккорд, напротив, чувствует себя как дома и вовсе не обязан куда-то разрешаться.",
+      "english": "The four notes G, B, D and F are built on the fifth step of C major, with G marked red and the rest blue. It is a major triad with one more, smaller third piled on top. A tritone arises between B and F and pulls the ear strongly towards the home chord on C. Countless classical pieces close this way. In the blues, by contrast, this very chord feels perfectly at home and is under no obligation to resolve anywhere at all.",
+      "source": "https://en.wikipedia.org/wiki/Dominant_seventh_chord",
+      "clue": "Аккорд пятой ступени, который настойчиво тянет обратно в тонику.",
+      "clueEn": "A four-note chord on the fifth step that insists on going home."
+    },
+    {
+      "ru": "Большой мажорный септаккорд",
+      "en": "Major seventh chord",
+      "text": "До, ми, соль и си дают на круге четырёхугольник, где красная точка основного тона оказывается совсем рядом с синей точкой си. Внизу нажаты четыре белые клавиши через одну. К мажорному трезвучию добавляют большую септиму, не дотягивающую до октавы всего полтона. Звучит мягко и мечтательно. Эрик Сати покачивает слушателя между двумя такими аккордами в первой «Гимнопедии», а ещё их охотно берут в босса-нове.",
+      "english": "C, E, G and B make a quadrilateral on the circle in which the red root dot lies right beside the blue dot for B. Four white keys, every other one, are pressed below. To a major triad you add a major seventh, which falls only a semitone short of the octave. The effect is soft and dreamy. Erik Satie rocks the listener between two chords of this kind in his first Gymnopédie, and bossa nova players reach for them gladly.",
+      "source": "https://en.wikipedia.org/wiki/Major_seventh_chord",
+      "clue": "Мечтательное созвучие, где верхний голос на полтона не достаёт до октавы.",
+      "clueEn": "A dreamy chord whose top note stops a semitone short of the octave."
+    },
+    {
+      "ru": "Малый минорный септаккорд",
+      "en": "Minor seventh chord",
+      "text": "Начав от ре, берут фа, ля и до, и все четыре клавиши оказываются белыми. На круге основной тон ре горит красным, а три спутника окрашены синим. По устройству это минорное трезвучие с малой септимой сверху. Грусти в нём немного: звук бархатный, расслабленный, без острых трений между соседними тонами. Поэтому он стал повседневным языком соула, фанка и джаза, где его часто повторяют по кругу под плавный ритм.",
+      "english": "Starting from D you take F, A and C, and all four keys turn out to be white. On the circle the root D glows red, while its three companions are coloured blue. In structure it is a minor triad with a minor seventh on top. There is not much sorrow in it: the sound is velvety and relaxed, free of sharp rubbing between neighbouring tones. That is why it became everyday speech in soul, funk and jazz, often looped over a smooth groove.",
+      "source": "https://en.wikipedia.org/wiki/Minor_seventh_chord",
+      "clue": "Бархатный минорный звук из четырёх белых клавиш от ноты ре.",
+      "clueEn": "A velvety four-note sound played on white keys starting from D."
+    },
+    {
+      "ru": "Полууменьшённый септаккорд",
+      "en": "Half-diminished seventh chord",
+      "text": "Ноты си, ре, фа и ля образуют на круге фигуру с красной вершиной си и синими остальными. Нижние три звука составляют уменьшённое трезвучие, а сверху лежит малая септима от основного тона. Звучание туманное и тревожно-нежное, без той остроты, что есть у полностью уменьшённого собрата. Если построить такой аккорд от фа, он совпадёт по звуку со знаменитым вагнеровским тристан-аккордом, хотя записывается иначе.",
+      "english": "The notes B, D, F and A form a figure on the circle with a red corner at B and blue ones for the rest. The lower three make a diminished triad, and a minor seventh above the root sits on top. The sound is hazy, tender and uneasy, without the bite of its fully diminished relative. Build this kind of chord on F instead and it will sound just like the famous Tristan chord from Wagner, even though the notes are written down differently.",
+      "source": "https://en.wikipedia.org/wiki/Half-diminished_seventh_chord",
+      "clue": "Туманный аккорд: тесное трезвучие от си с ля наверху.",
+      "clueEn": "A hazy chord: a cramped triad on B with an A placed on top."
+    },
+    {
+      "ru": "Уменьшённый септаккорд",
+      "en": "Diminished seventh chord",
+      "text": "Ноты си, ре, фа и ля-бемоль стоят на круге ровно по углам квадрата: красный угол на си, три синих. Между соседями всегда три полутона, поэтому любой из звуков можно объявить главным, а по звучанию существует всего три разных таких аккорда. Отсюда их зловещая неопределённость. Бах и Бетховен пользовались ими для драматических поворотов, а таперы немого кино встречали ими появление злодея.",
+      "english": "The notes B, D, F and A-flat stand exactly at the corners of a square on the circle, one corner red at B and three blue. Neighbours are always three semitones apart, so any of the sounds can be declared the main one, and only three such chords differ in actual pitch. Hence their ominous vagueness. Bach and Beethoven used them for dramatic turns, and pianists accompanying silent films greeted the villain's entrance with them.",
+      "source": "https://en.wikipedia.org/wiki/Diminished_seventh_chord",
+      "clue": "Квадрат на круге нот, которым таперы объявляли появление злодея.",
+      "clueEn": "A square on the note circle that announced villains in silent films."
+    },
+    {
+      "ru": "Большой минорный септаккорд",
+      "en": "Minor major seventh chord",
+      "text": "На круге соединены до, ми-бемоль, соль и си, и красная точка основного тона почти касается синей си. Основу составляет минорное трезвучие, но септима взята большая, как в мечтательном мажорном септаккорде. Такое сочетание рождает холодное, нервное напряжение, которое многие узнают по шпионским фильмам. Композитор Бернард Херрман сделал эту краску одной из примет музыки к триллеру Хичкока «Психо».",
+      "english": "C, E-flat, G and B are linked on the circle, and the red dot of the root nearly touches the blue B. The base is a minor triad, yet the seventh is a major one, the same size as in the dreamy major seventh chord. This mixture produces a cold, nervous tension that many people recognise from spy films. The composer Bernard Herrmann made this colour one of the hallmarks of his score for Alfred Hitchcock's thriller Psycho.",
+      "source": "https://en.wikipedia.org/wiki/Minor_major_seventh_chord",
+      "clue": "Нервный холодный аккорд из шпионских фильмов и триллера Хичкока.",
+      "clueEn": "A cold, nervy chord of spy films and of a Hitchcock thriller."
+    },
+    {
+      "ru": "Увеличенный септаккорд",
+      "en": "Augmented seventh chord",
+      "text": "Здесь звучат до, ми, соль-диез и си-бемоль, и на круге они рисуют несимметричный четырёхугольник с красной точкой на до и синими на прочих нотах. Берут привычный доминантсептаккорд и поднимают его квинту на полтона. Все четыре звука принадлежат целотонной гамме, в которой нет ни одного полутона. От этого созвучие выходит зыбким и острым, будто натянутым вверх, и хочет разрешиться в следующий аккорд.",
+      "english": "Here C, E, G-sharp and B-flat sound together, tracing an uneven quadrilateral on the circle with a red dot on C and blue dots on the other notes. You take a familiar dominant seventh and raise its fifth by a semitone. All four sounds belong to the whole-tone scale, a ladder that contains no semitone steps at all. As a result the chord comes out unstable and sharp-edged, as if stretched upwards, and it wants to resolve into whatever follows.",
+      "source": "https://en.wikipedia.org/wiki/Augmented_seventh_chord",
+      "clue": "Доминантовый аккорд с повышенной квинтой, весь из целотонной гаммы.",
+      "clueEn": "A dominant-type chord with a raised fifth, drawn from whole tones."
+    },
+    {
+      "ru": "Нонаккорд",
+      "en": "Ninth chord",
+      "text": "Пять нот до, ми, соль, си-бемоль и ре превращают фигуру на круге в пятиугольник, где основной тон красный, а остальные вершины синие. На клавиатуре аккорд растянут шире октавы: ре оказывается на самом верху, это и есть нона. Строят его, добавляя ещё одну терцию к септаккорду. Звук сочный и пружинистый. Им богата музыка Дебюсси, а гитаристы фанковых групп Джеймса Брауна выстукивали им ритм.",
+      "english": "Five notes, C, E, G, B-flat and D, turn the shape on the circle into a pentagon with a red root and blue corners elsewhere. On the keyboard the chord stretches beyond an octave: D sits at the very top, and that is the ninth. It is built by adding one more third to a seventh chord. The sound is juicy and springy. Debussy's music is rich in it, and guitarists in James Brown's funk bands chopped out their rhythms with it.",
+      "source": "https://en.wikipedia.org/wiki/Ninth_chord",
+      "clue": "Пять звуков терциями, пружинистая гармония фанка и краска Дебюсси.",
+      "clueEn": "Five notes in thirds, a springy funk harmony loved by Debussy too."
+    },
+    {
+      "ru": "Аккорд с добавленной ноной",
+      "en": "Added ninth chord",
+      "text": "К мажорному трезвучию до, ми, соль прибавлена ре, взятая октавой выше, а септима пропущена. На круге это четырёхугольник с красной вершиной до и тремя синими, причём ре приходится между основным тоном и ми. Пропуск септимы отличает этот аккорд от нонаккорда и сохраняет его прозрачность. Звенящий, открытый тембр особенно хорош на гитаре с открытыми струнами и часто встречается в поп-балладах.",
+      "english": "A D taken an octave higher is added to the C major triad of C, E and G, while the seventh is left out. On the circle it makes a four-sided figure with a red corner at C and three blue ones, D falling between the root and E. Skipping the seventh is what separates this from a true ninth chord and keeps it transparent. Its ringing, open tone is especially lovely on a guitar with unfretted strings and turns up often in pop ballads.",
+      "source": "https://en.wikipedia.org/wiki/Added_tone_chord",
+      "clue": "Звонкое мажорное созвучие с ноной, но без септимы, частое в балладах.",
+      "clueEn": "A ringing bright triad with a ninth but no seventh, common in ballads."
+    },
+    {
+      "ru": "Аккорд шесть-девять",
+      "en": "Six-nine chord",
+      "text": "До, ми, соль, ля и ре вместе дают на круге пятиугольник, в котором красным горит только основной тон, а четыре добавки синие. Название говорит о приставленных к трезвучию сексте и ноне. Если выстроить эти ноты подряд, получится мажорная пентатоника, гамма без полутонов, знакомая по народным напевам многих стран. Оттого аккорд звучит полно, но без колючек, и джазмены нередко ставят его в самом конце пьесы.",
+      "english": "C, E, G, A and D together form a pentagon on the circle where only the root burns red and the four companions are blue. The name refers to the sixth and the ninth attached to the triad. Lined up in order, these notes give the major pentatonic scale, a semitone-free set familiar from folk tunes of many lands. So the chord sounds full yet has no prickles, and jazz musicians often place it at the very end of a tune.",
+      "source": "https://en.wikipedia.org/wiki/Sixth_chord",
+      "clue": "Полный мягкий аккорд из пяти нот пентатоники для джазовой концовки.",
+      "clueEn": "A full, smooth chord made of pentatonic notes, used to end jazz tunes."
+    },
+    {
+      "ru": "Ундецимаккорд",
+      "en": "Eleventh chord",
+      "text": "Если ставить терции одну на другую от до, получатся до, ми, соль, си-бемоль, ре и фа: на круге вырастает шестиугольник с красным основным тоном и синими углами. Клавиатура показывает, что аккорд занимает больше октавы. Самое трудное место в нём соседство ми и фа, которые через октаву заметно трутся друг о друга. Поэтому музыканты часто выбрасывают терцию, и тогда звучание становится просторным и неопределённым.",
+      "english": "Stacking thirds from C gives C, E, G, B-flat, D and F, and a hexagon grows on the circle with a red root and blue corners. The keyboard shows that the chord takes up more than an octave. Its awkward spot is the pairing of E and F, which grate noticeably against each other even an octave apart. Players therefore often drop the third, and the sound then turns spacious and ambiguous, hovering between moods.",
+      "source": "https://en.wikipedia.org/wiki/Eleventh_chord",
+      "clue": "Шесть звуков терциями, из которых третий часто пропускают из-за трения.",
+      "clueEn": "Six stacked notes where the third is often dropped to avoid a clash."
+    },
+    {
+      "ru": "Терцдецимаккорд",
+      "en": "Thirteenth chord",
+      "text": "В теории это семь нот, поставленных терциями, то есть все ступени гаммы разом, но на рисунке показан удобный пианистам вариант: до, ми, си-бемоль, ре и ля без квинты и ундецимы. На круге красным отмечен основной тон, остальные четыре ноты синие. Самый верхний голос ля находится на сексту выше основного тона, только через октаву. Получается роскошный, густой звук, без которого трудно представить финал у большого джазового оркестра.",
+      "english": "In theory it holds seven notes stacked in thirds, every degree of a scale at once, but the picture shows the handy pianist's version: C, E, B-flat, D and A, with the fifth and eleventh omitted. The root is red on the circle and the other four notes are blue. The topmost voice, A, is a sixth above the root, only one octave higher. The result is a lavish, thick sound that big jazz bands love to unleash in a grand finale.",
+      "source": "https://en.wikipedia.org/wiki/Thirteenth_chord",
+      "clue": "Роскошная гармония биг-бендов, в теории вмещающая всю гамму.",
+      "clueEn": "A lavish big band harmony that in theory holds an entire scale."
+    },
+    {
+      "ru": "Аккорд Хендрикса",
+      "en": "Hendrix chord",
+      "text": "Ноты ми, соль-диез, ре и соль нажаты снизу вверх: основной тон ми красный, остальные синие. Изюминка в том, что мажорная терция соль-диез и соль-бекар звучат одновременно, споря друг с другом; теоретики записывают верхнюю ноту как фа-дубль-диез. Резкое, рычащее созвучие выросло из блюзовой привычки смешивать мажор и минор. Прославил его гитарист Джими Хендрикс в песне Purple Haze, вышедшей в 1967 году.",
+      "english": "The notes E, G-sharp, D and G are pressed from bottom to top, with the root E in red and the others in blue. The twist is that the major third G-sharp and a plain G ring out together and quarrel; theorists write the upper note as F double-sharp. This harsh, snarling blend grew from the blues habit of mixing major and minor. The guitarist Jimi Hendrix made it famous in his song Purple Haze, a track that came out in 1967.",
+      "source": "https://en.wikipedia.org/wiki/Dominant_seventh_sharp_ninth_chord",
+      "clue": "Рычащий блюзовый аккорд из песни Purple Haze с двумя терциями сразу.",
+      "clueEn": "The snarling blues chord of Purple Haze, with two kinds of third at once."
+    },
+    {
+      "ru": "Неаполитанский секстаккорд",
+      "en": "Neapolitan chord",
+      "text": "Мажорное трезвучие на пониженной второй ступени: в до миноре это ноты фа, ля-бемоль и ре-бемоль, где фа стоит в басу. На круге основной тон ре-бемоль красный, две другие точки синие. Звучит оно неожиданно светло и вместе с тем скорбно. Имя связывают с неаполитанской оперой восемнадцатого века, хотя сам приём старше. В начале «Лунной сонаты» Бетховена такой поворот слышен уже в другой тональности.",
+      "english": "It is a major triad on the lowered second step: in C minor that means F, A-flat and D-flat, with F in the bass. On the circle the root D-flat is red and the other two dots are blue. It sounds unexpectedly radiant and mournful at once. The name links it to Neapolitan opera of the eighteenth century, although the device itself is older. Near the start of Beethoven's Moonlight Sonata you can hear this turn, there in a different key.",
+      "source": "https://en.wikipedia.org/wiki/Neapolitan_chord",
+      "clue": "Светлый и скорбный аккорд на пониженной второй ступени.",
+      "clueEn": "A radiant yet mournful chord on the lowered second degree."
+    },
+    {
+      "ru": "Итальянский секстаккорд",
+      "en": "Italian sixth",
+      "text": "Всего три ноты, ля-бемоль, до и фа-диез, дают на круге треугольник с одной красной вершиной и двумя синими. Крайние звуки на клавиатуре стремятся разойтись в разные стороны: нижний шагает вниз, верхний вверх, и оба приходят к соль в октаву. Это самый простой из трёх аккордов с увеличенной секстой. Почему они получили имена разных стран, толком неизвестно, так что итальянского паспорта у него нет.",
+      "english": "Just three notes, A-flat, C and F-sharp, give a triangle on the circle with one red corner and two blue ones. The outer sounds on the keyboard strain to spread apart: the lower one steps down, the upper one steps up, and both arrive on G an octave apart. This is the simplest of the three augmented sixth chords. Why they were given the names of different nations is not really clear, so this one holds no proven Italian passport.",
+      "source": "https://en.wikipedia.org/wiki/Augmented_sixth_chord",
+      "clue": "Три звука, крайние из которых расходятся полутонами в октаву соль.",
+      "clueEn": "Three notes whose outer pair spread by semitones onto an octave G."
+    },
+    {
+      "ru": "Французский секстаккорд",
+      "en": "French sixth",
+      "text": "Ля-бемоль, до, ре и фа-диез складываются на круге в ровный прямоугольник, где одна вершина красная, а три синие. Получить его легко: к итальянскому варианту добавляют ре. Такая симметрия придаёт звуку особую мерцающую остроту. Все четыре ноты входят в целотонную гамму, поэтому в нём чудится что-то импрессионистское, хотя классики пользовались им задолго до Дебюсси, чтобы подвести музыку к доминанте.",
+      "english": "A-flat, C, D and F-sharp settle into a neat rectangle on the circle, with one red corner and three blue ones. Getting it is easy: simply add a D to the Italian version. This symmetry lends the sound a peculiar shimmering edge. All four notes belong to the whole-tone scale, so it can seem faintly impressionist, although classical composers were using it long before Debussy to lead their music towards the dominant chord.",
+      "source": "https://en.wikipedia.org/wiki/Augmented_sixth_chord",
+      "clue": "Симметричный прямоугольник на круге нот с мерцающим целотонным звуком.",
+      "clueEn": "A symmetrical rectangle on the note circle with a whole-tone shimmer."
+    },
+    {
+      "ru": "Немецкий секстаккорд",
+      "en": "German sixth",
+      "text": "Ноты ля-бемоль, до, ми-бемоль и фа-диез на клавиатуре неотличимы от доминантсептаккорда, построенного от ля-бемоль. Разница только в записи и в том, куда звуки пойдут дальше. На круге красным выделен один угол фигуры, три других синие. Такое двойничество служит композиторам потайной дверью: услышав знакомое созвучие, можно внезапно уйти в далёкую тональность. Этим мастерски пользовались Шуберт и Бетховен.",
+      "english": "On the piano the notes A-flat, C, E-flat and F-sharp are indistinguishable from a dominant seventh built on A-flat. Only the spelling differs, along with where the voices go next. One corner of the figure on the circle is highlighted in red and three are blue. This double identity gives composers a secret door: a familiar sound is heard, and suddenly the music slips away into a remote key. Schubert and Beethoven exploited it masterfully.",
+      "source": "https://en.wikipedia.org/wiki/Augmented_sixth_chord",
+      "clue": "Двойник доминантсептаккорда, открывающий дверь в далёкую тональность.",
+      "clueEn": "A look-alike of the dominant seventh that opens a door to distant keys."
+    },
+    {
+      "ru": "Тристан-аккорд",
+      "en": "Tristan chord",
+      "text": "Фа, си, ре-диез и соль-диез открывают вступление к опере Вагнера «Тристан и Изольда», впервые поставленной в Мюнхене в 1865 году. На рисунке эти ноты связаны в четырёхугольник: основной тон красный, прочие синие, а ниже показаны нажатые клавиши. Вместо ожидаемого покоя аккорд переходит в новое напряжение, и настоящее разрешение откладывается до самого конца оперы. Так музыка передаёт томление, которое не находит выхода.",
+      "english": "F, B, D-sharp and G-sharp open the prelude to Wagner's opera Tristan und Isolde, first staged in Munich in 1865. The picture ties these notes into a four-cornered shape with a red root and blue partners, and shows the pressed keys below. Instead of the expected rest, the chord passes into fresh tension, and true resolution is put off until the very end of the opera. In this way the music conveys a longing that can find no way out.",
+      "source": "https://en.wikipedia.org/wiki/Tristan_chord",
+      "clue": "Первое загадочное созвучие вагнеровской оперы о любовном томлении.",
+      "clueEn": "The first enigmatic chord of a Wagner opera about endless longing."
+    },
+    {
+      "ru": "Прометеев аккорд",
+      "en": "Mystic chord",
+      "text": "Этими шестью звуками Александр Скрябин пропитал поэму огня «Прометей», законченную в 1910 году. На круге из двенадцати нот они образуют многоугольник, а на клавиатуре растянуты на три октавы: красный нижний звук до, выше синие фа-диез, си-бемоль, ми, ля и ре. Композитор складывает их квартами разной величины, отчего звучание мерцает и будто никуда не спешит. В партитуре той же поэмы есть и партия световой клавиатуры.",
+      "english": "Alexander Scriabin soaked Prometheus: The Poem of Fire, finished in 1910, in these six notes. On the circle of twelve notes they form a polygon, and on the keyboard they spread across three octaves: a red C at the bottom, then blue F-sharp, B-flat, E, A and D above it. The composer stacks them in fourths of different sizes, so the sound shimmers and seems in no hurry to go anywhere. The score of the same work also includes a part for a keyboard of light.",
+      "source": "https://en.wikipedia.org/wiki/Mystic_chord",
+      "clue": "Шестизвучие из кварт, на котором Скрябин построил свою поэму огня.",
+      "clueEn": "A six-note stack of fourths on which Scriabin built his poem of fire."
+    },
+    {
+      "ru": "Венский трихорд",
+      "en": "Viennese trichord",
+      "text": "Всего три звука, а узнаётся в них целая эпоха: так любили сочетать ноты Арнольд Шёнберг и его ученики Альбан Берг и Антон Веберн. На картинке красное до и синие фа-диез и си соединены в треугольник на круге и отмечены на клавиатуре. Сначала берут тритон от до к фа-диез, затем добавляют сверху кварту до си. Получается острое, напряжённое созвучие без намёка на мажор или минор, частое в музыке, отказавшейся от привычных тональностей.",
+      "english": "Only three notes, yet a whole era can be heard in them: Arnold Schoenberg and his pupils Alban Berg and Anton Webern were fond of combining pitches this way. In the picture a red C and blue F-sharp and B make a triangle on the circle and are marked on the keyboard. First comes the tritone from C to F-sharp, then a fourth is added on top, up to B. The result is sharp and tense, with no hint of major or minor, and common in music that gave up familiar keys.",
+      "source": "https://en.wikipedia.org/wiki/Viennese_trichord",
+      "clue": "Трёхзвучие из тритона и кварты, любимое Шёнбергом и его учениками.",
+      "clueEn": "A tritone topped by a fourth, a favourite of Schoenberg and his pupils."
+    },
+    {
+      "ru": "Квартовый аккорд",
+      "en": "Quartal chord",
+      "text": "Обычные аккорды складывают по терциям, а здесь каждый следующий звук отстоит на кварту: красное ре, затем синие соль, до и фа. На круге двенадцати нот они дают четырёхугольник, на клавиатуре видны как ровные шаги. Звучит это просторно и открыто, не склоняясь ни к радости, ни к грусти. Такими столбиками начинается Первая камерная симфония Шёнберга, их ценил Барток, а пианист Маккой Тайнер сделал их приметой своего джаза.",
+      "english": "Ordinary chords are stacked in thirds, but here each new note sits a fourth above the last: a red D, then blue G, C and F. On the circle of twelve notes they make a four-cornered shape, and on the keyboard they appear as even strides. The sound is spacious and open, leaning neither toward joy nor sadness. Stacks like this launch Schoenberg's Chamber Symphony No. 1, Bartok valued them, and the pianist McCoy Tyner made them a signature of his jazz playing.",
+      "source": "https://en.wikipedia.org/wiki/Quartal_and_quintal_harmony",
+      "clue": "Созвучие, сложенное не терциями, а равными шагами по четыре ступени.",
+      "clueEn": "A chord built not in thirds but in strides of a fourth, open in sound."
+    },
+    {
+      "ru": "Кластер",
+      "en": "Tone cluster",
+      "text": "Пять соседних белых клавиш, до, ре, ми, фа и соль, нажаты разом: красной отмечена первая, синими остальные, а на круге нот фигура жмётся к одному краю. Чтобы взять такую гроздь, пианисты пускают в ход ладонь, кулак или всё предплечье. В начале двадцатого века этот приём смело применяли Лео Орнстайн и Генри Кауэлл. Позже Лигети и Пендерецкий поручали плотные звуковые массы оркестру и струнным, где они гудят и переливаются.",
+      "english": "Five neighbouring white keys, C, D, E, F and G, go down at once: the first is marked red, the rest blue, and on the note circle the shape huddles along one side. To grab such a bunch, pianists use the palm, the fist or the whole forearm. Early in the twentieth century Leo Ornstein and Henry Cowell used the technique boldly. Later Ligeti and Penderecki handed dense masses of sound to orchestra and strings, where they hum and shift like a living cloud.",
+      "source": "https://en.wikipedia.org/wiki/Tone_cluster",
+      "clue": "Гроздь соседних нот, которую пианист может взять кулаком или локтем.",
+      "clueEn": "A bunch of neighbouring notes a pianist may strike with fist or forearm."
+    },
+    {
+      "ru": "Аккорд «So What»",
+      "en": "So What chord",
+      "text": "Мягкий двойной отклик фортепиано в пьесе Майлза Дэвиса «So What» с альбома «Kind of Blue» 1959 года сыграл Билл Эванс. Аккорд растёт снизу вверх тремя квартами: красное ми, синие ля, ре и соль, а венчает всё большая терция до ноты си. На круге видны пять вершин, на клавиатуре пять белых клавиш. Гитаристу приятно заметить, что те же ноты дают пять нижних открытых струн. Звучит аккорд прохладно, просторно и ненавязчиво.",
+      "english": "The soft two-chord reply of the piano in Miles Davis's So What, from the 1959 album Kind of Blue, was played by Bill Evans. The chord climbs from the bottom in three fourths: a red E, then blue A, D and G, with a major third up to B crowning the stack. The circle shows five corners and the keyboard five white keys. Guitarists may notice that the five lowest open strings give exactly these notes. The sound is cool, roomy and unobtrusive.",
+      "source": "https://en.wikipedia.org/wiki/So_What_chord",
+      "clue": "Три кварты и терция сверху: так отвечает рояль Эванса трубачу и басу.",
+      "clueEn": "Three fourths and a third on top: Bill Evans's cool reply on Kind of Blue."
+    },
+    {
+      "ru": "Аккорд «Электры»",
+      "en": "Elektra chord",
+      "text": "Рихард Штраус связал это созвучие с героиней оперы «Электра», впервые поставленной в Дрездене в 1909 году. По сути, здесь столкнулись два аккорда: опора от ми мажора и целое трезвучие ре-бемоль мажора. Внизу красное ми, над ней синие си, ре-бемоль, фа и ля-бемоль, что на круге нот рисует неровный пятиугольник. Каждая половина сама по себе благозвучна, но вместе они скрежещут, передавая душу, измученную одной неотступной мыслью.",
+      "english": "Richard Strauss tied this sound to the heroine of his opera Elektra, first staged in Dresden in 1909. In essence two chords collide here: the foundation of E major and a whole D-flat major triad. A red E lies at the bottom, with blue B, D-flat, F and A-flat above, tracing a lopsided pentagon on the note circle. Each half sounds pleasant on its own, but together they grind, conveying a mind tormented by a single relentless thought that will not let it rest.",
+      "source": "https://en.wikipedia.org/wiki/Elektra_chord",
+      "clue": "Два аккорда разом, рисующие измученную героиню оперы Рихарда Штрауса.",
+      "clueEn": "Two chords at once, portraying the tormented heroine of a Strauss opera."
+    },
+    {
+      "ru": "Аккорд «Краски»",
+      "en": "Farben chord",
+      "text": "В третьей из Пяти пьес для оркестра, написанных в 1909 году, Арнольд Шёнберг почти остановил гармонию. Пять звуков, красное до и синие соль-диез, си, ми и ля, долго держатся, лишь осторожно смещаясь, зато инструменты незаметно передают их друг другу. Слух следит за переменой красок так, как обычно следит за мелодией. Композитор позже назвал подобную идею мелодией тембров. На картинке эти ноты образуют пятиугольник и отмечены на клавиатуре.",
+      "english": "In the third of his Five Pieces for Orchestra, written in 1909, Arnold Schoenberg brought harmony almost to a standstill. Five notes, a red C with blue G-sharp, B, E and A, are held for a long while and shift only gently, while instruments quietly pass them to one another. The ear follows the changing colours as it would normally follow a tune. The composer later described such an idea as a melody of tone colours. The picture shows a pentagon and a keyboard.",
+      "source": "https://en.wikipedia.org/wiki/Five_Pieces_for_Orchestra",
+      "clue": "Почти неподвижное пятизвучие, в котором мелодией служит смена тембров.",
+      "clueEn": "A nearly motionless five-note sound where changing timbres act as melody."
+    },
+    {
+      "ru": "Аккорд сна",
+      "en": "Dream chord",
+      "text": "Американец Ла Монт Янг рассказывал, что ребёнком заслушивался гудением линий электропередачи. Из этого впечатления выросло сочетание четырёх нот: красное соль, синие до, до-диез и ре. На круге они дают четырёхугольник, на клавиатуре три клавиши тесно соседствуют. В сочинении «Четыре сна Китая» 1962 года исполнители тянут эти звуки очень долго, без всякой мелодии. Слушатель постепенно различает внутри ровного гула биения и тихие призвуки.",
+      "english": "The composer La Monte Young recalled listening, as a child, to the hum of power lines. From that impression grew a set of four notes: a red G with blue C, C-sharp and D. On the circle they form a four-cornered figure, and on the keyboard three of the keys crowd together. In The Four Dreams of China, from 1962, players hold these pitches for a very long time, without melody. Gradually a listener picks out pulsations and faint overtones inside the steady drone.",
+      "source": "https://en.wikipedia.org/wiki/La_Monte_Young",
+      "clue": "Четыре бесконечно тянущиеся ноты, подсказанные гулом проводов из детства.",
+      "clueEn": "Four endlessly held notes inspired by the childhood hum of power lines."
+    },
+    {
+      "ru": "Аккорд Петрушки",
+      "en": "Petrushka chord",
+      "text": "Два треугольника пересекаются на круге нот: синий обозначает до мажор, красный фа-диез мажор. На клавиатуре первый целиком ложится на белые клавиши, второй на чёрные, а основы их разделяет тритон, то есть ровно половина октавы. Игорь Стравинский столкнул эти трезвучия в балете «Петрушка», показанном в Париже в 1911 году. Резкий, дразнящий сигнал рисует ярмарочную куклу с соломенным нутром, у которой оказались живые обиды и чувства.",
+      "english": "Two triangles cross on the circle of notes: the blue one stands for C major, the red one for F-sharp major. On the keyboard the first falls entirely on white keys and the second on black ones, and their roots lie a tritone apart, exactly half an octave. Igor Stravinsky set these triads against each other in the ballet Petrushka, staged in Paris in 1911. The harsh, mocking call portrays a fairground puppet stuffed with straw who turns out to have real feelings.",
+      "source": "https://en.wikipedia.org/wiki/Petrushka_chord",
+      "clue": "Белые клавиши против чёрных: голос балаганной куклы у Стравинского.",
+      "clueEn": "White keys clash with black ones to voice Stravinsky's fairground puppet."
+    },
+    {
+      "ru": "Автентический каданс",
+      "en": "Authentic cadence",
+      "text": "Это самая уверенная точка в конце музыкальной фразы. Плитки читаются по порядку: сначала красная пятая ступень, в примере аккорд соль мажор, затем зелёная первая, до мажор, и под каждой нарисована маленькая клавиатура. Первый аккорд копит напряжение, особенно в ноте си, которой хочется подняться к до, второй его снимает. Так завершается большинство классических сочинений, да и многие песни ставят здесь последнюю точку, после которой уже ничего не ждёшь.",
+      "english": "This is the firmest full stop a musical phrase can have. The tiles are read in order: first the red fifth degree, here a G major chord, then the green first degree, C major, each with a little keyboard below. The opening chord gathers tension, especially in the note B, which longs to rise to C, and the second one releases it. Most classical works end this way, and plenty of songs also put their final dot here, after which the listener expects nothing more to follow.",
+      "source": "https://en.wikipedia.org/wiki/Cadence",
+      "clue": "Музыкальная точка: напряжённая пятая ступень разрешается в главную.",
+      "clueEn": "A musical full stop: the tense fifth degree resolves to the home chord."
+    },
+    {
+      "ru": "Плагальный каданс",
+      "en": "Plagal cadence",
+      "text": "Многие знают этот оборот по слову «Аминь», которым заканчиваются церковные гимны. Жёлтая плитка четвёртой ступени, аккорд фа мажор, сменяется зелёной первой, до мажором. Нота до присутствует в обоих аккордах и остаётся на месте, пока фа и ля мягко опускаются к ми и соль. Поэтому завершение выходит спокойным и умиротворённым, без того толчка, что даёт переход от пятой ступени. Нередко его добавляют после основной концовки, словно тихое послесловие.",
+      "english": "Many people know this move from the sung Amen that closes church hymns. A yellow tile for the fourth degree, an F major chord, gives way to a green first degree, C major. The note C belongs to both chords and stays put, while F and A sink gently to E and G. The ending therefore feels calm and settled, without the push that a move from the fifth degree provides. It is often added after the main close, like a quiet afterword to what has already been said.",
+      "source": "https://en.wikipedia.org/wiki/Cadence",
+      "clue": "Мягкое завершение, под которое в конце гимнов поют «Аминь».",
+      "clueEn": "The gentle close heard under the sung Amen at the end of hymns."
+    },
+    {
+      "ru": "Прерванный каданс",
+      "en": "Deceptive cadence",
+      "text": "Слушатель уже приготовился к точке, а музыка сворачивает в сторону. Красная плитка пятой ступени, соль мажор, обещает возвращение домой, но вместо ожидаемого до мажора появляется синяя шестая ступень, ля минор. Две ноты нового аккорда, до и ми, совпадают с тоникой, поэтому подмена звучит естественно, хотя и с оттенком грусти. Композиторы пользуются этим, чтобы продлить фразу и отложить развязку, а песенники так устраивают трогательный поворот перед повтором.",
+      "english": "The listener is all set for a full stop, and then the music swerves. A red fifth-degree tile, G major, promises a return home, but instead of the expected C major a blue sixth degree appears, A minor. Two notes of the new chord, C and E, match the home chord, so the swap sounds natural though tinged with sadness. Composers use it to stretch a phrase and postpone the ending, and songwriters rely on it for a touching turn just before a section comes round again.",
+      "source": "https://en.wikipedia.org/wiki/Cadence",
+      "clue": "Обманутое ожидание: вместо главного аккорда приходит минорный сосед.",
+      "clueEn": "Expectation is fooled when a minor neighbour replaces the home chord."
+    },
+    {
+      "ru": "Половинный каданс",
+      "en": "Half cadence",
+      "text": "Музыкальная запятая, а то и вопросительный знак. Порядок здесь обратный привычной концовке: сначала зелёная первая ступень, до мажор, потом красная пятая, соль мажор, на которой фраза и замирает. Под плитками показано, какие клавиши нажимать. Поскольку пятая ступень сама тянется обратно к дому, остановка на ней требует ответа. Так часто завершается первая половина периода, например в песенке или сонате, а вторая половина подхватывает мысль и доводит её до точки.",
+      "english": "Think of a musical comma, or even a question mark. The order reverses the familiar ending: first the green first degree, C major, then the red fifth, G major, where the phrase hangs. Keyboards under the tiles show which keys to press. Because the fifth degree itself pulls back toward home, stopping on it calls for an answer. The first half of a period often ends like this, in a song or a sonata, and the second half picks up the thought and brings it to rest.",
+      "source": "https://en.wikipedia.org/wiki/Cadence",
+      "clue": "Остановка на пятой ступени, после которой фраза ждёт ответа.",
+      "clueEn": "A pause on the fifth degree that leaves the phrase awaiting a reply."
+    },
+    {
+      "ru": "Пикардийская терция",
+      "en": "Picardy third",
+      "text": "Пьеса всё время звучала в миноре, и вдруг последний аккорд светлеет. На плитках фиолетовая первая ступень до минора, жёлтая четвёртая фа минор, красная пятая соль мажор и, наконец, зелёный до мажор. Вся перемена заключена в одной ноте: ми-бемоль поднимается до ми. Такие просветы часто встречаются в хоралах Баха и в музыке его предшественников. Название с упоминанием французской области записал Руссо в восемнадцатом веке, а его происхождение остаётся неясным.",
+      "english": "The piece has been in a minor key all along, and then the last chord brightens. The tiles show a violet first degree of C minor, a yellow fourth, F minor, a red fifth, G major, and finally a green C major. The whole change rests on a single note: E-flat rises to E. Such shafts of light are frequent in the chorales of Bach and in music before him. Rousseau recorded the name, which mentions a French region, in the eighteenth century, and its origin remains unclear.",
+      "source": "https://en.wikipedia.org/wiki/Picardy_third",
+      "clue": "Минорная пьеса, которая в самом последнем аккорде вдруг светлеет.",
+      "clueEn": "A minor-key piece that suddenly brightens on its very final chord."
+    },
+    {
+      "ru": "Блюзовый квадрат",
+      "en": "Twelve-bar blues",
+      "text": "Двенадцать плиток, по одной на такт, лежат тремя рядами по четыре. Весь первый ряд занимает зелёная первая ступень, второй начинается двумя жёлтыми четвёртыми и возвращается к зелёным, третий идёт так: красная пятая, жёлтая, зелёная и снова красная, зовущая начать заново. По этой сетке играют блюз и рок-н-ролл, на ней держатся «Johnny B. Goode» Чака Берри и «In the Mood» оркестра Гленна Миллера. Зная её, незнакомые музыканты легко сыграются.",
+      "english": "Twelve tiles, one for each bar, lie in three rows of four. The whole first row is the green first degree, the second opens with two yellow fourths and returns to green, and the third runs red fifth, yellow, green and red again, calling for a fresh start. Blues and rock and roll are played over this grid, and it carries Chuck Berry's Johnny B. Goode and Glenn Miller's In the Mood. Musicians who have never met can jam together as long as they both know it.",
+      "source": "https://en.wikipedia.org/wiki/Twelve-bar_blues",
+      "clue": "Сетка из дюжины тактов, по которой играют незнакомые друг с другом музыканты.",
+      "clueEn": "A grid of a dozen bars over which strangers can jam straight away."
+    },
+    {
+      "ru": "Поп-последовательность I–V–vi–IV",
+      "en": "Pop-punk progression",
+      "text": "Четыре аккорда, на которых держится огромное множество хитов. Зелёная первая ступень до мажор, красная пятая соль мажор, синяя шестая ля минор и жёлтая четвёртая фа мажор идут по кругу, и под каждой плиткой показаны клавиши. Круг не ставит твёрдой точки, поэтому его хочется крутить снова. Его можно услышать в «Let It Be» группы Beatles и в «No Woman, No Cry» Боба Марли. Австралийские комики Axis of Awesome нанизали на него длинное попурри.",
+      "english": "A huge number of hits rest on these four chords. The green first degree, C major, the red fifth, G major, the blue sixth, A minor, and the yellow fourth, F major, go round in turn, with keys shown under each tile. The loop never plants a firm full stop, so one wants to spin it again. You can hear it in Let It Be by the Beatles and in Bob Marley's No Woman, No Cry. The Australian comedy group Axis of Awesome strung a long medley of well-known songs along it.",
+      "source": "https://en.wikipedia.org/wiki/I–V–vi–IV_progression",
+      "clue": "Четыре аккорда по кругу, на которые комики нанизали длинное попурри хитов.",
+      "clueEn": "Four looping chords onto which comedians strung a long medley of hits."
+    },
+    {
+      "ru": "Последовательность пятидесятых",
+      "en": "Fifties progression",
+      "text": "Стоит сыграть этот круг неспешными триолями, и перед глазами встаёт школьный бал из старого американского кино. Зелёный до мажор первой ступени уступает синему ля минору шестой, затем звучат жёлтый фа мажор и красный соль мажор, ведущий обратно к началу. Соседние аккорды имеют общие ноты, оттого переходы льются плавно. Так строились песни в стиле ду-воп, среди них «Earth Angel», а Бен Кинг спел поверх той же цепочки «Stand by Me».",
+      "english": "Play this loop in slow triplets and a school dance from an old American film springs to mind. A green C major on the first degree yields to a blue A minor on the sixth, then come a yellow F major and a red G major that leads back to the start. Neighbouring chords share notes, which lets the changes flow smoothly. Doo-wop songs were built this way, Earth Angel among them, and Ben E. King sang Stand by Me over the same chain, giving it one of its best-loved melodies.",
+      "source": "https://en.wikipedia.org/wiki/'50s_progression",
+      "clue": "Круг аккордов, на котором держатся медленные танцы в стиле ду-воп.",
+      "clueEn": "The chord loop behind slow doo-wop dances and teenage ballads."
+    },
+    {
+      "ru": "Оборот два-пять-один",
+      "en": "Two-five-one progression",
+      "text": "Без этого хода трудно представить джаз. Жёлтая плитка второй ступени даёт ре минорный септаккорд, красная пятой соль септаккорд, зелёная первой до мажор. Основные ноты каждый раз опускаются на квинту, и слух катится к дому, словно по ступенькам. Музыканты переносят этот оборот из тональности в тональность и учат его во всех двенадцати. В знаменитой пьесе «Autumn Leaves», сочинённой Жозефом Косма, он повторяется то в мажоре, то в миноре.",
+      "english": "Jazz is hard to imagine without this move. A yellow tile on the second degree gives D minor seventh, a red one on the fifth gives G seventh, and a green one on the first gives C major. Each time the root drops by a fifth, so the ear rolls home as if down a flight of stairs. Players carry the pattern from key to key and practise it in all twelve. In the famous tune Autumn Leaves, composed by Joseph Kosma, it returns again and again, now in major, now in minor.",
+      "source": "https://en.wikipedia.org/wiki/Ii–V–I_progression",
+      "clue": "Три аккорда с басом по квинтам, главный оборот джазового языка.",
+      "clueEn": "Three chords with roots falling by fifths, the core move of jazz."
+    },
+    {
+      "ru": "Андалузский каданс",
+      "en": "Andalusian cadence",
+      "text": "Четыре аккорда спускаются, как по лестнице: фиолетовая первая ступень ля минор, синяя седьмая соль мажор, жёлтая шестая фа мажор и красная пятая ми мажор. Последний звучит ярко и напряжённо из-за ноты соль-диез, которая тянет обратно к ля, поэтому цепочку легко повторять без конца. Этот спуск стал звуковой приметой фламенко, где гитара проходит его резкими ударами по струнам. Он же ведёт за собой песню «Hit the Road Jack», прославленную Рэем Чарлзом.",
+      "english": "Four chords walk down as if on a staircase: a violet first degree, A minor, a blue seventh, G major, a yellow sixth, F major, and a red fifth, E major. The last one sounds bright and tense because of its G-sharp, which pulls back to A, so the chain is easy to repeat endlessly. This descent has become a hallmark of flamenco, where the guitar strums through it with sharp strokes. It also drives Hit the Road Jack, the song that Ray Charles made famous around the world.",
+      "source": "https://en.wikipedia.org/wiki/Andalusian_cadence",
+      "clue": "Нисходящая четвёрка аккордов, по которой легко узнать фламенко.",
+      "clueEn": "A descending run of four chords that instantly suggests flamenco."
+    },
+    {
+      "ru": "Последовательность Пахельбеля",
+      "en": "Pachelbel progression",
+      "text": "Немецкий органист Иоганн Пахельбель написал канон, в котором бас неутомимо повторяет одни и те же восемь нот, всего двадцать восемь раз, а три скрипки вступают друг за другом. На восьми плитках те же аккорды перенесены из ре мажора в до: зелёный до, красный соль, синие ля минор и ми минор, жёлтый фа, снова до, фа и соль. Сегодня эту музыку часто играют на свадьбах, а её гармонический ход угадывается во множестве популярных песен.",
+      "english": "The German organist Johann Pachelbel wrote a canon in which the bass tirelessly repeats the same eight notes, twenty-eight times in all, while three violins enter one after another. On eight tiles the chords are moved from D major to C: a green C, a red G, blue A minor and E minor, a yellow F, then C, F and G again. Today the piece is a wedding favourite, and its harmonic path can be recognised in a great many popular songs written centuries later.",
+      "source": "https://en.wikipedia.org/wiki/Pachelbel's_Canon",
+      "clue": "Восемь аккордов над басом, повторяющимся в знаменитом свадебном каноне.",
+      "clueEn": "Eight chords over the repeating bass of a famous wedding canon."
+    },
+    {
+      "ru": "Королевская дорога",
+      "en": "Royal road progression",
+      "text": "В японской популярной музыке эта четвёрка так любима, что получила торжественное прозвище, по-японски «одо синко». Жёлтая четвёртая ступень фа мажор переходит в красную пятую соль мажор, после чего звучат две синие плитки: ми минор на третьей ступени и ля минор на шестой. Начало не с главного аккорда создаёт ощущение, будто действие уже идёт, а минорный конец добавляет светлую тоску. Такой ход часто слышен в припевах и в песнях из аниме.",
+      "english": "Japanese popular music loves this foursome so much that it earned a grand nickname, odo shinko. A yellow fourth degree, F major, moves to a red fifth, G major, followed by two blue tiles: E minor on the third degree and A minor on the sixth. Starting away from the home chord makes it feel as if the story is already under way, and the minor finish adds a bittersweet longing. The turn is often heard in choruses and in songs written for anime.",
+      "source": "https://en.wikipedia.org/wiki/Royal_road_progression",
+      "clue": "Парадный путь японского припева: из четвёртой ступени к светлой грусти.",
+      "clueEn": "The grand path of Japanese choruses, from the fourth degree to longing."
+    },
+    {
+      "ru": "Рифм-ченджес",
+      "en": "Rhythm changes",
+      "text": "Песню «I Got Rhythm» Джордж Гершвин написал в 1930 году, а джазмены забрали себе её гармоническую основу и стали сочинять поверх новые темы. На восьми плитках идут зелёная первая ступень, синяя шестая, жёлтая вторая и красная пятая, потом синие третья и шестая и снова вторая с пятой. Аккорды сменяются быстро, что годится для состязания в беглости. Так устроены «Anthropology» Чарли Паркера и «Oleo» Сонни Роллинза.",
+      "english": "George Gershwin wrote the song I Got Rhythm in 1930, and jazz players adopted its harmonic skeleton, composing fresh tunes on top. The eight tiles run through a green first degree, a blue sixth, a yellow second and a red fifth, then a blue third and sixth, and the second and fifth once more. The chords change briskly, which suits a contest of nimble fingers. Charlie Parker's Anthropology and Sonny Rollins's Oleo are built this way, and bop players shared it widely.",
+      "source": "https://en.wikipedia.org/wiki/Rhythm_changes",
+      "clue": "Каркас песни Гершвина, на который бибоп надел множество новых тем.",
+      "clueEn": "The skeleton of a Gershwin song that bebop dressed in many new tunes."
+    },
+    {
+      "ru": "Фолия",
+      "en": "Folia",
+      "text": "Старинный танец с Пиренейского полуострова пережил столетия благодаря своей гармонической формуле. Восемь плиток начинаются с фиолетового ре минора, затем идут красный ля мажор, снова ре минор, синий до мажор, жёлтый фа мажор и тем же путём назад к ля. Название означает безумство, хотя поздняя версия звучит величаво и неторопливо. Арканджело Корелли создал на неё скрипичные вариации, изданные в 1700 году, к теме обращались Сальери и Рахманинов.",
+      "english": "An old dance from the Iberian Peninsula has survived for centuries thanks to its harmonic formula. Eight tiles begin with a violet D minor, followed by a red A major, D minor again, a blue C major, a yellow F major and then the way back toward A. The name means madness, though the later version sounds stately and unhurried. Arcangelo Corelli wrote violin variations on it, published in 1700, and both Salieri and Rachmaninoff turned to the same theme.",
+      "source": "https://en.wikipedia.org/wiki/Folia",
+      "clue": "Танец с «безумным» названием, ставший темой для вариаций Корелли.",
+      "clueEn": "A dance named for madness that became Corelli's theme for variations."
+    },
+    {
+      "ru": "Тритоновая замена",
+      "en": "Tritone substitution",
+      "text": "Две клавиатуры стоят одна под другой. На верхней соль септаккорд из нот соль, си, ре и фа, на нижней ре-бемоль септаккорд: ре-бемоль, фа, ля-бемоль и до-бемоль. Красным выделены две общие клавиши, си и фа, остальные окрашены синим. Именно эта пара создаёт напряжение, поэтому джазовые музыканты смело ставят один аккорд вместо другого. Бас тогда не прыгает к до, а мягко соскальзывает на полтона, и привычная концовка звучит свежо и чуть пряно.",
+      "english": "Two keyboards sit one below the other. The upper shows G seventh, made of G, B, D and F, the lower D-flat seventh: D-flat, F, A-flat and C-flat. The two shared keys, B and F, are coloured red and the rest blue. That very pair creates the tension, so jazz players freely put one chord in place of the other. The bass then no longer leaps to C but slides down a semitone, and a familiar ending suddenly sounds fresh and slightly spicy to the ear.",
+      "source": "https://en.wikipedia.org/wiki/Tritone_substitution",
+      "clue": "Подмена аккорда дальним двойником, после которой бас сползает на полтона.",
+      "clueEn": "Swapping a chord for a distant twin so the bass slides down a semitone."
+    },
+    {
+      "ru": "Квинтовый круг",
+      "en": "Circle of fifths",
+      "text": "Кольцо из двенадцати цветных секторов служит музыкантам картой тональностей. Снаружи мажорные, по часовой стрелке от до: соль, ре, ля и так далее до фа, во внутреннем кольце их параллельные миноры. С каждым шагом по часовой стрелке при ключе прибавляется диез или исчезает бемоль. Соседи на круге родственны, потому что у них почти все ноты общие. Подобные схемы описали Николай Дилецкий в семидесятых годах семнадцатого века и Иоганн Давид Хайнихен в 1728 году.",
+      "english": "A ring of twelve coloured sectors serves musicians as a map of keys. The outer letters are major keys, running clockwise from C through G, D, A and onward to F, while the inner ring holds their relative minors. Each clockwise step adds a sharp or removes a flat. Neighbours on the circle are close relatives, since they share almost all their notes. Diagrams of this kind were described by Nikolai Diletsky in the 1670s and by Johann David Heinichen in 1728.",
+      "source": "https://en.wikipedia.org/wiki/Circle_of_fifths",
+      "clue": "Кольцевая карта тональностей, где соседи отличаются на один знак.",
+      "clueEn": "A ring-shaped map of keys where neighbours differ by one accidental."
+    },
+    {
+      "ru": "Замены Колтрейна",
+      "en": "Coltrane changes",
+      "text": "На круге нот нарисован жёлтый равносторонний треугольник: красная вершина си, синяя соль, зелёная ми-бемоль, а стрелки ведут от одной к другой и обратно. Эти три тональности делят октаву на равные большие терции. Саксофонист Джон Колтрейн стремительно переключался между ними в пьесе «Giant Steps», давшей имя альбому 1960 года. Импровизатору приходится менять опору каждые несколько долей, поэтому тема стала известным испытанием для джазменов.",
+      "english": "A yellow equilateral triangle is drawn on the circle of notes: a red corner at B, a blue one at G and a green one at E-flat, with arrows leading from each to the next and back again. These three keys split the octave into equal major thirds. The saxophonist John Coltrane raced between them in Giant Steps, the tune that named his 1960 album. An improviser has to find a new footing every few beats, which is why the piece became a well-known test for jazz players.",
+      "source": "https://en.wikipedia.org/wiki/Coltrane_changes",
+      "clue": "Треугольный маршрут по тональностям из пьесы, ставшей экзаменом джазмена.",
+      "clueEn": "A triangular route through keys that became a jazz player's exam."
+    },
+    {
+      "ru": "Открытый гитарный аккорд",
+      "en": "Open guitar chord",
+      "text": "На картинке гриф стоит вертикально, тёмный порожек сверху. Три синие точки показывают, куда прижать пальцы, чтобы получился до мажор, зелёные кружки отмечают струны, звенящие свободно, а красный крестик над самой низкой струной велит её не трогать. Открытые струны дают долгий, звонкий отзвук. С таких фигур у ладовой головки обычно начинают новички, и пары выученных аккордов уже хватает, чтобы подпевать у костра или во дворе под знакомую песню.",
+      "english": "The picture shows a fretboard standing upright with the dark nut at the top. Three blue dots mark where to press for C major, green circles mark strings that ring freely, and a red cross over the lowest string says to leave it silent. Open strings give a long, bright resonance. Beginners usually start with shapes like this near the head of the neck, and a couple of learned chords are already enough to accompany a familiar song by a campfire or in the backyard.",
+      "source": "https://en.wikipedia.org/wiki/Guitar_chord",
+      "clue": "Первая фигура новичка, где часть струн звенит без прижатия.",
+      "clueEn": "A beginner's first shape, where some strings ring without being pressed."
+    },
+    {
+      "ru": "Баррэ",
+      "en": "Barre chord",
+      "text": "Указательный палец ложится поперёк всего грифа и работает как передвижной порожек. На картинке красная полоса перекрывает все шесть струн на первом ладу, а три синие точки показывают остальные пальцы: получается фа мажор. Если всю кисть, не меняя формы, сдвинуть на два лада выше, зазвучит соль мажор. Один выученный приём открывает аккорды в любой тональности. Новичкам он даётся нелегко, потому что сначала струны под пальцем глухо дребезжат.",
+      "english": "The index finger lies across the whole neck and acts as a movable nut. In the picture a red bar covers all six strings at the first fret, and three blue dots show the other fingers, giving F major. Slide the entire hand two frets higher without changing its shape and G major sounds. One learned technique unlocks chords in any key. Beginners find it hard going, because at first the strings under the finger tend to buzz or sound dull instead of ringing clearly.",
+      "source": "https://en.wikipedia.org/wiki/Barre_chord",
+      "clue": "Указательный палец прижимает все струны разом и становится подвижным порожком.",
+      "clueEn": "One finger pins all the strings at once and acts as a movable nut."
+    }
+  ],
+  "verse": [
+    {
+      "ru": "Ямб",
+      "en": "Iamb",
+      "text": "Наверху крупно показана пара: пустой синий кружок и за ним красный закрашенный, то есть слабый слог и ударный. Ниже из таких шажков собраны четыре строки по четыре стопы, разделённые тонкими серыми чёрточками. Древние греки писали этим ходом насмешливые стихи, а позже его полюбили Шекспир, Ломоносов и Пушкин. Он звучит естественно, почти как живая речь, поэтому им легко вести и рассказ, и признание.",
+      "english": "At the top you see one large pair: a hollow blue circle followed by a filled red one, a weak syllable and then a stressed one. Below, such little steps build four lines of four feet, parted by thin grey strokes. The ancient Greeks used this rhythm for mocking verse, and later Shakespeare, Lomonosov and Pushkin made it their own. It sounds natural, almost like ordinary speech, so it can easily carry both a story and a confession.",
+      "source": "https://en.wikipedia.org/wiki/Iamb_(poetry)",
+      "clue": "Шаг из слабого слога к сильному, любимый ход русской поэзии",
+      "clueEn": "A step from a weak syllable to a strong one, like a heartbeat"
+    },
+    {
+      "ru": "Хорей",
+      "en": "Trochee",
+      "text": "Крупная пара наверху начинается с красного ударного кружка, а следом идёт маленький пустой синий. В четырёх строках под ней серые чёрточки отделяют стопу от стопы, и каждая вторая строка короче на один слог. Ритм получается бойкий, словно приплясывающий. Им Пушкин рассказал «Сказку о царе Салтане», а по-английски тем же шагом движется «Песнь о Гайавате». Удар в самом начале сразу задаёт темп и тянет слушателя вперёд.",
+      "english": "The large pair on top opens with a filled red circle for the stress, followed by a small hollow blue one. In the four lines beneath, grey strokes separate the feet, and every second line is one syllable short. The result is a brisk, almost dancing beat. Pushkin told The Tale of Tsar Saltan in it, and in English The Song of Hiawatha marches to the same step. A stress right at the start sets the pace at once and pulls the listener onward.",
+      "source": "https://en.wikipedia.org/wiki/Trochee",
+      "clue": "Бойкий двусложный шаг, где удар приходится на первый слог",
+      "clueEn": "A brisk two-syllable step that lands on its first beat"
+    },
+    {
+      "ru": "Дактиль",
+      "en": "Dactyl",
+      "text": "Сначала крупно нарисованы три слога: красный ударный и два маленьких пустых синих. Название пришло от греческого слова «палец», ведь у пальца одна длинная фаланга и две короткие. Ниже тонкие серые чёрточки делят строки на четыре такие стопы. Ритм льётся плавно и чуть напевно, как в вальсе. Лермонтов выбрал его для стихотворения «Тучки небесные», где облака и правда будто плывут одно за другим по широкому небу.",
+      "english": "First come three syllables drawn large: a red stressed one and two small hollow blue ones. The name comes from the Greek word for a finger, which has one long joint and two short ones. Below, thin grey strokes cut the lines into four such feet. The rhythm flows smoothly, with a gentle song in it, rather like a waltz. Lermontov chose it for his poem about heavenly clouds, Tuchki nebesnye, where the clouds really seem to drift one after another.",
+      "source": "https://en.wikipedia.org/wiki/Dactyl_(poetry)",
+      "clue": "Три слога с ударом впереди, названные в честь части руки",
+      "clueEn": "Three syllables, stress first, named after a part of the hand"
+    },
+    {
+      "ru": "Амфибрахий",
+      "en": "Amphibrach",
+      "text": "Здесь ударный слог спрятан в середине: на крупной схеме красный кружок стоит между двумя пустыми синими. Получается мягкое покачивание, похожее на движение лодки по волне. В строках ниже по три стопы, отмеченные тонкими серыми чёрточками. Так звучит «Воздушный корабль» Лермонтова, переложенный из Цедлица. А в английской поэзии тот же качающийся ход часто слышен в лимериках, коротких шутливых пятистишиях про чудаков.",
+      "english": "Here the stress hides in the middle: in the large diagram a red circle sits between two hollow blue ones. The effect is a soft rocking, like a boat riding a swell. Each line below holds three such feet, marked off by thin grey strokes. Lermontov's poem The Airship, adapted from the Austrian poet Zedlitz, moves this way. In English the same swaying gait is often heard in limericks, those short comic poems of five lines about eccentric people.",
+      "source": "https://en.wikipedia.org/wiki/Amphibrach",
+      "clue": "Качающийся трёхсложный ход с ударом ровно посередине",
+      "clueEn": "A rocking three-beat unit with the stress tucked in the middle"
+    },
+    {
+      "ru": "Анапест",
+      "en": "Anapaest",
+      "text": "Два пустых синих кружка разбегаются, а третий, красный, ставит точку: так выглядит крупная схема наверху. Это зеркальное отражение дактиля. В строках под ней по три стопы, разделённые тонкими серыми чёрточками. Разгон перед ударением даёт стиху широкое дыхание или стремительность. В России этим размером много писал Некрасов, а Байрон в стихотворении о гибели войска Сеннахериба передал им почти конский галоп.",
+      "english": "Two hollow blue circles take a run-up and a third, red one, lands the blow: that is the large diagram at the top. It is the mirror image of the dactyl. The lines below hold three feet each, separated by thin grey strokes. The approach before every stress gives verse either a broad breath or real speed. In Russia Nekrasov wrote much in this measure, and Byron used it in The Destruction of Sennacherib to suggest something close to galloping horses.",
+      "source": "https://en.wikipedia.org/wiki/Anapaest",
+      "clue": "Два слабых слога берут разбег перед одним сильным",
+      "clueEn": "Two light syllables take a run-up before a single strong one"
+    },
+    {
+      "ru": "Спондей",
+      "en": "Spondee",
+      "text": "Два больших красных кружка рядом показывают стопу, где ударны оба слога. Ниже идут ямбические строки, и в каждой одна такая тяжёлая пара выделена жёлтым фоном. Голос на ней невольно замедляется и чеканит слова. У Пушкина в «Полтаве» строка начинается словами «Швед, русский», и удары сыплются один за другим. Имя стопы пришло от греческих песен при возлиянии богам, которые пелись медленно и торжественно.",
+      "english": "Two big red circles side by side show a foot in which both syllables are stressed. Below run iambic lines, and in each of them one such heavy pair stands out on a yellow ground. The voice cannot help slowing down and hammering out the words there. In Pushkin's Poltava a line opens with the words for Swede and Russian, and the blows fall one after another. The name comes from Greek songs sung at libations to the gods, slow and solemn.",
+      "source": "https://en.wikipedia.org/wiki/Spondee",
+      "clue": "Два удара подряд, от которых строка тяжелеет и замедляется",
+      "clueEn": "Two stresses in a row that make a line slow down and weigh more"
+    },
+    {
+      "ru": "Пиррихий",
+      "en": "Pyrrhic",
+      "text": "Крупно изображены два пустых кружка: стопа, в которой не ударен ни один слог. В ямбических строках ниже одно такое место в каждой отмечено жёлтым фоном, а соседние ударения по-прежнему красные. Голос здесь легко пробегает дальше. Виноваты часто длинные русские слова: у них всего одно ударение на много слогов. Андрей Белый внимательно изучал эти пропуски и увидел, что они придают каждому поэту свой рисунок ритма.",
+      "english": "Two hollow circles are drawn large: a foot in which neither syllable carries a stress. In the iambic lines below, one such spot in each is set on a yellow ground, while the neighbouring stresses stay red. The voice simply skims past it. Long Russian words are often the cause, since each has only one stress spread over many syllables. The writer Andrei Bely studied these skips closely and found that they give every poet a personal rhythmic pattern.",
+      "source": "https://en.wikipedia.org/wiki/Pyrrhic",
+      "clue": "Пропущенный удар: пара слогов, по которой голос просто скользит",
+      "clueEn": "The missing beat: a pair of syllables the voice just glides over"
+    },
+    {
+      "ru": "Четырёхстопный ямб",
+      "en": "Iambic tetrameter",
+      "text": "На схеме шесть строк, и в каждой четыре пары: пустой синий кружок, затем красный. Тонкие серые чёрточки помогают пересчитать эти пары. Размер подвижный и не слишком длинный, в нём хватает места и мысли, и шутке. Ломоносов написал им в 1739 году оду на взятие Хотина, а потом Пушкин уместил в него целый роман «Евгений Онегин». Пропуски отдельных ударений не дают звучанию стать однообразным, и строки дышат свободно.",
+      "english": "The picture shows six lines, each with four pairs: a hollow blue circle and then a red one. Thin grey strokes make the pairs easy to count. The measure is nimble and not too long, with room for both a thought and a joke. Lomonosov used it in 1739 for his ode on the taking of Khotyn, and Pushkin later fitted a whole novel, Eugene Onegin, into it. Now and then a stress drops out, which keeps the sound from growing monotonous and lets the lines breathe.",
+      "source": "https://en.wikipedia.org/wiki/Iambic_tetrameter",
+      "clue": "Размер «Евгения Онегина»: четыре восходящих шага в строке",
+      "clueEn": "The beat of Eugene Onegin: four rising steps to each line"
+    },
+    {
+      "ru": "Пятистопный ямб",
+      "en": "Iambic pentameter",
+      "text": "Пять раз подряд слабый синий слог сменяется красным ударным, и так в каждой из пяти строк, поделённых серыми чёрточками. Строка достаточно просторна для целой фразы и при этом не разваливается. Ею говорят герои пьес Шекспира, ею же написаны его сонеты. Мильтон избрал этот ход для большой поэмы о потерянном рае, а Пушкин для «Бориса Годунова». Актёры ценят его за близость к дыханию обычного разговора.",
+      "english": "Five times in a row a weak blue syllable gives way to a stressed red one, and so it goes in all five lines, divided by grey strokes. Such a line is roomy enough for a whole phrase yet does not fall apart. Characters in Shakespeare's plays speak it, and his sonnets are written in it too. Milton chose it for his great poem about a lost paradise, and Pushkin for Boris Godunov. Actors value it because it sits close to the breathing of everyday talk.",
+      "source": "https://en.wikipedia.org/wiki/Iambic_pentameter",
+      "clue": "Пять восходящих шагов, которыми говорят герои Шекспира",
+      "clueEn": "Five rising steps in which Shakespeare's characters speak"
+    },
+    {
+      "ru": "Восьмистопный хорей",
+      "en": "Trochaic octameter",
+      "text": "Очень длинные строки складываются из восьми пар: красный кружок, за ним пустой синий. Таких строк пять, серые чёрточки отделяют стопы, а толстая тёмная черта посередине показывает передышку. Без неё голосу пришлось бы трудно. Этим размером Эдгар По в 1845 году написал «Ворона», где мерный повтор нагнетает тревогу. Теннисон выбрал его для поэмы «Локсли-холл», и там та же длинная волна звучит как взволнованный монолог.",
+      "english": "Very long lines are made of eight pairs, a red circle followed by a hollow blue one. There are five of them, with grey strokes between the feet and a thick dark mark in the middle for a pause. Without that rest the voice would struggle. Edgar Allan Poe used this measure for The Raven in 1845, where the steady repetition builds unease. Tennyson chose it for Locksley Hall, and there the same long wave sounds like an agitated speech by one person.",
+      "source": "https://en.wikipedia.org/wiki/Trochaic_octameter",
+      "clue": "Сверхдлинная строка с передышкой, которой прокаркал ворон Эдгара По",
+      "clueEn": "A very long falling line with a midway rest, used by Poe in 1845"
+    },
+    {
+      "ru": "Александрийский стих",
+      "en": "Alexandrine",
+      "text": "В четырёх строках по шесть пар, где за пустым синим кружком идёт красный. После шестого слога стоит толстая тёмная черта: строка переводит дух и делится на две равные половины. Серые чёрточки отмечают остальные границы. Название связывают со средневековым романом об Александре Македонском. Во Франции таким стихом говорили герои трагедий Расина и Корнеля и комедий Мольера, и его ровная симметрия стала знаком высокого стиля.",
+      "english": "Four lines each hold six pairs in which a red circle follows a hollow blue one. After the sixth syllable stands a thick dark stroke: the line takes a breath and splits into two equal halves. Grey strokes mark the other boundaries. The name is linked to a medieval romance about Alexander the Great. In France the heroes of tragedies by Racine and Corneille and of comedies by Molière spoke in such verse, and its even symmetry became a mark of the lofty style.",
+      "source": "https://en.wikipedia.org/wiki/Alexandrine",
+      "clue": "Двенадцатисложная строка из двух половин, голос французской трагедии",
+      "clueEn": "A long line split into twin halves, the voice of French tragedy"
+    },
+    {
+      "ru": "Гекзаметр",
+      "en": "Dactylic hexameter",
+      "text": "Красные полоски обозначают долгие слоги, маленькие пустые кружки краткие, а серый знак в конце может быть любым. Тонкие чёрточки делят строку на шесть стоп, толстая отмечает паузу. Ритм здесь строится не на ударении, а на длительности звука. Так сложены «Илиада», «Одиссея» и «Энеида». По-русски долготу заменяют ударением, и в 1829 году Гнедич издал полный перевод «Илиады», сохранивший величавый разбег подлинника.",
+      "english": "Red bars stand for long syllables, small hollow circles for short ones, and the grey mark at the end may be either. Thin strokes divide the line into six feet, while a thick one shows the pause. The rhythm rests not on stress but on how long a sound lasts. The Iliad, the Odyssey and the Aeneid are built this way. Russian replaces length with stress, and in 1829 Gnedich published a complete Iliad that kept the stately sweep of the original.",
+      "source": "https://en.wikipedia.org/wiki/Dactylic_hexameter",
+      "clue": "Шестистопная строка, которой пели о Трое и странствиях героя",
+      "clueEn": "The six-footed line in which the siege of Troy was sung"
+    },
+    {
+      "ru": "Элегический дистих",
+      "en": "Elegiac couplet",
+      "text": "Две неравные строки чередуются: за длинной, в шесть стоп, идёт более короткая. Красные полоски показывают долгие слоги, пустые кружки краткие, толстая черта отмечает паузу. Первая строка словно набирает высоту, вторая мягко опускается. Шиллер сравнил это с фонтаном, струя которого взлетает и снова падает. Такими парами древние греки писали надгробные надписи, а римский поэт Овидий составил из них целые книги стихов.",
+      "english": "Two unequal lines take turns: a long one of six feet is followed by a shorter one. Red bars show long syllables, hollow circles short ones, and a thick stroke marks the pause. The first line seems to gain height, and the second settles gently back. Schiller likened this to a fountain whose jet leaps up and falls again. The ancient Greeks wrote epitaphs in such pairs, and the Roman poet Ovid filled whole books of poetry with them, one couplet after another.",
+      "source": "https://en.wikipedia.org/wiki/Elegiac_couplet",
+      "clue": "Пара строк, взлетающая и опадающая, словно струя фонтана",
+      "clueEn": "A pair of lines that rises and falls like the jet of a fountain"
+    },
+    {
+      "ru": "Сапфическая строфа",
+      "en": "Sapphic stanza",
+      "text": "Три одинаковые строки по одиннадцать слогов и под ними коротенькая, всего из пяти, будто выдох после долгой фразы. Долгие слоги нарисованы красными полосками, краткие пустыми кружками, серый знак допускает оба варианта. Строфа носит имя Сапфо, поэтессы с острова Лесбос, певшей стихи под лиру. Позже римляне Катулл и Гораций перенесли этот узор в латынь, и он пережил своих создателей на многие столетия.",
+      "english": "Three matching lines of eleven syllables are followed by a tiny one of only five, like a breath let out after a long phrase. Long syllables appear as red bars, short ones as hollow circles, and a grey mark allows either. The stanza bears the name of Sappho, a woman poet from the island of Lesbos who sang her verses to the lyre. Later the Romans Catullus and Horace carried the pattern into Latin, and it has outlived its makers by many centuries.",
+      "source": "https://en.wikipedia.org/wiki/Sapphic_stanza",
+      "clue": "Три длинные строки и короткий выдох, узор поэтессы с Лесбоса",
+      "clueEn": "Three long lines and a short sigh, a pattern from Lesbos"
+    },
+    {
+      "ru": "Дольник",
+      "en": "Dolnik",
+      "text": "В четырёх строках по три красных ударных слога, а между ними то один, то два пустых кружка безударных. Счёт ударов постоянен, но промежутки гуляют, и стих звучит свободнее привычных ямбов, не теряя музыки. Такой ход знаком народным песням. Русские переводчики Гейне помогли ему прижиться, а в начале двадцатого века Блок и Ахматова сделали его гибким голосом лирики, близким к живой взволнованной речи.",
+      "english": "Each of four lines carries three red stressed syllables, with sometimes one and sometimes two hollow unstressed circles between them. The number of beats stays fixed while the gaps wander, so the verse sounds freer than the usual iambs without losing its music. Folk songs know this gait well. Russian translators of Heine helped it take root, and in the early twentieth century Blok and Akhmatova turned it into a supple lyric voice close to excited living speech.",
+      "source": "https://en.wikipedia.org/wiki/Dolnik",
+      "clue": "Ударов в строке поровну, а промежутки между ними гуляют",
+      "clueEn": "The beats are counted, but the gaps between them wander"
+    },
+    {
+      "ru": "Обычный метр",
+      "en": "Common metre",
+      "text": "Строки на схеме чередуются: в одной четыре стопы, в следующей три. Каждая стопа состоит из маленького пустого синего кружка и красного ударного, а серые чёрточки разводят их. Короткая строка оставляет место для вздоха, поэтому такие стихи очень удобно петь. По этой мерке сложены многие английские церковные гимны, среди них знаменитый Amazing Grace. Эмили Дикинсон тоже любила её и наполняла простой напев неожиданными мыслями.",
+      "english": "Lines in the diagram alternate: one has four feet, the next has three. Every foot pairs a small hollow blue circle with a red stressed one, and grey strokes keep them apart. The shorter line leaves room for a breath, which makes such verses very easy to sing. Many English hymns are cut to this measure, among them the famous Amazing Grace. Emily Dickinson was fond of it as well and filled its plain tune with startling thoughts.",
+      "source": "https://en.wikipedia.org/wiki/Common_metre",
+      "clue": "Четыре шага, потом три: удобная мерка английских гимнов",
+      "clueEn": "Four beats, then three: the handy mould of English hymns"
+    },
+    {
+      "ru": "Хайку",
+      "en": "Haiku",
+      "text": "Пустые кружки изображают слоги: в первой строке пять, во второй семь, в третьей снова пять. Это крошечное японское стихотворение ловит одно мгновение и обычно содержит слово, указывающее на время года, скажем цветущую сакуру или цикаду. По-японски его чаще записывают в один вертикальный столбец. Мацуо Басё, Бусон и Исса показали, что в нескольких словах помещаются целый пруд, дождь или осенний вечер.",
+      "english": "The hollow circles are syllables: five in the first line, seven in the second and five again in the third. This tiny Japanese poem catches a single moment and usually includes a word that points to the season, such as cherry blossom or a cicada. In Japanese it is mostly written as one vertical column. Matsuo Basho, Buson and Issa showed that a handful of words can hold a whole pond, a shower of rain or an autumn evening.",
+      "source": "https://en.wikipedia.org/wiki/Haiku",
+      "clue": "Крошечное японское стихотворение о мгновении и времени года",
+      "clueEn": "A tiny Japanese poem that catches one moment of a season"
+    },
+    {
+      "ru": "Танка",
+      "en": "Tanka",
+      "text": "Пять строк из пустых кружков показывают счёт слогов: пять, семь, пять и ещё дважды по семь. Эта японская форма старше хайку, её последние две строки часто поворачивают картину к чувству. Придворные обменивались такими стихами как посланиями. Сотни образцов сохранили старинные антологии «Манъёсю» и «Кокинсю». Традиция жива: в императорском дворце и сегодня устраивают новогоднее поэтическое чтение, где звучат именно эти пятистишия.",
+      "english": "Five lines of hollow circles show the syllable count: five, seven, five and then seven twice more. This Japanese form is older than haiku, and its last two lines often turn the scene towards a feeling. Courtiers exchanged such poems like messages. The old anthologies Man'yoshu and Kokinshu preserve a great many of them. The custom is still alive: the imperial palace holds a New Year poetry reading to this day, where exactly these five-line poems are recited.",
+      "source": "https://en.wikipedia.org/wiki/Tanka",
+      "clue": "Японское пятистишие, которым когда-то переписывались придворные",
+      "clueEn": "Five Japanese lines that courtiers once sent as messages"
+    },
+    {
+      "ru": "Синквейн",
+      "en": "Cinquain",
+      "text": "Пустые кружки выстраиваются лесенкой: в строках два, четыре, шесть, восемь слогов, а потом сразу снова два. Стихотворение растёт и вдруг сжимается, так что последняя строчка звучит как вывод или неожиданный поворот. Придумала эту форму американская поэтесса Аделаида Крэпси в начале двадцатого века, вдохновляясь японскими стихами. Сегодня похожее пятистишие стало школьным упражнением, только там обычно считают уже не слоги, а слова.",
+      "english": "The hollow circles form a staircase: the lines have two, four, six and eight syllables, and then suddenly two again. The poem swells and abruptly shrinks, so the final line sounds like a verdict or an unexpected turn. The American poet Adelaide Crapsey devised the form in the early twentieth century, taking inspiration from Japanese verse. Today a related five-line poem has become a classroom exercise, although there the pupils usually count words instead of syllables.",
+      "source": "https://en.wikipedia.org/wiki/Cinquain",
+      "clue": "Пять строк лесенкой, которые растут и резко сжимаются",
+      "clueEn": "Five lines that climb like stairs and then suddenly shrink"
+    },
+    {
+      "ru": "Шлока",
+      "en": "Shloka",
+      "text": "Две длинные строки из пустых кружков разделены посередине толстой чертой, и в каждой половине по восемь слогов. Этот санскритское двустишие стало главным кирпичиком древней индийской поэзии: из него сложены огромные части «Махабхараты», «Рамаяна» и «Бхагавадгита». Предание говорит, что мудрец Вальмики увидел, как охотник подстрелил одну из пары птиц, и его горе само вылилось в первую такую строфу.",
+      "english": "Two long lines of hollow circles are each split in the middle by a thick stroke, with eight syllables in every half. This Sanskrit couplet became the basic brick of ancient Indian poetry: it builds vast stretches of the Mahabharata, as well as the Ramayana and the Bhagavad Gita. Legend says that the sage Valmiki saw a hunter shoot one bird of a loving pair, and his grief poured out of its own accord as the very first verse of this kind.",
+      "source": "https://en.wikipedia.org/wiki/Shloka",
+      "clue": "Санскритское двустишие, рождённое, по преданию, из жалости к птице",
+      "clueEn": "A Sanskrit couplet said to have been born from pity for a bird"
+    },
+    {
+      "ru": "Белый стих",
+      "en": "Blank verse",
+      "text": "Семь строк одной длины, в каждой пять раз пустой синий кружок сменяется красным, а значков рифмы на концах нет вовсе. Ритм держится строго, созвучий же поэт не ищет, и речь звучит достойно и естественно. Так написаны пьесы Шекспира, «Потерянный рай» Мильтона и «Маленькие трагедии» Пушкина. Не путайте с верлибром: там свободен и сам ритм, а здесь счёт стоп соблюдается от первой строки до последней.",
+      "english": "Seven lines of equal length each swap a hollow blue circle for a red one five times, and there are no rhyme marks at the ends at all. The rhythm is strictly kept, but the poet seeks no matching sounds, so the speech feels dignified and natural. Shakespeare's plays, Milton's Paradise Lost and Pushkin's Little Tragedies are written like this. Do not confuse it with free verse, where the rhythm is loose too; here the count of feet holds from first line to last.",
+      "source": "https://en.wikipedia.org/wiki/Blank_verse",
+      "clue": "Ритм строгий, а рифмы нет: так часто говорят герои на сцене",
+      "clueEn": "Strict in rhythm yet unrhymed, a favourite of the stage"
+    },
+    {
+      "ru": "Аллитерационный стих",
+      "en": "Alliterative verse",
+      "text": "Каждую строку посередине рассекает тёмная черта, и в обеих половинах по два красных ударных слога. Пустые кружки вокруг них идут свободнее. Половины скрепляет не рифма в конце, а повтор первых звуков в ударных словах, словно перекличка через паузу. Такой стих знали древние англичане и скандинавы. Им сложены поэма «Беовульф» и песни «Старшей Эдды», которые сказители удерживали в памяти и произносили вслух.",
+      "english": "A dark stroke cuts every line down the middle, and each half has two red stressed syllables. The hollow circles around them move more freely. What binds the halves is not an end rhyme but the repetition of opening sounds in stressed words, like a call answered across the pause. Speakers of Old English and Old Norse knew this verse well. The poem Beowulf and the lays of the Elder Edda are built from it, shaped to be held in memory and spoken aloud.",
+      "source": "https://en.wikipedia.org/wiki/Alliterative_verse",
+      "clue": "Вместо рифмы перекликаются начальные звуки двух половин строки",
+      "clueEn": "No end rhyme: the two halves are tied by echoing first sounds"
+    },
+    {
+      "ru": "Верлибр",
+      "en": "Free verse",
+      "text": "Строки на картинке совсем разной длины, красные и пустые кружки идут без всякого порядка, а в одном месте даже зияет пропуск. Здесь нет ни постоянного размера, ни обязательной рифмы. Целостность создают дыхание фразы, повторы и то, где поэт решил оборвать строку. Во Франции такую манеру назвали vers libre. Уолт Уитмен в 1855 году выпустил «Листья травы», и его широкие перечисления показали, как мощно это звучит.",
+      "english": "The lines in the picture differ widely in length, red and hollow circles follow no regular order, and in one place there is even a gap. There is no fixed metre and no required rhyme. What holds the poem together is the sweep of each phrase, repetition and the point where the poet chooses to break a line. The French called this manner vers libre. In 1855 Walt Whitman published Leaves of Grass, and its broad catalogues showed how powerful it can sound.",
+      "source": "https://en.wikipedia.org/wiki/Free_verse",
+      "clue": "Ни размера, ни обязательной рифмы: строка рвётся, где решил поэт",
+      "clueEn": "No set metre or rhyme: lines break wherever the poet chooses"
+    },
+    {
+      "ru": "Парная рифма",
+      "en": "Couplet",
+      "text": "Каждая строка показана цветной полоской с квадратиком на конце, и одинаковый цвет с одинаковой буквой означают созвучие. Узор читается как a a b b: сначала рифмуются две соседние строки, затем следующие две. Ухо получает ответ сразу, поэтому такие стихи легко запомнить. Этим способом Чосер вёл повествование в «Кентерберийских рассказах». Он обычен и в детских стишках, и в баснях, где короткая пара строк может прозвучать как поговорка.",
+      "english": "Each line of verse is shown as a coloured bar with a square at its end, and matching colours and letters mean a rhyme. The pattern reads a a b b: two neighbouring lines chime, then the next two. The ear gets its answer straight away, which makes such verse easy to remember. Chaucer drove the storytelling of The Canterbury Tales this way. It is common in nursery rhymes and in fables too, where a short pair of lines can ring out like a proverb.",
+      "source": "https://en.wikipedia.org/wiki/Couplet",
+      "clue": "Соседние строки созвучны попарно: ответ приходит сразу",
+      "clueEn": "Neighbouring lines chime two by two, so the echo comes at once"
+    },
+    {
+      "ru": "Перекрёстная рифма",
+      "en": "Alternate rhyme",
+      "text": "Цветные полоски с квадратиками чередуются: первая строка перекликается с третьей, вторая с четвёртой, что записано буквами a b a b. Две рифмы переплетаются, как пряди в косе. Ожидание длится ровно одну строку, и стих движется плавно, не топчась на месте. В русской лирике это самый частый порядок. Его знают и бесчисленные песни, где куплет из четырёх строк сам ложится на мелодию и легко запоминается.",
+      "english": "Coloured bars with squares take turns: the first line answers the third and the second answers the fourth, written as a b a b. The two rhymes weave together like strands of a braid. Each echo is delayed by just one line, so the verse moves forward smoothly instead of marking time. It is the commonest arrangement in Russian lyric poetry. Countless songs know it as well, where a verse of four lines settles naturally onto a tune and stays in the memory.",
+      "source": "https://en.wikipedia.org/wiki/Rhyme_scheme",
+      "clue": "Рифмы идут через одну, переплетаясь, словно пряди косы",
+      "clueEn": "Echoes skip a line and weave together like a braid"
+    },
+    {
+      "ru": "Опоясывающая рифма",
+      "en": "Enclosed rhyme",
+      "text": "На картинке одна пара цветных полосок обнимает другую: квадратики и буквы дают порядок a b b a. Внутренние строки рифмуются сразу, а первой приходится ждать ответа до самого конца строфы. Возникает чувство замкнутого круга и спокойного возвращения. Так построены четверостишия в сонетах Петрарки. Теннисон сделал этот узор основой большой поэмы In Memoriam, посвящённой памяти друга, и мысль там будто вновь и вновь возвращается к началу.",
+      "english": "In the picture one pair of coloured bars hugs another: the squares and letters give the order a b b a. The inner lines rhyme at once, while the first must wait for its answer until the very end of the stanza. The effect is a closed circle and a quiet homecoming. The four-line sections of Petrarch's sonnets are built so. Tennyson made this pattern the frame of In Memoriam, his long poem mourning a friend, where thought seems to circle back again and again.",
+      "source": "https://en.wikipedia.org/wiki/Enclosed_rhyme",
+      "clue": "Крайние строки обнимают две внутренние, замыкая круг",
+      "clueEn": "The outer lines embrace the inner two and close a circle"
+    },
+    {
+      "ru": "Монорим",
+      "en": "Monorhyme",
+      "text": "Шесть цветных полосок подряд заканчиваются одинаковыми квадратиками и одной буквой a: все строки рифмуются между собой. Найти столько созвучий непросто, и чем дальше, тем заметнее изобретательность автора. В арабской касыде одна рифма может тянуться через всё длинное стихотворение. У русских и других поэтов настойчивый повтор нередко служит шутке, как у Апухтина в стихах «Когда будете, дети, студентами».",
+      "english": "Six coloured bars in a row finish with identical squares and the single letter a: every line rhymes with all the others. Finding so many matching words is no easy job, and the longer it goes on, the more the writer's ingenuity shows. In the Arabic qasida one rhyme may run through an entire long poem. Russian and other poets often use the insistent echo for comic effect, as Apukhtin did in verses addressed to children about their future days as students.",
+      "source": "https://en.wikipedia.org/wiki/Monorhyme",
+      "clue": "Одно и то же созвучие в конце каждой строки без исключения",
+      "clueEn": "One and the same sound closes every single line without fail"
+    },
+    {
+      "ru": "Балладная строфа",
+      "en": "Ballad stanza",
+      "text": "На рисунке строки показаны полосами с квадратиком на конце, длинные и короткие чередуются. Рифмуются только короткие, вторая и четвёртая, поэтому у них общий цвет и буква, а серые строки с буквой x остаются без пары. Так сложены многие шотландские и английские народные баллады, которые пели из поколения в поколение. Тот же простой шаг взял Кольридж для «Сказания о старом мореходе», и долгий морской рассказ зазвучал по-народному.",
+      "english": "The picture shows lines of verse as bars with a square at the end, long and short ones taking turns. Only the short second and fourth lines rhyme, so they share a colour and a letter, while the grey lines marked x have no partner. Many Scottish and English folk ballads are built this way and were sung from generation to generation. Coleridge borrowed the same simple tread for The Rime of the Ancient Mariner, giving a long sea tale a folk voice.",
+      "source": "https://en.wikipedia.org/wiki/Ballad",
+      "clue": "Четверостишие народных песен-сказаний, где рифмуются лишь чётные строки.",
+      "clueEn": "Four-line unit of folk story songs where only the even lines rhyme."
+    },
+    {
+      "ru": "Терцины",
+      "en": "Terza rima",
+      "text": "Стихи здесь идут тройками, и каждая тройка цепляется за следующую. Крайние строки рифмуются между собой, а средняя задаёт новую рифму, которую подхватывают первая и третья строки соседней группы. Цвета на рисунке переходят дальше, словно звенья, а замыкает цепь одна отдельная строка. Этой формой Данте написал всю «Божественную комедию»: читателя так и тянет вперёд, вслед за путником через Ад, Чистилище и Рай.",
+      "english": "Here the verse moves in threes, and each group hooks onto the next. The outer lines rhyme with each other, while the middle one introduces a new rhyme that the first and third lines of the following group pick up. The colours in the picture pass along like links, and a single separate line closes the chain. Dante wrote the whole Divine Comedy in this form, which keeps pulling the reader onward with the traveller through Hell, Purgatory and Paradise.",
+      "source": "https://en.wikipedia.org/wiki/Terza_rima",
+      "clue": "Трёхстишия, сцепленные рифмой в цепь: ими написано странствие по загробному миру.",
+      "clueEn": "Three-line links chained by rhyme, used for a famous journey through the afterlife."
+    },
+    {
+      "ru": "Октава",
+      "en": "Ottava rima",
+      "text": "В этих восьми строках две рифмы сначала трижды сменяют друг друга, а под конец появляется новая, причём сразу парой. На рисунке это видно по двум чередующимся цветам и третьему внизу. Итальянцы Боккаччо, Ариосто и Тассо вели такими восьмистишиями длинные повествования. Байрон в «Дон Жуане» и Пушкин в «Домике в Коломне» оценили другое: последнее двустишие отлично подходит для шутки или неожиданного поворота.",
+      "english": "In these eight lines two rhymes first take turns three times over, and then a new one arrives at the end as a pair. The picture shows this as two alternating colours with a third one at the bottom. The Italians Boccaccio, Ariosto and Tasso carried long narratives in such blocks. Byron in Don Juan and Pushkin in The Little House in Kolomna prized something else: the final couplet is perfect for a joke or a sudden change of direction.",
+      "source": "https://en.wikipedia.org/wiki/Ottava_rima",
+      "clue": "Восемь строк с перекрёстными рифмами и парной концовкой, любимые Ариосто.",
+      "clueEn": "Eight lines of alternating rhymes and a paired ending, a favourite of Ariosto."
+    },
+    {
+      "ru": "Королевская строфа",
+      "en": "Rhyme royal",
+      "text": "Семистрочная постройка начинается как обычное четверостишие с перекрёстной рифмой. Пятая строка повторяет звучание четвёртой и служит шарниром, а две последние образуют пару на новую рифму. Джеффри Чосер рассказал так печальную любовную историю «Троил и Крессида». Пышное название связывают с шотландским королём Яковом Первым, которому приписывают поэму «Книга короля», написанную этой строфой: он сочинял стихи сам.",
+      "english": "This seven-line structure opens like an ordinary four-line verse with alternating rhyme. The fifth line echoes the sound of the fourth and works as a hinge, and the last two form a pair on a fresh rhyme. Geoffrey Chaucer told the sad love story of Troilus and Criseyde in it. The grand name is linked with King James the First of Scotland, who is credited with The Kingis Quair, a poem written in this stanza, so the monarch was a poet too.",
+      "source": "https://en.wikipedia.org/wiki/Rhyme_royal",
+      "clue": "Семь строк Чосера, чьё название напоминает о венценосном стихотворце.",
+      "clueEn": "Seven lines used by Chaucer, with a name that recalls a crowned poet."
+    },
+    {
+      "ru": "Спенсерова строфа",
+      "en": "Spenserian stanza",
+      "text": "Девять разноцветных полос складываются в сложный узор всего из трёх рифм, причём средняя из них связывает начало с концом. Последняя полоса заметно длиннее прочих: в ней на одну стопу больше, и строфа завершается неторопливо, как протяжный аккорд. Эдмунд Спенсер придумал её для огромной рыцарской поэмы «Королева фей» в конце XVI века. Позже к ней вернулись Байрон в «Паломничестве Чайльд-Гарольда» и Джон Китс.",
+      "english": "Nine coloured bars form an intricate pattern from just three rhymes, with the middle one tying the opening to the close. The final bar is clearly longer than the others: it has one extra foot, so the stanza ends slowly, like a held chord. Edmund Spenser devised it for The Faerie Queene, his vast poem of knights, at the end of the sixteenth century. Byron later revived it in Childe Harold's Pilgrimage, and John Keats also turned to it.",
+      "source": "https://en.wikipedia.org/wiki/Spenserian_stanza",
+      "clue": "Девять строк с удлинённой последней, придуманные для «Королевы фей».",
+      "clueEn": "Nine lines with a stretched final one, devised for The Faerie Queene."
+    },
+    {
+      "ru": "Онегинская строфа",
+      "en": "Onegin stanza",
+      "text": "Четырнадцать строк этого узора устроены как маленький парад всех основных способов рифмовки. Сначала рифмы идут крест-накрест, потом парами, затем одна пара обнимает другую, а в конце остаётся звонкое двустишие. Пушкин создал такую строфу для романа в стихах и выдерживал её из главы в главу. Много позже индийский писатель Викрам Сет написал этим же рисунком роман «Золотые ворота» о жителях Калифорнии.",
+      "english": "The fourteen lines of this pattern work like a small parade of the main ways to rhyme. First the rhymes alternate, then they come in pairs, next one pair wraps around another, and a ringing couplet remains at the end. Pushkin created the stanza for a novel in verse and kept to it chapter after chapter. Much later the Indian writer Vikram Seth used the same design for The Golden Gate, a novel about people living in California.",
+      "source": "https://en.wikipedia.org/wiki/Onegin_stanza",
+      "clue": "Четырнадцать строк, которыми Пушкин написал свой роман в стихах.",
+      "clueEn": "Fourteen lines in which Pushkin wrote a whole novel in verse."
+    },
+    {
+      "ru": "Итальянский сонет",
+      "en": "Petrarchan sonnet",
+      "text": "Рисунок делит четырнадцать строк на две неравные части. В первых восьми дважды повторяется кольцо, где одна рифма обнимает другую, а в последних шести вступают три новые. На этом переломе мысль обычно поворачивает: вопрос получает ответ, жалоба сменяется раздумьем. Форму связывают с Джакомо да Лентини при сицилийском дворе Фридриха Второго в XIII веке, а прославил её Петрарка стихами о Лауре.",
+      "english": "The picture splits fourteen lines into two unequal parts. In the first eight a ring, where one rhyme embraces another, appears twice, and in the last six, three new rhymes enter. At this break the thought usually turns: a question finds an answer, or a complaint gives way to reflection. The form is traced to Giacomo da Lentini at the Sicilian court of Frederick the Second in the thirteenth century, and Petrarch made it famous with poems about Laura.",
+      "source": "https://en.wikipedia.org/wiki/Petrarchan_sonnet",
+      "clue": "Восемь строк и ещё шесть с поворотом мысли: так Петрарка воспевал Лауру.",
+      "clueEn": "Eight lines, then six with a turn of thought: how Petrarch sang of Laura."
+    },
+    {
+      "ru": "Шекспировский сонет",
+      "en": "Shakespearean sonnet",
+      "text": "Здесь видны три самостоятельных четверостишия, у каждого своя пара цветов, и короткий замок из двух рифмованных строк. Такая схема щедрее на новые созвучия, что удобно для английского языка, где рифм меньше, чем в итальянском. Поэт успевает трижды подойти к теме с разных сторон, а финальное двустишие переворачивает или подытоживает сказанное. Сборник из ста пятидесяти четырёх таких стихотворений вышел в 1609 году.",
+      "english": "Three separate four-line blocks appear here, each with its own two colours, followed by a short lock of two rhyming lines. The scheme asks for fewer repeats of each sound, which suits English, a language poorer in rhymes than Italian. The poet has room to approach the subject three times from different sides, and the closing couplet then overturns or sums up what was said. A collection of one hundred and fifty-four such poems was printed in 1609.",
+      "source": "https://en.wikipedia.org/wiki/Shakespeare's_sonnets",
+      "clue": "Три четверостишия и двустишие под занавес: так писал великий драматург из Стратфорда.",
+      "clueEn": "Three quatrains and a closing couplet, the choice of the playwright from Stratford."
+    },
+    {
+      "ru": "Венок сонетов",
+      "en": "Crown of sonnets",
+      "text": "На картинке четырнадцать маленьких листков водят хоровод вокруг большого. Последняя строка каждого стихотворения открывает следующее, так что круг замыкается без разрыва. Главный лист в центре, магистрал, собран из всех первых строк по порядку, и его цветные полоски как бы прорастают в окружающие тексты. Максимилиан Волошин создал так цикл Corona Astralis, а Джон Донн раньше сплёл похожую цепь покороче, всего из семи сонетов.",
+      "english": "In the picture fourteen small sheets circle around a large one. The last line of each poem opens the next, so the ring closes without a break. The central sheet, the master sonnet, is assembled from all the first lines in order, and its coloured stripes seem to sprout into the surrounding texts. Maximilian Voloshin built his cycle Corona Astralis this way, while John Donne had earlier woven a shorter chain of the same kind from just seven sonnets.",
+      "source": "https://en.wikipedia.org/wiki/Crown_of_sonnets",
+      "clue": "Кольцо стихотворений, чьи первые строки складываются в ещё одно, главное.",
+      "clueEn": "A ring of poems whose first lines join up to make one more, the master piece."
+    },
+    {
+      "ru": "Лимерик",
+      "en": "Limerick",
+      "text": "Пять строк этого шуточного стишка устроены так: первая, вторая и пятая длинные и рифмуются между собой, а третья с четвёртой короче и держатся своей парой. Обычно сначала появляется чудак из какого-нибудь места, затем с ним случается нелепица, и всё кончается комичным выводом. Эдвард Лир прославил такие стихи «Книгой нонсенса» 1846 года. Называется жанр так же, как город в Ирландии, хотя связь между ними туманна.",
+      "english": "This comic verse has five lines: the first, second and fifth are long and rhyme together, while the third and fourth are shorter and form their own pair. Usually an oddball from some place appears first, something absurd happens to them, and a funny conclusion wraps it up. Edward Lear made such rhymes famous with A Book of Nonsense in 1846. The genre shares its name with a city in Ireland, although the link between the two remains hazy.",
+      "source": "https://en.wikipedia.org/wiki/Limerick_(poetry)",
+      "clue": "Пятистрочный шуточный стишок про чудака, каких сочинял Эдвард Лир.",
+      "clueEn": "A five-line comic rhyme about an oddball, the kind Edward Lear wrote."
+    },
+    {
+      "ru": "Баллада (твёрдая форма)",
+      "en": "Ballade",
+      "text": "Три восьмистишия и половинное заключение построены всего на трёх созвучиях, одних и тех же от начала до конца. Обведённая рамкой строка возвращается в финале каждой части слово в слово, и стихотворение словно бьёт в одну точку. Короткая концовка, посылка, по обычаю обращена к принцу, то есть к покровителю или главе поэтического состязания. Великим мастером такой формы во Франции XV века был Франсуа Вийон.",
+      "english": "Three eight-line stanzas and a half-size ending rest on only three rhyme sounds, unchanged from start to finish. The framed line returns word for word at the close of every part, so the poem keeps striking the same spot. The short final section, the envoi, is by custom addressed to a prince, meaning a patron or the head of a poetry contest. A great master of this design in fifteenth-century France was Francois Villon.",
+      "source": "https://en.wikipedia.org/wiki/Ballade_(forme_fixe)",
+      "clue": "Старинная французская форма с рефреном и посылкой принцу, конёк Вийона.",
+      "clueEn": "An old French form with a refrain and a send-off to a prince, Villon's forte."
+    },
+    {
+      "ru": "Рондо",
+      "en": "Rondeau",
+      "text": "Всё стихотворение обходится двумя рифмами и делится на куски в пять, три и пять строк. После второго и третьего появляется коротенький серый хвостик в рамке: это начальные слова первой строки, вернувшиеся эхом. Он не рифмуется, но каждый раз звучит чуть иначе по смыслу. Во Франции так изящно писал Клеман Маро, а канадец Джон Маккрей в 1915 году сочинил по этому образцу «На полях Фландрии», стихи о павших и маках.",
+      "english": "The whole poem makes do with two rhymes and falls into blocks of five, three and five lines. After the second and third comes a tiny grey framed tail: the opening words of the first line, returning as an echo. It does not rhyme, yet each time its meaning sounds a little different. In France Clement Marot wrote such pieces with grace, and in 1915 the Canadian John McCrae shaped In Flanders Fields on this model, a poem about the fallen and the poppies.",
+      "source": "https://en.wikipedia.org/wiki/Rondeau_(forme_fixe)",
+      "clue": "Два созвучия на всё стихотворение и начальные слова, дважды возвращающиеся эхом.",
+      "clueEn": "Two rhymes for a whole poem, with its opening words echoing back twice."
+    },
+    {
+      "ru": "Триолет",
+      "en": "Triolet",
+      "text": "Всего восемь строк, но часть из них повторяется дословно. Первая, заключённая в рамку, звучит трижды: в начале, в середине и ближе к концу. Вторая возвращается один раз, замыкая стихотворение. Поэту остаётся сочинить совсем немного нового, зато так, чтобы знакомые слова каждый раз получали другой оттенок. Форма родилась в средневековой Франции; в России к ней обращался Карамзин, в Англии Роберт Бриджес и Томас Харди.",
+      "english": "There are only eight lines, and some of them repeat exactly. The first, set in a frame, is heard three times: at the start, in the middle and near the end. The second comes back once to close the poem. The poet has very little new to write, but must make the familiar words take on a different shade each time. The form was born in medieval France; Karamzin tried it in Russia, and Robert Bridges and Thomas Hardy used it in England.",
+      "source": "https://en.wikipedia.org/wiki/Triolet",
+      "clue": "Восемь строк, из которых первая успевает прозвучать целых три раза.",
+      "clueEn": "Eight lines in which the very first one manages to be heard three times."
+    },
+    {
+      "ru": "Вилланель",
+      "en": "Villanelle",
+      "text": "Пять трёхстиший и заключительное четверостишие держатся на двух повторяющихся строках. Ярко-красная и фиолетовая полосы из первой группы по очереди возвращаются в конце следующих, а в финале встают рядом. Бледно-красные строки рифмуются с ними, синие образуют собственный ряд. Навязчивые повторы хорошо передают мысль, от которой невозможно отвязаться: так у Дилана Томаса в обращении к умирающему отцу и у Элизабет Бишоп в стихах об утратах.",
+      "english": "Five groups of three and a closing group of four rest on two repeating lines. The bright red and violet bars from the first group return by turns at the end of later ones and finally stand side by side. Pale red lines rhyme with them, and blue ones form a rhyming row of their own. The insistent returns suit a thought that will not let go, as in Dylan Thomas's plea to a dying father and Elizabeth Bishop's poem One Art about losing things.",
+      "source": "https://en.wikipedia.org/wiki/Villanelle",
+      "clue": "Девятнадцать строк, где два рефрена чередуются и встречаются в финале.",
+      "clueEn": "Nineteen lines where two refrains take turns and meet at the very end."
+    },
+    {
+      "ru": "Секстина",
+      "en": "Sestina",
+      "text": "Вместо рифмы здесь играют сами слова: шесть из них заканчивают строки первой строфы и затем кочуют по всем остальным. На рисунке это кружки с номерами в шести столбцах, а пересекающиеся линии показывают переезды. Порядок меняется по одному правилу: берут поочерёдно то нижнее, то верхнее слово. Изобретателем считают трубадура Арнаута Даниэля из XII века, его примеру следовали Данте и Петрарка. Венчает всё короткая строфа, не показанная здесь.",
+      "english": "Instead of rhyme, the words themselves do the playing: six of them end the lines of the first stanza and then travel through all the others. The picture shows them as numbered circles in six columns, with crossing lines tracing the moves. The order shifts by one rule, taking words alternately from the bottom and the top. The twelfth-century troubadour Arnaut Daniel is seen as its inventor; Dante and Petrarch followed. A short final stanza, not drawn, completes it.",
+      "source": "https://en.wikipedia.org/wiki/Sestina",
+      "clue": "Шесть конечных слов кочуют по строфам в строгом порядке вместо рифм.",
+      "clueEn": "Six end words migrate between stanzas in a strict order instead of rhyming."
+    },
+    {
+      "ru": "Пантун",
+      "en": "Pantoum",
+      "text": "Это стихи, которые всё время оглядываются назад. Вторая и четвёртая строки каждой четвёрки переезжают в следующую и становятся там первой и третьей, о чём говорят цветные стрелки. В конце звучит самая первая строка, и круг смыкается. Образцом послужил малайский народный жанр пантун беркаит, то есть сцепленный пантун. Виктор Гюго напечатал перевод такого текста, а Бодлер в «Гармонии вечера» сделал нечто очень близкое.",
+      "english": "These are poems that keep looking back. The second and fourth lines of each group of four move on to the next, where they become the first and third, as the coloured arrows show. At the end the very first line sounds again and the circle shuts. The model was a Malay folk genre, the pantun berkait, meaning linked pantun. Victor Hugo printed a translation of one such text, and Baudelaire did something very close to it in his poem Harmonie du soir.",
+      "source": "https://en.wikipedia.org/wiki/Pantoum",
+      "clue": "Малайская по происхождению цепь четверостиший, где строки возвращаются.",
+      "clueEn": "A chain of four-line groups of Malay origin in which lines come round again."
+    },
+    {
+      "ru": "Рубаи",
+      "en": "Rubai",
+      "text": "Четыре строки, из которых рифмуются первая, вторая и четвёртая, а третья остаётся свободной. Эта заминка перед концом накапливает напряжение, и последняя строка звучит как вывод. В персидской поэзии такими миниатюрами говорили о быстротечности жизни, вине, любви и судьбе. Самым известным автором на Западе стал Омар Хайям благодаря вольному переводу Эдварда Фицджеральда 1859 года. Множественное число этого слова: рубаият.",
+      "english": "Four lines in which the first, second and fourth rhyme while the third goes free. That pause before the end builds up tension, so the last line lands like a verdict. Persian poets used these miniatures to speak of how quickly life passes, of wine, love and fate. Omar Khayyam became the best-known author in the West thanks to the free translation published by Edward FitzGerald in 1859. The plural of the term is rubaiyat, familiar from the title of that book.",
+      "source": "https://en.wikipedia.org/wiki/Ruba'i",
+      "clue": "Персидское четверостишие со свободной третьей строкой, прославленное Хайямом.",
+      "clueEn": "A Persian four-liner with a free third line, made famous by Khayyam."
+    },
+    {
+      "ru": "Газель",
+      "en": "Ghazal",
+      "text": "Стихотворение складывается из двустиший. В первом рифмуются обе строки, а дальше рифму несёт лишь вторая, тогда как серые первые строки свободны. Одно и то же созвучие тянется до конца, и слушатель ждёт его возвращения. Темы обычно связаны с любовью, разлукой и тоской по божественному. Поэт нередко называет себя по имени в последнем двустишии. Прославились этим жанром Хафиз, Руми, Физули и Галиб; на урду такие стихи часто поют.",
+      "english": "The poem is made of couplets. In the first one both lines rhyme, and after that only the second line carries the rhyme while the grey first lines stay free. A single sound runs to the very end, and listeners wait for it to return. The themes usually involve love, separation and longing for the divine. Poets often mention their own name in the last couplet. Hafez, Rumi, Fuzuli and Ghalib won fame in this genre, and in Urdu such verses are often sung.",
+      "source": "https://en.wikipedia.org/wiki/Ghazal",
+      "clue": "Восточные двустишия на одну рифму, в конце которых поэт называет себя.",
+      "clueEn": "Eastern couplets on one rhyme where the poet signs their name at the end."
+    },
+    {
+      "ru": "Десима",
+      "en": "Décima",
+      "text": "Десять коротких строк, обычно восьмисложных, образуют стройную фигуру: два кольца из рифм по краям и перемычку из двух строк между ними. Благодаря этому мысль сначала заявляется, потом разворачивается и красиво закрывается. Испанец Висенте Эспинель напечатал образцы в 1591 году, и его имя закрепилось за этим узором. На Кубе, в Пуэрто-Рико и в Мексике народные певцы до сих пор сочиняют такие строфы на ходу, состязаясь друг с другом.",
+      "english": "Ten short lines, usually of eight syllables, make a neat shape: two enclosing rhyme rings at the sides and a two-line bridge between them. This lets an idea be stated, developed and then closed with elegance. The Spaniard Vicente Espinel printed examples in 1591, and his name has stayed attached to the pattern. In Cuba, Puerto Rico and Mexico folk singers still invent such stanzas on the spot, often competing with one another before an audience.",
+      "source": "https://en.wikipedia.org/wiki/Décima",
+      "clue": "Десять строк, которые народные певцы Кубы сочиняют прямо на ходу.",
+      "clueEn": "Ten lines that folk singers in Cuba make up on the spot."
+    },
+    {
+      "ru": "Бернсова строфа",
+      "en": "Burns stanza",
+      "text": "Шесть строк с очень узнаваемой походкой: три длинные на одну рифму, затем короткая на другую, снова длинная и опять короткая. Отрывистые четвёртая и шестая звучат как лукавые реплики в сторону. Шотландец Роберт Бёрнс писал так обращения к полевой мыши и даже к вши на дамской шляпке. Форма существовала и раньше; её старое название Standard Habbie напоминает о плакальной песне по волынщику Хэбби Симпсону.",
+      "english": "Six lines with a very recognisable gait: three long ones on one rhyme, then a short one on another, a long one again and a short one once more. The clipped fourth and sixth lines sound like sly asides. The Scot Robert Burns used it to address a field mouse and even a louse on a lady's bonnet. The pattern is older than Burns; its earlier name, Standard Habbie, recalls a mock lament for a piper called Habbie Simson.",
+      "source": "https://en.wikipedia.org/wiki/Burns_stanza",
+      "clue": "Шестистишие с двумя короткими строками, любимое шотландским бардом.",
+      "clueEn": "A six-line verse with two short lines, loved by the national bard of Scotland."
+    },
+    {
+      "ru": "Акростих",
+      "en": "Acrostic",
+      "text": "Прочтите начальные буквы сверху вниз, и из них сложится новое слово. На рисунке они стоят в красных квадратах и дают английское VERSE, то есть «стих», а остальной текст заменён бледно-голубыми точками. Приём стар: в некоторых еврейских псалмах строки идут по алфавиту, знали его греки и римляне. Так прячут имена и посвящения. Льюис Кэрролл в финальном стихотворении «Зазеркалья» укрыл полное имя Алисы Плезенс Лидделл.",
+      "english": "Read the initial letters from top to bottom and a new word appears. In the picture they sit in red squares and spell VERSE, while the rest of the text is replaced by pale blue dots. The trick is old: in some Hebrew psalms the lines follow the alphabet, and Greeks and Romans knew it too. It is a way to hide names and dedications. Lewis Carroll tucked the full name of Alice Pleasance Liddell into the closing poem of Through the Looking-Glass.",
+      "source": "https://en.wikipedia.org/wiki/Acrostic",
+      "clue": "Стихи, где первые буквы строк, прочитанные сверху вниз, дают тайное слово.",
+      "clueEn": "Verse whose first letters, read from top to bottom, reveal a hidden word."
+    },
+    {
+      "ru": "Перенос",
+      "en": "Enjambment",
+      "text": "Фраза не помещается в строку и перепрыгивает в следующую. На рисунке красные изогнутые стрелки переносят её с конца первой и третьей синих линий дальше, а тёмные точки отмечают, где предложение действительно кончается. Глаз и голос на миг зависают на краю, и слово после разрыва звучит особенно веско. Этим охотно пользовались Марина Цветаева и Иосиф Бродский. Во многих языках прижилось французское название, означающее «перешагивание».",
+      "english": "A phrase does not fit into its line and leaps into the next one. In the picture red curved arrows carry it onward from the end of the first and third blue lines, and dark dots mark where sentences truly stop. Eye and voice hang on the edge for a moment, so the word after the break sounds especially weighty. Marina Tsvetaeva and Joseph Brodsky were fond of the effect. English uses a French name for it, which suggests the idea of striding over.",
+      "source": "https://en.wikipedia.org/wiki/Enjambment",
+      "clue": "Фраза перешагивает через край строки и заканчивается уже в следующей.",
+      "clueEn": "A phrase strides over the edge of a line and finishes in the one below."
+    },
+    {
+      "ru": "Цезура",
+      "en": "Caesura",
+      "text": "Посреди строки голос ненадолго останавливается, словно переводя дыхание. Пять примеров на картинке разрезаны красной двойной чертой на синюю и зелёную половины. Такая пауза помогает не захлебнуться в длинном стихе и подчёркивает смысл. Она обязательна во французском александрийском двенадцатисложнике, хорошо известна латинской поэзии, а в древнеанглийском «Беовульфе» делит каждую строку на две части. Музыканты тем же словом называют перерыв в звучании.",
+      "english": "Midway through a line the voice stops briefly, as if catching breath. The five examples in the picture are cut by a red double stroke into a blue half and a green half. Such a rest keeps a long verse from running away with the speaker and brings out its meaning. It is a fixture of the French Alexandrine of twelve syllables, familiar in Latin poetry, and in the Old English Beowulf it splits every line in two. Musicians use the same term for a break in sound.",
+      "source": "https://en.wikipedia.org/wiki/Caesura",
+      "clue": "Внутренняя пауза, рассекающая строку на две половины, как вдох при чтении.",
+      "clueEn": "An inner pause that splits a line into two halves, like a breath while reading."
+    },
+    {
+      "ru": "Люкбат",
+      "en": "Lục bát",
+      "text": "Кружки здесь означают слоги. Строки по шесть и по восемь чередуются, а рифма перетекает между ними по цепочке. Шестой слог короткой строки откликается в шестом слоге длинной, что показано красным. Восьмой же передаёт новое созвучие, синее, дальше, а затем в свой черёд вступает зелёное. Название этого вьетнамского размера так и переводится: «шесть-восемь». Им написана знаменитая поэма Нгуен Зу о судьбе девушки Киеу, и он живёт в народных песнях.",
+      "english": "The circles here stand for syllables. Lines of six and eight take turns, and rhyme flows between them like a chain. The sixth syllable of a short line is answered by the sixth syllable of the long one, shown in red. The eighth then passes a new sound, in blue, onward, and later a green one takes its turn. The name of this Vietnamese metre means simply six-eight. Nguyen Du used it for The Tale of Kieu, about a young woman's fate, and it lives on in folk songs.",
+      "source": "https://en.wikipedia.org/wiki/Lục_bát",
+      "clue": "Вьетнамский стих из чередующихся строк в шесть и восемь слогов.",
+      "clueEn": "Vietnamese verse of alternating lines with six and eight syllables."
+    },
+    {
+      "ru": "Фигурные стихи",
+      "en": "Concrete poetry",
+      "text": "Текст здесь можно не только читать, но и разглядывать: ряды слов, синие и фиолетовые штрихи, очерчивают бутылку. Ещё в древности Симмий Родосский складывал строки в форме крыльев, секиры и яйца. Английский поэт Джордж Герберт напечатал «Пасхальные крылья», в книге Рабле появились стихи в форме бутылки, а Гийом Аполлинер в сборнике «Каллиграммы» 1918 года рисовал словами дождь и другие предметы. Очертание становится частью смысла.",
+      "english": "Here a text is something to look at as well as read: rows of words, drawn as blue and violet strokes, trace the outline of a bottle. In antiquity Simmias of Rhodes already arranged lines as wings, an axe and an egg. The English poet George Herbert printed Easter Wings, a book by Rabelais holds verses shaped like a bottle, and Guillaume Apollinaire drew rain and other things with words in his Calligrammes of 1918. The outline becomes part of the meaning.",
+      "source": "https://en.wikipedia.org/wiki/Concrete_poetry",
+      "clue": "Строки, выложенные так, что на странице возникает рисунок предмета.",
+      "clueEn": "Lines laid out so that the picture of an object emerges on the page."
+    },
+    {
+      "ru": "Палиндром",
+      "en": "Palindrome",
+      "text": "Такую надпись можно читать слева направо и справа налево с одним и тем же результатом. На картинке девять цветных квадратов зеркально расходятся от середины, дуги соединяют одинаковые, а две стрелки глядят в разные стороны. Фразу «А роза упала на лапу Азора» приписывают Фету. Велимир Хлебников создал целую поэму «Разин» из таких строк. А при раскопках Помпей нашли квадрат из латинских слов со словом SATOR, читаемый в нескольких направлениях.",
+      "english": "Such writing reads the same from left to right and from right to left. In the picture nine coloured squares mirror one another around the middle, arcs join the matching ones, and two arrows point opposite ways. A well-known Russian sentence about a rose falling on a dog's paw is credited to the poet Fet. Velimir Khlebnikov built a whole poem, Razin, from such lines. Pompeii also yielded the Sator square of Latin words, readable in several directions.",
+      "source": "https://en.wikipedia.org/wiki/Palindrome",
+      "clue": "Слова или фраза, которые читаются одинаково с обоих концов.",
+      "clueEn": "Words or a sentence that read exactly the same from either end."
+    },
+    {
+      "ru": "Частушка",
+      "en": "Chastushka",
+      "text": "Четыре бойкие строчки с плясовым ритмом, где ударения обычно падают через слог, начиная с первого. Красные значки на рисунке показывают ударные слоги, пустые отмечают безударные, а обведённые кружком концы второй и четвёртой строк рифмуются. Такие припевки сочиняли в русских деревнях и пели под гармонь или балалайку, высмеивая соседей, женихов и начальство. Само слово разошлось в конце XIX века, чему помог писатель Глеб Успенский.",
+      "english": "Four brisk dancing lines, usually stressed on every other syllable from the first. In the picture red marks are stressed syllables, hollow ones unstressed, and the ringed endings of the second and fourth lines rhyme. Russian villagers composed these ditties and sang them to an accordion or balalaika, poking fun at neighbours, suitors and bosses. The word itself spread in the late nineteenth century, helped by the writer Gleb Uspensky.",
+      "source": "https://en.wikipedia.org/wiki/Chastushka",
+      "clue": "Задорный русский деревенский куплет в четыре строки под гармонь.",
+      "clueEn": "A cheeky four-line Russian village ditty sung to the accordion."
+    }
   ]
 }
