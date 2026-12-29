@@ -84,6 +84,7 @@ part 'greens_additions.dart';
 part 'branding_additions.dart';
 part 'recipe_ingredients.dart';
 part 'variety_page.dart';
+part 'superhero_directory.dart';
 part 'variety_index.dart';
 part 'variety_nature.dart';
 part 'variety_reader.dart';
@@ -365,6 +366,12 @@ GoRouter createRouter({String initialLocation = '/'}) {
                 const {'find', 'outline'}.contains(state.pathParameters['id'])
                 ? '/atlas/map-preview'
                 : '/quizipedia',
+          ),
+          GoRoute(
+            path: '/varieties/superheroes',
+            builder: (_, s) => SuperheroDirectory(
+              initialQuery: s.uri.queryParameters['find'] ?? '',
+            ),
           ),
           GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
           GoRoute(

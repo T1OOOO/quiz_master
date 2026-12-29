@@ -99,6 +99,8 @@ class _VarietyPageState extends State<VarietyPage> {
       visible.removeWhere(titleMatch);
       visible.insertAll(0, matches);
     }
+    final showHeroes =
+        section == null && _profiles.any((p) => p.matches(_heroQuery(needle)));
     final theme = Theme.of(context);
     void back() {
       if (section != null) {
@@ -115,6 +117,7 @@ class _VarietyPageState extends State<VarietyPage> {
     Widget index(VoidCallback close) => ListView(
       padding: const EdgeInsets.symmetric(vertical: 6),
       children: [
+        if (showHeroes) _heroLink(context, ru, query.text, close: close),
         for (final s in sections) ...[
           ListTile(
             dense: true,
@@ -298,7 +301,16 @@ class _VarietyPageState extends State<VarietyPage> {
                           ),
                         ),
                       ),
-                      if (visible.isEmpty)
+                      if (showHeroes)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+                            child: Card(
+                              child: _heroLink(context, ru, query.text),
+                            ),
+                          ),
+                        ),
+                      if (visible.isEmpty && !showHeroes)
                         SliverToBoxAdapter(
                           child: Center(
                             child: TextButton(
