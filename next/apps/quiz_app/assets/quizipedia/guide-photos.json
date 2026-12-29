@@ -46904,5 +46904,205 @@
     "offset": 1599084,
     "size": 38142,
     "sha256": "dca790bf795dbc1a51ea864d6571c45082743a4606e5b2beafc53a1b0f83c469"
+  },
+  "orders/Knights Templar": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 0,
+    "size": 12052,
+    "sha256": "5ccfac86ff81a26f00a72f69bb9e8300ca257533c86d06c12e6657a1ff99244c"
+  },
+  "orders/Knights Hospitaller": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 12052,
+    "size": 11076,
+    "sha256": "4aee423cd2614216df6f65ae90302485a7fe325a00963de3bb44570abbf7560e"
+  },
+  "orders/Sovereign Military Order of Malta": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 23128,
+    "size": 1556,
+    "sha256": "790cc16b1211bca6d38284469c15df1717d7a54b46313ec3674a5d9ea02003f4"
+  },
+  "orders/Teutonic Order": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 24684,
+    "size": 8800,
+    "sha256": "cb6dd970800061882d423330dbd82e96aa04acefa64ae703ea65c059f8e6efab"
+  },
+  "orders/Livonian Brothers of the Sword": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 33484,
+    "size": 10316,
+    "sha256": "36bdf466ea656104ee9d165624ff20412d897dc1412f17de49d64df7275e5028"
+  },
+  "orders/Order of Dobrzyń": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 43800,
+    "size": 10092,
+    "sha256": "8422042b17d220d0ac921c53666ced0d512a9cfecafc8c8e2a794b76273c7416"
+  },
+  "orders/Order of Calatrava": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 53892,
+    "size": 17994,
+    "sha256": "f81fd2cfa3efdd6690820da7e06ba64b854a047e0457f7d80132cfe187c7d897"
+  },
+  "orders/Order of Alcántara": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 71886,
+    "size": 16882,
+    "sha256": "5d8ad1db1c6f64bb1dd3a6b79c1428337d04a1cbe3253bb66038103587a4f417"
+  },
+  "orders/Order of Montesa": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 88768,
+    "size": 15598,
+    "sha256": "37215f4994b39eab9ee441647cb3d7054e7af20688637f9feff2de98cee00c6c"
+  },
+  "orders/Order of Santiago": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 104366,
+    "size": 15258,
+    "sha256": "f029685d973598044fa01feb2cdd28d007aa6e95c951a3221da26b1250ec0b2e"
+  },
+  "orders/Order of the Holy Sepulchre": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 119624,
+    "size": 9836,
+    "sha256": "b8e4923367f0f9cd4fbd3d8f6b0309a91492c860b534efbcda99d0a7b9d8f079"
+  },
+  "orders/Order of Saint Lazarus": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 129460,
+    "size": 17672,
+    "sha256": "3d2b7d50c932e4beb7ad7eb738852e2bd5e11bde9ec62d8ab741b511cfa90e9b"
+  },
+  "orders/Sacred Military Constantinian Order": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 147132,
+    "size": 20862,
+    "sha256": "a595aed79a152063d01b6ebdb15b08781b4f8d32deb76c15da50f99fb0090e69"
+  },
+  "orders/Franciscans": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 167994,
+    "size": 4896,
+    "sha256": "08bd49fa84b18ceb199a6afe46c476d41069d098f93f0ed605d1c0d913d4cb8a"
+  },
+  "orders/Dominicans": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 172890,
+    "size": 14576,
+    "sha256": "4ae0c0fcf3ec2ef2057138bc7c8d76130b74e29dcaeb9a424a4d5ab118bfe199"
+  },
+  "orders/Benedictines": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 187466,
+    "size": 24172,
+    "sha256": "c4c91a4bb026e89d1e00bd4d661ae667e2519f6f3db13147bc87609c3e9bc6af"
+  },
+  "orders/Jesuits": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 211638,
+    "size": 32574,
+    "sha256": "bd1876ac9193260a6bd1b170dc4b96802c2b497348875e0c46847a75bdf7f926"
+  },
+  "orders/Cathars": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 244212,
+    "size": 8900,
+    "sha256": "7395ea57c50f5469dd4f1914abc3396fea985e98a4dc48ded1f17f58b40299f5"
+  },
+  "orders/Freemasonry": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 253112,
+    "size": 23158,
+    "sha256": "f0de73e71c0558c1c80f57000af63f592c733c00b0b628181d1409dd292dbdf8"
+  },
+  "orders/Odd Fellows": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 276270,
+    "size": 14600,
+    "sha256": "8f1fe7ab0a48a288fcc94868b8af7d7e3ee5651c1a63d9868f6411ef8acbbbb1"
+  },
+  "orders/Hermetic Order of the Golden Dawn": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 290870,
+    "size": 2624,
+    "sha256": "6624688f9a664c5ae8e31cf61f0171fb3efef0776ffbb32eea1cb79ce4a81589"
+  },
+  "orders/Martinism": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 293494,
+    "size": 26514,
+    "sha256": "df9fbc5795cb725f3de58fc705246cb31d7d64c32468efd3d573539158af50c1"
+  },
+  "orders/Skull and Bones": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 320008,
+    "size": 12088,
+    "sha256": "61bda86c6d7e15061d930d16406890f5cf188b17b2f27c8113f0e6ba6c9f7cfe"
+  },
+  "orders/Carbonari": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 332096,
+    "size": 988,
+    "sha256": "a45bba23238160ef6da4639c2ef5ad18153c9e633400b38e9fba71687335d6b2"
+  },
+  "orders/Shinsengumi": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/orders.bin",
+    "offset": 333084,
+    "size": 10276,
+    "sha256": "6035218d1db7a80c581123e7633b783024c64a374556530791d65da13c2c75c7"
   }
 }

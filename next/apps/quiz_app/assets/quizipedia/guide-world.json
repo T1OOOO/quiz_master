@@ -10425,5 +10425,232 @@
       "clue": "Круглое войлочное жилище кочевников, которое легко перевезти.",
       "clueEn": "A round felt-covered home that herders fold up and take with them."
     }
+  ],
+  "orders": [
+    {
+      "ru": "Тамплиеры",
+      "en": "Knights Templar",
+      "text": "Около 1120 года в Иерусалиме горстка рыцарей во главе с Гуго де Пейном поклялась охранять паломников. Братство стало грозным войском и своего рода банком, пока в 1307 году французский король Филипп IV не велел арестовать его членов, а в 1312 году папа упразднил орден. Красный крест на белом щите повторяет цвета их плащей. Рассказы о спрятанных сокровищах и Граале остаются легендой: документы говорят о землях, крепостях и денежных операциях.",
+      "english": "Around 1120 a handful of knights led by Hugues de Payens vowed in Jerusalem to guard pilgrims. Their brotherhood grew into a formidable army and a kind of bank until King Philip IV of France had its members arrested in 1307, and the pope dissolved the order in 1312. The red cross on a white shield echoes the colours of their mantles. Tales of hidden treasure and the Grail are legend, while records speak of estates, castles and money handling.",
+      "source": "https://en.wikipedia.org/wiki/Knights_Templar",
+      "clue": "Рыцари-монахи в белых плащах, разгромленные по воле короля Франции.",
+      "clueEn": "Warrior monks in white mantles, crushed at the will of a French king."
+    },
+    {
+      "ru": "Госпитальеры",
+      "en": "Knights Hospitaller",
+      "text": "Всё началось с иерусалимского странноприимного дома, где братья ухаживали за больными паломниками; в 1113 году папа признал их самостоятельным орденом. Позже к заботе о немощных прибавилась война, и рыцари по очереди владели Родосом и Мальтой. Белый восьмиконечный крест на чёрном щите напоминает об их чёрных одеждах. Изгнание с Мальты в 1798 году не положило конец братству: его преемником считает себя нынешний Мальтийский орден.",
+      "english": "It all began with a hostel in Jerusalem where brothers cared for sick pilgrims, and in 1113 the pope recognised them as an independent order. Warfare was later added to nursing, and the knights ruled first Rhodes and then Malta. The white eight-pointed cross on a black shield recalls their black robes. Expulsion from Malta in 1798 did not finish the brotherhood, and today's Order of Malta carries on as its direct successor.",
+      "source": "https://en.wikipedia.org/wiki/Knights_Hospitaller",
+      "clue": "Братья иерусалимского приюта, ставшие властителями Родоса.",
+      "clueEn": "Brothers of a Jerusalem hostel who became the lords of Rhodes."
+    },
+    {
+      "ru": "Мальтийский орден",
+      "en": "Sovereign Military Order of Malta",
+      "text": "Государство без собственной страны: этот католический орден имеет дипломатические отношения со множеством стран, выдаёт паспорта и наблюдает за работой ООН. Он ведёт начало от иерусалимских госпитальеров, признанных папой в 1113 году, а Мальту потерял в 1798 году из-за Наполеона. С 1834 года его резиденция находится в Риме, а члены занимаются больницами и гуманитарной помощью. На рисунке его государственный флаг с белым крестом на красном поле.",
+      "english": "A state without a country of its own, this Catholic order maintains diplomatic relations with many nations, issues passports and holds observer status at the UN. It descends from the Jerusalem Hospitallers recognised by the pope in 1113 and lost Malta to Napoleon in 1798. Its headquarters have been in Rome since 1834, and its members run hospitals and humanitarian relief. The drawing shows its state flag, a white cross on a red field.",
+      "source": "https://en.wikipedia.org/wiki/Sovereign_Military_Order_of_Malta",
+      "clue": "Суверенный католический орден со своими паспортами, но без территории.",
+      "clueEn": "A sovereign Catholic order with its own passports but no territory."
+    },
+    {
+      "ru": "Тевтонский орден",
+      "en": "Teutonic Order",
+      "text": "Немецкий полевой госпиталь под стенами Акры около 1190 года вырос в братство, а в 1198 году оно стало военным. Перебравшись в Прибалтику, рыцари покорили Пруссию и выстроили собственное государство с грозным замком Мариенбург. Поражение при Грюнвальде в 1410 году подорвало их силы, а в 1525 году прусские земли стали светским герцогством. Чёрный крест на белом щите носят и сегодня: орден существует как духовный, с центром в Вене.",
+      "english": "A German field hospital outside Acre around 1190 grew into a brotherhood that turned military in 1198. Moving to the Baltic, the knights conquered Prussia and built a state of their own with the mighty castle of Marienburg. Defeat at Grunwald in 1410 sapped their strength, and in 1525 the Prussian lands became a secular duchy. The black cross on a white shield is still worn, as the order survives as a religious community based in Vienna.",
+      "source": "https://en.wikipedia.org/wiki/Teutonic_Order",
+      "clue": "Немецкие рыцари, потерпевшие разгром под Грюнвальдом.",
+      "clueEn": "German knights who suffered a crushing defeat at Grunwald."
+    },
+    {
+      "ru": "Орден меченосцев",
+      "en": "Livonian Brothers of the Sword",
+      "text": "В 1202 году в недавно основанной Риге при епископе Альберте появилось военное братство для завоевания и крещения Ливонии. За три десятилетия рыцари подчинили значительную часть нынешних Латвии и Эстонии, часто ссорясь с самим епископом. В 1236 году литовцы и земгалы разбили их в битве при Сауле, и уже в следующем году остатки влились в Тевтонский орден. Красный меч под крестом на белом щите был нашит на их плащах.",
+      "english": "In 1202, in the newly founded town of Riga, a military brotherhood arose under Bishop Albert to conquer and convert Livonia. Within three decades its knights had subdued much of present-day Latvia and Estonia, often quarrelling with the bishop himself. Lithuanians and Semigallians routed them at the Battle of Saule in 1236, and the next year the remnant joined the Teutonic Order. A red sword under a cross on white was sewn on their cloaks.",
+      "source": "https://en.wikipedia.org/wiki/Livonian_Brothers_of_the_Sword",
+      "clue": "Рижское братство, разбитое в 1236 году в битве при Сауле.",
+      "clueEn": "A brotherhood from Riga routed in 1236 at the Battle of Saule."
+    },
+    {
+      "ru": "Добринский орден",
+      "en": "Order of Dobrzyń",
+      "text": "Один из самых маленьких военных орденов Польши возник в 1220-х годах по почину прусского епископа Христиана при поддержке мазовецкого князя Конрада. Получив замок Добжинь на Висле, немногочисленные немецкие рыцари должны были отражать набеги пруссов. Справиться с этим им не удалось, и в 1235 году большинство перешло к тевтонцам, а оставшиеся вскоре исчезли из источников. Их знаком служили красный меч и звезда на белом поле.",
+      "english": "One of the smallest military orders in Poland appeared in the 1220s on the initiative of Christian, bishop of Prussia, with support from Duke Konrad of Masovia. Given the stronghold of Dobrzyń on the Vistula, its few German knights were meant to repel Prussian raids. They proved too weak for the task, most joined the Teutonic knights in 1235, and the rest soon vanish from the records. A red sword and star on white served as their badge.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_Dobrzyń",
+      "clue": "Крошечное братство, поставленное на Висле против набегов пруссов.",
+      "clueEn": "A tiny brotherhood posted on the Vistula against Prussian raids."
+    },
+    {
+      "ru": "Орден Калатравы",
+      "en": "Order of Calatrava",
+      "text": "Когда тамплиеры отказались защищать крепость Калатрава, в 1158 году за неё взялись цистерцианский аббат Раймунд из Фитеро и монах Диего Веласкес. Из их ополчения вырос первый военный орден Кастилии, сражавшийся на границе с мусульманской Андалусией. На исходе XV века управление им перешло к короне, и ныне это почётная корпорация под покровительством монарха. Его эмблема представляет красный крест с лилиями на концах.",
+      "english": "When the Templars gave up defending the fortress of Calatrava, the Cistercian abbot Raymond of Fitero and the monk Diego Velázquez took it on in 1158. Their volunteers became the first military order of Castile, fighting along the frontier with Muslim al-Andalus. Late in the fifteenth century its administration passed to the Crown, and it now survives as an honorary body under the monarch. Its emblem is a red cross with lily-shaped ends.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_Calatrava",
+      "clue": "Кастильское братство крепости, от которой отступились тамплиеры.",
+      "clueEn": "A Castilian brotherhood born in a fortress the Templars gave up."
+    },
+    {
+      "ru": "Орден Алькантары",
+      "en": "Order of Alcántara",
+      "text": "Скромное рыцарское братство Сан-Хулиан-дель-Перейро на границе Леона получило папское признание в 1177 году и следовало цистерцианскому уставу. Новое имя оно взяло по городу с римским мостом через Тахо, переданному ему в 1218 году. Рыцари воевали в Эстремадуре и управляли обширными пастбищами, а позже их главой стал сам король. Орден сохраняется как почётный, и его знаком остаётся зелёный крест с лилиями на концах.",
+      "english": "The modest knightly brotherhood of San Julián del Pereiro on the frontier of León won papal recognition in 1177 and followed the Cistercian rule. It took its new name from a town with a Roman bridge over the Tagus, handed to it in 1218. The knights fought in Extremadura and managed vast pastures, and later the king himself became their head. The order lives on as an honorary one, still marked by a green cross with lily-shaped ends.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_Alcántara",
+      "clue": "Испанские рыцари с зелёным крестом из городка у римского моста.",
+      "clueEn": "Spanish knights of the green cross from a town with a Roman bridge."
+    },
+    {
+      "ru": "Орден Монтесы",
+      "en": "Order of Montesa",
+      "text": "После роспуска тамплиеров король Арагона Хайме II не захотел отдавать их валенсийские владения чужакам и добился создания нового ордена, одобренного папой в 1317 году. Его рыцари обосновались в замке Монтеса и охраняли южные рубежи. В 1400 году они объединились с братством святого Георгия из Альфамы, поэтому на рисунке поверх чёрного креста лежит красный. Позже орден перешёл под власть короны и существует как почётный.",
+      "english": "After the Templars were suppressed, James II of Aragon did not want their Valencian estates to go to outsiders and secured a new order, approved by the pope in 1317. Its knights settled in the castle of Montesa and guarded the southern borders. In 1400 they merged with the brotherhood of Saint George of Alfama, which is why the drawing lays a red cross over the black one. The order later came under the Crown and remains an honorary body.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_Montesa",
+      "clue": "Валенсийский орден, получивший имения распущенных тамплиеров.",
+      "clueEn": "A Valencian order that received the estates of the fallen Templars."
+    },
+    {
+      "ru": "Орден Сантьяго",
+      "en": "Order of Santiago",
+      "text": "Братство, основанное в 1170 году в королевстве Леон, взяло покровителем апостола Иакова, чьи мощи чтят в Компостеле. Его рыцари сражались с маврами и помогали паломникам, причём в отличие от монахов им разрешалось жениться. Красный крест в форме меча украшал их белые плащи, и такой же виден на груди художника Веласкеса в картине «Менины». Власть над орденом перешла к испанской короне, и сегодня он остаётся почётным отличием.",
+      "english": "This brotherhood, founded in 1170 in the Kingdom of León, took as patron the apostle James, whose relics are venerated at Compostela. Its knights fought the Moors and helped pilgrims, and unlike monks they were allowed to marry. A red cross shaped like a sword adorned their white cloaks, and the same one appears on the chest of the painter Velázquez in Las Meninas. Control passed to the Spanish Crown, and today it is an honorary distinction.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_Santiago",
+      "clue": "Испанский орден, чей крест-меч носил художник Веласкес.",
+      "clueEn": "A Spanish order whose sword-like cross the painter Velázquez wore."
+    },
+    {
+      "ru": "Орден Святого Гроба Господнего",
+      "en": "Order of the Holy Sepulchre",
+      "text": "Предание возводит это рыцарство к Готфриду Бульонскому и первому крестовому походу, однако документы уверенно знают лишь о посвящении знатных паломников в рыцари у гробницы Христа с XIV века. В 1847 году папа Пий IX преобразовал орден, и тот существует до сих пор, поддерживая христиан Святой земли, их школы и приходы. Большой красный крест с четырьмя малыми называют иерусалимским; он и изображён на рисунке.",
+      "english": "Tradition traces this knighthood back to Godfrey of Bouillon and the First Crusade, yet records firmly show only that noble pilgrims were dubbed knights at the tomb of Christ from the fourteenth century. Pope Pius IX reorganised the order in 1847, and it still exists, supporting Christians in the Holy Land along with their schools and parishes. The large red cross with four small ones in the drawing is known as the Jerusalem cross.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_the_Holy_Sepulchre",
+      "clue": "Рыцарство паломников, которых посвящали у гробницы Христа.",
+      "clueEn": "A knighthood of pilgrims who were dubbed beside the tomb of Christ."
+    },
+    {
+      "ru": "Орден Святого Лазаря",
+      "en": "Order of Saint Lazarus",
+      "text": "В XII веке у стен Иерусалима братья содержали приют для прокажённых, и среди членов общины были рыцари, сами поражённые этой болезнью. Позднее они участвовали и в сражениях крестоносцев, а после падения Акры в 1291 году перенесли центр во Францию. Итальянскую ветвь объединили с орденом святого Маврикия, французская угасла в эпоху революции. Нынешние общества с зелёным крестом называют себя наследниками, но преемственность оспаривается.",
+      "english": "In the twelfth century brothers ran a house for lepers outside the walls of Jerusalem, and the community included knights who had the disease themselves. Later they also fought in crusader battles, and after Acre fell in 1291 their centre moved to France. The Italian branch was merged with the Order of Saint Maurice, while the French one faded in the revolutionary era. Modern bodies using the green cross claim succession, though continuity is disputed.",
+      "source": "https://en.wikipedia.org/wiki/Order_of_Saint_Lazarus",
+      "clue": "Братство, начинавшееся как приют для прокажённых у Иерусалима.",
+      "clueEn": "A brotherhood that began as a house for lepers outside Jerusalem."
+    },
+    {
+      "ru": "Константиновский орден",
+      "en": "Sacred Military Constantinian Order",
+      "text": "Легенда приписывает основание этого ордена самому императору Константину, но документы прослеживают его лишь с XVI века, когда им управляла семья Ангелов, выводившая себя из Византии. В 1698 году главенство перешло к герцогу Пармы из рода Фарнезе, а затем к неаполитанским Бурбонам. Орден существует и занят благотворительностью, хотя спорят о его главе. Буквы IHSV на кресте значат «сим победиши», рядом сияет монограмма Христа.",
+      "english": "Legend credits the founding of this order to the emperor Constantine himself, but documents trace it only to the sixteenth century, when it was run by the Angeli family, who claimed Byzantine descent. In 1698 its leadership passed to the Farnese duke of Parma and later to the Bourbons of Naples. The order survives and does charitable work, though its headship is contested. The letters IHSV on the cross mean in this sign you will conquer, beside the Christ monogram.",
+      "source": "https://en.wikipedia.org/wiki/Sacred_Military_Constantinian_Order_of_Saint_George",
+      "clue": "Династический орден с монограммой Христа и девизом о победе.",
+      "clueEn": "A dynastic order bearing the Christ monogram and a motto of victory."
+    },
+    {
+      "ru": "Францисканцы",
+      "en": "Franciscans",
+      "text": "Сын богатого купца из Ассизи отказался от наследства, и около 1209 года папа Иннокентий III благословил его общину нищенствующих братьев. Они не затворялись в обителях, а шли проповедовать в города, просили подаяние и помогали беднякам. Деревянный крест в форме греческой буквы тау был любимым знаком основателя, которым он подписывал послания. Орден жив и поныне в нескольких ветвях, а его монахов узнают по верёвке с узлами.",
+      "english": "The son of a rich merchant of Assisi gave up his inheritance, and around 1209 Pope Innocent III approved his community of begging brothers. Instead of shutting themselves away, they went to preach in towns, lived on alms and helped the poor. The wooden cross shaped like the Greek letter tau was the founder's favourite sign, which he used to sign messages. The order thrives today in several branches, and its friars are known by their knotted cords.",
+      "source": "https://en.wikipedia.org/wiki/Franciscans",
+      "clue": "Нищенствующие братья, последователи бедняка из Ассизи.",
+      "clueEn": "Begging friars who follow the poor man of Assisi."
+    },
+    {
+      "ru": "Доминиканцы",
+      "en": "Dominicans",
+      "text": "Кастильский священник Доминик де Гусман собрал в Тулузе проповедников, способных спорить с катарами, и в 1216 году папа утвердил их орден. Братья сделали ставку на учёность: из их среды вышли Альберт Великий и Фома Аквинский, а многие доминиканцы служили в инквизиции. Белая туника и чёрный плащ отразились в щите, где цвета креста с лилиями меняются по четвертям. Орден проповедников действует и в наши дни по всему миру.",
+      "english": "The Castilian priest Dominic de Guzmán gathered in Toulouse preachers able to debate with the Cathars, and the pope confirmed their order in 1216. The brothers put their faith in learning, producing Albert the Great and Thomas Aquinas, while many Dominicans also served the Inquisition. Their white tunic and black cloak are reflected in the shield, where the colours of the lily-ended cross alternate. The Order of Preachers is still active worldwide.",
+      "source": "https://en.wikipedia.org/wiki/Dominican_Order",
+      "clue": "Орден проповедников в чёрно-белом, давший Фому Аквинского.",
+      "clueEn": "An order of preachers in black and white that gave us Aquinas."
+    },
+    {
+      "ru": "Бенедиктинцы",
+      "en": "Benedictines",
+      "text": "Около 529 года Бенедикт Нурсийский основал монастырь на горе Монте-Кассино и написал устав, где молитва, чтение и труд строго чередуются. По этому правилу веками жили обители всей Западной Европы, переписывая книги, возделывая землю и открывая школы. На обороте медали святого Бенедикта крест окружают начальные буквы латинских молитвенных фраз, включая заклинание против дьявола. Монастыри бенедиктинцев действуют и сегодня.",
+      "english": "Around 529 Benedict of Nursia founded a monastery on Monte Cassino and wrote a rule that alternates prayer, reading and manual work. For centuries houses across Western Europe lived by it, copying books, farming the land and running schools. On the back of the Saint Benedict medal the cross is surrounded by the initials of Latin prayer phrases, including a formula for driving away the devil. Benedictine monasteries remain active today.",
+      "source": "https://en.wikipedia.org/wiki/Benedictines",
+      "clue": "Монахи, чей устав из Монте-Кассино сочетает молитву и труд.",
+      "clueEn": "Monks whose rule from Monte Cassino balances prayer and labour."
+    },
+    {
+      "ru": "Иезуиты",
+      "en": "Jesuits",
+      "text": "Баскский дворянин Игнатий Лойола залечивал рану после боя, когда решил посвятить жизнь вере; в 1540 году папа утвердил его Общество Иисуса. Иезуиты прославились школами, наукой и миссиями от Японии до Парагвая. В 1773 году орден запретили, но в 1814 восстановили, а в 2013 папой впервые стал иезуит, Франциск. Золотое солнце с буквами IHS, сокращением имени Иисуса, крестом и тремя гвоздями служит эмблемой общества.",
+      "english": "The Basque nobleman Ignatius of Loyola was recovering from a battle wound when he resolved to devote his life to faith, and in 1540 the pope approved his Society of Jesus. Jesuits became famous for schools, science and missions from Japan to Paraguay. The order was suppressed in 1773 and restored in 1814, and in 2013 one of its members became Pope Francis. A golden sun with IHS, short for the name of Jesus, a cross and three nails is its emblem.",
+      "source": "https://en.wikipedia.org/wiki/Jesuits",
+      "clue": "Общество миссионеров и учителей, основанное Игнатием Лойолой.",
+      "clueEn": "A society of missionaries and teachers begun by Ignatius of Loyola."
+    },
+    {
+      "ru": "Катары",
+      "en": "Cathars",
+      "text": "В XII веке на юге Франции и севере Италии распространилось христианское движение, учившее, что материальный мир создан злым началом. Его строгих наставников называли совершенными. Крестовый поход с 1209 года и инквизиция разгромили общины, в 1244 году пал Монсегюр, а в начале XIV века движение угасло. Жёлтый крест на одежде был наказанием для раскаявшихся. Сокровище и Грааль Монсегюра принадлежат легенде, а не документам.",
+      "english": "In the twelfth century a Christian movement spread through southern France and northern Italy, teaching that the material world was the work of an evil principle. Its austere teachers were called the perfect. A crusade from 1209 and the Inquisition broke the communities, Montségur fell in 1244, and the faith died out in the early fourteenth century. A yellow cross on clothing punished the repentant. Treasure and a Grail at Montségur belong to legend, not records.",
+      "source": "https://en.wikipedia.org/wiki/Catharism",
+      "clue": "Дуалисты Лангедока, против которых объявили крестовый поход.",
+      "clueEn": "Dualists of Languedoc who became the target of a crusade."
+    },
+    {
+      "ru": "Масоны",
+      "en": "Freemasonry",
+      "text": "Братство выросло из объединений британских каменщиков, в которые постепенно принимали людей других занятий, а 1717 год в Лондоне принято считать началом первой великой ложи. Члены собираются в ложах, проходят степени посвящения и занимаются благотворительностью. Угольник и циркуль напоминают о ремесле строителей, букву G толкуют как геометрию или Бога. Происхождение от зодчих храма Соломона остаётся легендой. Ложи действуют и сейчас.",
+      "english": "The fraternity grew out of British stonemasons' associations that gradually admitted men of other trades, and 1717 in London is traditionally taken as the start of the first grand lodge. Members meet in lodges, pass through degrees of initiation and support charity. The square and compasses recall the builder's craft, and the letter G is read as geometry or God. Descent from the builders of Solomon's Temple is only legend. Lodges are still active today.",
+      "source": "https://en.wikipedia.org/wiki/Freemasonry",
+      "clue": "Братство с ложами и степенями, чьи знаки взяты у каменщиков.",
+      "clueEn": "A fraternity of lodges and degrees with symbols borrowed from builders."
+    },
+    {
+      "ru": "Орден чудаков",
+      "en": "Odd Fellows",
+      "text": "Английские ремесленники и рабочие XVIII века складывались в общую кассу, чтобы поддержать товарища в беде или оплатить похороны. Так возникли клубы «чудаков», Odd Fellows, с обрядами и знаками наподобие масонских. В 1819 году Томас Уайлди основал в Балтиморе независимый орден, широко разошедшийся по Америке и другим странам. Три сцепленных кольца с буквами F, L и T означают дружбу, любовь и истину. Ложи работают поныне.",
+      "english": "English artisans and labourers of the eighteenth century paid into a common box to support a comrade in trouble or cover a funeral. Out of this came clubs of Odd Fellows, with rites and signs resembling those of the masons. In 1819 Thomas Wildey founded an independent order in Baltimore that spread widely through America and other countries. Three linked rings bearing F, L and T stand for friendship, love and truth. Its lodges still operate.",
+      "source": "https://en.wikipedia.org/wiki/Odd_Fellows",
+      "clue": "Общество взаимопомощи с тремя сцепленными кольцами на эмблеме.",
+      "clueEn": "A mutual aid society whose emblem is a chain of three rings."
+    },
+    {
+      "ru": "Золотая заря",
+      "en": "Hermetic Order of the Golden Dawn",
+      "text": "В 1888 году три лондонских масона, среди них Уэскотт и Мазерс, открыли общество, изучавшее каббалу, астрологию, таро и ритуальную магию. Туда принимали и женщин, а самым знаменитым участником стал поэт Йейтс. Внутренние ссоры около 1900 года раскололи орден на несколько преемников. Рассказ о шифрованной рукописи и немецкой наставнице, давшей право на основание, считают сомнительной легендой. Эмблема соединяет красный крест и белый треугольник.",
+      "english": "In 1888 three London freemasons, among them Westcott and Mathers, opened a society that studied Kabbalah, astrology, tarot and ritual magic. Women were admitted too, and its most famous member was the poet Yeats. Quarrels around 1900 split the order into several successors. The story of a cipher manuscript and a German woman adept who authorised the founding is regarded as a doubtful legend. The emblem joins a red cross with a white triangle.",
+      "source": "https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn",
+      "clue": "Лондонское общество ритуальной магии, куда входил поэт Йейтс.",
+      "clueEn": "A London society of ritual magic that counted the poet Yeats."
+    },
+    {
+      "ru": "Мартинисты",
+      "en": "Martinism",
+      "text": "Это течение христианской мистики связано с именами Мартинеса де Паскуалли, создавшего в XVIII веке орден избранных священников, и философа Луи-Клода де Сен-Мартена, искавшего внутреннее возрождение человека. В конце XIX века в Париже врач Папюс оформил мартинистский орден, чьи ветви существуют и сегодня. В России «мартинистами» прозывали московских масонов круга Новикова. Шестиконечная звезда с крестом в круге служит их пантаклем.",
+      "english": "This current of Christian mysticism is linked with Martinès de Pasqually, who created an order of elect priests in the eighteenth century, and the philosopher Louis-Claude de Saint-Martin, who sought the inner rebirth of humanity. In late nineteenth-century Paris the physician Papus organised a Martinist Order, and its branches exist today. In Russia the word was a nickname for Moscow freemasons around Novikov. A hexagram with a cross in a circle is their pantacle.",
+      "source": "https://en.wikipedia.org/wiki/Martinism",
+      "clue": "Французские мистики, вдохновлённые «неизвестным философом».",
+      "clueEn": "French mystics inspired by the writer called the Unknown Philosopher."
+    },
+    {
+      "ru": "Череп и кости",
+      "en": "Skull and Bones",
+      "text": "Самое известное тайное общество Йельского университета основано в 1832 году Уильямом Расселом и Альфонсо Тафтом. Каждый год в него принимают пятнадцать старшекурсников, которые собираются в здании без окон, прозванном «Гробницей». Среди членов были президент Тафт и оба Буша, а с 1992 года принимают и женщин. Число 322 под черепом обычно связывают с годом смерти Демосфена. Слухи о тайном управлении миром документами не подтверждены.",
+      "english": "Yale University's best-known secret society was founded in 1832 by William Russell and Alphonso Taft. Each year it takes in fifteen senior students, who meet in a windowless building nicknamed the Tomb. President Taft and both Presidents Bush were members, and women have been admitted since 1992. The number 322 beneath the skull is usually linked to the year Demosthenes died. Rumours that it secretly steers world affairs have no documentary support.",
+      "source": "https://en.wikipedia.org/wiki/Skull_and_Bones",
+      "clue": "Йельское студенческое общество, собирающееся в «Гробнице».",
+      "clueEn": "A Yale student society that meets in a building called the Tomb."
+    },
+    {
+      "ru": "Карбонарии",
+      "en": "Carbonari",
+      "text": "В начале XIX века на юге Италии возникли тайные ячейки, перенявшие язык угольщиков: собрания назывались «вендитами», а участники «добрыми кузенами». Они добивались конституции и свободы от чужой власти, в 1820 году подняли восстание в Неаполе, но были подавлены и после 1831 года уступили место новым движениям, например «Молодой Италии». Синий, красный и чёрный цвета флага означают дым, огонь и уголь. Древнее лесное происхождение лишь легенда.",
+      "english": "In the early nineteenth century secret cells arose in southern Italy that borrowed the language of charcoal burners: their lodges were called vendite and members good cousins. They demanded constitutions and freedom from foreign rule and rose in Naples in 1820, but were crushed, and after 1831 gave way to newer movements such as Young Italy. The blue, red and black of the flag stand for smoke, fire and charcoal. An ancient forest origin is mere legend.",
+      "source": "https://en.wikipedia.org/wiki/Carbonari",
+      "clue": "Тайные итальянские заговорщики, называвшие себя по примеру угольщиков.",
+      "clueEn": "Secret Italian conspirators who styled themselves after charcoal makers."
+    },
+    {
+      "ru": "Синсэнгуми",
+      "en": "Shinsengumi",
+      "text": "В 1863 году в Киото из добровольцев-самураев сложился отряд, охранявший порядок в интересах сёгуната Токугава. Под началом Кондо Исами и Хидзикаты Тосидзо бойцы патрулировали улицы, подчинялись суровому уставу и прославились налётом на гостиницу Икэда-я. Сторонники императора победили, и в 1869 году остатки отряда сложили оружие в Хакодате. На красном знамени стоит иероглиф «макото», искренность, а внизу бежит белый зигзаг.",
+      "english": "In 1863 a unit of volunteer samurai took shape in Kyoto to keep order on behalf of the Tokugawa shogunate. Under Kondo Isami and Hijikata Toshizo the men patrolled the streets, obeyed a severe code and became famous for their raid on the Ikedaya inn. The emperor's supporters prevailed, and in 1869 the last members surrendered at Hakodate. Their red banner carries the character makoto, meaning sincerity, above a white zigzag edge.",
+      "source": "https://en.wikipedia.org/wiki/Shinsengumi",
+      "clue": "Самурайский отряд, охранявший Киото на закате сёгуната.",
+      "clueEn": "A samurai police unit of Kyoto in the last days of the shoguns."
+    }
   ]
 }

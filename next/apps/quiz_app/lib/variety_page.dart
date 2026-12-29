@@ -1088,6 +1088,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.science_outlined,
   ),
   _VarietyItem.guide(
+    id: 'orders',
+    title: 'Рыцарские и тайные ордена',
+    description: 'Тамплиеры, госпитальеры, масоны, карбонарии',
+    section: 'Люди',
+    icon: Icons.shield_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'scientists',
     title: 'Учёные',
     description: 'Кто открыл законы природы и изменил науку',
