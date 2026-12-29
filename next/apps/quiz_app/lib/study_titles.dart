@@ -3,6 +3,11 @@
 library;
 
 const studyTitlesEn = <String, String>{
+  'fun-prompt': 'Guess the Prompt',
+  'fun-doodle': 'Doodles the AI could not guess',
+  'fun-human': 'Human or Machine?',
+  'fun-robots': 'The Robot Olympics',
+  'fun-secret': 'Trick the Robot Out of Its Password',
   'fun-memes': 'Explaining Memes to Grandma',
   'fun-pets': 'Stars of 2026: Cats, Memes and Beasts',
   'fun-tracks': 'Name That Tune, No Music',

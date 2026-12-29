@@ -71,6 +71,17 @@ String uiText(String template, List<Object?> values) =>
     );
 
 const turkishText = <String, String>{
+  'Guess the Prompt': 'İsteği Tahmin Et',
+  'What was Grisha asked to draw?': 'Grişa\'dan ne çizmesi istendi?',
+  'Doodles the AI could not guess': 'Yapay zekânın tanıyamadığı karalamalar',
+  'Can you beat the AI at these doodles?':
+      'Yapay zekâdan daha iyi tahmin eder misin?',
+  'Human or Machine?': 'İnsan mı Makine mi?',
+  'Who came up with it, people or AI?': 'Bunu insan mı uydurdu, yapay zekâ mı?',
+  'The Robot Olympics': 'Robot Olimpiyatları',
+  'Who gets a medal and who gets a socket?': 'Kime madalya, kime priz?',
+  'Trick the Robot Out of Its Password': 'Robottan Şifreyi Kap',
+  'What did the guard blurt out?': 'Bekçi ağzından ne kaçırdı?',
   'Explaining Memes to Grandma': 'Büyükanneye Caps Anlatmak',
   'Which meme is the grandkid describing?': 'Torun hangi capsi anlatıyor?',
   'Stars of 2026: Cats, Memes and Beasts':

@@ -1714,6 +1714,61 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
       "Весёлые квизы",
     ],
   ],
+  "study/fun-prompt": [
+    [
+      "Что же попросили нарисовать Гришу?",
+      "What was Grisha asked to draw?",
+      20,
+      2,
+      "",
+      "tile-fun-prompt.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-doodle": [
+    [
+      "Угадаете то, что не смогла нейросеть?",
+      "Can you beat the AI at these doodles?",
+      20,
+      2,
+      "",
+      "tile-fun-doodle.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-human": [
+    [
+      "Кто это придумал, люди или нейросеть?",
+      "Who came up with it, people or AI?",
+      20,
+      2,
+      "",
+      "tile-fun-human.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-robots": [
+    [
+      "Кому медаль, а кому розетку?",
+      "Who gets a medal and who gets a socket?",
+      20,
+      2,
+      "",
+      "tile-fun-robots.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-secret": [
+    [
+      "О чём проболтался сторож?",
+      "What did the guard blurt out?",
+      20,
+      2,
+      "",
+      "tile-fun-secret.webp",
+      "Весёлые квизы",
+    ],
+  ],
   "study/library-inventions": [
     [
       "Для чего нужен этот старинный прибор?",
@@ -6954,6 +7009,11 @@ const List<List<Object>> _studySummaries = [
   ["fun-words", "Слово есть, перевода нет", "Новый Год", 20],
   ["fun-records", "Мировой рекорд по ерунде", "Новый Год", 20],
   ["fun-medic", "Доктор, только не смейтесь", "Новый Год", 20],
+  ["fun-prompt", "Угадай запрос", "Новый Год", 20],
+  ["fun-doodle", "Каракули, которые не узнал ИИ", "Новый Год", 20],
+  ["fun-human", "Человек или машина?", "Новый Год", 20],
+  ["fun-robots", "Олимпиада для роботов", "Новый Год", 20],
+  ["fun-secret", "Выведай пароль у робота", "Новый Год", 20],
   ["library-inventions", "Музей необычных приборов", "История техники", 50],
   ["library-art", "Картины по деталям", "Живопись", 50],
   [
