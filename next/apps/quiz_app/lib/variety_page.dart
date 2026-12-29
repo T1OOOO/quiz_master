@@ -1214,6 +1214,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.diamond_outlined,
   ),
   _VarietyItem.guide(
+    id: 'pastimes',
+    title: 'Старинные забавы',
+    description: 'Карты, куклы, бумажные театры, открытки',
+    section: 'Культура и досуг',
+    icon: Icons.toys_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'luxuries',
     title: 'Вещи высшего света',
     description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',

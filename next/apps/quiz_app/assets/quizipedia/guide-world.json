@@ -27817,5 +27817,790 @@
       "clue": "Домашняя охота на грызуна, потешно повторяющая подвиг древних воинов.",
       "clueEn": "A household rodent hunt that comically copies a feat of ancient warriors."
     }
+  ],
+  "pastimes": [
+    {
+      "ru": "Дама червей: Виктория",
+      "en": "Queen of Hearts: Victoria",
+      "text": "В парижской колоде 1858 года «Императорская игра» фигурные карты отданы державам: червы достались Британии, бубны Австрии, трефы Франции, пики России. Черву здесь возглавляет королева Виктория, занявшая престол в 1837 году. На ней золотая корона, синяя лента и пышное кружевное платье с розовыми бантами, в руке лист бумаги. Литографию раскрасили так, что партия за столом превращалась в смотр европейских дворов.",
+      "english": "In the Paris pack of 1858 called the Imperial Game, the court cards are shared out among powers: hearts go to Britain, diamonds to Austria, clubs to France and spades to Russia. Heading the hearts is Queen Victoria, who came to the throne in 1837. She wears a gold crown, a blue sash and a billowing lace gown with pink bows, and holds a sheet of paper. The coloured lithograph turned a game at the table into a parade of European courts.",
+      "source": "https://en.wikipedia.org/wiki/Queen_Victoria",
+      "clue": "Британская монархиня в червовой масти, давшая имя целой эпохе.",
+      "clueEn": "A British monarch in the suit of hearts who gave her name to an age."
+    },
+    {
+      "ru": "Дама бубен: Елизавета Австрийская",
+      "en": "Queen of Diamonds: Elisabeth of Austria",
+      "text": "Молодую императрицу Австрии дома звали Сиси: она выросла в Баварии и в 1854 году вышла замуж за Франца Иосифа. Художник не стал надевать на неё корону, а положил венец рядом, на бархатную подушку. Зато тщательно выписаны тёмные косы, чёрная бархотка на шее и голубое платье с бантами поверх широкого кринолина. Позже она прославилась длиннейшими волосами, верховой ездой и любовью к дальним путешествиям.",
+      "english": "The young Empress of Austria was called Sisi at home: she grew up in Bavaria and married Franz Joseph in 1854. The artist did not put a crown on her head but laid it beside her on a velvet cushion. Instead he carefully drew her dark braids, the black ribbon at her throat and a pale blue gown with bows spread over a wide crinoline. Later she became famous for her extraordinarily long hair, her horsemanship and her love of distant travel.",
+      "source": "https://en.wikipedia.org/wiki/Empress_Elisabeth_of_Austria",
+      "clue": "Юная императрица из Баварии с домашним прозвищем Сиси в бубновой масти.",
+      "clueEn": "A young Bavarian-born empress nicknamed Sisi, in the suit of diamonds."
+    },
+    {
+      "ru": "Дама треф: Евгения",
+      "en": "Queen of Clubs: Eugénie",
+      "text": "Испанка из Гранады стала в 1853 году женой Наполеона III и вскоре задавала тон модницам всей Европы. На трефовой карте она стоит в кружевном платье с тремя ярусами оборок, увешанная нитями жемчуга, а бордовая мантия на жёлтой подкладке сползает к самому полу. Правая рука тянется к короне на подушке. С её именем связывают расцвет кринолина, и любила она всё, что напоминало о Марии-Антуанетте.",
+      "english": "A Spanish woman born in Granada married Napoleon III in 1853 and was soon setting the tone for fashionable Europe. On this club card she stands in a lace dress with three tiers of flounces, hung with ropes of pearls, while a crimson mantle lined in yellow slides down to the floor. One hand reaches toward the crown on its cushion. Her name is linked with the heyday of the crinoline, and she had a fondness for everything that recalled Marie Antoinette.",
+      "source": "https://en.wikipedia.org/wiki/Eugénie_de_Montijo",
+      "clue": "Родом из Гранады, законодательница мод при французском дворе, в трефах.",
+      "clueEn": "Born in Granada, she led French court fashion and here rules the clubs."
+    },
+    {
+      "ru": "Дама пик: Мария Александровна",
+      "en": "Queen of Spades: Maria of Russia",
+      "text": "Принцесса из Дармштадта приехала в Петербург невестой наследника и в 1855 году стала российской императрицей Марией Александровной. Пиковая дама изображена в бордовом платье с длинными откидными рукавами, золотистом головном уборе с прозрачной фатой и с широкой голубой лентой через плечо. Ни зловещей старухи, ни тайны здесь нет: перед игроками спокойная молодая женщина у резного кресла. В честь неё назван Мариинский театр.",
+      "english": "A princess from Darmstadt came to Saint Petersburg as the heir's bride and in 1855 became the Russian empress Maria Alexandrovna. This queen of spades wears a crimson gown with long hanging sleeves, a golden headdress with a sheer veil and a broad blue sash across one shoulder. There is no sinister old woman or dark secret here: players see a calm young lady beside a carved chair. The Mariinsky Theatre is named in her honour.",
+      "source": "https://en.wikipedia.org/wiki/Maria_Alexandrovna_(Marie_of_Hesse)",
+      "clue": "Гессенская принцесса, ставшая русской императрицей, в пиковой масти.",
+      "clueEn": "A Hessian princess who became Russian empress, in the suit of spades."
+    },
+    {
+      "ru": "Король треф: Наполеон III",
+      "en": "King of Clubs: Napoleon III",
+      "text": "Племянник Бонапарта был сначала президентом Франции, а в 1852 году провозгласил себя императором. Трефовым королём он позирует в синем мундире с золотыми эполетами, белых панталонах и высоких сапогах, за спиной горностаевая мантия. В руке жезл с маленькой ладонью на конце, старинная «рука правосудия» французских монархов. Закрученные усы и острую бородку, такую же, как у него, прозвали по-французски императорской.",
+      "english": "Bonaparte's nephew was first president of France and in 1852 proclaimed himself emperor. As king of clubs he poses in a blue coat with gold epaulettes, white breeches and tall boots, an ermine mantle behind him. He holds a rod ending in a small hand, the old Hand of Justice of French monarchs. His waxed moustache came with a pointed chin tuft, and that style of little beard became known as the imperial.",
+      "source": "https://en.wikipedia.org/wiki/Napoleon_III",
+      "clue": "Трефовый король с закрученными усами, племянник знаменитого полководца.",
+      "clueEn": "A king of clubs with a waxed moustache, nephew of a famous conqueror."
+    },
+    {
+      "ru": "Король бубен: Франц Иосиф",
+      "en": "King of Diamonds: Franz Joseph",
+      "text": "Вместо тяжёлого парадного облачения этот бубновый король щеголяет нарядом в духе венгерских гусар: зелёная куртка с золотыми шнурами, малиновые облегающие штаны, отороченная мехом накидка и сабля у ноги. Так представлен Франц Иосиф, получивший австрийский престол в 1848 году восемнадцатилетним юношей. Никто из игроков тогда не мог знать, что править ему предстоит почти 68 лет, до самого 1916 года.",
+      "english": "Instead of heavy state robes, this king of diamonds shows off an outfit in the style of Hungarian hussars: a green jacket with gold cords, close-fitting crimson breeches, a fur-edged cape and a sabre at his side. He is Franz Joseph, who received the Austrian throne in 1848 as a youth of eighteen. No card player of the day could have guessed that he would reign for nearly 68 years, right up to 1916.",
+      "source": "https://en.wikipedia.org/wiki/Franz_Joseph_I_of_Austria",
+      "clue": "Бубновый король в гусарских шнурах, правивший Веной почти семь десятилетий.",
+      "clueEn": "A diamond king in hussar braid who ruled from Vienna for decades."
+    },
+    {
+      "ru": "Валет бубен: габсбургский всадник",
+      "en": "Jack of Diamonds: Habsburg horseman",
+      "text": "Молодой человек в двууголке с золотым галуном ведёт под уздцы белого коня в нарядной сбруе с кистями, а в другой руке держит длинный хлыст. Расшитый фрак, розовый жилет и ботфорты напоминают о манежах прошлого столетия. Так в колоде 1858 года выглядит бубновый валет австрийской масти. По-французски эта карта называется valet, то есть слуга, поэтому рядом с коронованными особами он занят делом.",
+      "english": "A young man in a bicorne edged with gold braid leads a white horse in tasselled harness by the reins and carries a long whip in his other hand. His trimmed tailcoat, pink waistcoat and tall boots recall the riding schools of the previous century. This is how the jack of the Austrian suit looks in the 1858 pack. The French call this card the valet, meaning a servant, so beside the crowned heads he is the one with a job to do.",
+      "source": "https://en.wikipedia.org/wiki/Jack_(playing_card)",
+      "clue": "Карточный слуга в двууголке, который выводит нарядного белого коня.",
+      "clueEn": "A card-pack servant in a bicorne leading a finely harnessed white horse."
+    },
+    {
+      "ru": "Валет пик: русский страж",
+      "en": "Jack of Spades: Russian guard",
+      "text": "На груди просторной красной накидки распростёр крылья двуглавый орёл, так что подданство этого пикового валета угадывается сразу. Он стоит у каменного постамента с длинным золочёным жезлом, в шапочке с пером, пышных коротких штанах и жёлтых сапогах. Свободный покрой с широкими рукавами напоминает табард, одеяние герольдов. Парижский художник скорее сочинил театральный костюм, чем срисовал настоящую русскую форму.",
+      "english": "A double-headed eagle spreads its wings across a loose red surcoat, so the allegiance of this jack of spades is clear at once. He stands by a stone pedestal holding a long gilded staff, wearing a feathered cap, puffed short breeches and tan boots. The loose cut with wide sleeves resembles a tabard, the dress of heralds. The Parisian artist seems to have invented a theatrical costume rather than copied a real Russian uniform.",
+      "source": "https://en.wikipedia.org/wiki/Jack_(playing_card)",
+      "clue": "Пиковый слуга с золочёным жезлом и двуглавым орлом на красной накидке.",
+      "clueEn": "A spade jack with a gilt staff and a two-headed eagle on his red coat."
+    },
+    {
+      "ru": "Туз пик: Россия",
+      "en": "Ace of Spades: Russia",
+      "text": "Чёрный двуглавый орёл держит в лапах скипетр и державу, а на месте привычного всадника с копьём у него на груди красуется знак пик. Щит лежит на горностаевой мантии под короной, позади скрещены два жезла, внизу подписано по-французски RUSSIE. Туз пик часто украшали богаче прочих карт: в Англии, например, на нём долгое время отмечали уплату карточного налога. Здесь же пышный герб представляет целую империю.",
+      "english": "A black two-headed eagle grips a sceptre and orb, and where one would expect a mounted spearman on its breast sits a spade. The shield rests on an ermine mantle under a crown, two rods cross behind it, and the French word RUSSIE is printed below. The ace of spades was often decorated more richly than other cards: in England, for instance, it long recorded payment of the duty on packs. Here a grand coat of arms stands for a whole empire.",
+      "source": "https://en.wikipedia.org/wiki/Ace_of_spades",
+      "clue": "Старшая пика, где масть прячется на груди орла с двумя головами.",
+      "clueEn": "A top spade whose pip sits on the breast of an eagle with two heads."
+    },
+    {
+      "ru": "Туз треф: Франция",
+      "en": "Ace of Clubs: France",
+      "text": "Золотой орёл сжимает пучок молний и прикрывает себя белым щитком с одним крестиком трефы. Вокруг вьётся орденская цепь с буквой N и крестом Почётного легиона, сверху шлем с короной, а мелкая строчка на поле называет парижского печатника Шардона. Подпись FRANCE не оставляет сомнений, чей это герб. Само слово «туз» у французов, as, восходит к римской мелкой монете асс, хотя в игре эта карта часто старше короля.",
+      "english": "A golden eagle clutches a bundle of thunderbolts and holds before it a small white shield bearing a single club. Around it runs a chain of honour with the letter N and the cross of the Legion of Honour, a crowned helmet sits above, and a tiny line in the margin names the Paris printer Chardon. The caption FRANCE leaves no doubt whose arms these are. The word ace goes back to the as, a small Roman coin, though in play the card often beats the king.",
+      "source": "https://en.wikipedia.org/wiki/Ace",
+      "clue": "Единственная трефа на щитке золотого орла с молниями в когтях.",
+      "clueEn": "A lone club on the shield of a golden eagle perched on thunderbolts."
+    },
+    {
+      "ru": "Карта минкьяте",
+      "en": "Minchiate card",
+      "text": "Две пёстрые рыбы, одна головой вверх, другая вниз, связаны зелёной лентой, идущей изо рта в рот: так на флорентийской карте XVII века выглядит знак Рыб с номером XXXI. Это козырь колоды минкьяте, разросшегося родственника таро: в ней 97 карт, и среди козырей есть все двенадцать знаков зодиака. Оттиск с деревянной доски раскрашен по трафарету, поэтому краска местами заезжает за контуры.",
+      "english": "Two gaudy fish, one head up and the other head down, are joined by a green band running from mouth to mouth: this is the sign of Pisces, numbered XXXI, on a Florentine card of the seventeenth century. It is a trump from minchiate, an enlarged cousin of tarot with 97 cards, whose trumps include all twelve signs of the zodiac. The woodblock print was coloured through stencils, so the paint strays past the outlines here and there.",
+      "source": "https://en.wikipedia.org/wiki/Minchiate",
+      "clue": "Флорентийский козырь с двумя пёстрыми рыбами из колоды в 97 листов.",
+      "clueEn": "A Florentine trump with two gaudy fish, from a pack of 97 cards."
+    },
+    {
+      "ru": "Карта таро «Фокусник»",
+      "en": "Tarot magician",
+      "text": "Под номером I в красной шляпе с перьями стоит уличный фокусник: перед ним стол с мелкими вещицами, по бокам двое зрителей. Карта из итальянской колоды минкьяте, флорентийской родни таро, где было целых 97 листов. Краску наносили через трафарет, оттого пятна заезжают за контуры, а загнутые края оборота образуют рамку. Такими картами в первую очередь играли на взятки; мода гадать по таро расцвела позже, во Франции XVIII века.",
+      "english": "Numbered I, a street conjurer in a feathered red hat stands behind a table of small objects, with an onlooker at each side. The card belongs to an Italian minchiate pack, a Florentine cousin of tarot that ran to as many as 97 cards. Colour was brushed through stencils, so the patches spill over the lines, and the backing is folded round to make a frame. Such cards were chiefly used for trick-taking; the craze for tarot fortune-telling came later, in 18th-century France.",
+      "source": "https://en.wikipedia.org/wiki/The_Magician_(tarot_card)",
+      "clue": "Первый козырь старинной колоды: ловкач за столиком дурачит зевак.",
+      "clueEn": "The first trump of an old pack: a trickster at his table fools onlookers."
+    },
+    {
+      "ru": "Карта «Великие писатели»",
+      "en": "Great writers card",
+      "text": "Восемь писателей в медальонах, и у каждого подписан год рождения: Шекспир, Мольер, Лафонтен, Данте, Мильтон, Беранже, Корнель и Гёте. Слева тянется лавровая ветвь славы, справа терновая плеть, а сверху сияют лучи. Это восьмёрка червей из парижской «героической» колоды 1871 года: цветные литографии раскрашивали по трафарету. Масти и число очков сохранялись, так что за обычной партией можно было заодно запоминать знаменитые имена.",
+      "english": "Eight writers sit in medallions, each with a year of birth: Shakespeare, Molière, La Fontaine, Dante, Milton, Béranger, Corneille and Goethe. A laurel branch of glory climbs the left side, a trail of thorns the right, and rays shine above. This is an eight of hearts from a Parisian \"heroic\" pack of 1871, a lithograph coloured through stencils. Suits and pip counts were kept, so players could pick up famous names during an ordinary game.",
+      "source": "https://en.wikipedia.org/wiki/Playing_card",
+      "clue": "Восемь знаменитых перьев в кружках между лавром и терниями.",
+      "clueEn": "Eight famous pens in little circles, framed by laurel and thorns."
+    },
+    {
+      "ru": "Карта «Великие художники»",
+      "en": "Great artists card",
+      "text": "На девятке червей вместо девяти сердечек стоят девять портретов, а масть отмечена лишь по верхним углам. Рембрандт в широком берете, Рафаэль, Мурильо, Рубенс, Пуссен и Микеланджело соседствуют со скульптором Давидом д'Анже и двумя композиторами, Глюком и Моцартом. Выходит, «художником» в этой парижской колоде 1871 года называли творца вообще. Под лицами указаны годы рождения, удобная шпаргалка для споров, кто кого старше.",
+      "english": "On this nine of hearts nine portraits take the place of nine pips, and the suit is marked only in the top corners. Rembrandt in a broad beret, Raphael, Murillo, Rubens, Poussin and Michelangelo share the space with the sculptor David d'Angers and two composers, Gluck and Mozart. In this Paris pack of 1871, then, an \"artist\" meant a creator in the broad sense. Birth years under the faces could settle arguments about who was older.",
+      "source": "https://en.wikipedia.org/wiki/Playing_card",
+      "clue": "Девять творцов заменяют очки на червовой карте: кисть, резец и ноты.",
+      "clueEn": "Nine creators stand in for the pips of a heart card: brush, chisel, music."
+    },
+    {
+      "ru": "Карта «Великие учёные»",
+      "en": "Great scientists card",
+      "text": "Семь учёных мужей смотрят с семёрки пик: натуралист Кювье, Ньютон, физик и астроном Араго, хирург Амбруаз Паре, Платон, Архимед и Франклин. Эпохи перемешаны без всякого порядка, и даты у греков приходится читать с пометкой «до Рождества Христова». Обратите внимание на двух соотечественников издателя, Кювье и Араго: для парижан 1871 года это была почти недавняя слава. Франклин и Архимед повёрнуты в профиль, словно на монетах.",
+      "english": "Seven men of learning gaze from a seven of spades: the naturalist Cuvier, Newton, the physicist and astronomer Arago, the surgeon Ambroise Paré, Plato, Archimedes and Franklin. Ages are mixed in no particular order, and the Greek dates carry a French mark meaning before Christ. Cuvier and Arago were compatriots of the publisher, fairly recent glories for Parisians of 1871. Franklin and Archimedes are shown in profile, as if on coins.",
+      "source": "https://en.wikipedia.org/wiki/Playing_card",
+      "clue": "Семь мудрых голов на пиковой карте, от античности до XIX века.",
+      "clueEn": "Seven learned heads on a spade card, from antiquity to the 19th century."
+    },
+    {
+      "ru": "Карта «Всемирный потоп»",
+      "en": "The Flood card",
+      "text": "Бубновый туз рассказывает историю в двух картинках. Вверху люди жмутся друг к другу на последнем клочке суши среди воды, внизу по пустой глади плывёт ковчег, больше похожий на дощатый сарай с двускатной крышей. Подпись называет точный год, 3308 до нашей эры: это один из старых расчётов по библейским родословиям, а не установленная наукой дата. Сказания о великом потопе известны и за пределами Библии, например в эпосе о Гильгамеше.",
+      "english": "The ace of diamonds tells a story in two scenes. Above, people cling together on a last scrap of land amid the water; below, an ark that looks more like a plank barn with a gabled roof drifts across an empty expanse. The caption gives an exact year, 3308 BC: it is one of the old reckonings from biblical genealogies, not a date established by science. Tales of a great deluge are also known outside the Bible, for instance in the Epic of Gilgamesh.",
+      "source": "https://en.wikipedia.org/wiki/Genesis_flood_narrative",
+      "clue": "Бубновый туз с двумя сценами: спасающиеся люди и плавучий дом.",
+      "clueEn": "A diamond ace with two scenes: people fleeing water and a floating house."
+    },
+    {
+      "ru": "Карта «Александр Македонский»",
+      "en": "Alexander the Great card",
+      "text": "Молодой царь в золочёном панцире и голубой юбке из складок опирается на круглый щит и властно указывает пальцем в сторону; шлем с пышным плюмажем брошен у ног. Трефовую карту с пометкой «Герой» обрамляют зубцы, похожие на крепостные стены. Числа 336 и 323 означают не жизнь, а царствование Александра Македонского. Он взошёл на трон двадцатилетним, дошёл с войском до Индии и не проиграл ни одного крупного сражения.",
+      "english": "A young king in a gilded breastplate and a pleated blue skirt leans on a round shield and points firmly aside, his plumed helmet set down at his feet. Battlements like fortress walls frame this club card marked \"Hero\" in French. The numbers 336 and 323 give the years of Alexander's reign, not of his life. He came to the throne at twenty, led his army as far as India and never lost a major battle.",
+      "source": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+      "clue": "Трефовый герой со щитом, покоривший державу персов.",
+      "clueEn": "A hero of clubs with a shield who conquered the empire of the Persians."
+    },
+    {
+      "ru": "Карта «Гутенберг»",
+      "en": "Gutenberg card",
+      "text": "Седобородый старец в алой мантии с меховой отделкой держит свежий оттиск со словами «И стал свет», а за спиной у него поблёскивает печатный станок. Так колода изобразила майнцского первопечатника Иоганна Гутенберга; этот жест и фразу прославила статуя работы Давида д'Анже в Страсбурге. Год рождения на карте, 1397, лишь догадка: точная дата неизвестна. Лавровый венок в углу словно награждает изобретение, изменившее судьбу книги.",
+      "english": "A white-bearded elder in a scarlet, fur-trimmed robe holds up a fresh sheet reading \"And there was light\" in French, with a printing press gleaming behind him. This is Johannes Gutenberg of Mainz as the pack imagined him; David d'Angers's statue in Strasbourg made the gesture and the phrase famous. The birth year on the card, 1397, is only a guess, since the true date is unknown. A laurel wreath in the corner honours an invention that transformed the book.",
+      "source": "https://en.wikipedia.org/wiki/Johannes_Gutenberg",
+      "clue": "Бородач с оттиском и станком: с него пошла европейская печатная книга.",
+      "clueEn": "A bearded man with a sheet and a press: Europe's printed books began here."
+    },
+    {
+      "ru": "Карта «Христофор Колумб»",
+      "en": "Christopher Columbus card",
+      "text": "Мореплаватель в красной шапочке и голубой блузе положил ладонь на большой глобус, а в другой руке держит инструмент, похожий на циркуль штурмана. Внизу подписаны 1492 год, когда его корабли пересекли Атлантику, год смерти 1506 и слово «Америка». Ирония в том, что сам Колумб до конца считал открытые земли частью Азии, а новый континент получил имя в честь другого итальянца, Америго Веспуччи. Масть здесь трефовая.",
+      "english": "A seafarer in a red cap and blue tunic rests his hand on a large globe and holds in the other a tool resembling a navigator's dividers. Below are 1492, when his ships crossed the Atlantic, 1506, the year of his death, and the word America. The irony is that Columbus went on believing the lands he reached were part of Asia, and the new continent was named after another Italian, Amerigo Vespucci. The suit of this card is clubs.",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Columbus",
+      "clue": "Моряк у глобуса, отплывший на запад в поисках пути в Азию.",
+      "clueEn": "A sailor beside a globe who headed west in search of a route to Asia."
+    },
+    {
+      "ru": "Карта «Наполеон Бонапарт»",
+      "en": "Napoleon Bonaparte card",
+      "text": "Перед нами не грузный император, а худой длинноволосый генерал революционных лет: синий мундир с золотым шитьём, трёхцветный пояс, белые штаны и сабля в ножнах. Правая кисть заложена за борт, а такая поза была привычной для парадных портретов и задолго до него. Червовая карта причисляет Наполеона к героям и отмеряет его жизнь с 1769 по 1821 год, от Корсики до острова Святой Елены. Байка о крошечном росте сильно преувеличена.",
+      "english": "Here is no stout emperor but a lean, long-haired general of the revolutionary years: a blue coat with gold embroidery, a tricolour sash, white breeches and a sheathed sabre. His hand slips inside the coat, a pose already customary in formal portraits long before him. The heart card ranks Napoleon among the heroes and measures his life from 1769 to 1821, from Corsica to Saint Helena. The tale of his tiny stature is largely a myth.",
+      "source": "https://en.wikipedia.org/wiki/Napoleon",
+      "clue": "Молодой генерал с рукой за бортом мундира, будущий император.",
+      "clueEn": "A young general with a hand tucked in his coat, an emperor to be."
+    },
+    {
+      "ru": "Карта «Цезарь»",
+      "en": "Caesar card",
+      "text": "Римский полководец в золотом панцире, алом плаще и полосатой юбке сжимает в опущенной руке свиток с надписью «Комментарии». Это намёк на его записки о Галльской войне, где автор говорит о себе в третьем лице; по ним до сих пор учат латынь. Цифры внизу, 60 и 44 до нашей эры, ведут от первого триумвирата к гибели в мартовские иды. Карта пиковой масти, и художник нарядил героя так, как XIX век представлял себе античность.",
+      "english": "A Roman commander in a golden cuirass, scarlet cloak and striped skirt holds in his lowered hand a scroll marked \"Commentaries\" in French. It points to his account of the Gallic War, where the author writes of himself in the third person and which Latin learners still read. The figures below, 60 and 44 BC, lead from the First Triumvirate to his death on the Ides of March. The card is a spade, and its hero is dressed as the 19th century pictured antiquity.",
+      "source": "https://en.wikipedia.org/wiki/Julius_Caesar",
+      "clue": "Римлянин со свитком своих записок о покорении Галлии.",
+      "clueEn": "A Roman holding a scroll of his own account of conquering Gaul."
+    },
+    {
+      "ru": "Эскиз дамы пик",
+      "en": "Queen of Spades design",
+      "text": "Крошечная акварель, меньше ладони, была эскизом для игральной карты, созданным во Франции во второй четверти XIX века. Дама в золотой короне и прозрачном покрывале стоит с красной книгой в руках; две длинные косы спускаются ниже пояса, голубую мантию обрамляет кайма с самоцветами. Бледный значок в углу выдаёт масть. Тогдашняя мода на Средневековье добралась и до колод, а в те же годы Пушкин сделал пиковую даму героиней повести.",
+      "english": "This tiny watercolour, smaller than a palm, was a design for a playing card, made in France in the second quarter of the 19th century. A lady in a golden crown and sheer veil stands holding a red book; two long braids fall below her waist, and a jewelled band edges her blue mantle. A faint sign in the corner reveals the suit. The period's love of the Middle Ages reached card packs too, and in those same years Pushkin put this very card at the heart of a famous story.",
+      "source": "https://en.wikipedia.org/wiki/Queen_of_spades",
+      "clue": "Акварельный набросок: коронованная особа с косами и красной книгой.",
+      "clueEn": "A watercolour sketch: a crowned lady with long braids and a red book."
+    },
+    {
+      "ru": "Карта с Квилпом",
+      "en": "Quilp card",
+      "text": "Злобный карлик Квилп из романа Диккенса «Лавка древностей» крадётся мимо чайного стола, а женщина за чашками следит за ним без всякой радости. Это ростовщик, преследующий маленькую Нелл и её деда. По книге он глотает крутые яйца вместе со скорлупой, а в конце тонет в Темзе, заблудившись в тумане. Карта с цифрой 4 и красной узорной рамкой входила в игру с героями Диккенса, выпущенную в Европе около 1855 года.",
+      "english": "Quilp, the spiteful dwarf of Dickens's novel The Old Curiosity Shop, creeps past a tea table while a woman behind the cups watches him without any joy. He is a moneylender who hounds Little Nell and her grandfather. In the book he swallows hard-boiled eggs shell and all, and in the end he loses his way in fog and drowns in the Thames. The card, marked 4 in a curly red frame, belonged to a Dickens character game made in Europe around 1855.",
+      "source": "https://en.wikipedia.org/wiki/The_Old_Curiosity_Shop",
+      "clue": "Карточный злодей-ростовщик из романа о девочке Нелл и её дедушке",
+      "clueEn": "A villainous moneylender from the novel about Little Nell, on a card"
+    },
+    {
+      "ru": "Шкатулка с игровыми фишками",
+      "en": "Boxed game counters",
+      "text": "Вместо монет на карточный стол выкладывали такие жетоны из слоновой кости, а после партии подсчитывали, кто кому сколько должен. В красной шкатулке лежат расписные палочки, рядом веером разложены восьмиугольные пластинки с числами от 10 до 50. Внутри крышки гравирован рыболов у реки, мост и башни, а снаружи, по описанию музея, едет на верблюдах аллегория Азии. Коробочек в наборе четыре; сделаны они в конце XVII века, вероятно во Франции.",
+      "english": "Instead of coins, players laid ivory tokens like these on the card table and worked out afterwards who owed what. Painted sticks lie in the red box, and octagonal plaques numbered 10 to 50 are fanned out beside it. Inside the lid an engraved angler sits by a river with a bridge and towers, while the outside, the museum says, shows a figure of Asia riding behind camels. The box is one of a set of four, made in the late 17th century, probably in France.",
+      "source": "https://en.wikipedia.org/wiki/Quadrille_(card_game)",
+      "clue": "Расписная коробочка из слоновой кости с заменой денег для картёжников",
+      "clueEn": "A painted ivory box holding stand-ins for money at the card table"
+    },
+    {
+      "ru": "Карточная игра «Йеллоустон»",
+      "en": "Game of Yellowstone",
+      "text": "Целый заповедный край умещается в серой коробке с золотыми буквами. На 52 картах напечатаны чёрно-белые фотографии: извергается гейзер Касл, гремит Большой водопад, белеют ступени террасы Пульпит. Под снимками даны пояснения, а на рубашке красуется бизон среди жёлтых цветов. Колоду выпустила около 1890 года компания из Цинциннати, так что игроки путешествовали по Йеллоустону, первому в мире национальному парку, не вставая из-за стола.",
+      "english": "A whole protected wilderness fits into a grey box with gilt lettering. Black-and-white photographs fill the 52 cards: Castle Geyser erupts, the Great Falls roar, and the pale steps of Pulpit Terrace gleam. Short explanations accompany the views, and a bison among yellow flowers adorns the backs. A Cincinnati company issued the deck around 1890, letting players tour Yellowstone, the first national park in the world, without leaving the table.",
+      "source": "https://en.wikipedia.org/wiki/Yellowstone_National_Park",
+      "clue": "Настольное путешествие по гейзерам и водопадам с бизоном на рубашке",
+      "clueEn": "A tabletop tour of geysers and waterfalls, with a bison on the backs"
+    },
+    {
+      "ru": "Игра «Диковинные народы»",
+      "en": "Game of Strange People",
+      "text": "Человек в светлой накидке, широких шароварах и высоких сапогах позирует, уперев руку в бок; подпись называет его алжирским торговцем, но имени не сообщает. Ниже перечислены ещё три персонажа той же группы C: судя по всему, игроки собирали такие четвёрки, выпрашивая друг у друга недостающие карты. Познавательную игру о людях в национальных костюмах издали в Цинциннати в 1895–1900 годах, и её подписи отражают представления того времени.",
+      "english": "A man in a pale cape, baggy trousers and tall boots poses with a hand on his hip; the caption calls him an Algerian merchant but gives no name. Three other characters of the same group C are listed below, which suggests that players gathered such foursomes by asking one another for missing cards. This educational game about people in national dress was published in Cincinnati in 1895–1900, and its labels reflect the notions of that era.",
+      "source": "https://en.wikipedia.org/wiki/Card_game",
+      "clue": "Познавательные карты с фотографиями людей в нарядах разных стран",
+      "clueEn": "Educational cards with photos of people dressed as in various lands"
+    },
+    {
+      "ru": "Цветочная игра «Флора»",
+      "en": "Flora, the flower game",
+      "text": "Треугольники, дольки и полукружия здесь превращаются в букеты в пёстрых вазах. Играющий брал раскрашенные деревянные пластинки и выкладывал из них цветы, сверяясь с одним из шести гравированных образцов: на снимке показаны именно они, жёлтые, малиновые, оранжевые и чёрные. Забаву выпустили в Германии в 1830–1835 годах, а на сдвижной крышке ящичка изобразили даму в саду и написали название сразу по-немецки, по-французски и по-английски.",
+      "english": "Triangles, slivers and half-circles turn here into bouquets standing in gaudy vases. The player took coloured wooden pieces and laid out blossoms with them, following one of six engraved models, which are what the picture shows in yellow, crimson, orange and black. The pastime was produced in Germany in 1830–1835, and the sliding lid of its box carries a lady seated in a garden along with the title in German, French and English all at once.",
+      "source": "https://en.wikipedia.org/wiki/Puzzle",
+      "clue": "Мозаика из деревянных кусочков, из которых выкладывают букеты",
+      "clueEn": "A mosaic of wooden pieces that are arranged into vases of blooms"
+    },
+    {
+      "ru": "Литография «Крокет»",
+      "en": "Croquet lithograph",
+      "text": "Дама в пышном белом платье поставила ножку на шар и лукаво смотрит прямо на зрителя, готовясь отправить шар соперника подальше. Этот удар и дал повод для шутки в подписи: кавалера, мол, «крокировали» окончательно, то есть покорили. Кринолины, молоточки, воротца и чёрный пёсик написаны по рисунку Джона Лича, известного карикатуриста журнала «Панч». Цветную литографию напечатали в 1865 году, когда лужайка стала удобным местом для флирта.",
+      "english": "A lady in a billowing white dress has set her little foot on a ball and looks slyly out, ready to send her rival's ball flying. That stroke inspired the joke written below: the gentleman was \"croquet'd\" completely, meaning conquered. Crinolines, mallets, hoops and a small black dog come from a design by John Leech, the well-known Punch cartoonist. The colour lithograph was printed in 1865, when the lawn had become a handy place for flirting.",
+      "source": "https://en.wikipedia.org/wiki/Croquet",
+      "clue": "Садовая игра с молотками и воротцами, где флиртуют дамы в кринолинах",
+      "clueEn": "A garden game of mallets and hoops where crinolined ladies flirt"
+    },
+    {
+      "ru": "Гравюра «Игра в крикет»",
+      "en": "Cricket game print",
+      "text": "Два бегущих игрока тянутся битами вперёд, спеша поменяться местами между калитками, а боулер на переднем плане замер на одной ноге после броска. Судья в длинном светлом одеянии невозмутимо наблюдает, зрители толпятся у полосатого шатра, за деревьями виднеются деревня и холмы. Гравюру выполнил испанец Рикардо де лос Риос около 1890 года в Париже. На нижнем поле притаился крошечный кораблик, не имеющий к матчу никакого отношения.",
+      "english": "Two running players stretch their bats forward as they hurry to swap ends between the wickets, while the bowler in front balances on one leg after letting go. An umpire in a long pale coat looks on calmly, spectators crowd around a striped tent, and a village and hills rise beyond the trees. The Spanish artist Ricardo de los Ríos made the print in Paris around 1890. A tiny boat, quite unrelated to the match, hides in the lower margin.",
+      "source": "https://en.wikipedia.org/wiki/Cricket",
+      "clue": "Деревенский матч с битами и калитками на большом зелёном поле",
+      "clueEn": "A village match with bats and wickets on a broad stretch of grass"
+    },
+    {
+      "ru": "«Игра в триктрак»",
+      "en": "The Game of Tric-Trac",
+      "text": "Дама и кавалер склонились над доской, а ещё двое мужчин заглядывают в игру. Триктрак, французский родственник нард, требовал двух костей и хитрого счёта очков, а название, как считают, подражает стуку фишек. Перед нами «одетая гравюра»: лица и руки раскрашены, а платья, занавеси и пол выклеены из настоящей парчи и других тканей. Лист XVIII века из Германии связан с именем гравёра Хайда, стихи внизу на двух языках намекают на игру любви.",
+      "english": "A lady and a gentleman bend over the board while two more men peer at the play. Trictrac, a French cousin of backgammon, used two dice and an intricate system of points, and its name is thought to echo the clatter of the pieces. This is a \"dressed print\": faces and hands are painted, while gowns, curtains and floor are pasted from real brocade and other fabrics. The 18th-century German sheet is linked to the engraver Haid, and its bilingual verses hint at the game of love.",
+      "source": "https://en.wikipedia.org/wiki/Trictrac",
+      "clue": "Старинная партия с костями, где костюмы игроков сшиты из парчи",
+      "clueEn": "An old game of dice and pieces, its players dressed in real brocade"
+    },
+    {
+      "ru": "Бильярдист, собранный из игр",
+      "en": "Billiard player made of games",
+      "text": "Над зелёным сукном согнулся чудак, целиком составленный из игр: руки сложены из кеглей, спиной служит раскрытая доска для нард, тут же шахматная клетка, карты, кости, домино и россыпь фишек. Придумал фигуру Теодор Алькониери, а гравировал Андреас Гейгер. Раскрашенный лист был новогодним подарком венской «Театральной газеты» и назывался «Играющий век»: мол, эпоха так увлеклась забавами, что сама из них и состоит.",
+      "english": "Bent over the green cloth is an odd fellow built entirely of games: ninepins form his arms, an open backgammon board serves as his back, and there are chequered squares, playing cards, dice, dominoes and heaps of counters. Theodor Alconiere invented the figure and Andreas Geiger engraved it. The hand-coloured sheet was a New Year's gift from a Viennese theatre newspaper, titled The Playing Century, as if the whole age were made of its amusements.",
+      "source": "https://en.wikipedia.org/wiki/Billiards",
+      "clue": "Венский шутник у зелёного стола, весь из кеглей, карт и костей",
+      "clueEn": "A Viennese joker at a green table, made of skittles, cards and dice"
+    },
+    {
+      "ru": "Игрушка-модница",
+      "en": "Flapper figure toy",
+      "text": "Короткая золотистая стрижка, огромные голубые глаза, алые губы и жёлтое платьице с красными цветами: такой вышла эта барышня в духе эпохи джаза. Американская художница Харриет Блэкстоун написала её маслом на картоне в 1922 году и вырезала по контуру, так что получилась плоская кукла высотой около 23 сантиметров. Мазки лежат свободно и густо, а скромно сцепленные руки забавно спорят со смелой модой тех лет на короткие волосы и подолы.",
+      "english": "A short golden bob, enormous blue eyes, scarlet lips and a yellow frock with red flowers make this young lady very much a child of the Jazz Age. The American painter Harriet Blackstone brushed her in oil on board in 1922 and cut her out along the outline, producing a flat doll about 23 centimetres tall. The strokes are thick and free, and her demurely clasped hands make an amusing contrast with the daring fashion of short hair and short hems.",
+      "source": "https://en.wikipedia.org/wiki/Paper_doll",
+      "clue": "Вырезанная из картона барышня со стрижкой боб и в жёлтом платье",
+      "clueEn": "A cut-out young lady with bobbed hair and a flowered yellow frock"
+    },
+    {
+      "ru": "Бумажный бык",
+      "en": "Painted paper bull",
+      "text": "Рыжий бык с горбатым загривком и задранным хвостом будто несётся в атаку, хотя весь он ростом с ладошку: примерно 13 сантиметров в длину. Фигурку из картона расписала маслом американка Харриет Блэкстоун в 1922 году. Белые копыта и рог выделены несколькими быстрыми мазками, а светлые проплешины на боку показывают, где краска осыпалась. Такой силуэт можно было водить по столу, разыгрывая корриду или сценку на скотном дворе.",
+      "english": "A russet bull with a humped neck and a flung-up tail seems to be charging, although he is only about 13 centimetres long and would sit in a hand. The American artist Harriet Blackstone painted the cardboard figure in oil in 1922. Quick dabs of white pick out the hooves and horn, and pale patches on the flank show where the colour has flaked away. A silhouette like this could be marched across a table to stage a bullfight or a farmyard scene.",
+      "source": "https://en.wikipedia.org/wiki/Paper_doll",
+      "clue": "Рыжий вырезанный из картона силач с рогами и задранным хвостом",
+      "clueEn": "A russet cardboard cut-out with horns and a flung-up tail"
+    },
+    {
+      "ru": "Бумажная кукла Йенни Линд",
+      "en": "Jenny Lind paper doll",
+      "text": "Фигурка ростом с ладонь изображает шведское сопрано Йенни Линд (1820–1887), прозванную «шведским соловьём». Она стоит в простом бело-голубом платье, скрестив руки на груди, в туфельках с перекрещенными лентами. К литографированной куколке прилагались десять нумерованных вырезных нарядов из её оперных партий: приложишь один, и героиня уже другая. Так около 1850 года можно было дома, за столом, устроить гастроли знаменитости, перелистывая спектакли один за другим.",
+      "english": "This little figure, small enough to lie in a palm, portrays the Swedish soprano Jenny Lind (1820–1887), nicknamed the Swedish Nightingale. She stands in a plain white and blue dress, arms crossed on her chest, her slippers laced with ribbons. The lithographed doll came with ten numbered cut-out costumes from her opera roles: lay one over her and she became a new heroine. Around 1850, a tabletop was enough to stage a celebrity's repertoire, one part after another.",
+      "source": "https://en.wikipedia.org/wiki/Jenny_Lind",
+      "clue": "Бумажная фигурка знаменитой шведской певицы с набором сценических нарядов.",
+      "clueEn": "A cut-out of a famous Swedish soprano that came with stage outfits."
+    },
+    {
+      "ru": "Наряд Агаты для бумажной куклы",
+      "en": "Agathe costume for a paper doll",
+      "text": "Синий лиф с кружевной вставкой, пышная жёлтая юбка и длинный розовый пояс: это костюм Агаты из оперы Вебера «Вольный стрелок», поставленной в Берлине в 1821 году. Агата, дочь лесничего, ждёт свадьбы с охотником Максом, а тот ради меткости связывается с заколдованными пулями. Для Йенни Линд роль была особой: с неё в 1838 году в Стокгольме начался её большой успех. Головы у наряда нет, ведь лицо ему одалживала кукла.",
+      "english": "A blue bodice with a lacy front, a billowing yellow skirt and a long pink sash make up the costume of Agathe in Weber's opera Der Freischütz, first staged in Berlin in 1821. Agathe, a forester's daughter, awaits her wedding to the huntsman Max, who turns to enchanted bullets to improve his aim. The part mattered to Jenny Lind, whose great success began with it in Stockholm in 1838. The outfit has no head, since the doll underneath lent it a face.",
+      "source": "https://en.wikipedia.org/wiki/Der_Freischütz",
+      "clue": "Вырезной костюм невесты охотника из немецкой оперы о заколдованных пулях.",
+      "clueEn": "A cut-out gown for a huntsman's bride in a German opera of magic bullets."
+    },
+    {
+      "ru": "Папка для бумажной куклы",
+      "en": "Paper doll folder",
+      "text": "Розовые квадратные рамки и серо-голубые кружки чередуются на обложке, как клетки на доске, а сбоку всё стягивает репсовая лента. В этой картонной коробке, похожей на тонкую книгу, музей хранит комплект с бумажной Йенни Линд и её театральным гардеробом, датируемый примерно 1850 годом. Такая упаковка превращала россыпь мелких вырезок в подарок: развязал бант, разложил платья, поиграл и собрал всё обратно, не растеряв ни одной оперной героини.",
+      "english": "Pink square frames and grey-blue discs alternate across the cover like the fields of a game board, and a ribbed ribbon ties it shut at the side. In this cardboard box, shaped like a slim book, the museum keeps a paper Jenny Lind and her theatrical wardrobe, a set dated to about 1850. Packaging of this kind turned a scatter of tiny cut-outs into a present: undo the bow, lay out the gowns, play, then gather everything up again without losing a single opera heroine.",
+      "source": "https://en.wikipedia.org/wiki/Paper_doll",
+      "clue": "Узорчатая коробка с завязками, где хранится гардероб вырезной примадонны.",
+      "clueEn": "A patterned box with ribbon ties that guards a cut-out diva's wardrobe."
+    },
+    {
+      "ru": "Плащ и платье бумажной куклы",
+      "en": "Paper doll cloak and gown",
+      "text": "Наряд высотой около восьми сантиметров сделан с большим старанием: на листе соединены офорт, карандаш, перо и краски. Зелёная юбка идёт ярусами оборок, поверх наброшен бледно-розовый плащ с малиновой отделкой, у горла алеет застёжка, а из кружевных манжет выглядывают сложенные руки. Колоколообразный силуэт напоминает моду на кринолины середины XIX века, хотя музей относит вещицу к 1876–1880 годам и США. Головы и ног здесь нет: их давала сама кукла.",
+      "english": "About eight centimetres tall, this outfit was carefully made, combining etching, pencil, pen and paint on a single scrap. Tiers of ruffles circle the green skirt, a pale pink cloak with deeper rose trim falls over it, a red clasp glows at the throat, and folded hands peep from lace cuffs. The bell shape recalls the crinoline fashion of the mid-19th century, although the museum dates the piece to 1876-80 in the USA. The doll itself supplied head and feet.",
+      "source": "https://en.wikipedia.org/wiki/Crinoline",
+      "clue": "Крошечный бумажный наряд колоколом: зелёные оборки под розовой накидкой.",
+      "clueEn": "A tiny bell-shaped paper outfit: green ruffles under a pink wrap."
+    },
+    {
+      "ru": "Кукла из папье-маше",
+      "en": "Papier-mâché glove puppet",
+      "text": "Остроконечная жёлтая шляпа с красной волнистой каймой, рубаха из красного узорчатого ситца и белый воротничок наряжают эту немецкую куклу конца XIX века. Голова и ладошки из раскрашенного папье-маше; кукольник прятал руку под тканью и пальцами заставлял артиста кивать и хватать предметы. Имя Джуди известно по английскому балагану, где она жена драчуна Панча, однако музейная запись называет вещь просто куклой и персонажа не уточняет.",
+      "english": "A pointed yellow hat with a wavy red brim, a smock of red printed cotton and a pale collar dress this German puppet of the late 19th century. Its head and little hands are painted papier-mâché; the player slipped a hand under the cloth and used the fingers to make the actor nod and grab things. The name Judy comes from English street shows, where she is the wife of the brawling Mr Punch, but the museum record calls this piece simply a puppet and names no character.",
+      "source": "https://en.wikipedia.org/wiki/Hand_puppet",
+      "clue": "Артист из папье-маше и ситца, оживающий, когда в него просовывают руку.",
+      "clueEn": "A papier-mâché and cotton performer that wakes when a hand slips inside."
+    },
+    {
+      "ru": "Кукла ваянг-кулит",
+      "en": "Wayang kulit puppet",
+      "text": "Плоская героиня из крашеной и золочёной кожи прорезана тончайшими отверстиями, так что на экране её наряд и пышная причёска превращаются в кружевную тень. Фигура сделана в Индонезии в XIX веке; красные и синие краски на ней поблёкли. В театре теней кукловод-даланг держит её за длинный стержень, двигает руки на шарнирах и говорит за всех персонажей под звуки гамелана. Представление по мотивам «Рамаяны» или «Махабхараты» может длиться всю ночь.",
+      "english": "This flat heroine of painted and gilded leather is pierced with tiny openings, so that on the screen her dress and lavish hairstyle turn into a lacy shadow. She was made in Indonesia in the 19th century, and her red and blue paint has since faded. In the shadow theatre a puppeteer called a dalang holds her by the long rod, works the jointed arms and voices every character to gamelan music. A play drawn from the Ramayana or Mahabharata can last the whole night.",
+      "source": "https://en.wikipedia.org/wiki/Wayang_kulit",
+      "clue": "Ажурная кожаная фигура с подвижными руками, играющая тенью на экране.",
+      "clueEn": "A lacy leather figure with jointed arms that performs as a shadow."
+    },
+    {
+      "ru": "Девушка с театральной куклой",
+      "en": "Girl with a theatre puppet",
+      "text": "Под гроздьями розовых цветов крупное женское лицо соседствует с маленькой фигурой в лиловом кимоно, словно кукла присела на край ширмы. Лист японца Утагавы Куниясу входит в пятичастную серию 1805–1820 годов о красавицах с театральными куклами. Надпись называет имя Иваи Кумэсабуро: так звался актёр кабуки, игравший женские роли, то есть за девичьим обликом здесь стоит мужчина. Слово «митатэ» в заголовке обещает зрителю игру в сравнения.",
+      "english": "Beneath clusters of pink blossom, a large female face appears beside a small figure in a lilac kimono, as if a puppet had settled on the edge of a screen. This sheet by the Japanese artist Utagawa Kuniyasu belongs to a five-part set of 1805-20 showing beauties with theatre puppets. The lettering names Iwai Kumesaburo, a kabuki actor of female roles, so a man stands behind the girlish looks. The word mitate in the title invites viewers to a game of comparisons.",
+      "source": "https://en.wikipedia.org/wiki/Bunraku",
+      "clue": "Японская гравюра: цветы, крупное лицо и маленький кукольный двойник рядом.",
+      "clueEn": "A Japanese print with blossom, a large face and a small doll-like double."
+    },
+    {
+      "ru": "Лента для зоотропа",
+      "en": "Zoetrope strip",
+      "text": "Двенадцать раз подряд кавалер во фраке и дама в голубом платье нарисованы на длинной узкой полосе, и в каждой позе они чуть дальше повернулись в танце. Английскую литографию, сделанную около 1860 года, сворачивали кольцом и вкладывали внутрь вращающегося барабана с прорезями. Стоило его раскрутить и заглянуть сквозь щели, как отдельные картинки сливались в кружащуюся пару. Игрушка показывала движение задолго до появления кинематографа.",
+      "english": "Twelve times in a row a gentleman in a tailcoat and a lady in a blue gown appear on a long narrow band, turning a little further in their dance with each pose. This English lithograph of about 1860 was curled into a ring and set inside a revolving drum with slits. Once the drum was spinning, a viewer peeping through the openings saw the separate drawings melt into a single whirling couple. The toy put pictures in motion decades before the arrival of cinema.",
+      "source": "https://en.wikipedia.org/wiki/Zoetrope",
+      "clue": "Длинная полоска с позами танцоров, которые оживают во вращающемся барабане.",
+      "clueEn": "A long band of dancing poses that springs to life inside a spinning drum."
+    },
+    {
+      "ru": "Реклама мегалетоскопа",
+      "en": "Megalethoscope advertisement",
+      "text": "Крупные буквы дугой, чертежи, две медали и керосиновая лампа сбоку расхваливают прибор оптика и фотографа Карло (Шарля) Понти из Венеции. В большой деревянный ящик с линзой вставляли фотографию и рассматривали её то при свете, отражённом на лицевую сторону, то на просвет, и вид словно обретал глубину. Лист с английскими пояснениями и французским заголовком напоминает о награде на Лондонской выставке 1862 года. У музея это фотокопия.",
+      "english": "Arching capitals, diagrams, two medals and an oil lamp at the side advertise a device by Carlo, or Charles, Ponti, an optician and photographer in Venice. A photograph slid into the large wooden case was viewed through a lens, lit either from the front by reflectors or from behind, so the scene seemed to gain depth. With English explanations and a French headline, the sheet boasts of a medal from the 1862 London exhibition. The museum's sheet is a photostat.",
+      "source": "https://en.wikipedia.org/wiki/Megalethoscope",
+      "clue": "Рекламный лист большого ящика с линзой для разглядывания венецианских фото.",
+      "clueEn": "A poster for a big lensed cabinet used to gaze into photographs."
+    },
+    {
+      "ru": "Стереоснимок воздушного шара",
+      "en": "Balloon stereograph",
+      "text": "Огромный воздушный шар с остатком надписи «Буффало» навис над толпой в шляпах, а на жёлтом картоне это чудо напечатано дважды, почти одинаково. В стереоскопе каждый глаз получал свой снимок, и пара складывалась в объёмную сцену. Фотограф Д. Н. Хэтфилд из Кливленда запечатлел место приземления в округе Портидж, штат Огайо: шар вылетел из Кливленда 5 июля 1875 года. Подпись называет собравшихся зевак «нашими гостями».",
+      "english": "A huge balloon, part of the name Buffalo still readable on it, looms over a crowd in hats, and the marvel is printed twice, almost identically, on yellow card. Through a stereoscope each eye received its own picture and the pair fused into a scene with depth. D. N. Hatfield, a Cleveland photographer, recorded the landing place in Portage County, Ohio, after the balloon set out from Cleveland on 5 July 1875. The printed line calls the curious onlookers Our Visitors.",
+      "source": "https://en.wikipedia.org/wiki/Stereoscope",
+      "clue": "Парный снимок: толпа в шляпах под громадным шаром, объёмный в особом приборе.",
+      "clueEn": "Twin photos of a hatted crowd under a giant gasbag, seen in 3D with a viewer."
+    },
+    {
+      "ru": "Картинка-превращение «Уиндермир»",
+      "en": "Protean view of Windermere",
+      "text": "Уиндермир, крупнейшее естественное озеро Англии: на переднем плане путники, навьюченный ослик, собака и коровы, вдали холмы. Но это картинка с секретом из лондонской серии Уильяма Спунера, выпущенная около 1838 года. Если поднести лист к яркому свету, проступает скрытое изображение, и сельская тишина сменяется видом виадука Гринвичской железной дороги, тогдашней столичной новинки. Подпись под литографией честно предупреждает о превращении.",
+      "english": "A calm view of Windermere, England's largest natural lake, shows travellers, a laden donkey, a dog and cattle in front, with hills beyond. Yet this picture from William Spooner's London series of about 1838 holds a secret. Raised to a strong light, the sheet reveals a hidden image, and rural calm gives way to the viaduct of the Greenwich Railroad, then a novelty of the capital. The label below openly promises the transformation as view number seven.",
+      "source": "https://en.wikipedia.org/wiki/Windermere",
+      "clue": "Озёрный пейзаж, где на просвет вместо коров и холмов возникает железная дорога.",
+      "clueEn": "A lake landscape that turns into a railway scene when held to the light."
+    },
+    {
+      "ru": "Картинка-превращение «Снежная сцена»",
+      "en": "Protean snow scene",
+      "text": "По зимней дороге катит дилижанс с пассажирами на крыше, рядом гуляют пары, трусит всадник, стоит собака. Но это лишь половина забавы: на обороте листа скрыта вторая картина. Стоило поднести его к яркому свету, и снежная равнина превращалась в перспективу туннеля, по описанию музея двойного, прорезавшего гору. Такие «протеевы виды», названные в честь изменчивого морского бога Протея, выпускал около 1838 года лондонец Уильям Спунер. Это номер 2 его серии.",
+      "english": "A stagecoach with passengers riding on its roof rolls along a wintry road past strolling couples, a horseman and a dog. Yet a second picture hides on the back. Held before a strong light, the snowy plain turns into a perspective view of a tunnel, described by the museum as a double one cut through a mountain. London publisher William Spooner issued such Protean views around 1838, named for the shape-shifting god Proteus. This is number 2.",
+      "source": "https://en.wikipedia.org/wiki/Diorama",
+      "clue": "Зимняя дорога, которая на просвет оборачивается подземным проходом.",
+      "clueEn": "A winter road that turns into an underground passage against light."
+    },
+    {
+      "ru": "Картинка-превращение «Везувий»",
+      "en": "Protean view of Vesuvius",
+      "text": "С тенистой террасы с колоннами и вазами открывается тихая гладь воды и голубые горы, а на алом ковре брошен струнный инструмент. Подпись обещает ясный летний вечер и лишь тонкое облачко над кратером. Но на ярком свету вечер сменяется полночью: вулкан извергается, по склонам течёт лава, и всё вокруг озаряется огнём. Гора знаменита тем, что в 79 году погубила Помпеи, так что лондонские зрители хорошо знали, чего ждать от мирного пейзажа.",
+      "english": "A shady terrace with columns and urns looks out over calm water and blue hills; an instrument lies on a red carpet. The caption promises a clear summer evening with only a thin vapoury cloud above the crater. Hold the sheet before a bright light, though, and evening becomes midnight: the volcano erupts, lava streams down its sides and fiery light floods the scene. This mountain famously destroyed Pompeii in AD 79, so the peace was never to be trusted.",
+      "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius",
+      "clue": "Мирный вид с террасы, где на просвет полночь озаряется огнём горы.",
+      "clueEn": "A calm terrace view where light brings on a fiery midnight eruption."
+    },
+    {
+      "ru": "Картинка-превращение «Темпл-Бар»",
+      "en": "Temple Bar by moonlight",
+      "text": "Луна, фонарь, редкие прохожие и тёмные ворота поперёк улицы: так выглядит старинный въезд в лондонский Сити. На просвет пустая мостовая наполняется торжественной процессией юной королевы Виктории, ехавшей 9 ноября 1837 года на обед к лорд-мэру в Гилдхолл. Издатель Уильям Морган просил за эту новинку два шиллинга. Сами ворота, которые приписывают Кристоферу Рену, в 1878 году разобрали, а в 2004 году вновь поставили у собора Святого Павла.",
+      "english": "Moonlight, a street lamp, passers-by and a dark gateway across the road mark the old entrance to the City of London. Seen against the light, the quiet pavement fills with the state procession of the young Queen Victoria, on her way to dine with the Lord Mayor at Guildhall on 9 November 1837. The publisher William Morgan charged two shillings for this novelty. The gate, attributed to Christopher Wren, was taken down in 1878 and set up again near St Paul's in 2004.",
+      "source": "https://en.wikipedia.org/wiki/Temple_Bar,_London",
+      "clue": "Лунная улица с воротами, где на просвет появляется королевский кортеж.",
+      "clueEn": "A moonlit street with a gate where light reveals a royal cortege."
+    },
+    {
+      "ru": "Бумажный театр «Опера»",
+      "en": "Opera peep-show",
+      "text": "Дама в платье на широченном каркасе и герой в золочёных латах, алом плаще и шлеме с перьями протягивают друг к другу руки, словно вот-вот зазвучит дуэт. Их обрамляют голубые колонны и золотые статуи. Это один лист маленького бумажного театра, который около 1730–1750 годов издал в Аугсбурге гравёр Мартин Энгельбрехт. Фон за певцами вырезан, чтобы сквозь проём виднелись дальние декорации: античного героя тогда одевали именно так пышно.",
+      "english": "A lady in an enormously wide hooped gown and a hero in gilded armour, red cloak and plumed helmet reach toward each other as if to start a duet. Blue columns and golden statues frame them. The sheet belongs to a miniature paper theatre published in Augsburg by the engraver Martin Engelbrecht around 1730 to 1750. The space behind the singers is cut away so that farther scenery shows through, and this lavish dress was how the stage then imagined an ancient hero.",
+      "source": "https://en.wikipedia.org/wiki/Raree_show",
+      "clue": "Крошечная бумажная сцена с двумя певцами среди статуй и колонн.",
+      "clueEn": "A tiny paper stage with two singers among statues and columns."
+    },
+    {
+      "ru": "Бумажный театр «Венецианский карнавал»",
+      "en": "Carnival of Venice peep-show",
+      "text": "Шесть раскрашенных карточек ставили друг за другом: в пяти передних прорезаны окна, и взгляд уходит вглубь, как по настоящей площади. Спереди музыкант бренчит на струнах, женщина бьёт в бубен, пёс кидается к щёголю со шляпой в руке. Слева стоит библиотека, справа Дворец дожей, а две колонны несут святого Теодора и крылатого льва. По старому поверью, венецианцы избегают проходить между этими колоннами: там когда-то казнили преступников.",
+      "english": "Six hand-coloured cards were lined up one behind another, the front five pierced so that the eye travels deep into the square. Up front a musician strums, a woman beats a tambourine and a dog bounds at a gallant holding his hat. The library stands on the left and the Doge's Palace on the right, while two columns carry Saint Theodore and a winged lion. By old superstition, Venetians avoid walking between those columns, where criminals were once executed.",
+      "source": "https://en.wikipedia.org/wiki/Carnival_of_Venice",
+      "clue": "Шесть прорезных карточек с музыкантами у двух колонн на площади.",
+      "clueEn": "Six cut-out cards with merrymakers beside two columns on a square."
+    },
+    {
+      "ru": "Оптический вид Амстердама",
+      "en": "Amsterdam peep-show view",
+      "text": "Заголовок наверху этой гравюры напечатан задом наперёд, и это не брак. Такие виды рассматривали через особый прибор с линзой и наклонным зеркалом: надпись становилась читаемой, а улицы обретали удивительную глубину. Лист, отпечатанный в Париже около 1750 года, переносит зрителя на амстердамский канал Сингел с мостом, лодками и высокой часовой башней Ян-Роденпортсторен. Саму башню снесли в 1829 году, так что теперь прогуляться к ней можно лишь по картинке.",
+      "english": "The title along the top of this engraving is printed back to front, and that is no mistake. Such views were studied through a device with a lens and a slanting mirror, which set the lettering right and gave the streets surprising depth. Printed in Paris around 1750, the sheet carries the viewer to the Singel canal in Amsterdam, with its bridge, boats and tall clock tower, the Jan Roodenpoortstoren. The tower was pulled down in 1829, so only pictures show it now.",
+      "source": "https://en.wikipedia.org/wiki/Vue_d'optique",
+      "clue": "Гравюра с зеркальной надписью: канал, мост и часовая башня.",
+      "clueEn": "An engraving with reversed lettering: canal, bridge and clock tower."
+    },
+    {
+      "ru": "Оптический вид Версаля",
+      "en": "Versailles peep-show view",
+      "text": "Перед зрителем кипит мощёный двор: золочёные и красные кареты, дамы в пышных юбках, гвардейцы с ружьями, барабан и собаки. За оградой расходятся три широкие аллеи, средняя ведёт к Парижу, а нарядные дворцы между ними на самом деле королевские конюшни. Окна проколоты иглой, а оборот подклеен цветной бумагой: поставь лампу позади, и в них загорятся огоньки. Гравировал лист Георг Готфрид Винклер в Аугсбурге около 1775 года.",
+      "english": "A cobbled courtyard bustles with gilded and red coaches, ladies in full skirts, guards with muskets, a drum and dogs. Beyond the railings three broad avenues fan out, the middle one leading to Paris, and the stately palaces between them are in fact the royal stables. The windows are pricked and the back carries coloured paper, so a lamp behind the sheet makes them twinkle. Georg Gottfried Winckler engraved this view in Augsburg around 1775.",
+      "source": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+      "clue": "Королевский двор с каретами, где окна вдалеке светятся от лампы.",
+      "clueEn": "A royal forecourt full of coaches, with windows that glow by lamplight."
+    },
+    {
+      "ru": "Оптический вид лондонского Монумента",
+      "en": "London Monument peep-show view",
+      "text": "Грузчики катят бочки, пара лошадей тянет повозку, по мостовой носится собака, а над лондонской улицей высится колонна с пылающей урной наверху. Её воздвигли в 1671–1677 годах по проекту Кристофера Рена и Роберта Гука в память о Великом пожаре 1666 года. Высота колонны равна расстоянию до пекарни на Паддинг-лейн, где вспыхнул огонь. Немецкий гравёр украсил ствол витым узором, хотя настоящий покрыт прямыми желобками. Подписи даны по-латыни и по-итальянски.",
+      "english": "Porters roll barrels, two horses draw a cart and a dog scampers, while a column topped by a flaming urn towers over the London street. Built from 1671 to 1677 to a design by Christopher Wren and Robert Hooke, it recalls the Great Fire of 1666. Its height equals the distance to the Pudding Lane bakery where the blaze began. The German engraver wound a twisting pattern round the shaft, though the real one has straight flutes. The titles are in Latin and Italian.",
+      "source": "https://en.wikipedia.org/wiki/Monument_to_the_Great_Fire_of_London",
+      "clue": "Колонна в память о большом пожаре над шумной городской улицей.",
+      "clueEn": "A column recalling a great blaze rises above a busy city street."
+    },
+    {
+      "ru": "Оптический вид собора Святого Петра",
+      "en": "St. Peter's peep-show view",
+      "text": "С высоты птичьего полёта видно, как по огромной площади змеится процессия с крестами и хоругвями, а вокруг гуляют горожане и катит карета. Два полукружия колоннады Бернини, возведённой в 1656–1667 годах, он сравнивал с руками, обнимающими пришедших. В центре стоит египетский обелиск, перенесённый сюда в 1586 году. Купол и фасады французского листа середины XVIII века усеяны проколами: на просвет они вспыхивают цепочками огней.",
+      "english": "From high above we watch a procession with crosses and banners wind across a vast square, while townspeople stroll and a coach rolls by. Bernini likened the two curving arms of his colonnade, built between 1656 and 1667, to an embrace welcoming all who arrive. At the centre stands an Egyptian obelisk moved to this spot in 1586. Pinholes dot the dome and facades of this French sheet of the mid-eighteenth century, so that light behind it strings them with sparks.",
+      "source": "https://en.wikipedia.org/wiki/St._Peter's_Square",
+      "clue": "Шествие на римской площади, обнятой двумя дугами колонн.",
+      "clueEn": "A procession on a Roman square embraced by two curving colonnades."
+    },
+    {
+      "ru": "Оптический вид моста в Римини",
+      "en": "Rimini bridge peep-show view",
+      "text": "Пять каменных арок шагают через мутную реку, у берега торчит обломок древних колонн, а в лодке плывёт нарядная компания. Мост в итальянском Римини начали при императоре Августе и завершили при Тиберии, и он служит людям до сих пор. Подпись парижского издателя Шеро соединяет оба имени и называет одного императора «Августом Тибертом». Около 1750 года такие листы позволяли путешествовать по прославленным местам, не выходя из гостиной.",
+      "english": "Five stone arches stride across a muddy river, fragments of ancient columns jut up near the bank and a smartly dressed party glides by in a boat. The bridge at Rimini in Italy was begun under the emperor Augustus and finished under Tiberius, and it is still in use. The Paris publisher Chereau runs both names together as one emperor, Auguste Tibert. Around 1750 sheets like this let people tour celebrated sights without ever leaving the drawing room.",
+      "source": "https://en.wikipedia.org/wiki/Ponte_di_Tiberio_(Rimini)",
+      "clue": "Пятиарочная переправа римских императоров на старинной гравюре.",
+      "clueEn": "A five-arched crossing from Roman imperial days in an old engraving."
+    },
+    {
+      "ru": "Картина-фейерверк с проколами",
+      "en": "Pierced fireworks picture",
+      "text": "На чёрном небе крутится разноцветная вертушка, под ней сияет огромное колесо с лучами, а на четырёх розовых обелисках вспыхивают звёзды. Всё это праздник из бумаги, натянутый на деревянную раму около 1780 года в Савойе. Прорези и полупрозрачные вставки пропускают свет, и при лампе позади дворцовый сад словно оживает салютом. Внизу бьёт фонтан среди узорных клумб: настоящие фейерверки той эпохи тоже часто устраивали в регулярных парках.",
+      "english": "A many-coloured pinwheel whirls against a black sky, a huge rayed wheel blazes beneath it and stars burst from four pink obelisks. The whole festival is made of cut paper on a wooden frame, created in Savoy around 1780. Slits and translucent inserts let light through, and a lamp makes the garden seem alive with rockets and sparks. Below, a fountain plays amid patterned flower beds, the sort of formal grounds where real displays of the age were often staged.",
+      "source": "https://en.wikipedia.org/wiki/Fireworks",
+      "clue": "Бумажный ночной сад, где огненные колёса загораются от лампы.",
+      "clueEn": "A paper garden at night whose fiery wheels light up from behind."
+    },
+    {
+      "ru": "Фейерверочный храм Венеры",
+      "en": "Venus Genitrix fireworks",
+      "text": "Круглый храм с колоннами, куполом и обелисками по сторонам построен не на века: это «макина», временная декорация для фейерверка в Риме 1747 года. Подпись объясняет повод: у королевы Обеих Сицилий родился наследник. Заказал зрелище посол короля Фабрицио Колонна накануне дня святых Петра и Павла, когда папе Бенедикту XIV подносили традиционную дань. Придумал и выгравировал храм молодой француз Луи-Жозеф Ле Лоррен, а образцом назван античный храм Венеры близ Байи.",
+      "english": "This domed round temple between obelisks was never meant to last: it is a \"macchina\", a temporary set for fireworks staged in Rome in 1747. The caption gives the occasion, the birth of an heir to the Queen of the Two Sicilies. The king's ambassador Fabrizio Colonna ordered the show for the eve of Saints Peter and Paul, when a customary tribute went to Pope Benedict XIV. The young Frenchman Le Lorrain designed and etched it after a ruin near Baiae.",
+      "source": "https://en.wikipedia.org/wiki/Fireworks",
+      "clue": "Временный римский храм с обелисками, построенный ради праздника с огнями.",
+      "clueEn": "A temporary Roman temple with obelisks, built for a night of festive fire."
+    },
+    {
+      "ru": "Свадебный фейерверк",
+      "en": "Wedding fireworks",
+      "text": "Всё небо на гравюре середины XVIII века залито огненными фонтанами: так отмечали чью-то знатную свадьбу. Посреди берега стоит нарядный храм, увенчанный гербами жениха и невесты, по сторонам из искусственных скал бьют снопы искр, а на озере ведут бой два потешных корабля, между лодками рвутся огненные шары. Нарядная публика толпится у самой воды и показывает руками вверх. Такие листы позволяли разглядывать праздник и тем, кто на него не попал.",
+      "english": "The whole sky of this mid-eighteenth-century engraving is flooded with fountains of fire, all to honour a noble marriage. An ornate temple crowned with the arms of bride and groom stands on the far shore, showers of sparks burst from rocky mounds beside it, and two mock warships do battle on the lake while fiery balls explode among small boats. Elegant spectators crowd the water's edge and point upward. Prints like this let people who missed the party enjoy it.",
+      "source": "https://en.wikipedia.org/wiki/Fireworks",
+      "clue": "Огненное представление на озере с потешными кораблями в честь молодожёнов.",
+      "clueEn": "A blazing lake show with mock warships, staged to honour a bride and groom."
+    },
+    {
+      "ru": "Воздушный змей под пальмами",
+      "en": "Kite flying in the tropics",
+      "text": "Перистая пальма, беседка с чешуйчатой крышей и трое в остроконечных шапках: такой представлял себе далёкий Восток француз Жан-Батист Пильман, мастер стиля шинуазри. Стоящий держит тонкие нити, на которых парят две длиннохвостые птицы, а его товарищи на земле всплёскивают руками; где кончается воздушный змей и начинается живая птица, художник оставил загадкой. Лист издан в Лондоне в 1759 году, и мотивы Пильмана потом переносили на ткани и фарфор.",
+      "english": "A feathery palm, a pavilion with a scaly roof and three figures in pointed caps: so the French master of chinoiserie Jean-Baptiste Pillement imagined the distant East. The standing man holds thin lines on which two long-tailed birds hover, while his companions on the ground throw up their hands; are these kites or living birds? It is hard to say. It was published in London in 1759, and Pillement's motifs reappeared on fabrics and china.",
+      "source": "https://en.wikipedia.org/wiki/Kite",
+      "clue": "Выдуманный Восток: пальма, беседка и длиннохвостые летуны на ниточках.",
+      "clueEn": "An imagined East: a palm, a pavilion and long-tailed fliers on strings."
+    },
+    {
+      "ru": "Воздушные змеи провинции Тотоми",
+      "en": "Kites of Tōtōmi",
+      "text": "Пока крестьяне в широких шляпах высаживают рис, высоко над дорогой реют два змея: круглый пёстрый у самого края листа и квадратный с красным кругом и длинными хвостами. Это станция Фукурои на тракте Токайдо, а надпись на жёлтой табличке прямо называет змеев провинции Тотоми местной достопримечательностью. Гравюру 1855 года создал Утагава Хиросигэ, сын пожарного из Эдо, который не раз изображал эту дорогу между столицей и Киото в разных сериях.",
+      "english": "While farmers in broad hats plant rice, two kites soar high above the road, a round gaudy one at the very edge of the sheet and a square one with a red disc and trailing tails. This is Fukuroi, a post station on the Tokaido highway, and the yellow title slip names the kites of Totomi province as the local speciality. The woodblock print of 1855 is by Utagawa Hiroshige, a fire warden's son from Edo who portrayed this road to Kyoto in several series.",
+      "source": "https://en.wikipedia.org/wiki/Hiroshige",
+      "clue": "Японская гравюра: рисовые поля, дорога и два бумажных летуна в небе.",
+      "clueEn": "A Japanese print of rice fields, a road and two paper fliers in the sky."
+    },
+    {
+      "ru": "Клетка для птиц «Цирковой фургон»",
+      "en": "Circus wagon birdcage",
+      "text": "Домик для певчей птицы поставили на четыре колеса со спицами, так что он похож на повозку бродячих артистов. Прутья и завитки сделаны из крашеной проволоки, дно из листового металла, по бокам устроены узорные дверцы, а снизу выдвигается поддон для уборки. Выпуклая крыша с кружевными петлями и ручками напоминает купол балагана. Музей относит клетку к Франции XVIII века; высотой она около 65 сантиметров, и хозяева могли любоваться ею не меньше, чем жильцом.",
+      "english": "Set on four spoked wheels, this bird's home looks like a wagon of travelling performers. Its bars and curls are made of painted wire and its floor of sheet metal, with patterned little doors in the sides and a tray that slides out below for cleaning. The arched roof, trimmed with lacy loops and handles, recalls a showman's booth. The museum places the cage in eighteenth-century France; it stands about 65 centimetres tall and is an ornament in itself.",
+      "source": "https://en.wikipedia.org/wiki/Circus",
+      "clue": "Проволочный дом для пернатого певца, поставленный на четыре колеса.",
+      "clueEn": "A wire home for a feathered singer, rolling on four spoked wheels."
+    },
+    {
+      "ru": "Ёлочная игрушка-клетка",
+      "en": "Birdcage Christmas ornament",
+      "text": "Крошечную вещицу собрали из сахара и хлопка: два розовых кружка служат дном и крышей, между ними натянута белая сетка с ячейками, похожими на соты, а сверху жёлтый шарик держит проволочный крючок. Внутри виднеется что-то розовое. Нам она напоминает фонарик, хотя в музейном описании это птичья клетка. Сделали украшение в США во второй половине XIX века, когда на ёлки охотно вешали сладости и хрупкие самоделки, способные не пережить и одного праздника.",
+      "english": "This tiny trinket is made of sugar and cotton: two pink discs form the floor and roof, a white honeycomb mesh stretches between them, and a yellow bead on top holds a wire hook. Something pink can be glimpsed inside. It suggests a lantern, though the museum describes a birdcage. It was made in the United States in the second half of the nineteenth century, when trees were often hung with sweets and fragile little things.",
+      "source": "https://en.wikipedia.org/wiki/Christmas_ornament",
+      "clue": "Розовая сахарная безделушка с белой сеткой и крючком для еловой ветки.",
+      "clueEn": "A pink sugar trinket with white mesh and a hook for a fir branch."
+    },
+    {
+      "ru": "Ёлочная игрушка-медведь",
+      "en": "Bear Christmas ornament",
+      "text": "Коричневый зверёк припал к земле и вытянул вперёд морду с крохотными ушами и намеченными глазами. Вылепили его из теста, а музей осторожно называет фигурку похожей на медведя: при гладкой спине и длинной шее в ней легко увидеть и выдру. Такие украшения делали в Америке во второй половине XIX века. Тесто было дешёвым материалом, доступным любой хозяйке, и из него к Рождеству получался целый зверинец, которому яркая краска и блёстки были вовсе не нужны.",
+      "english": "A little brown creature crouches low and stretches forward its muzzle, with tiny ears and lightly marked eyes. Modelled from dough, it is cautiously called bear-like by the museum: with its smooth back and long neck it could easily pass for an otter too. Ornaments of this kind were made in America in the second half of the nineteenth century. Dough was cheap and always at hand, enough for a whole Christmas menagerie without paint or glitter.",
+      "source": "https://en.wikipedia.org/wiki/Christmas_ornament",
+      "clue": "Коричневый зверёк из теста, припавший к земле, украшал зимний праздник.",
+      "clueEn": "A small crouching brown beast of dough that once decked a winter holiday."
+    },
+    {
+      "ru": "«Рождественская ёлка» Хомера",
+      "en": "The Christmas tree party",
+      "text": "В нарядной гостиной горят свечи на ёлке, а бородатый отец семейства снимает с неё подарки и поднимает над головами детей маленький рожок. Мальчик уже бьёт в барабан, девочки тянут руки, дамы в пышных кринолинах наблюдают с улыбкой, под люстрой висит пучок зелени. Рисунок молодого Уинслоу Хомера напечатан в журнале Harper's Weekly в самый день Рождества 1858 года; в левом нижнем углу можно отыскать его инициалы.",
+      "english": "Candles glow on a fir in a smart parlour while a bearded father hands out its presents, holding a little horn above the children's heads. One boy is already beating a drum, girls stretch out their hands, ladies in wide crinolines look on with smiles and a bunch of greenery hangs beneath the chandelier. The young Winslow Homer drew the scene for Harper's Weekly, which printed it on Christmas Day itself in 1858; his initials can be found in the lower left corner.",
+      "source": "https://en.wikipedia.org/wiki/Christmas_tree",
+      "clue": "Гравюра Хомера: отец раздаёт детям подарки прямо с ветвей в гостиной.",
+      "clueEn": "Homer's engraving of a father handing children gifts straight off the boughs."
+    },
+    {
+      "ru": "«Рождественские красавицы»",
+      "en": "Christmas Belles",
+      "text": "Сани несутся по снегу, а в них тесно: усатый возница в пенсне и пять модниц в шляпках, мехах и с муфтами. Одна оборачивается и подаёт знак тем, кто едет следом, в соседней упряжке развевается белый платок. В названии скрыта игра слов: английское belles, «красавицы», звучит так же, как bells, «колокольчики», без которых зимнее катание трудно представить. Уинслоу Хомер нарисовал эту сцену для Harper's Weekly, и она вышла 2 января 1869 года.",
+      "english": "A sleigh races over the snow and it is crowded: a moustached driver in a pince-nez and five fashionable women with little hats, furs and muffs. One turns to signal to those following, and a white handkerchief flutters from a neighbouring team. The title hides a pun, since belles, meaning beautiful women, sounds exactly like bells, without which a winter drive is hard to imagine. Winslow Homer drew the scene for Harper's Weekly, where it appeared on 2 January 1869.",
+      "source": "https://en.wikipedia.org/wiki/Sleigh",
+      "clue": "Весёлая поездка по снегу: возница и пять модниц в мехах и шляпках.",
+      "clueEn": "A merry dash over snow with a driver and five stylish women in furs."
+    },
+    {
+      "ru": "«Рождественские посылки в лагере»",
+      "en": "Christmas Boxes in Camp",
+      "text": "Из ящика с надписью Adams, по названию службы доставки, солдаты армии Севера достают носки, книги, снедь и бутылки. Один тут же натягивает обновку, другой вгрызается в угощение, третий размахивает чулком; позади сушатся одеяла с буквами US и стоит палатка маркитанта. Шла Гражданская война, и Уинслоу Хомер показал, как радовались вестям из дома. Эта гравюра заняла обложку Harper's Weekly от 4 января 1862 года ценой шесть центов.",
+      "english": "Union soldiers pull socks, books, food and bottles out of a crate marked Adams, after the express delivery company. One man pulls on his new gift at once, another sinks his teeth into a treat and a third waves a stocking, while blankets stamped US hang behind them near a sutler's tent. The Civil War was on, and Winslow Homer showed how welcome a parcel from home could be. The engraving filled the cover of Harper's Weekly for 4 January 1862, sold at six cents.",
+      "source": "https://en.wikipedia.org/wiki/Harper's_Weekly",
+      "clue": "Солдаты Гражданской войны разбирают праздничные подарки, присланные из дома.",
+      "clueEn": "Civil War soldiers unpack holiday treats and socks sent by their families."
+    },
+    {
+      "ru": "Эскиз рождественского вертепа",
+      "en": "Christmas crèche design",
+      "text": "Быстрым пером и коричневыми чернилами набросана целая сценография: корявое дерево, ветхие постройки с арками и деревянным настилом, птица на ветке, а в глубине под навесом сияют Мария с Младенцем. Это замысел рождественской композиции, которую предстояло собрать из объёмных фигур и декораций. Особенно славились такими вертепами мастера Неаполя XVIII века: они одевали куколок в настоящие ткани и населяли сцену торговцами, пастухами и зеваками.",
+      "english": "A stage set is dashed off here in brown ink: a gnarled tree, tumbledown buildings with arches and wooden boarding, a bird on a branch, and deep under a shelter the radiant Virgin and Child. It plans a Christmas display with figures and scenery in the round. The craftsmen of eighteenth-century Naples were especially famous for such cribs, dressing figurines in real cloth and adding vendors, shepherds and gawkers.",
+      "source": "https://en.wikipedia.org/wiki/Nativity_scene",
+      "clue": "Набросок пером: ветхий двор, где в глубине сияют Мать и Младенец.",
+      "clueEn": "A pen sketch of a ramshackle yard with a glowing Mother and Child deep inside."
+    },
+    {
+      "ru": "Новогоднее пожелание 1779 года",
+      "en": "New Year's wish of 1779",
+      "text": "Юный ангел с кадильницей парит над водой и холмами, а вверху из облаков сияет треугольник в лучах. Под картинкой немецкие стихи: пусть «ангел Германии» представит Богу сердца людей, чтобы тот даровал мир тронам, дворцам и всем живущим в хижинах. Гравюру 1779 года размером меньше ладони нарисовал и вырезал Даниэль Ходовецкий, знаменитый берлинский иллюстратор. Просьба звучала злободневно: шла война за баварское наследство, завершившаяся той же весной.",
+      "english": "A youthful angel swinging a censer soars above water and hills, while a triangle shines from the clouds overhead. The German verse below asks the \"angel of Germany\" to bring people's hearts before God, so that peace may be granted to thrones, palaces and all who live in huts. Daniel Chodowiecki, a famous Berlin illustrator, both drew and engraved this 1779 print, smaller than a hand. The plea was timely: the War of the Bavarian Succession ended that spring.",
+      "source": "https://en.wikipedia.org/wiki/New_Year_card",
+      "clue": "Крошечная немецкая гравюра: крылатый вестник несёт к небу мольбу о мире",
+      "clueEn": "A tiny German engraving: a winged messenger carries a plea for peace aloft"
+    },
+    {
+      "ru": "Зимняя открытка",
+      "en": "Winter greeting card",
+      "text": "На заснеженной дороге мальчик в зелёной курточке и шапке с красной кистью с поклоном протягивает девочке веточку омелы. Девочка в огромной шляпе с жёлтым бантом, розовой пелерине и с муфтой уже тянется к подарку. Намёк понимал каждый: по английскому обычаю под омелой разрешалось поцеловаться. Позади виднеются дом под снегом, забор и тёмные деревья. Эту цветную литографию напечатали в США около 1880 года, а в углу стоят инициалы художника: WJW.",
+      "english": "On a snowy path a boy in a green jacket and a cap with a red tassel bows as he offers a girl a sprig of mistletoe. She wears an enormous hat with a yellow bow, a rosy cape and a muff, and her hand is already reaching for the gift. The hint was clear to everyone, since English custom allowed a kiss beneath this plant. Behind them are a snow-covered house, a fence and dark trees. The chromolithograph was printed in the USA around 1880 and is initialled WJW.",
+      "source": "https://en.wikipedia.org/wiki/Greeting_card",
+      "clue": "Двое нарядных малышей на снегу и веточка, дающая право на поцелуй",
+      "clueEn": "Two dressed-up children in the snow and a sprig that licenses a kiss"
+    },
+    {
+      "ru": "Рождественская открытка-медальон",
+      "en": "Pendant Christmas card",
+      "text": "Эта поздравительная вещица похожа на подвеску: узкие пластинки с золотистой каймой и кружевным узором скреплены металлическим колечком и повязаны голубой лентой. Их можно развернуть веером: всего частей пять, и на каждой свой медальон с картинкой. Под первым напечатано поздравление, под вторым стихи. На верхней пластинке пестрит букет с анютиными глазками и ландышами. Такие затейливые открытки выпускали в США около 1890 года, и их было приятно повесить на виду.",
+      "english": "This greeting looks like a pendant: narrow blades with gilded trim and lacy ornament are held together by a metal eyelet and finished with a blue ribbon. They swing open into a fan of five parts, each carrying its own scenic medallion. The season's wishes are printed under the first and a poem under the second. The top blade shows a bright posy with pansies and lily of the valley. Fanciful cards like this were made in the USA around 1890 and were pretty to hang up.",
+      "source": "https://en.wikipedia.org/wiki/Christmas_card",
+      "clue": "Зимнее поздравление, что раскрывается веером и висит на голубой ленте",
+      "clueEn": "A festive greeting that fans open and hangs from a blue satin ribbon"
+    },
+    {
+      "ru": "Кружевная валентинка",
+      "en": "Lace-paper valentine",
+      "text": "Бумага здесь притворяется тончайшим кружевом: её тиснили и прорезали так, что получились цветы, завитки и мелкая сетка. В середине устроено круглое окошко, затянутое шёлковой кисеёй, а за ней на синем фоне прячутся две золочёные птички. Вокруг вьётся розовый бархатистый шнур, наверху хлопочут два купидона, внизу на бирюзовом ярлычке золотом напечатаны стихи. Валентинку сделали около 1850 года из материалов, связанных с США и Германией.",
+      "english": "Paper pretends to be the finest lace here, embossed and cut into flowers, scrolls and a delicate mesh. In the middle is a round peephole veiled with silk gauze, and behind it two gilded birds hide against a blue ground. A plush pink cord winds around it, two cupids are busy above, and below them a turquoise label carries a verse printed in gold. The valentine dates from about 1850, and the museum links its making to both the United States and Germany.",
+      "source": "https://en.wikipedia.org/wiki/Valentine's_Day",
+      "clue": "Бумажное кружево с тайным окошком, где прячутся две золотые пташки",
+      "clueEn": "Paper lace with a secret window where two little golden birds are hiding"
+    },
+    {
+      "ru": "Валентинка с ангелочками",
+      "en": "To My Valentine",
+      "text": "Один ангелочек взобрался на стремянку, увитую розовыми цветочками, и держит конверт с красным сердечком, а другой придерживает лестницу и смотрит вверх. По бокам выступают объёмные створки со стихами, подписанными именем Massey: у небес есть звёзды, у земли цветы, а у нас есть любовь. Открытку обрамляют пышные гвоздики, а сверху продет шнурок, чтобы повесить её на стену. Такое нарядное признание в День святого Валентина было целым маленьким украшением дома.",
+      "english": "One little angel has climbed a stepladder twined with tiny pink blossoms and holds up an envelope bearing a red heart, while the other steadies the steps and gazes up. Raised side panels carry verses signed Massey: heaven has its stars, the earth its flowers, and we have love. Lush carnations frame the whole card, and a cord is threaded through the top for hanging it on the wall. Such a lavish declaration on Saint Valentine's Day also decorated the home.",
+      "source": "https://en.wikipedia.org/wiki/Valentine's_Day",
+      "clue": "Два крылатых малыша доставляют письмо с сердцем по цветочной лесенке",
+      "clueEn": "Two winged toddlers deliver a heart-marked letter up a flowery ladder"
+    },
+    {
+      "ru": "Открытка с незабудками",
+      "en": "Forget-me-not card",
+      "text": "Из золочёной тиснёной рамки прямо навстречу зрителю поднимается плетёная корзинка, полная голубых цветов. Среди них сидит девушка в розовом платье с букетиком в руках, перед ней алеет сердце из тонкой бумаги, а снизу свисает белый бумажный язычок. Всё это наклеено на разлинованный листок, где осталось место для письма. Цветы выбраны неслучайно: на языке цветов незабудка просит помнить о дарителе. Открытку сделали в 1870-х годах, возможно в США или Германии.",
+      "english": "A woven basket brimming with blue blossoms rises toward the viewer from a gilt embossed frame. A young woman in pink sits among them holding a bouquet, a heart of thin crimson paper glows in front of her, and a white paper tab hangs below. All this sits on lined writing paper with room for a letter. The flowers were no accident: in flower language the forget-me-not asks to be remembered. It dates from the 1870s, perhaps from the USA or Germany.",
+      "source": "https://en.wikipedia.org/wiki/Myosotis",
+      "clue": "Листок для письма с объёмной корзинкой голубых цветов и девушкой в розовом",
+      "clueEn": "Writing paper with a raised basket of blue blooms and a girl in pink"
+    },
+    {
+      "ru": "Открытка с иглой и нитью",
+      "en": "Needle-and-thread friendship card",
+      "text": "Квадратный листок расчерчен алыми узорными рамками на девять клеток, где от руки нарисованы цветы и вазы. В середине вписано немецкое восьмистишие благочестивого содержания, а над ним воткнута настоящая стальная игла, за которой тянется длинная шёлковая нить. Внизу в четырёхлистниках стоят дата, февраль 1827 года, и имя девочки по имени Агата. Диагональные сгибы на клетках подсказывают, что лист складывали, и тогда послание открывалось не сразу.",
+      "english": "A square sheet is divided by red flame-like borders into nine compartments of hand-painted flowers and vases. An eight-line German verse of a devout kind is written in the middle, and above it sits a real steel needle trailing a long silk thread. Quatrefoils at the bottom give the date, February 1827, and the name of a child called Agata. Diagonal creases across the squares suggest that the sheet was once folded up, hiding its message at first.",
+      "source": "https://en.wikipedia.org/wiki/Friendship_book",
+      "clue": "Расписной квадрат из девяти клеток, в котором до сих пор торчит игла",
+      "clueEn": "A painted square of nine compartments with a real needle still stuck in it"
+    },
+    {
+      "ru": "Открытка «Человек-гвоздика»",
+      "en": "Carnation-man card",
+      "text": "Господин с пышными усами и бакенбардами стоит у садовой балюстрады, а огромные розово-белые гвоздики словно растут прямо из него. Подпись вверху называет цветок, а стихи внизу поддевают адресата: мало кто превзойдёт вас внешностью и нарядом, но всё внешнее лишь радует глаз и не приносит счастья. Выходит, дружеское приветствие было с колкостью для щёголя. Картинку нарисовали и раскрасили от руки на картоне в Англии около 1890 года.",
+      "english": "A gentleman with a lavish moustache and side whiskers stands by a garden balustrade while huge pink and white blooms seem to sprout straight out of him. A label at the top names the carnation, and the verse below teases the recipient: few surpass you in outward form and dress, but outward shows only please and do not bless. This friendly greeting clearly carried a sting for a dandy. It was drawn and painted by hand on cardboard in England around 1890.",
+      "source": "https://en.wikipedia.org/wiki/Dianthus_caryophyllus",
+      "clue": "Усатый франт, увитый махровыми цветами, и стишок с насмешкой над ним",
+      "clueEn": "A moustached dandy sprouting frilly blooms, with a verse that mocks him"
+    },
+    {
+      "ru": "Памятный коллаж",
+      "en": "Remembrance collage",
+      "text": "Кажется, будто кто-то рассыпал по столу пачку картинок: спаниель на алой подушке, зелёный попугай, тюльпаны, бабочка, пёс, спасающий из воды малыша. На самом деле это нарисованная и раскрашенная «россыпь», заключённая в венок из цветов и птиц. В центре девушка держит листок со стихами: остался ещё один свободный лист, и он ждёт вашего доброго воспоминания. Так в Англии конца 1830-х годов могли просить друзей оставить запись в альбоме.",
+      "english": "It looks as if someone spilled a packet of pictures across a table: a spaniel on a crimson cushion, a green parrot, tulips, a butterfly, a dog rescuing a little child from the water. In fact the scattered heap is an engraved and painted illusion ringed by a wreath of flowers and birds. At the centre a girl holds a leaf whose verse says that one spare page still awaits your kind remembrance. In 1830s England this was a charming way to ask friends into an album.",
+      "source": "https://en.wikipedia.org/wiki/Collage",
+      "clue": "Обманчивая россыпь картинок с просьбой заполнить последний пустой лист",
+      "clueEn": "A trick scatter of little pictures begging you to fill the last blank page"
+    },
+    {
+      "ru": "Рекламная карточка с птицей",
+      "en": "Bird trade card",
+      "text": "Пёстрая птица с тёмно-синей головой и рыжими боками сидит на ветке среди крупных листьев. Под ней набрано: «С приветом от Филла Калкинса, Холли, штат Мичиган». Такие карточки лавки раздавали покупателям даром, а те нередко собирали их и вклеивали в альбомы. В музее она числится рекламой швейных принадлежностей, хотя на лицевой стороне нет ни иголки, ни катушки. Вблизи видно, что цвета составлены из множества точек, как было принято в хромолитографии около 1880 года.",
+      "english": "A colourful bird with a dark blue head and orange flanks perches on a twig among broad leaves. Beneath it runs the line \"Compliments of Phill. Calkins, Holly, Mich.\" Shops gave such cards away, and people often pasted them into scrapbooks. The museum lists this one as an advertisement for sewing equipment, although the front shows neither needle nor spool. Up close, its colours break into dots, a trait of colour printing around 1880.",
+      "source": "https://en.wikipedia.org/wiki/Trade_card",
+      "clue": "Даровая лавочная картинка с пернатым на ветке и приветом из Мичигана",
+      "clueEn": "A free shop handout with a feathered sitter and greetings from Michigan"
+    },
+    {
+      "ru": "Реклама кофе «Маклафлин»",
+      "en": "McLaughlin's coffee card",
+      "text": "Кофе на этой рекламе не найти ни в одной чашке: дети заняты партией в шашки. Мальчик с жёлтым бантом держит красную фишку и смотрит на соперницу, малышка устроилась на ковре, а старшая наблюдательница не выпускает из руки куклу в алом платье. Внизу крупно названа марка McLaughlin's XXXX, а мелкая строка сообщает, что это одна из двадцати карточек серии. Расчёт понятен: покупателю хотелось собрать все. Выпуск помечен 1892 годом.",
+      "english": "Not a single cup of coffee appears in this coffee advertisement, because the children are busy with a game of checkers. A boy with a yellow bow holds a red piece and faces his opponent, a little one has settled on the rug, and a standing onlooker dangles a doll in a crimson dress. The brand, McLaughlin's XXXX, is spelled out below, and a small line reveals that this is one of a set of twenty cards. Buyers were meant to hunt for the rest. The copyright date is 1892.",
+      "source": "https://en.wikipedia.org/wiki/Trade_card",
+      "clue": "Дети склонились над шашками на карточке, зовущей покупать бодрящие зёрна",
+      "clueEn": "Youngsters at a draughts board on a card selling a popular morning brew"
+    },
+    {
+      "ru": "Карточка торговца платьем",
+      "en": "Clothier's trade card",
+      "text": "Бродвей, угол Фултон-стрит: здесь Джон Уильямс продавал готовое и модное мужское платье. На литографии около 1830 года мимо витрины прохаживаются двое господ в высоких шляпах, поодаль идёт дама, а в открытой двери виден прилавок. Над домом художник развесил театральные драпировки со звёздами и пустил лентой громкое название склада одежды. Такие карточки раздавали покупателям, чтобы те запомнили адрес, а теперь по ним можно разглядывать старый Нью-Йорк.",
+      "english": "Broadway at the corner of Fulton Street was where John Williams sold fashionable clothes for gentlemen. In this lithograph of about 1830 two men in tall hats stroll past the shop window, a woman walks nearby, and a counter shows through the open door. The artist hung theatrical draperies with stars above the building and put the warehouse's grand name on a ribbon. Cards like this helped customers remember an address, and today they offer a peep at old New York.",
+      "source": "https://en.wikipedia.org/wiki/Trade_card",
+      "clue": "Листок с рисунком лавки, напоминавший щёголям, где одеться на Бродвее.",
+      "clueEn": "A printed slip showing a shopfront, telling dandies where to dress on Broadway."
+    },
+    {
+      "ru": "Спичечница с рекламой леденцов",
+      "en": "Cough drops matchsafe",
+      "text": "Жёлтая, как конфетная жестянка, коробочка с металлическими краями носила в кармане спички и заодно рекламу ментоловых леденцов от кашля. Их выпускала фирма Уильяма Людена из города Рединг в Пенсильвании: его инициалы стоят на значке с красным брусочком. Яркая обёртка сделана из целлулоида, а саму вещицу изготовили в Ньюарке в 1900-х годах на фабрике Whitehead & Hoag. Надпись на боку уверяет, что эти леденцы продаются повсюду.",
+      "english": "As yellow as a sweet tin, this little case with metal ends carried matches in a pocket and an advertisement for menthol cough drops along with them. The drops came from William Luden's firm in Reading, Pennsylvania, and his initials appear on the emblem with a small red bar. The bright wrapper is celluloid, and the object itself was made in Newark in the 1900s by the Whitehead & Hoag company. A line on the side boasts that the drops are sold everywhere.",
+      "source": "https://en.wikipedia.org/wiki/Luden's",
+      "clue": "Жёлтый карманный футляр для огня, расхваливающий ментоловые конфеты.",
+      "clueEn": "A yellow pocket holder for lights that sings the praises of menthol sweets."
+    },
+    {
+      "ru": "Спичечница «Слава Англии»",
+      "en": "England's Glory matchsafe",
+      "text": "Пароход с дымящими трубами плывёт по синим волнам в овале посреди красно-бело-синей этикетки. Это знак спичек фирмы Морленда из английского Глостера, повторённый на металлическом футляре с целлулоидной накладкой. По углам этикетки идёт призыв покупать отечественные товары, хотя сам футляр, судя по музейной записи, сделали за океаном, в американском Ньюарке, в 1900-х годах. Позже коробки этой марки прославились напечатанными на них шутками.",
+      "english": "A steamer with smoking funnels ploughs through blue waves inside an oval at the heart of a red, white and blue label. It is the sign of the matches made by Moreland of Gloucester in England, repeated on a metal case with a celluloid cover. Words at the corners urge people to buy home made goods, although the museum records that the case itself was made across the ocean in Newark, USA, in the 1900s. Boxes of this brand later became famous for the jokes printed on them.",
+      "source": "https://en.wikipedia.org/wiki/England's_Glory",
+      "clue": "Футляр с пароходом на этикетке, зовущий покупать британское.",
+      "clueEn": "A case with a steamship on its label, urging people to buy British."
+    },
+    {
+      "ru": "Спичечница с рекламой труб",
+      "en": "Rubber elbows matchsafe",
+      "text": "Здесь вместо красавиц и пейзажей красуется изогнутый кусок водопровода. Компания Climax из городка Сенека-Фолс в штате Нью-Йорк хвалилась резиновыми регулируемыми коленами для труб и называла себя их изобретателем и единственным производителем. Чёрный рисунок показывает хомут с винтом, гайку с резьбой и вырез, позволяющий заглянуть внутрь. Сантехник, доставая спичку, всякий раз видел нужную деталь. Сам городок известен съездом 1848 года за права женщин.",
+      "english": "Instead of pretty faces or landscapes, a bent piece of plumbing takes pride of place here. The Climax company of Seneca Falls, New York, was advertising adjustable rubber elbows for pipes and called itself their inventor and sole manufacturer. The black drawing shows a screw clamp, a threaded nut and a cutaway that lets you peer inside. A plumber taking a match would be reminded of the part every time. The town is remembered for its 1848 convention on women's rights.",
+      "source": "https://en.wikipedia.org/wiki/Match_safe",
+      "clue": "Карманная коробочка для огня, на которой гордо изогнулась водопроводная деталь.",
+      "clueEn": "A pocket box for lights where a piece of plumbing proudly takes a bow."
+    },
+    {
+      "ru": "Меню бала Хайда",
+      "en": "Hyde Ball menu",
+      "text": "Бульон «Вольтер», омар «Режан», салат «Мадам де Помпадур»: ужин 31 января 1905 года был выдержан во французском духе. Бал в Нью-Йорке давал Джеймс Хейзен Хайд, молодой наследник страхового общества Equitable, нарядив гостей по моде двора Людовика XV, а среди развлечений выступала актриса Режан. Меню оттиснуто красной краской в пышной раме с дичью и виноградом. Шум вокруг расходов на праздник помог лишить Хайда власти в компании, и он уехал во Францию.",
+      "english": "Consommé Voltaire, lobster Réjane, salad Madame de Pompadour: supper on 31 January 1905 had a thoroughly French accent. James Hazen Hyde, the young heir to the Equitable life insurance society, gave this New York ball with guests dressed as at the court of Louis XV, and the actress Réjane was among the entertainers. The menu is etched in red within a lavish frame of game and grapevines. The uproar over the party's cost helped strip Hyde of control, and he left for France.",
+      "source": "https://en.wikipedia.org/wiki/James_Hazen_Hyde",
+      "clue": "Список блюд с костюмированного празднества, стоившего хозяину карьеры.",
+      "clueEn": "A list of dishes from a costume party that cost its young host his career."
+    },
+    {
+      "ru": "Буква J: Юпитер",
+      "en": "Letter J for Jupiter",
+      "text": "Царь римских богов восседает на клубящихся облаках, сжимая в правой руке пучок молний, а в левой жезл; рядом расправил крылья его верный орёл. Над ним среди завитков стоит крупная объёмная буква. Рисунок пером и тушью сделал около 1830 года француз Виктор Адам для азбуки в картинках, где каждый знак знакомил с новым героем или понятием. Забавно, что сами римляне писали это имя через I: буква J отделилась от неё много веков спустя.",
+      "english": "The king of the Roman gods sits among billowing clouds, a bundle of lightning in his right hand and a staff in his left, while his faithful eagle spreads its wings beside him. A large solid initial stands overhead amid curling scrolls. Victor Adam of France drew it in pen and wash around 1830 for a picture alphabet, where each character introduced a new figure or idea. Amusingly, the Romans themselves spelled this name with an I, as J split off far later.",
+      "source": "https://en.wikipedia.org/wiki/Jupiter_(god)",
+      "clue": "Бородатый громовержец с орлом помогает запомнить букву азбуки.",
+      "clueEn": "A bearded thunder god with his eagle helps a child learn a letter."
+    },
+    {
+      "ru": "Буква N: Наполеон",
+      "en": "Letter N for Napoleon",
+      "text": "Всадник в двууголке, надетой поперёк, вытянутой рукой указывает путь, конь приподнял переднюю ногу, а позади теснятся кавалеристы с саблями и стоит пушка. Так Виктор Адам, любивший рисовать битвы и лошадей, представил императора французов на листе картинной азбуки около 1830 года. Полководца к тому времени уже не было в живых: он умер на острове Святой Елены в 1821 году. Зато легенда о нём росла, и дети учили по ней грамоту.",
+      "english": "A rider in a bicorne worn sideways points the way with an outstretched arm, his horse lifts a foreleg, and behind him crowd sabre-wielding cavalry and a cannon. This is how Victor Adam, who loved drawing battles and horses, pictured the Emperor of the French on a sheet for an illustrated alphabet around 1830. The commander was no longer alive by then, having died on Saint Helena in 1821. His legend kept growing all the same, and children could learn their letters from it.",
+      "source": "https://en.wikipedia.org/wiki/Historiated_initial",
+      "clue": "Полководец на коне указывает вперёд под большой буквой из детской азбуки.",
+      "clueEn": "A mounted commander points ahead beneath a big initial from a child's alphabet."
+    },
+    {
+      "ru": "Буква V: Победа",
+      "en": "Letter V for Victory",
+      "text": "Крылатая богиня слетает на облаке с лавровым венком к двум атлетам: один припал на колено, другой стоит в боевой стойке. Действие происходит среди колонн ксиста, крытой галереи, где греки упражнялись в ненастье. Художник Виктор Адам уместил на одном листе сразу две буквы, V и X, связав победу по-французски с редким словом для такого борца. Подпись внизу поясняет всю сцену: это пример того, как составители азбук выкручивались с трудными знаками.",
+      "english": "A winged goddess swoops down on a cloud with a laurel wreath towards two athletes, one dropped to a knee and the other poised to strike. The setting is the columns of a xystus, a covered gallery where Greeks exercised in bad weather. Victor Adam fitted two letters, V and X, onto a single sheet by joining the French word for victory with a rare term for such a competitor. The caption below spells out the scene, showing how alphabet makers coped with awkward characters.",
+      "source": "https://en.wikipedia.org/wiki/Historiated_initial",
+      "clue": "Крылатая дева с венком парит над кулачными бойцами среди колонн.",
+      "clueEn": "A winged maiden with a wreath hovers over two fighters among columns."
+    },
+    {
+      "ru": "Буква E: Учение",
+      "en": "Letter E for Study",
+      "text": "Поздний час отдан огромной раскрытой книге: бородатый человек в берете и мантии с меховой отделкой задумчиво подпёр подбородок. Рядом глобус в кольцах, стопка томов, колонна, тяжёлый занавес и окна в мелкий ромб. В нём находят сходство с Франциском I, королём эпохи Возрождения, который поддерживал учёных и назначил королевских лекторов. Французское слово, означающее учение, начинается с этой буквы, и художник около 1830 года сделал из него целую комнату.",
+      "english": "A late hour is given over to an enormous open book, as a bearded man in a cap and fur-trimmed gown rests his chin thoughtfully on his hand. Around him are a ringed globe, a pile of volumes, a column, a heavy curtain and windows with small diamond panes. He has been likened to Francis I, the Renaissance king who supported scholars and appointed royal lecturers. The French word for study begins with this letter, and around 1830 the artist turned it into a whole room.",
+      "source": "https://en.wikipedia.org/wiki/Historiated_initial",
+      "clue": "Учёный муж склонился над фолиантом возле глобуса на листе азбуки.",
+      "clueEn": "A learned man pores over a huge tome beside a globe on an alphabet sheet."
+    },
+    {
+      "ru": "«Азбука во сне» Мителли",
+      "en": "Dream Alphabet",
+      "text": "Человек в зелёном колпаке, привязанный за руки к голому стволу, отклоняется так, что вместе с деревом складывается в букву K. Вокруг разбросаны ступни во всех ракурсах и раковина: забавная азбука служила ещё и пособием для тех, кто учился рисовать. Придумал её болонец Джузеппе Мария Мителли и выпустил в 1683 году, назвав алфавитом, увиденным во сне. Этот мастер гравюры прославился также множеством печатных настольных игр.",
+      "english": "A man in a green cap, his hands tied to a bare trunk, leans away so that he and the tree together make the letter K. Feet seen from every angle and a shell are scattered around, for this playful alphabet also served as a copybook for people learning to draw. Giuseppe Maria Mitelli of Bologna devised it and published it in 1683, calling it an alphabet seen in a dream. The same printmaker was also known for a great many printed board games.",
+      "source": "https://en.wikipedia.org/wiki/Giuseppe_Maria_Mitelli",
+      "clue": "Пленник у дерева изгибается так, что получается буква, а вокруг одни ступни.",
+      "clueEn": "A man tied to a tree bends himself into a letter, surrounded by bare feet."
+    }
   ]
 }

@@ -67650,5 +67650,875 @@
     "offset": 4380152,
     "size": 31846,
     "sha256": "84a577458a4e0ed663af85f516f6441cdbe8ed51af0ae5f850128daa6406c6a8"
+  },
+  "pastimes/Queen of Hearts: Victoria": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-7C56E465929A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 56194,
+    "sha256": "b551c77afbd4d53b20ab5e0be5694636dcb0c470549bdecd912bdeb2ee525a50"
+  },
+  "pastimes/Queen of Diamonds: Elisabeth of Austria": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-9029F37201952-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 56194,
+    "size": 56058,
+    "sha256": "306854be6bff40b9891b68cf9e864a8b57ac05c04b9b15e8e6338b4c5258cbe6"
+  },
+  "pastimes/Queen of Clubs: Eugénie": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1D7E3E78922A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 112252,
+    "size": 50280,
+    "sha256": "7cf248f25642e4b8ef23f535a8eb773ddcfb948f89db7cb107121d0423d20dad"
+  },
+  "pastimes/Queen of Spades: Maria of Russia": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-810BC89B8B5C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 162532,
+    "size": 54838,
+    "sha256": "7543cc72dff98be50633557646919f70aa742fbff591b99301bf0815c121adfb"
+  },
+  "pastimes/King of Clubs: Napoleon III": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-14F9884E104B2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 217370,
+    "size": 57596,
+    "sha256": "2fbca5ce14240a2722abc89a20a498b01bcd83700eca3b121be54e59d8ca31fb"
+  },
+  "pastimes/King of Diamonds: Franz Joseph": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-F374D64F6F5A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 274966,
+    "size": 55344,
+    "sha256": "646c7d9b8d4953897622abbacf3c8ce3f856ce638a3621a337dbb6337c48bc11"
+  },
+  "pastimes/Jack of Diamonds: Habsburg horseman": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-7D39B56076052-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 330310,
+    "size": 54722,
+    "sha256": "93f5be1e6c7a2091241ab87a84ffb76837466b76aa98d53e6a1de1d29e3509f4"
+  },
+  "pastimes/Jack of Spades: Russian guard": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2814B5E5494A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 385032,
+    "size": 50412,
+    "sha256": "8b524701316f3d3fdee74e6491ac86faf8372758fc9301b1e51c7af798f780bd"
+  },
+  "pastimes/Ace of Spades: Russia": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C3DC3873E4BF2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 435444,
+    "size": 34434,
+    "sha256": "dd940a6ebe1add83fd2ca49f79db47e5c36988dbc052f6155fe257283e7247cd"
+  },
+  "pastimes/Ace of Clubs: France": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "B.P. Grimaud, Paris, France, F. Chardon, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-37D2DF22431C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 469878,
+    "size": 36396,
+    "sha256": "a3f365b5715f4b321431e5d62a552855ea5516105ff3a21d1b82ba599465caaa"
+  },
+  "pastimes/Minchiate card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-E68A082257292-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 506274,
+    "size": 41904,
+    "sha256": "689c7c551fbb10a43d7adb9c90fd4a619e989334b2a81269ab1f2798367a1778"
+  },
+  "pastimes/Tarot magician": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8003EBEBD1C92-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 548178,
+    "size": 46572,
+    "sha256": "d5feed49e64d8d4debcaf5dfa7c923722b3eb2655c60632b44f895a28960ae2c"
+  },
+  "pastimes/Great writers card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Marcel G. Dèschampes, Eugène Moreau, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-AAB79A9FBF822-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 594750,
+    "size": 47938,
+    "sha256": "5183c7ed8c5df4d2c3595fd57bc142f6e76d5de46b61241a722d3e1397be4951"
+  },
+  "pastimes/Great artists card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A50CB58D86902-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 642688,
+    "size": 51330,
+    "sha256": "366f5dde19075e7b9164a8a4dda2795d12b4a8cb809c1851ddf239be360cb4a5"
+  },
+  "pastimes/Great scientists card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-009126C9EE932-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 694018,
+    "size": 43218,
+    "sha256": "c55c701be8ef328ed987ff8739d1266f8340874bb4d6890d4c8246d5488c80d8"
+  },
+  "pastimes/The Flood card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-0CD60C9F25882-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 737236,
+    "size": 55594,
+    "sha256": "e6ee4c5001062b74a9a7c5d476a6076454bab78c2fa6a20cf80918c229a8ae8c"
+  },
+  "pastimes/Alexander the Great card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8D3FAF2F59532-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 792830,
+    "size": 42934,
+    "sha256": "29635b5272fddcfa4f4b368a6d31bbbcad8d126a6df06191dbf6ffa7cf388464"
+  },
+  "pastimes/Gutenberg card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-D3D61B7EBD802-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 835764,
+    "size": 45486,
+    "sha256": "b92a63c362685bfd67ce6022b49fc0653b23933289bd26cfa1b25f99a164a55b"
+  },
+  "pastimes/Christopher Columbus card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1D38866871F12-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 881250,
+    "size": 40402,
+    "sha256": "51d8ad8eaae53a56bcce5394c18ea92c14814a9e200a87180f04f73aa3ac647a"
+  },
+  "pastimes/Napoleon Bonaparte card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8C034D36D36D2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 921652,
+    "size": 39998,
+    "sha256": "8b7782c2ca65c45098810f8b9e80b1e29b93b417fc0efe671c6938455ccb0107"
+  },
+  "pastimes/Caesar card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Eugène Moreau, Marcel G. Dèschampes, Alphonse-Joseph-Ferdinand Minne, Belgian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A9EE217D29692-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 961650,
+    "size": 43746,
+    "sha256": "c4e108ba4d2db043cffa055ab69deca4ef23d796f3b5c16714bd7044059f8c29"
+  },
+  "pastimes/Queen of Spades design": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-0CEB2B9F01752-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1005396,
+    "size": 33090,
+    "sha256": "cbb2f1d9e1d47438e28248b6f17608ec19a73d11f4152028961ab9d38ecce6db"
+  },
+  "pastimes/Quilp card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-4DC429576C5C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1038486,
+    "size": 54840,
+    "sha256": "8845c01e0b534ea346cb858e98de14f105e35d6a7ef35f0457fabfca9e6729de"
+  },
+  "pastimes/Boxed game counters": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Marten de Vos, Julius Goltzius, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-125142_02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1093326,
+    "size": 27888,
+    "sha256": "3746e462c80b0eb7d0e1396ad757618098f40ef8141b3825976f50b6bea320af"
+  },
+  "pastimes/Game of Yellowstone": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "The Cincinnati Game Company, Cincinnati, Ohio, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP4642.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1121214,
+    "size": 24398,
+    "sha256": "1ccaa07719baf589a4f2f48b09b3b5a35281f7179a07293cc4d9c2dff096e6d7"
+  },
+  "pastimes/Game of Strange People": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "The Cincinnati Game Company, Cincinnati, Ohio, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-B904DDC695D52-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1145612,
+    "size": 41800,
+    "sha256": "eea85e7de7c742ca65808e30416dca3d63efa1e4ab44301efc222caa00380162"
+  },
+  "pastimes/Flora, the flower game": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-E32435E6B64A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1187412,
+    "size": 36080,
+    "sha256": "e5b0f92f4afb0eabdc7219d9f2421b9e3acbf93e5020e875d5efbae22ee1b1e8"
+  },
+  "pastimes/Croquet lithograph": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "John Leech, Thomas Agnew and Sons Ltd., Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1A1EA5DBD0522-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1223492,
+    "size": 32718,
+    "sha256": "d8abef80cd632f1110a9871193b438f30bea7c4ac4df3d81b22c82b525a41793"
+  },
+  "pastimes/Cricket game print": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Ricardo de los Ríos, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A1AB502B59B12-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1256210,
+    "size": 33436,
+    "sha256": "ea98cee39e3d45ed4639388bb85886f1de2fa48bc3fee3d39d68c19fbcd4e715"
+  },
+  "pastimes/The Game of Tric-Trac": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Johann Jakob Haid, Unknown, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-7F9D7958CFF82-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1289646,
+    "size": 50104,
+    "sha256": "8ab51b7792e0e1da3ef83a3118cc339c388dede12c7ee4363366f0c696f1f237"
+  },
+  "pastimes/Billiard player made of games": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Andreas Geiger, Austrian, Theodor Heinrich Alconiere, Austrian, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-62684D26F04A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1339750,
+    "size": 27348,
+    "sha256": "655c3da596599f51c57a87403cad62aa5f5e612f2bb2723def8c88186baa0440"
+  },
+  "pastimes/Flapper figure toy": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Harriet Blackstone, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C28389AC3D232-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1367098,
+    "size": 8344,
+    "sha256": "e74ac700f2fea732cfd078d98899ed443bda864ff62bd9c62772863db11eb8d9"
+  },
+  "pastimes/Painted paper bull": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Harriet Blackstone, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C456EC6324832-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1375442,
+    "size": 10870,
+    "sha256": "9e701d0ab06949afb469db218342d499b2fb863a338f949dcaca3708158b8031"
+  },
+  "pastimes/Jenny Lind paper doll": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Jenny Lind, Swedish, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-9F646D90A4B12-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1386312,
+    "size": 24240,
+    "sha256": "719271f8ad850f9cd96a637857f1a1a0585affb6ecc4523fa7d3904b3526b5f6"
+  },
+  "pastimes/Agathe costume for a paper doll": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Jenny Lind, Swedish, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-3A592A99FAF32-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1410552,
+    "size": 52360,
+    "sha256": "d5d906b0ce6fe6324c08fad58a7d04809c2158b9381e1642213d2a1da7409f76"
+  },
+  "pastimes/Paper doll folder": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Jenny Lind, Swedish, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A6F0D30040A42-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1462912,
+    "size": 31582,
+    "sha256": "f745cb15d480bf430b30a042228f1a89b42466bccdf0be54fb9e2243edbf1809"
+  },
+  "pastimes/Paper doll cloak and gown": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2BDAEB52A3622-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1494494,
+    "size": 61280,
+    "sha256": "e5d543179908265c9e71f18c037e0902e3cf4a184d29be03b1fa6bb0fae3d18e"
+  },
+  "pastimes/Papier-mâché glove puppet": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-66871CE81F6C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1555774,
+    "size": 32442,
+    "sha256": "ed130a4f0f52e77b66010a1fe54629664ba96cb3d0a75cf2df1f92748351b2d5"
+  },
+  "pastimes/Wayang kulit puppet": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C473D2A1D7932-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1588216,
+    "size": 13108,
+    "sha256": "56fcd48ac6efb517cdf0bb3d12fffc68a68285036109f59da802fcb5bd368833"
+  },
+  "pastimes/Girl with a theatre puppet": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Utagawa Kuniyasu, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-686894CE08192-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1601324,
+    "size": 50756,
+    "sha256": "645ec5329038b143657626d38df91bc9cc142d3632606be69073649da386b633"
+  },
+  "pastimes/Zoetrope strip": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-5269F5B7D0232-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1652080,
+    "size": 8420,
+    "sha256": "bb3eccda07a9a2b2375a6a92730c2bdc71f504c88d382a9bc80de6ec290797b8"
+  },
+  "pastimes/Megalethoscope advertisement": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Charles Ponti, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-D08B97813C302-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1660500,
+    "size": 35928,
+    "sha256": "843fd43e65292ea9610c45f049c950e99c2c5c784fe3887b5ca1464c4fa9b00b"
+  },
+  "pastimes/Balloon stereograph": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "D. N. Hatfield, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A0C8611E4C432-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1696428,
+    "size": 25230,
+    "sha256": "78703e4df2fa664c1224ebf1ebc25e7ccea86ab11bcc9213f495bbc9f57b4402"
+  },
+  "pastimes/Protean view of Windermere": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "William Spooner, England, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-65A12D9E27602-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1721658,
+    "size": 23020,
+    "sha256": "f8431bb869417f1ebdc5e87c7c4fa555a2c1b635a70a8cf5d81d6f59e6d6cf03"
+  },
+  "pastimes/Protean snow scene": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "William Spooner, England, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C198D74FCCF52-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1744678,
+    "size": 26892,
+    "sha256": "c4043117a0f72cde578b0eeab640119fd3745c7e0b737aa1c40e97701631980e"
+  },
+  "pastimes/Protean view of Vesuvius": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "William Spooner, England, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8796BEAD2B2B2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1771570,
+    "size": 25868,
+    "sha256": "530486774fb834cdeae304cb0c99c2d5b1f7ca6442040a36231a03bf90caa8ad"
+  },
+  "pastimes/Temple Bar by moonlight": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "William Morgan, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-A0C7120F711B2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1797438,
+    "size": 38920,
+    "sha256": "9f490bfba389cf0d51998b1c6aa8312f127e6c5cb8c5a1e45de8a861cdbc091d"
+  },
+  "pastimes/Opera peep-show": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Martin Engelbrecht, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2368AA552D9F2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1836358,
+    "size": 34996,
+    "sha256": "f8e4a46fcf4254c2fd9ba411adeff314faf4b87c4de597ed6a5de6221308d80f"
+  },
+  "pastimes/Carnival of Venice peep-show": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Martin Engelbrecht, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-56264_02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1871354,
+    "size": 37818,
+    "sha256": "3b5ff9dc564421b7518ff3cd548deafcd84174f2b5499432113944d053da2fb9"
+  },
+  "pastimes/Amsterdam peep-show view": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-7412_02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1909172,
+    "size": 35372,
+    "sha256": "fe315cbedd13b65cb74e00e8defdb122948710ad3b8f3fa94105e5df101d8c01"
+  },
+  "pastimes/Versailles peep-show view": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Georg Gottfried Winckler, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-D59BBC14F19B2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1944544,
+    "size": 56528,
+    "sha256": "7bc05d740ce60d409be48b2e74962f884d8c6e8e6f720b97488952810f80c8c5"
+  },
+  "pastimes/London Monument peep-show view": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-570C57C227992-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2001072,
+    "size": 43602,
+    "sha256": "7461764e51a8b2cc9de41562da5ec8f0575e533737976c3eb317f7fa9cb90c3d"
+  },
+  "pastimes/St. Peter's peep-show view": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-2C0A7BC6DA2C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2044674,
+    "size": 48238,
+    "sha256": "ddd2e6d3012e2501f3f8dbfeae6d20e0fa50cf7eaa3b638ff350f65f2a36c02c"
+  },
+  "pastimes/Rimini bridge peep-show view": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-7439_02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2092912,
+    "size": 29678,
+    "sha256": "eb3037d1a3a783dda015a15f0fe65c41a68ca737f5931f27fc5ac52c48945421"
+  },
+  "pastimes/Pierced fireworks picture": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-8EDE09D0DB1C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2122590,
+    "size": 57038,
+    "sha256": "66826c83f631d67ab5e87196e92f1dcabd1cd2f144cb70540b113d8d296835b7"
+  },
+  "pastimes/Venus Genitrix fireworks": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Louis-Joseph Le Lorrain, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-185240_01-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2179628,
+    "size": 40028,
+    "sha256": "3d599e0ab6dc243759b70c9c30a69860d936a76b6ab69bb348a126067fb8b209"
+  },
+  "pastimes/Wedding fireworks": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-46B0B8D2DDBE2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2219656,
+    "size": 36574,
+    "sha256": "ceed90bcd2432be959f58b1e94b2bfff6c329de6c7a2048f1fafbafac6b6a77b"
+  },
+  "pastimes/Kite flying in the tropics": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Jean-Baptiste Pillement, Pierre-Charles Canot, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-25140_01-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2256230,
+    "size": 42582,
+    "sha256": "7d1fc12bfc3f0cf97bba12b844359c0e70c93bce3132ff8ab52b052cc9743771"
+  },
+  "pastimes/Kites of Tōtōmi": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Ando Hiroshige, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-143B8BEBDAC62-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2298812,
+    "size": 31230,
+    "sha256": "228d69ef20c0504617cabafdfc1d1cdba4cb98770f0cf0d6ad3faecc3d7118a7"
+  },
+  "pastimes/Circus wagon birdcage": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP4368.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2330042,
+    "size": 55230,
+    "sha256": "322f12c016f67d1e8d71a86f29da27ac59ed3bab42b05df35adca724a3012b61"
+  },
+  "pastimes/Birdcage Christmas ornament": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-760771ADDFE92-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2385272,
+    "size": 7080,
+    "sha256": "c4ea74956a987e5bf3e827d868527d6e8a3b277601004836aced7878e07724ad"
+  },
+  "pastimes/Bear Christmas ornament": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-114841_01-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2392352,
+    "size": 5620,
+    "sha256": "7f1c86b7575ba680172fc3a65883bb412f7ec0bf8cada2e6ea547921d8e1ceb1"
+  },
+  "pastimes/The Christmas tree party": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Winslow Homer, Harper & Bros., New York, New York, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-96735_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2397972,
+    "size": 77342,
+    "sha256": "223e3ad8bf034d3a8a358c94fcf9dca17d4d537827a0975d499dd2c38fd50a59"
+  },
+  "pastimes/Christmas Belles": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Winslow Homer, Harper & Bros., New York, New York, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-96703_02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2475314,
+    "size": 49092,
+    "sha256": "4f60f0febfa9e030b16c8ae343ae23a7a892c89abcfa2748d087dd593ab38ed0"
+  },
+  "pastimes/Christmas Boxes in Camp": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Winslow Homer, Harper & Bros., New York, New York, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-96738_02-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2524406,
+    "size": 51076,
+    "sha256": "76595ca9b712c6073b45bf3e391e0af2dbf9b51f1ebab7f46fde7d950a223a86"
+  },
+  "pastimes/Christmas crèche design": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Leonardo Scaglia, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1947-57-8MattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2575482,
+    "size": 61718,
+    "sha256": "64b3d46ab713340dee34602766853c5da9b9b31d7660db5d6593429f714e3cbc"
+  },
+  "pastimes/New Year's wish of 1779": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Daniel Nikolaus Chodowiecki, Johann Georg Berenberg, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-25847_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2637200,
+    "size": 56088,
+    "sha256": "5a1e85c00c7b0771f254bda85cfa6f8ee63d9dfaa8718afbb7bbbc816c7312e6"
+  },
+  "pastimes/Winter greeting card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP1945c.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2693288,
+    "size": 58256,
+    "sha256": "24fddfc86d1e34d600836a23a5fdde4ef7e7a39eed150c2b667e97cc9aa37a5b"
+  },
+  "pastimes/Pendant Christmas card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-309C23E6AD212-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2751544,
+    "size": 17594,
+    "sha256": "280adeaa96e53622ce19a029d26789d8fb7e3260b999925fbf908260a0ed907d"
+  },
+  "pastimes/Lace-paper valentine": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-F355170D4B4C2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2769138,
+    "size": 51760,
+    "sha256": "4e2c35684376ae2809f89789f79ae3f2160f9e08aa5c830154bd2c7cb48c3ae1"
+  },
+  "pastimes/To My Valentine": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP1374.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2820898,
+    "size": 48106,
+    "sha256": "031dc5f7d2a4741f3524ad1c7f35debb2a865d604f712a3a0adaff11023a5721"
+  },
+  "pastimes/Forget-me-not card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP1927.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2869004,
+    "size": 58550,
+    "sha256": "3f297501cfdcac37fc969d9d2af30ab5466eb2aa5d336faeb3cd3dd2c82809a1"
+  },
+  "pastimes/Needle-and-thread friendship card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Agata Brick Kösemark, Possibly German, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHD4929.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2927554,
+    "size": 70602,
+    "sha256": "48d423a27219bf99dc4d4b1dbb2f1397a194aed5daed11c25464041b169a0d03"
+  },
+  "pastimes/Carnation-man card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-5698F6D2DDCB2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2998156,
+    "size": 32786,
+    "sha256": "5d779a03e67f3cfbd7a6a35efd78c427856b50cef785b9fb380c5f82878857ae"
+  },
+  "pastimes/Remembrance collage": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-ED20AC5F23FB2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3030942,
+    "size": 47944,
+    "sha256": "fdc5db7d7b1324dd20cacdb7076ec135bcc3bc9fd24765d6b43191d9cdc50ae1"
+  },
+  "pastimes/Bird trade card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHD4945.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3078886,
+    "size": 47966,
+    "sha256": "302a1565ebc8339b91cbe01aecf250b4107086e1a5c1bf85073b77a21149dc70"
+  },
+  "pastimes/McLaughlin's coffee card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Cosack & Co., Buffalo, New York, USA, McLaughlin Coffee, New York, New York, USA, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-131775_01-000003.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3126852,
+    "size": 37204,
+    "sha256": "06c433231b89fc3d8f2f8a6b6ebf96d926b2c79d43aaaeb34ffc4c3f46e88f93"
+  },
+  "pastimes/Clothier's trade card": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-5998592175E52-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3164056,
+    "size": 26306,
+    "sha256": "8383d847ef4aec2e9f4718a16f772d434ac47c0febd37a24fa90a5c225818cb9"
+  },
+  "pastimes/Cough drops matchsafe": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Whitehead & Hoag Company, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-4D2824D7E81A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3190362,
+    "size": 28974,
+    "sha256": "3696f4ab625b667e2e552240c5eb743d9576f6a48309a2000747055324daf9cc"
+  },
+  "pastimes/England's Glory matchsafe": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Whitehead & Hoag Company, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CHP2295.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3219336,
+    "size": 41102,
+    "sha256": "f000b450cc2b19cd0de61ed6e05b19400f3c7bf4ae48a937040612933824141b"
+  },
+  "pastimes/Rubber elbows matchsafe": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Whitehead & Hoag Company, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-CH1384.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3260438,
+    "size": 44838,
+    "sha256": "13c1a5aac3b77373b69ed4b0a0fdd12979a00018706684b4bfc367dbfefbf027"
+  },
+  "pastimes/Hyde Ball menu": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Whitney Warren Jr., Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-1943-51-469MattFlynn.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3305276,
+    "size": 38804,
+    "sha256": "0d8d128c990ac5b2b1f943845448ab7263c2b1eb9ba294c5ad3dd9289ba37cc7"
+  },
+  "pastimes/Letter J for Jupiter": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Victor Vincent Adam, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-C4731999B1CD2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3344080,
+    "size": 32350,
+    "sha256": "fa912ace1bb2f61247f3d7a63ac86d733005b2f06dd8884dbf0168e25f50b2cf"
+  },
+  "pastimes/Letter N for Napoleon": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Victor Vincent Adam, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-B738509209172-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3376430,
+    "size": 28012,
+    "sha256": "5c5217aab59f536c027873f5aede6297e88e6be81479cbbeef15db6822e66ebf"
+  },
+  "pastimes/Letter V for Victory": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Victor Vincent Adam, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-0B8DDA10AA082-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3404442,
+    "size": 33608,
+    "sha256": "d1458c1c6a1488965f597582fb150424b20a2edae33270259aeec10acfb28623"
+  },
+  "pastimes/Letter E for Study": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Victor Vincent Adam, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-6D5A970B53472-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3438050,
+    "size": 34194,
+    "sha256": "4305cab05ff675dfb4e0f314541d74d6ccea604c88df2f0c59caba61fa1e7d8e"
+  },
+  "pastimes/Dream Alphabet": {
+    "asset": "assets/quizipedia/guide-photos/pastimes.bin",
+    "author": "Giuseppe Maria Mitelli, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/chsdm/CHSDM-DA4F746D297A2-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3472244,
+    "size": 33460,
+    "sha256": "1df3256d9a5c4b1bc7304d506c98ff1a149c57692eb7cae403b68953f6034a04"
   }
 }
