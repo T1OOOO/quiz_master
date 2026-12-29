@@ -143152,11 +143152,6 @@
           "url": "https://en.wikipedia.org/wiki/The_Irony_of_Fate"
         },
         {
-          "id": "src-54f0f95ec89641",
-          "title": "Википедия · Morozko",
-          "url": "https://en.wikipedia.org/wiki/Morozko"
-        },
-        {
           "id": "src-7f4c631f835d5b",
           "title": "Википедия · The Diamond Arm",
           "url": "https://en.wikipedia.org/wiki/The_Diamond_Arm"
@@ -143245,6 +143240,11 @@
           "id": "src-d08b3ab6af8439",
           "title": "Википедия · Back to the Future",
           "url": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+        },
+        {
+          "id": "src-f00886de24cd21",
+          "title": "Википедия · Jack Frost (1964 film)",
+          "url": "https://en.wikipedia.org/wiki/Jack_Frost_(1964_film)"
         }
       ],
       "questions": [
@@ -143279,7 +143279,7 @@
           "correct_answer": 0,
           "explanation": "Настенька вежливо отвечала, что ей тепло, и получила приданое. Иванушка хвастался и временно стал медведем.",
           "source_refs": [
-            "src-54f0f95ec89641"
+            "src-f00886de24cd21"
           ],
           "additional_fact": "Эту сказку Александра Роу очень полюбили в Чехии: там её год за годом показывают по телевизору под Рождество.",
           "illustration_asset": "assets/study/fun/fun-rebus-a84c16f806574e.webp"
@@ -143665,11 +143665,6 @@
           "url": "https://en.wikipedia.org/wiki/The_Twelve_Chairs_(1971_film)"
         },
         {
-          "id": "src-77df3ccbb3656f",
-          "title": "Википедия · The Twelve Months",
-          "url": "https://en.wikipedia.org/wiki/The_Twelve_Months"
-        },
-        {
           "id": "src-fbdcd3075c78a8",
           "title": "Википедия · The Bremen Town Musicians (1969 film)",
           "url": "https://en.wikipedia.org/wiki/The_Bremen_Town_Musicians_(1969_film)"
@@ -143723,6 +143718,11 @@
           "id": "src-775c67935f7c66",
           "title": "Википедия · Aladdin (1992 Disney film)",
           "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"
+        },
+        {
+          "id": "src-bc5c48fef7d791",
+          "title": "Википедия · The Twelve Months (1956 film)",
+          "url": "https://en.wikipedia.org/wiki/The_Twelve_Months_(1956_film)"
         }
       ],
       "questions": [
@@ -143883,7 +143883,7 @@
           "correct_answer": 2,
           "explanation": "Братья-месяцы на часок уступили друг другу очередь, и падчерица набрала подснежников.",
           "source_refs": [
-            "src-77df3ccbb3656f"
+            "src-bc5c48fef7d791"
           ],
           "additional_fact": "Самуил Маршак написал эту сказку как пьесу, и капризная королева в ней заодно плохо учит уроки.",
           "illustration_asset": "assets/study/fun/fun-retold-8a5359a3902bb1.webp"
@@ -144103,11 +144103,6 @@
       "article_markdown": "## Как играть\nВедущий зачитывает протокол голосом человека, который не улыбался с позапрошлой ёлки. Остальные угадывают, о какой песне идёт речь. Подпевать до ответа запрещено: это считается давлением на следствие. Напевать мотив с закрытым ртом тоже нельзя, бабушка это делает слишком узнаваемо. Если спорят двое, прав тот, кто громче знает припев.\n\n## Техника безопасности\nУгадавший получает право на один куплет. Второй куплет исполняется только с письменного согласия соседа. Кота к микрофону не подпускать, у него своя версия. Мандарины во время припева не чистить: шкурка попадает в ритм не всегда. Если сосед стучит по батарее, записывайте его в ударные и продолжайте с новым участником коллектива.",
       "sources": [
         {
-          "id": "src-eae36e61228d9d",
-          "title": "Википедия · New Year tree",
-          "url": "https://en.wikipedia.org/wiki/New_Year_tree"
-        },
-        {
           "id": "src-20ef3ac1547b8b",
           "title": "Википедия · Jingle Bells",
           "url": "https://en.wikipedia.org/wiki/Jingle_Bells"
@@ -144131,11 +144126,6 @@
           "id": "src-8328349c0ffdb8",
           "title": "Википедия · Last Christmas",
           "url": "https://en.wikipedia.org/wiki/Last_Christmas"
-        },
-        {
-          "id": "src-64d6ce45ff76ad",
-          "title": "Википедия · Drinking song",
-          "url": "https://en.wikipedia.org/wiki/Drinking_song"
         },
         {
           "id": "src-111bf38b0df0a0",
@@ -144201,6 +144191,16 @@
           "id": "src-8f2a2a61fe76aa",
           "title": "Википедия · Frozen (2013 film)",
           "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+        },
+        {
+          "id": "src-e429005c22e88e",
+          "title": "Википедия · A Spruce Was Born in the Forest",
+          "url": "https://en.wikipedia.org/wiki/A_Spruce_Was_Born_in_the_Forest"
+        },
+        {
+          "id": "src-35055d04dbef03",
+          "title": "Википедия · Ой, мороз, мороз",
+          "url": "https://ru.wikipedia.org/wiki/%D0%9E%D0%B9,_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7,_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7"
         }
       ],
       "questions": [
@@ -144217,7 +144217,7 @@
           "correct_answer": 2,
           "explanation": "Мужичок разрешения не предъявил, но дети были очень довольны. Дело закрыто в связи с хороводом.",
           "source_refs": [
-            "src-eae36e61228d9d"
+            "src-e429005c22e88e"
           ],
           "additional_fact": "Слова начинались как стихотворение Раисы Кудашевой в детском журнале, а мелодию сочинил Леонид Бекман, который вовсе не был профессиональным композитором.",
           "illustration_asset": "assets/study/fun/fun-songs-376fbc312b36a2.webp"
@@ -144273,7 +144273,7 @@
           "source_refs": [
             "src-321f17beca8795"
           ],
-          "additional_fact": "Это старинная английская колядка. Обычай ходить по домам с песнями в обмен на угощение знаком многим народам, и везде жадничать считалось плохой приметой.",
+          "additional_fact": "Это английская колядка неясного происхождения, широко разошлась она после обработки 1935 года. Ходить по дворам с песнями за угощение любят многие народы.",
           "illustration_asset": "assets/study/fun/fun-songs-8d7e0f070731c7.webp"
         },
         {
@@ -144325,7 +144325,7 @@
           "correct_answer": 2,
           "explanation": "Переговоры с погодой идут долго и на несколько голосов, особенно после салата.",
           "source_refs": [
-            "src-64d6ce45ff76ad"
+            "src-35055d04dbef03"
           ],
           "additional_fact": "Песню часто считают народной, но на авторство претендовала певица воронежского хора Мария Морозова-Уварова. Народ не возражал и продолжил петь.",
           "illustration_asset": "assets/study/fun/fun-songs-a56a77caf65f69.webp"
@@ -144676,9 +144676,9 @@
           "url": "https://en.wikipedia.org/wiki/Shrek"
         },
         {
-          "id": "src-f5f141b8d1757e",
-          "title": "Википедия · Genie",
-          "url": "https://en.wikipedia.org/wiki/Genie"
+          "id": "src-6147442d20594b",
+          "title": "Википедия · Aladdin",
+          "url": "https://en.wikipedia.org/wiki/Aladdin"
         }
       ],
       "questions": [
@@ -145037,7 +145037,7 @@
           "correct_answer": 3,
           "explanation": "Тысячи лет в тесноте, а характер бодрый. Четвёртое желание в договор не входит.",
           "source_refs": [
-            "src-f5f141b8d1757e"
+            "src-6147442d20594b"
           ],
           "additional_fact": "Сказка об Аладдине попала в сборник «Тысяча и одна ночь» благодаря французскому переводчику Антуану Галлану. В арабских рукописях, которые он переводил, её не было.",
           "illustration_asset": "assets/study/fun/fun-tales-4c3374d8005742.webp"
@@ -145355,7 +145355,7 @@
           "source_refs": [
             "src-4059867b7c3494"
           ],
-          "additional_fact": "Название намекает на половину: такой ложкой удобно разливать порции поровну, хотя любимому внуку почему-то достаётся погуще.",
+          "additional_fact": "Половник создан для жидкого: глубокая чашка держит суп, а длинная ручка бережёт пальцы от горячей кастрюли. Любимому внуку всё равно достаётся погуще.",
           "illustration_asset": "assets/study/fun/fun-table-6ca4e8fd16c6a1.webp"
         },
         {
@@ -146030,11 +146030,6 @@
           "url": "https://en.wikipedia.org/wiki/Santa_Claus"
         },
         {
-          "id": "src-9c771f7731e276",
-          "title": "Википедия · Letter",
-          "url": "https://en.wikipedia.org/wiki/Letter"
-        },
-        {
           "id": "src-dabc729367aa63",
           "title": "Википедия · Chimney",
           "url": "https://en.wikipedia.org/wiki/Chimney"
@@ -146070,11 +146065,6 @@
           "url": "https://en.wikipedia.org/wiki/Christmas_elf"
         },
         {
-          "id": "src-54f0f95ec89641",
-          "title": "Википедия · Morozko",
-          "url": "https://en.wikipedia.org/wiki/Morozko"
-        },
-        {
           "id": "src-c1be7862b41e1b",
           "title": "Википедия · Ded Moroz",
           "url": "https://en.wikipedia.org/wiki/Ded_Moroz"
@@ -146108,6 +146098,16 @@
           "id": "src-073ff086ff45f3",
           "title": "Википедия · Santa Claus's reindeer",
           "url": "https://en.wikipedia.org/wiki/Santa_Claus's_reindeer"
+        },
+        {
+          "id": "src-358d3dffcfe9cc",
+          "title": "Википедия · Letter (message)",
+          "url": "https://en.wikipedia.org/wiki/Letter_(message)"
+        },
+        {
+          "id": "src-f00886de24cd21",
+          "title": "Википедия · Jack Frost (1964 film)",
+          "url": "https://en.wikipedia.org/wiki/Jack_Frost_(1964_film)"
         }
       ],
       "questions": [
@@ -146178,7 +146178,7 @@
           "correct_answer": 1,
           "explanation": "Морозная связь работает круглосуточно. Письмо обычно забирают ночью, а пельмени оставляют в залог доверия.",
           "source_refs": [
-            "src-9c771f7731e276"
+            "src-358d3dffcfe9cc"
           ],
           "additional_fact": "Во многих семьях письмо кладут в морозилку или на окно. Родителям заодно удаётся тихонько узнать, о чём мечтают дети.",
           "illustration_asset": "assets/study/fun/fun-santas-0f33ce391801e0.webp"
@@ -146340,7 +146340,7 @@
           "correct_answer": 2,
           "explanation": "Вежливость при минус сорока оплачивается по двойному тарифу: шуба, сундук и жених в придачу.",
           "source_refs": [
-            "src-54f0f95ec89641"
+            "src-f00886de24cd21"
           ],
           "additional_fact": "Сказочный фильм «Морозко» Александра Роу очень любят не только у нас: в Чехии его традиционно показывают под Рождество.",
           "illustration_asset": "assets/study/fun/fun-santas-c56b0f83b2d766.webp"
@@ -146589,7 +146589,7 @@
           "source_refs": [
             "src-91d45a89365321"
           ],
-          "additional_fact": "Многие испанцы смотрят по телевизору часы на площади Пуэрта-дель-Соль в Мадриде. Там же собирается толпа с кулёчками винограда.",
+          "additional_fact": "Многие испанцы смотрят по телевизору часы на площади Пуэрта-дель-Соль в Мадриде. Там же собирается толпа и тоже давится виноградом.",
           "illustration_asset": "assets/study/fun/fun-traditions-7f6b00323593f5.webp"
         },
         {
@@ -146733,7 +146733,7 @@
           "source_refs": [
             "src-205aeb67011907"
           ],
-          "additional_fact": "Йольский кот из исландского фольклора ростом выше домов. В Рейкьявике ему ставят большую светящуюся фигуру.",
+          "additional_fact": "Йольский кот из исландского фольклора огромен, иногда его рисуют величиной с дом. В Рейкьявике ему ставят большую светящуюся фигуру.",
           "illustration_asset": "assets/study/fun/fun-traditions-dcaac25a3d4b3b.webp"
         },
         {
@@ -147050,7 +147050,7 @@
           "source_refs": [
             "src-89ebcc9f8c99f7"
           ],
-          "additional_fact": "Собаки отлично запоминают, кто и когда их угощал. Поэтому одна маленькая слабость за столом быстро превращается в традицию на весь вечер.",
+          "additional_fact": "Собаки быстро усваивают, где за столом перепадает вкусное. Поэтому одна маленькая слабость легко превращается в традицию на весь вечер.",
           "illustration_asset": "assets/study/fun/fun-animals-1031f41bee7e7a.webp"
         },
         {
@@ -147957,14 +147957,14 @@
           "url": "https://en.wikipedia.org/wiki/Tour_guide"
         },
         {
-          "id": "src-791c7f031c027d",
-          "title": "Википедия · Prompter",
-          "url": "https://en.wikipedia.org/wiki/Prompter"
-        },
-        {
           "id": "src-545241c3011d3a",
           "title": "Википедия · Veterinarian",
           "url": "https://en.wikipedia.org/wiki/Veterinarian"
+        },
+        {
+          "id": "src-db78bcca6470f2",
+          "title": "Википедия · Prompter (theatre)",
+          "url": "https://en.wikipedia.org/wiki/Prompter_(theatre)"
         }
       ],
       "questions": [
@@ -148305,7 +148305,7 @@
           "correct_answer": 1,
           "explanation": "Из зала его не видно, зато без него Гамлет надолго задумался бы совсем не о том, о чём положено.",
           "source_refs": [
-            "src-791c7f031c027d"
+            "src-db78bcca6470f2"
           ],
           "additional_fact": "Слово пришло из французского, где родственный глагол значит «дуть» и «шептать». Хорошую подсказку слышит артист на сцене и не слышит зритель.",
           "illustration_asset": "assets/study/fun/fun-jobs-f549c151bfbcd9.webp"
@@ -148430,11 +148430,6 @@
           "url": "https://en.wikipedia.org/wiki/Gift_wrapping"
         },
         {
-          "id": "src-d371c371a7fb93",
-          "title": "Википедия · Superstition in Russia",
-          "url": "https://en.wikipedia.org/wiki/Superstition_in_Russia"
-        },
-        {
           "id": "src-94969e6addd705",
           "title": "Википедия · Alarm clock",
           "url": "https://en.wikipedia.org/wiki/Alarm_clock"
@@ -148443,6 +148438,11 @@
           "id": "src-2ec3664c766169",
           "title": "Википедия · Association football",
           "url": "https://en.wikipedia.org/wiki/Association_football"
+        },
+        {
+          "id": "src-d057c9d3ac95c7",
+          "title": "Википедия · Superstitions of Russians",
+          "url": "https://en.wikipedia.org/wiki/Superstitions_of_Russians"
         }
       ],
       "questions": [
@@ -148765,7 +148765,7 @@
           "correct_answer": 2,
           "explanation": "Минута тишины нужна, чтобы кто-нибудь вспомнил про паспорт и невыключенный утюг.",
           "source_refs": [
-            "src-d371c371a7fb93"
+            "src-d057c9d3ac95c7"
           ],
           "additional_fact": "У обычая есть практичная сторона: спокойная минута перед выходом помогает перебрать в уме ключи, билеты и документы.",
           "illustration_asset": "assets/study/fun/fun-alien-3da5f40aa9d3e5.webp"
@@ -148785,7 +148785,7 @@
           "source_refs": [
             "src-94969e6addd705"
           ],
-          "additional_fact": "До будильников в некоторых английских городах работали побудчики: они стучали длинной палкой в окна, чтобы люди не проспали смену.",
+          "additional_fact": "Пока будильники были не всем по карману, в английских городах работали побудчики: они стучали длинной палкой в окна, чтобы люди не проспали смену.",
           "illustration_asset": "assets/study/fun/fun-alien-6a86dea357c32f.webp"
         },
         {
@@ -149651,7 +149651,7 @@
           "source_refs": [
             "src-24fbbb32d90e5c"
           ],
-          "additional_fact": "Этот неугомонный дуэт принёс своим создателям несколько премий «Оскар», хотя оба героя прекрасно обходятся почти без слов.",
+          "additional_fact": "Этот неугомонный дуэт принёс своей студии семь премий «Оскар», хотя статуэтки забирал продюсер. Сами герои прекрасно обходятся почти без слов.",
           "illustration_asset": "assets/study/fun/fun-heroes-c76f2c8869be2a.webp"
         },
         {
@@ -150219,7 +150219,7 @@
           "source_refs": [
             "src-75042fda8cf929"
           ],
-          "additional_fact": "В Шервудском лесу растёт огромный старый Майор-дуб. По преданию, в его дупле и кроне прятались Робин Гуд и его товарищи.",
+          "additional_fact": "В Шервудском лесу стоит огромный старый Майор-дуб, где, по преданию, прятались Робин Гуд и его товарищи. В 2026 году дуб признали погибшим, но его не убирают.",
           "illustration_asset": "assets/study/fun/fun-support-67121078960c15.webp"
         },
         {
@@ -150869,7 +150869,7 @@
           "source_refs": [
             "src-ccf22633276d5d"
           ],
-          "additional_fact": "На носке фигурного конька есть зубцы. Ими фигуристы отталкиваются в некоторых прыжках и тормозят, когда музыка уже кончилась, а разгон ещё нет.",
+          "additional_fact": "На носке фигурного конька есть зубцы. Ими фигуристы отталкиваются в некоторых прыжках. А тормозят обычно ребром лезвия, зубцы тут ни при чём.",
           "illustration_asset": "assets/study/fun/fun-sport-0e791a2334ba09.webp"
         },
         {
@@ -151807,7 +151807,7 @@
           "source_refs": [
             "src-35e018a10db92d"
           ],
-          "additional_fact": "Мизинец часто задевает мебель, потому что в темноте и спросонья мы неточно чувствуем, где кончается нога и начинается угол.",
+          "additional_fact": "Мизинцу достаётся, потому что он торчит с самого края: в темноте и спросонья легко не рассчитать, и угол встречает первым именно его.",
           "illustration_asset": "assets/study/fun/fun-body-7d6669ab1b7162.webp"
         },
         {
@@ -151933,7 +151933,7 @@
           "source_refs": [
             "src-ff33b42bebe76b"
           ],
-          "additional_fact": "Психологи изучали «эффект дверного проёма»: перейдя в другую комнату, легче забыть, зачем шёл. Мозг словно переворачивает страницу.",
+          "additional_fact": "Психологи изучали «эффект дверного проёма»: в другой комнате легче забыть, зачем шёл. Но новые проверки показали, что порог виноват далеко не всегда.",
           "illustration_asset": "assets/study/fun/fun-body-a746ae31a42ff0.webp"
         },
         {
