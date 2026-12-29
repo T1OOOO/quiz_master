@@ -20662,5 +20662,745 @@
       "clue": "Хищный «цветок» в пупырышках, ужаливающий добычу венцом щупалец",
       "clueEn": "A bumpy predatory sea flower that stings prey with a ring of tentacles"
     }
+  ],
+  "luxuries": [
+    {
+      "ru": "Складной веер",
+      "en": "Folding fan",
+      "text": "Складные веера пришли в Европу из Восточной Азии и стали непременной частью дамского туалета: ими обмахивались на балах и в театре, за ними прятали улыбку. Этот веер сделан в Италии и Франции в конце XVIII–XIX веке. Лист из пергамента расписан гуашью, а пластины из слоновой кости прорезаны и раскрашены. На снимке пастух сидит среди овец и высоких трав, а под пейзажем вьются завитки рококо, причудливого стиля XVIII столетия.",
+      "english": "Folding fans reached Europe from East Asia and became an essential part of a lady's dress, used to cool a face at balls and the theatre or to hide a smile. This one was made in Italy and France between the late 18th and late 19th centuries. Its parchment leaf is painted in gouache, an opaque watercolour, and the ivory sticks are pierced and coloured. The picture shows a shepherd among sheep and tall grass, above curling rococo scrolls in a playful 18th century style.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Расписной помощник в духоту бального зала, складывающийся в узкую полоску",
+      "clueEn": "A painted aid against stuffy ballrooms that closes into a slim bar"
+    },
+    {
+      "ru": "Траурный веер",
+      "en": "Mourning fan",
+      "text": "Траурный этикет XIX века касался и мелочей: в период скорби дама убирала яркие аксессуары и брала в руки чёрные. Этот веер 1885–1890 годов выпустила парижская фирма Duvelleroy, основанная в 1827 году. На нём натянут шёлковый креп, матовая ткань с мелкой морщинистой фактурой, привычная в траурных нарядах. Деревянные пластины покрашены в чёрный и усыпаны чёрными блёстками, крайняя прорезана цепочкой колец, а снизу свисает длинная лента.",
+      "english": "Mourning etiquette in the 19th century reached even small things: a grieving lady put away bright accessories and carried black ones. This fan of 1885 to 1890 comes from the Paris firm Duvelleroy, founded in 1827. Its leaf is silk crepe, a dull crinkled fabric familiar from mourning dress. The black painted wooden sticks are set with black spangles, the outer guard is pierced like a chain of linked rings, and a long ribbon hangs from the pivot.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Чёрный аксессуар из крепа, который дама брала с собой в дни скорби",
+      "clueEn": "A black crepe accessory a lady carried during a time of grief"
+    },
+    {
+      "ru": "Веер бризе",
+      "en": "Brisé fan",
+      "text": "У такого веера нет бумажного или тканевого листа: он целиком состоит из пластин, скреплённых снизу штифтом, а выше соединённых лентой. Название происходит от французского слова «brisé», то есть «разломанный». Этот экземпляр начала XIX века сделан во Франции из светлого рога, который при нагревании становится податливым. На снимке полупрозрачные пластины с зубчатыми вершинами украшены золотым растительным узором и рядами стальных точек.",
+      "english": "A fan of this kind has no paper or fabric leaf: it consists entirely of sticks, pinned together at the base and linked higher up by a ribbon. Its name comes from the French word brisé, meaning broken. This early 19th century example was made in France of pale horn, a material that turns pliable when heated. In the picture the translucent sticks end in pointed tips and carry gilded plant patterns and rows of small steel studs, known as piqué work.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Полупрозрачные роговые пластинки на ленте, раскрывающиеся полукругом",
+      "clueEn": "See-through horn blades on a ribbon that open into a half circle"
+    },
+    {
+      "ru": "Веер кабриолет",
+      "en": "Cabriolet fan",
+      "text": "Вместо одного листа здесь два узких, расположенных дугами один над другим, а между ними сквозят открытые пластины. Считается, что мода на такие веера связана с кабриолетом, лёгким двухколёсным экипажем, увлёкшим Париж в середине XVIII века: дуги напоминают колесо. Этот французский веер 1760–1780 годов расписан гуашью, а пластины из слоновой кости прорезаны и позолочены. На снимке изображены морская гавань, лодки, моряки и гирлянды цветов.",
+      "english": "Instead of a single leaf this fan has two narrow ones, curving one above the other, with bare sticks showing between them. The style is said to take its name from the cabriolet, a light two-wheeled carriage that charmed Paris in the mid 18th century, since the arcs recall a wheel. This French example of 1760 to 1780 is painted in gouache and has pierced, gilded ivory sticks. The picture shows a seaport with boats and sailors, framed by garlands of flowers.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Две расписные дуги на резных пластинах, названные в честь лёгкой коляски",
+      "clueEn": "Two painted arcs on carved sticks, named after a light carriage"
+    },
+    {
+      "ru": "Каучуковый веер-кокарда",
+      "en": "Rubber cockade fan",
+      "text": "Кажется, будто это чёрное кружево, но веер сделан из вулканизированной резины. Обработка серой с нагревом, запатентованная Чарлзом Гудьиром в 1840-х годах, превратила липкий каучук в стойкий материал, из которого делали гребни и украшения. Этот американский веер, изготовленный около 1865 года, раскрывается в круг, как кокарда, то есть круглая розетка. На снимке видны тёмные лепестки с просверленными веточками и цветами, лента и резная ручка.",
+      "english": "It looks like black lace, yet this fan is made of vulcanized rubber. Heating rubber with sulphur, a process Charles Goodyear patented in the 1840s, turned a sticky substance into a durable material used for combs and jewellery. This American fan of about 1865 opens into a full circle like a cockade, the round rosette once worn as a badge. The picture shows dark petals drilled with delicate vines and flowers, threaded with ribbon above a moulded two-part handle.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Тёмный ажурный круг на ручке, сделанный из обработанного сока гевеи",
+      "clueEn": "A dark lacy circle on a handle, made from a treated tree latex"
+    },
+    {
+      "ru": "Шёлковый веер-кокарда",
+      "en": "Silk cockade fan",
+      "text": "Раскрытый веер-кокарда превращается в полный круг, похожий на огромный цветок, а при складывании лепестки прячутся между двумя половинами ручки. Такая вещь освежала лицо и одновременно дополняла наряд. Этот экземпляр сделан около 1850 года в США и Франции. Двадцать четыре шёлковых овала с фестончатым, то есть волнистым, краем держатся на тонких костяных спицах. На снимке по кремовому кругу идут красные и синие букеты, вытканные узором.",
+      "english": "Opened out, a cockade fan becomes a complete circle like a huge flower, and when closed its petals slip away between the two halves of the handle. Such an object cooled the face while completing an outfit. This one was made in the United States and France about 1850. Twenty-four silk ovals with scalloped, or wavy, edges are mounted on slender bone sticks. In the picture rings of red and blue bouquets, brocaded into the fabric, circle the cream silk.",
+      "source": "https://en.wikipedia.org/wiki/Hand_fan",
+      "clue": "Круг из шёлковых лепестков с букетами, раскрывающийся вокруг оси",
+      "clueEn": "A ring of flowered silk petals that unfurls around a central pivot"
+    },
+    {
+      "ru": "Китайская табакерка-флакон",
+      "en": "Chinese snuff bottle",
+      "text": "Нюхательный табак попал в Китай с европейцами, но хранить его там стали не в коробочках, а в плотно закрытых флакончиках, защищавших порошок от сырости. К крышке обычно крепилась крошечная ложечка для порции табака. Угостить собеседника из своего флакона было знаком вежливости, а красивые образцы коллекционировали. Этот сосуд XIX века сделан из каменной керамики с пробкой из сердолика. На снимке красно-бурой жидкой глиной написаны дерево и пейзаж.",
+      "english": "Snuff, powdered tobacco for sniffing, reached China with Europeans, but there it came to be kept in tightly stoppered bottles rather than boxes, which guarded it against damp. A tiny spoon fixed under the stopper lifted out a pinch. Offering one's bottle was a polite greeting, and fine examples became collectors' pieces. This 19th century Chinese bottle is stoneware with a carnelian knob. The picture shows a tree and landscape painted in red slip, or liquid clay.",
+      "source": "https://en.wikipedia.org/wiki/Snuff_bottle",
+      "clue": "Крошечный сосуд с ложечкой в пробке для порошка, который вдыхали носом",
+      "clueEn": "A tiny vessel with a spoon in its stopper, for a sniffed powder"
+    },
+    {
+      "ru": "Табакерка",
+      "en": "Snuffbox",
+      "text": "В XVIII веке щепотка нюхательного табака была целым ритуалом: коробочку доставали, легонько постукивали по крышке, открывали и предлагали соседу. Дорогие экземпляры дарили монархи и послы, так что по ним судили о щедрости и вкусе. Этот, изготовленный около 1750 года, возможно в Германии, имеет два отделения под отдельными крышками. На снимке видны пластины гелиотропа, тёмного камня с красными крапинками, в золотой оправе с мелкими самоцветами.",
+      "english": "In the 18th century taking a pinch of snuff was a small ceremony: the box was drawn out, lightly tapped, opened and offered to a neighbour. Costly examples served as presents from monarchs and ambassadors, so they spoke of generosity and taste. This one, made about 1750, possibly in Germany, has two compartments under separate lids. The picture shows panels of bloodstone, a dark stone flecked with red, in a gold frame with tiny diamonds, rubies and emeralds.",
+      "source": "https://en.wikipedia.org/wiki/Decorative_box",
+      "clue": "Карманная коробочка с двумя крышками для порошка, которым угощали знакомых",
+      "clueEn": "A two-lidded pocket case for a powder politely shared with friends"
+    },
+    {
+      "ru": "Тёрка для табака",
+      "en": "Tobacco grater",
+      "text": "Прежде чем понюхать табак, его нередко приходилось натирать самому: спрессованный жгут водили по металлической тёрке и получали свежий порошок. Отсюда слово «рапе», сорт нюхательного табака, от французского «râper», «тереть». Модники носили тёрки при себе, а мастера делали из них изящные вещицы. Этот французский образец 1730–1740 годов вырезан из дерева. На снимке длинный сужающийся корпус с завитками на широком конце и ракушкой на узком.",
+      "english": "Before taking snuff, people often had to make it themselves, rubbing a tightly pressed roll of tobacco over a metal grater to get fresh powder. Hence rappee, a kind of snuff, from the French râper, to grate. Fashionable users carried graters with them, and craftsmen turned these practical tools into elegant objects. This French example of 1730 to 1740 is carved from wood. The picture shows a long tapering body with scrolls at the wide end and a shell at the narrow one.",
+      "source": "https://en.wikipedia.org/wiki/Snuff_(tobacco)",
+      "clue": "Длинная резная вещица, на которой жгут листьев превращали в порошок",
+      "clueEn": "A long carved gadget that turned a roll of leaves into fine powder"
+    },
+    {
+      "ru": "Ложечка для чая",
+      "en": "Caddy spoon",
+      "text": "Сухие чайные листья отмеряли из чайницы особой ложкой с широким черпачком и обычно короткой ручкой. В состоятельных домах чай берегли, и хозяйка часто сама отсыпала нужную порцию перед гостями. Этот позолоченный серебряный экземпляр конца XIX века сделан в Нью-Йорке фирмой Tiffany & Co.; в музейной записи назван и её художник Эдвард Мур. На снимке грушевидный золотистый черпачок с концентрическими бороздками и ручка с птицей среди цветов.",
+      "english": "Dry tea leaves were measured out of the caddy with a special spoon that had a broad bowl and usually a short handle. In well-off homes tea was guarded with care, and the hostess often portioned it herself in front of guests. This gilded silver example of the late 19th century was made in New York by Tiffany & Co., and the museum record also names its designer Edward C. Moore. The picture shows a pear-shaped golden bowl with ringed ridges and a bird among flowers.",
+      "source": "https://en.wikipedia.org/wiki/Tea_caddy",
+      "clue": "Широкий черпачок, которым отмеряли сухую заварку для гостей",
+      "clueEn": "A broad little scoop for measuring out dry leaves before brewing"
+    },
+    {
+      "ru": "Чайница",
+      "en": "Tea caddy",
+      "text": "Чай когда-то стоил так дорого, что его держали не на кухне, а в гостиной, в красивых сосудах и запирающихся ящичках, чтобы прислуга не брала лишнего. Английское название «caddy» происходит от малайского «кати», меры веса. Эта серебряная чайница 1807 года сделана в Бирмингеме, о чём говорит клеймо с якорем, знаком местной пробирной палаты. На снимке яйцевидное тулово с волнистыми полосами колосьев и крышка с навершием в виде язычка пламени.",
+      "english": "Tea was once so costly that it was kept in the drawing room rather than the kitchen, in handsome containers and lockable boxes that stopped servants helping themselves. The word caddy comes from the Malay kati, a unit of weight. This silver caddy of 1807 was made in Birmingham, as shown by its anchor hallmark, the sign of the local assay office where silver was tested. The picture shows an egg-shaped body with winding ears of grain and a lid topped by a flame.",
+      "source": "https://en.wikipedia.org/wiki/Tea_caddy",
+      "clue": "Серебряный сосуд с крышкой, где берегли дорогую заморскую заварку",
+      "clueEn": "A lidded silver vessel that guarded a precious imported leaf"
+    },
+    {
+      "ru": "Подставка для тостов",
+      "en": "Toast rack",
+      "text": "Английский завтрак подарил столу особую решётку: поджаренные ломтики стоят в ней порознь, пар уходит, и хлеб не размокает. Этот посеребрённый образец создан около 1879 года в Шеффилде фирмой James Dixon & Sons по проекту Кристофера Дрессера, одного из первых промышленных дизайнеров. Вещь выглядит удивительно современно для викторианской эпохи. На снимке только прямые прутья, треугольные перегородки, короткие ножки и высокая Т-образная ручка.",
+      "english": "The English breakfast gave the table a special frame in which slices of toast stand apart, letting steam escape so they do not turn soggy. This silver-plated one was made about 1879 in Sheffield by James Dixon & Sons to a design by Christopher Dresser, one of the first industrial designers. It looks startlingly modern for the Victorian age. The picture shows nothing but straight rods forming triangular dividers, stubby feet and a tall handle shaped like the letter T.",
+      "source": "https://en.wikipedia.org/wiki/Toast_rack",
+      "clue": "Настольная решётка, где поджаренные ломтики хлеба стоят порознь",
+      "clueEn": "A table frame that keeps slices of browned bread standing apart"
+    },
+    {
+      "ru": "Грелка для яиц",
+      "en": "Egg warmer",
+      "text": "Чтобы яйца всмятку не остыли, пока семья и гости собираются к завтраку, их подавали в закрытом сосуде, сохранявшем тепло, обычно с горячей водой. Этот французский прибор около 1810 года сделан из толя, то есть расписного листового железа. Красный фон и золотые завитки отвечают вкусу эпохи Наполеона I. На снимке овальный корпус на львиных лапах, двустворчатая крышка с желудями и стержень с двумя спиралями, за который, видимо, поднимали подставку.",
+      "english": "To stop soft-boiled eggs cooling while family and guests gathered for breakfast, they were served in a closed vessel that held in the warmth, usually with hot water. This French piece of about 1810 is made of tôle, painted sheet iron. Its red ground and gilt scrolls suit the taste of Napoleon I's era. The picture shows an oval body on paw feet, a two-leaf lid with acorn knobs and a central rod ending in two curls, apparently used to lift the rack inside.",
+      "source": "https://en.wikipedia.org/wiki/Egg_cup",
+      "clue": "Красный овальный сосудик на лапах, не дававший завтраку остыть",
+      "clueEn": "A red oval container on paw feet that kept breakfast from cooling"
+    },
+    {
+      "ru": "Рюмка для яйца Наполеона III",
+      "en": "Egg cup of Napoleon III",
+      "text": "Маленькая подставка держит яйцо всмятку стоймя, чтобы его можно было есть ложечкой прямо из скорлупы. Эта принадлежит столовому сервизу с вензелем Наполеона III, правившего как император с 1852 по 1870 год. Её изготовила Севрская мануфактура, знаменитое французское фарфоровое производство. Вензель, то есть сплетённые буквы имени, служил знаком владельца посуды. На снимке белая рюмка на ножке с золотыми ободками и буквой N под короной.",
+      "english": "This little stand holds a soft-boiled egg upright so that it can be eaten with a spoon straight from the shell. It belongs to a table service bearing the cipher of Napoleon III, who reigned as emperor from 1852 to 1870. It was made by the Sèvres manufactory, the celebrated French porcelain works. A cipher, a design of interlaced initials, marked whose tableware it was. The picture shows a white footed cup with gold rims and a crowned letter N on the front.",
+      "source": "https://en.wikipedia.org/wiki/Egg_cup",
+      "clue": "Белая фарфоровая подставка с императорским вензелем для завтрака",
+      "clueEn": "A white porcelain breakfast holder bearing an imperial monogram"
+    },
+    {
+      "ru": "Ложка для костного мозга",
+      "en": "Marrow scoop",
+      "text": "Костный мозг из запечённых или варёных костей считался лакомством, а чтобы не ковырять его ножом и не высасывать за столом, придумали узкую длинную ложку. Этот двусторонний серебряный образец сделали в Лондоне в 1792 году мастера Джордж Смит и Уильям Фирн: желобки разной ширины подходят для разных костей. Клеймо с идущим львом удостоверяет стерлинговое серебро. На снимке гладкий стержень с большим желобком на одном конце и малым на другом.",
+      "english": "Marrow from roasted or boiled bones was considered a delicacy, and a long narrow spoon spared diners from digging with a knife or sucking the bone at table. This double-ended silver one was made in London in 1792 by George Smith and William Fearn, with channels of two widths to suit different bones. The hallmark of a walking lion certifies sterling silver, a high standard of purity. The picture shows a smooth stem with a large scoop at one end and a smaller one at the other.",
+      "source": "https://en.wikipedia.org/wiki/Bone_marrow_(food)",
+      "clue": "Узкий серебряный желобок, которым доставали лакомство из кости",
+      "clueEn": "A slim silver channel for drawing a delicacy out of a bone"
+    },
+    {
+      "ru": "Ножницы для винограда",
+      "en": "Grape shears",
+      "text": "За десертом не полагалось обрывать виноградины с общей грозди руками по одной: от неё отрезали небольшую веточку и клали себе на тарелку. Для этого служили особые ножницы, часто серебряные и под стать прочим приборам. Эти сделаны в Париже около 1890 года. Их кольца и ручки изображают виноградную лозу с листьями и усиками. На снимке у основания лезвий примостилась улитка, словно забравшаяся из сада прямо на парадно накрытый стол.",
+      "english": "At dessert it was not the done thing to pluck grapes one by one from the shared bunch: a small sprig was snipped off and laid on one's own plate. Special shears did the job, often of silver to match the rest of the table service. These were made in Paris about 1890. Their finger loops and handles imitate a grapevine with leaves and tendrils. The picture shows a snail perched near the base of the blades, as if it had crawled from the garden onto a formal table.",
+      "source": "https://en.wikipedia.org/wiki/Scissors",
+      "clue": "Серебряный прибор с улиткой и листьями, отделявший веточку от грозди",
+      "clueEn": "A silver snipping tool with a snail, used on bunches at dessert"
+    },
+    {
+      "ru": "Щипцы для сахара с лапками",
+      "en": "Claw sugar tongs",
+      "text": "Брать кусковой сахар из сахарницы пальцами за чайным столом считалось дурным тоном, поэтому рядом клали щипцы. Сахар тогда продавали большими плотными головами, которые дома раскалывали на кусочки. Эти серебряные щипцы сделаны в Париже около 1890 года, среди клейм есть имя Шарля Виктора Жибера. Устроены они как ножницы. На снимке вместо обычных захватов две чешуйчатые куриные лапы с когтями, кольца для пальцев и цветок на оси.",
+      "english": "Picking lump sugar from the bowl with one's fingers was bad manners at the tea table, so a pair of tongs was laid beside it. Sugar was then sold in large hard loaves that had to be broken into pieces at home. These silver tongs were made in Paris about 1890 and are linked with the maker Charles Victor Gibert. They work like scissors. In the picture the usual grips are replaced by two scaly chicken feet with claws, with finger rings and a flower at the pivot.",
+      "source": "https://en.wikipedia.org/wiki/Tongs",
+      "clue": "Серебряные куриные ножки, подававшие сладкие кусочки к чаю",
+      "clueEn": "Silver bird legs that delivered sweet lumps to a cup of tea"
+    },
+    {
+      "ru": "Черпак для пунша",
+      "en": "Punch ladle",
+      "text": "Пунш в георгианской Англии подавали в большой чаше прямо к гостям, и хозяин сам разливал его по бокалам таким черпаком. Напиток из спиртного, сахара, цитрусов, воды и пряностей пришёл из Индии с моряками и купцами. Ручку часто делали из китового уса, упругого и плохо проводящего тепло. На снимке лондонского серебряного черпака 1808 года видны овальная чаша с клеймами и плоский стержень с гнездом для ручки, самой ручки нет.",
+      "english": "In Georgian England punch was served in a large bowl right among the guests, and the host filled the glasses with a ladle like this. The mix of spirits, sugar, citrus, water and spices came from India with sailors and merchants. Handles were often made of whalebone, springy and slow to carry heat. The photo of this London silver ladle of 1808 shows an oval bowl with hallmarks and a flat stem with a socket for the handle, which itself is missing.",
+      "source": "https://en.wikipedia.org/wiki/Punch_(drink)",
+      "clue": "Им переливали горячий хмельной напиток из общей чаши в бокалы гостей",
+      "clueEn": "It carried a festive mixed drink from a shared bowl into guests' glasses"
+    },
+    {
+      "ru": "Шоколадник",
+      "en": "Chocolate pot",
+      "text": "Горячий шоколад, пришедший в Европу из Америки, долго оставался лакомством состоятельных людей, и ему полагалась особая посуда. Напиток взбивали палочкой с насадкой, пропуская её сквозь отверстие в крышке, чтобы поднять пену и не дать осадку лечь на дно. Этот сосуд сделан в XIX веке в Германии на Мейсенской мануфактуре: на снимке жёлтый фарфор, пурпурный пейзаж, золочёный носик и боковая деревянная ручка.",
+      "english": "Hot chocolate came to Europe from the Americas and long remained a treat for the well-off, with vessels of its own. A stirring rod was pushed through a hole in the lid to whip up froth and keep the sediment from settling. This pot was made in 19th-century Germany by the Meissen manufactory: the picture shows yellow porcelain, a landscape painted in purple, a gilded spout and a wooden handle sticking out from the side.",
+      "source": "https://en.wikipedia.org/wiki/Hot_chocolate",
+      "clue": "Сосуд с отверстием в крышке для палочки, взбивающей сладкий напиток",
+      "clueEn": "A vessel with a hole in the lid for a rod that froths a sweet drink"
+    },
+    {
+      "ru": "Чайный самовар «Атлант»",
+      "en": "Atlas tea urn",
+      "text": "В лондонской гостиной 1777 года такая урна держала горячую воду для чая, чтобы хозяйке не приходилось то и дело звать слуг. Внутри есть металлический цилиндр: в подобных урнах туда обычно вставляли раскалённый стержень. Работал над ней Томас Хеминг, придворный ювелир Георга III. На снимке коленопреклонённый Атлант держит серебряный шар с медальонами, хотя в греческом мифе титан подпирал не Землю, а небо.",
+      "english": "In a London drawing room of 1777 an urn like this held hot water for tea, sparing the hostess repeated calls to the servants. It has a metal cylinder inside: in urns of this kind a red-hot iron was usually slipped into it. The maker, Thomas Heming, was a court goldsmith to George III. The photo shows a kneeling Atlas bearing a silver globe with medallions, although in Greek myth the Titan held up the sky rather than the Earth.",
+      "source": "https://en.wikipedia.org/wiki/Tea_set",
+      "clue": "Серебряный силач на коленях держит шар с кипятком для чаепития",
+      "clueEn": "A kneeling silver strongman bears a globe of hot water for the tea table"
+    },
+    {
+      "ru": "Эпернь",
+      "en": "Epergne",
+      "text": "Настоящее стеклянное дерево с корзиночками ставили в середине стола, когда наступало время десерта. В маленькие чашечки раскладывали цукаты, орехи и конфеты, а верхнюю вазу отдавали фруктам или другим сладостям, и гости угощались, не передавая блюд. Английская работа XVIII века: на снимке гранёный стебель, латунные муфты и восемь подвешенных на проволоке корзинок. Название звучит по-французски, но его происхождение неясно.",
+      "english": "A veritable glass tree hung with little baskets took the middle of the table when dessert arrived. Candied fruit, nuts and sweets went into the small dishes, while the top bowl held fruit or other treats, so guests could help themselves without passing plates. This is English work of the 18th century: the photo shows a faceted stem, brass fittings and eight baskets hanging on wire. The name sounds French, yet its origin is unclear.",
+      "source": "https://en.wikipedia.org/wiki/Epergne",
+      "clue": "Стеклянное деревце с подвесными корзинками для десерта",
+      "clueEn": "A glass tree with hanging baskets that offered dessert to the whole table"
+    },
+    {
+      "ru": "Сюрту де табль",
+      "en": "Surtout de table",
+      "text": "Французы называли так крупное настольное украшение, чьё имя буквально значит «поверх всего». Оно стояло в центре стола всю трапезу и нередко объединяло подсвечники, солонки и сосуды для приправ. Перед нами не сам предмет, а офорт 1748 года из Парижа: проект по рисунку ювелира Жака Роэтье. На листе в раскрытом альбоме две сидящие фигуры поднимают большую раковину с путти, то есть пухлыми младенцами, а внизу вьются завитки рококо.",
+      "english": "The French name of this grand table ornament literally means \"over all\". It stayed at the centre of the table throughout the meal and often combined candle holders, salts and vessels for seasonings. What we see is not the object itself but an etching made in Paris in 1748, a design after the goldsmith Jacques Roettiers. On the page of an open album two seated figures raise a large shell with putti, or chubby infants, above rococo scrolls.",
+      "source": "https://en.wikipedia.org/wiki/Surtout_de_table",
+      "clue": "Парадное украшение середины стола, которое не убирали всю трапезу",
+      "clueEn": "A grand ornament that held the middle of the table through the whole meal"
+    },
+    {
+      "ru": "Фаянсовая супница",
+      "en": "Faience tureen",
+      "text": "При «французской подаче» блюда выставляли на стол сразу, и крупная крышка помогала супу или рагу не остыть, пока гости рассаживались. Фаянсом называют глину под непрозрачной белой глазурью с оловом, заменявшую дорогой фарфор. Музей датирует вещь примерно 1760 годом, указывая Мустье-Сент-Мари и Францию или Испанию. На снимке овальная супница на ножках с поддоном, охристые букеты и шишечка на куполе крышки.",
+      "english": "Under \"French service\" dishes were set out on the table all at once, and a large lid helped soup or stew stay warm while the company took their seats. Faience is pottery coated in an opaque white tin glaze, a substitute for costly porcelain. The museum dates this piece to about 1760, naming Moustiers-Sainte-Marie and France or Spain. The photo shows an oval footed tureen on a stand, ochre bouquets and a knob on the domed lid.",
+      "source": "https://en.wikipedia.org/wiki/Tureen",
+      "clue": "Большой расписной сосуд с крышкой, из которого разливали первое блюдо",
+      "clueEn": "A large lidded dish from which the first course was ladled out at table"
+    },
+    {
+      "ru": "Солонка на ножке",
+      "en": "Standing salt cellar",
+      "text": "Соль когда-то ценили настолько, что в старой Англии место гостя «выше» или «ниже соли» показывало его положение за столом. Брали её из открытой чашечки кончиком ножа или пальцами. Английское слово cellar здесь не означает погреб: оно восходит к старому французскому названию солонки. На снимке французская вещь XVIII века из фаянса, с синей росписью, перехватом на ножке и тремя крошечными опорами.",
+      "english": "Salt was once prized so highly that in old England a seat \"above\" or \"below the salt\" showed a diner's standing. People took it from an open bowl with the tip of a knife or with their fingers. The word cellar here has nothing to do with a basement: it goes back to an old French term for a salt container. The picture shows an 18th-century French piece in tin-glazed earthenware, with blue painting, a knop on the stem and three tiny feet.",
+      "source": "https://en.wikipedia.org/wiki/Salt_cellar",
+      "clue": "Открытая чашечка на высоком основании для дорогой белой приправы",
+      "clueEn": "A small open bowl raised on a stem to offer a precious white seasoning"
+    },
+    {
+      "ru": "Соусник в виде листа",
+      "en": "Leaf sauceboat",
+      "text": "Соусы во французском вкусе принесли на богатые столы Европы особый сосуд с носиком, а мастера вскоре стали превращать его в игру с природой. Около 1765 года мануфактура Боу в Англии вылепила этот соусник из мягкого фарфора: так называют массу, отличную по составу от китайской, в Боу в неё добавляли костную золу. На снимке стенки изображают лист, ручкой служит изогнутый стебель, а по белому фону рассыпаны цветы.",
+      "english": "French-style sauces brought a special lipped vessel to the wealthy tables of Europe, and potters soon turned it into a game with nature. Around 1765 the Bow factory in England shaped this one from soft-paste porcelain, a body unlike the Chinese recipe, to which Bow added bone ash. In the photo the sides imitate a leaf, a curled stalk forms the handle, and sprigs of flowers are scattered across the white ground. The rim is edged in green.",
+      "source": "https://en.wikipedia.org/wiki/Gravy_boat",
+      "clue": "Фарфоровая лодочка для подливы, притворяющаяся частью растения",
+      "clueEn": "A porcelain vessel for pouring gravy that pretends to be part of a plant"
+    },
+    {
+      "ru": "Маслёнка-веер",
+      "en": "Fan butter dish",
+      "text": "Викторианская сервировка любила отдельный предмет для каждой мелочи, и масло нередко подавали каждому гостю на собственном крошечном блюдце. Эту вещицу около 1880 года изготовила в Уоллингфорде, штат Коннектикут, фирма Simpson, Hall, Miller: не из цельного серебра, а с серебряным покрытием. Веер был тогда модным мотивом, навеянным увлечением Японией. На снимке гравированные пластины веера обрамляют золочёный круг с монограммой.",
+      "english": "Victorian table settings loved a separate item for every trifle, and butter was often served to each guest on a tiny dish of their own. Simpson, Hall, Miller of Wallingford, Connecticut, made this one around 1880, not in solid silver but in silver plate. The fan was a fashionable motif then, inspired by the craze for Japan. In the picture the engraved sticks of the fan frame a gilded circle bearing a monogram, with a shell-like tip below.",
+      "source": "https://en.wikipedia.org/wiki/Butter_dish",
+      "clue": "Крошечное личное блюдце в форме раскрытой дамской безделушки",
+      "clueEn": "A tiny personal dish for one pat, shaped like a lady's open accessory"
+    },
+    {
+      "ru": "Графин",
+      "en": "Decanter",
+      "text": "Вино и крепкие напитки переливали из бочек и простых бутылок в нарядный сосуд, где осадок оставался позади, а цвет играл при свечах. Этот образец сделан в Ирландии примерно в 1820-1830 годах. Его узор не вырезан колесом: стекло выдули в форму, что обходилось дешевле и всё же напоминало дорогую огранку. На снимке бочонок с поясом вертикальных желобков между ромбами, носик и круглая пробка.",
+      "english": "Wine and spirits were transferred from casks and plain bottles into a handsome vessel, leaving the sediment behind and letting the colour glow by candlelight. This example was made in Ireland around 1820 to 1830. Its pattern was not cut on a wheel: the glass was blown into a mould, which cost less yet still suggested expensive cutting. The photo shows a barrel shape with a fluted belt between bands of diamonds, a lip and a round stopper.",
+      "source": "https://en.wikipedia.org/wiki/Decanter",
+      "clue": "Стеклянный сосуд с пробкой, в котором вино подавали к столу",
+      "clueEn": "A stoppered glass vessel in which wine made its appearance at table"
+    },
+    {
+      "ru": "Нагрудная нашивка чиновника",
+      "en": "Mandarin rank badge",
+      "text": "По одной вышитой птице в цинском Китае можно было понять, на какой ступени службы стоит человек: гражданские чиновники носили пернатых, военные носили зверей. Квадраты нашивали на грудь и спину верхней одежды, а передний часто состоял из двух половин из-за разреза. Этот знак середины XIX века вышит шёлком и металлической нитью: белая длиннохвостая птица смотрит на солнце среди облаков, летучих мышей и волн.",
+      "english": "A single embroidered bird told people in Qing China how high an official stood: civil servants wore birds, while military officers wore beasts. The squares were fixed to the chest and back of an overcoat, and the front one was often made in two halves because the garment opened there. This mid-19th century badge is worked in silk and metal thread: a white long-tailed bird gazes at the sun amid clouds, bats and waves.",
+      "source": "https://en.wikipedia.org/wiki/Mandarin_square",
+      "clue": "Вышитый квадрат с птицей, объявлявший о чине своего носителя",
+      "clueEn": "An embroidered square with a bird that announced its wearer's grade"
+    },
+    {
+      "ru": "Подставка для парика",
+      "en": "Wig stand",
+      "text": "Модники XVIII века часто брили или коротко стригли голову, а дорогой парик, сняв, водружали на круглую опору, чтобы он не терял форму. Ухаживали за ним цирюльники: расчёсывали, завивали и пудрили. Пудра стала такой приметой эпохи, что в 1795 году Британия обложила её налогом. Эта французская подставка середины века из Сен-Жан-дю-Дезер расписана по фаянсу: на белом шаре дерево и человек в треуголке, сверху отверстие.",
+      "english": "Fashionable men of the 18th century often shaved or cropped their heads, and set the costly wig, once off, on a rounded support so it kept its shape. Barbers combed, curled and powdered it. Powder became such a mark of the age that Britain taxed it in 1795. This mid-century French stand from Saint-Jean-du-Désert is painted tin-glazed earthenware: the white globe carries a tree and a man in a three-cornered hat, with a hole on top.",
+      "source": "https://en.wikipedia.org/wiki/Wig",
+      "clue": "Шар на ножке, где отдыхала накладная шевелюра вельможи",
+      "clueEn": "A ball on a foot where a gentleman's false head of hair took its rest"
+    },
+    {
+      "ru": "Мешочек для парика",
+      "en": "Wig bag",
+      "text": "Чтобы пудра и помада для волос не пачкали кафтан, французы XVIII века прятали длинный хвост парика в плоский чёрный мешочек на затылке. Помадой тогда называли жирный состав для укладки, а не косметику для губ. Шёлковую тафту, плотную гладкую ткань, стягивали сверху шнурком. На снимке хорошо виден пышный бант из сложенных лент, который закрывал верх и превращал защиту воротника в щегольскую деталь наряда.",
+      "english": "To stop powder and pomade from soiling their coats, Frenchmen of the 18th century tucked the long tail of a wig into a flat black pouch at the nape. Pomade here means a greasy dressing that held the hair in place. The bag of silk taffeta, a crisp smooth fabric, was closed at the top with a drawstring. The photo clearly shows a lavish bow of folded ribbon that covered the upper part and turned a collar guard into a dandy's flourish.",
+      "source": "https://en.wikipedia.org/wiki/Wig",
+      "clue": "Чёрный шёлковый карман на затылке, берёгший воротник от пудры",
+      "clueEn": "A black silk pocket at the nape that saved a coat collar from powder"
+    },
+    {
+      "ru": "Футляр для гребней к парику",
+      "en": "Wig comb case",
+      "text": "Гребень в XVII веке был для обладателя парика вещью почти светской: пышные локоны расчёсывали даже на людях. В этом наборе из черепахового панциря есть крупный гребень для парика и частый от вшей. Надпись IAMAICA 1671 начинается с буквы I, потому что J тогда ещё не всегда отличали от неё; остров лишь в 1655 году перешёл к англичанам. На снимке крышка с гербом, львом и цветочной каймой, самих гребней не видно.",
+      "english": "For a 17th-century wig wearer, combing was almost a social gesture, and flowing curls might be tidied even in company. This tortoiseshell set includes a large comb for the wig and a fine-toothed one for lice. The inscription IAMAICA 1671 starts with an I because J was not yet always treated as a separate letter; the island had passed to the English only in 1655. The photo shows a panel with a coat of arms, a lion and a floral border, not the combs.",
+      "source": "https://en.wikipedia.org/wiki/Comb",
+      "clue": "Плоский панцирный набор с гербом для ухода за накладными локонами",
+      "clueEn": "A flat shell set bearing a coat of arms, kept for grooming false curls"
+    },
+    {
+      "ru": "Этюи",
+      "en": "Etui",
+      "text": "Французское слово étui значит просто «футляр», но в XVIII веке такие вещицы носили с собой как изящную принадлежность, храня в них иглы, зубочистки или мелкие инструменты. Этот цилиндр конца столетия покрыт «лаком Мартен», французским подражанием азиатским лакам, названным по фамилии братьев-мастеров. Под росписью шагрень, шероховатая кожа, внутри черепаховый панцирь. На снимке женский портрет в овале, гирлянды и золочёные пояски.",
+      "english": "The French word étui simply means a case, yet in the 18th century these little things were carried as elegant accessories holding needles, toothpicks or small tools. This late-century cylinder is finished in vernis Martin, a French answer to Asian lacquer named after a family of craftsmen. Beneath the paint lies shagreen, a rough-grained leather, and inside is tortoiseshell. The photo shows a woman's portrait in an oval, flower garlands and gilded bands.",
+      "source": "https://en.wikipedia.org/wiki/Etui",
+      "clue": "Узкий лакированный цилиндр для мелочей, которые всегда под рукой",
+      "clueEn": "A slim lacquered cylinder for small necessities kept close at hand"
+    },
+    {
+      "ru": "Дорожное этюи",
+      "en": "Travelling etui",
+      "text": "Целый кабинет и туалетный столик умещались в футляре высотой десять сантиметров, удобном в дороге и в гостях. Английский набор 1770-1780 годов из Стаффордшира покрыт эмалью по меди: стекловидный слой, закреплённый огнём, выглядел нарядно и стоил куда дешевле золота. На снимке складной нож, пластинка из слоновой кости для заметок, щипчики и ложечка, а на зелёном корпусе среди белых точек сидит богиня Диана с собакой.",
+      "english": "A whole study and dressing table fitted into a case ten centimetres tall, handy on the road or on a visit. This English set of 1770 to 1780 from Staffordshire is enamelled copper: a glassy coat fused by fire that looked splendid and cost far less than gold. The picture shows a folding knife, an ivory leaf for jotting notes, tweezers and a tiny spoon, while on the green case, dotted with white, the goddess Diana sits with her dog.",
+      "source": "https://en.wikipedia.org/wiki/Etui",
+      "clue": "Карманный набор для письма и ухода за собой в расписной оболочке",
+      "clueEn": "A pocket kit for writing and grooming tucked inside a painted shell"
+    },
+    {
+      "ru": "Шатлен",
+      "en": "Chatelaine",
+      "text": "Ключи, ножницы, напёрсток или часы хозяйка дома могла носить прямо на поясе, подвесив на цепочках к нарядной пряжке с крюком. Название происходит от французского слова, означавшего владелицу замка, ведь связка ключей говорила о власти над хозяйством. Этот английский образец сделан из серебра около 1890 года, когда старинную моду переживали заново. На снимке прорезные завитки, рогатая маска, младенцы, птицы и пять цепочек с карабинами.",
+      "english": "Keys, scissors, a thimble or a watch could ride at the waist of a lady of the house, hung on chains from an ornamental clasp with a hook. The name comes from the French word for the mistress of a castle, since a bunch of keys spoke of command over the household. This English example in silver dates from about 1890, when the old fashion was enjoying a revival. The photo shows pierced scrolls, a horned mask, cherubs, birds and five chains with clips.",
+      "source": "https://en.wikipedia.org/wiki/Chatelaine_(chain)",
+      "clue": "Поясная подвеска, на цепочках которой хозяйка носила нужные мелочи",
+      "clueEn": "A waist ornament whose chains kept a housekeeper's small necessities"
+    },
+    {
+      "ru": "Старинные карманные часы",
+      "en": "Verge pocket watch",
+      "text": "Во Франции XVIII века такие часы носили на шатлене, поясной подвеске с цепочками. Ход тогдашним карманным часам обычно задавал шпиндельный спуск: этот узел известен ещё по средневековым башенным часам и заставляет колёса двигаться равными шажками. На снимке серебряный корпус с рядом круглых отверстий и циферблат с римскими цифрами и золочёным диском внутри. Такие диски встречаются у часов с будильником, а отверстия помогают звону выйти наружу.",
+      "english": "In eighteenth-century France a watch like this hung from a chatelaine, a belt clasp with chains. Pocket watches of the time usually ran on the verge escapement, a part already known from medieval tower clocks that lets the wheels advance in equal little steps. The picture shows a silver case ringed with round holes and a dial with Roman numerals around a gilded inner disc. Such discs occur on alarm watches, and holes help the sound of a bell escape.",
+      "source": "https://en.wikipedia.org/wiki/Verge_escapement",
+      "clue": "Носили на поясе, а ход ему задавал механизм из средневековых башен",
+      "clueEn": "Worn at the waist, it ran on a device known from medieval towers"
+    },
+    {
+      "ru": "Ключик для карманных часов",
+      "en": "Watch key",
+      "text": "Без этой крошечной вещицы карманный механизм попросту останавливался: им заводили пружину, а нередко и переводили стрелки. Полый стальной наконечник надевали на квадратный хвостик оси и поворачивали, обычно раз в сутки. Ключик держали на цепочке у кармана, поэтому его делали нарядным, как брелок. Этот американский, XIX века: три золотых кольца вокруг гладкого диска, шарик сверху и стальная трубочка внизу. Позже его вытеснила заводная головка.",
+      "english": "Without this tiny object a pocket watch simply stopped, for it wound the spring and often set the hands as well. Its hollow steel tip fitted over the square end of a spindle and was turned, usually once a day. Owners kept it on the chain by the pocket, so it was made as pretty as a trinket. This American one from the nineteenth century has three gold loops around a plain disc, a ball above and a steel tube below. The winding crown later replaced it.",
+      "source": "https://en.wikipedia.org/wiki/Watch",
+      "clue": "Золотая безделушка на цепочке, без которой замирали стрелки в кармане",
+      "clueEn": "A golden trinket on a chain without which pocket hands stood still"
+    },
+    {
+      "ru": "Каминные часы",
+      "en": "Mantel clock",
+      "text": "Полка над очагом была в богатой гостиной почётным местом, и сюда ставили вещь, которая одновременно показывала время и изображала скульптурную группу. Французский образец около 1775 года выполнен из золочёной бронзы и мрамора в духе неоклассицизма. Белый циферблат врезан в большую вазу с кольцами-ручками и листьями аканта, средиземноморского растения. По бокам сидят две женщины: География держит глобус, а Литература развернула свиток.",
+      "english": "The shelf above the hearth was a place of honour in a wealthy drawing room, and it received an object that told the time and posed as a sculpture group at once. This French example of about 1775 is made of gilded bronze and marble in the Neoclassical taste. A white dial is set into a large urn with ring handles and leaves of acanthus, a Mediterranean plant. Two seated women flank it: Geography holds a globe, while Literature has a scroll.",
+      "source": "https://en.wikipedia.org/wiki/Mantel_clock",
+      "clue": "Две позолоченные дамы с глобусом и свитком стерегут вазу со стрелками",
+      "clueEn": "Two gilded ladies with a globe and a scroll guard an urn with hands"
+    },
+    {
+      "ru": "Эмалевые часы из Билстона",
+      "en": "Bilston enamel clock",
+      "text": "Городок Билстон в английском графстве Стаффордшир славился в XVIII веке расписной эмалью по меди: стекловидный слой обжигали в печи, и изящные безделушки выходили заметно дешевле золотых и фарфоровых. Этот настольный экземпляр 1770-х годов скрывает в себе механизм от карманных часов. Пять бирюзово-зелёных остроконечных выступов напоминают корону, ниже написаны деревья и холмы, а маленький циферблат окружён цветным ободком на золочёной подставке.",
+      "english": "The town of Bilston in the English county of Staffordshire was known in the eighteenth century for painted enamel on copper: a glassy layer was fired in a kiln, giving dainty trifles far cheaper than gold or porcelain ones. This table piece of the 1770s hides a pocket watch movement inside. Five pointed turquoise-green peaks make it look like a crown, trees and hills are painted below, and the little dial has a coloured rim above a gilded stand.",
+      "source": "https://en.wikipedia.org/wiki/Clock",
+      "clue": "Расписная вещица в виде зубчатой короны с пейзажем и крошечными стрелками",
+      "clueEn": "A painted trifle like a spiked crown, with a landscape and tiny hands"
+    },
+    {
+      "ru": "Часы-скелетон",
+      "en": "Skeleton clock",
+      "text": "Здесь нечего прятать: стенки и сплошной циферблат убраны, и каждое зубчатое колесо работает на глазах у гостей. Мода на такие обнажённые механизмы зародилась во Франции в XVIII веке и расцвела в викторианской Британии, а от пыли их берегли под стеклом. У шотландского образца около 1890 года есть фузея, конус с цепочкой, выравнивающий тягу пружины. Виден латунный ажурный круг с римскими цифрами на овальной деревянной подставке.",
+      "english": "Nothing is hidden here: the case walls and solid dial have been stripped away, so every toothed wheel works in full view of the guests. The fashion for such bare movements began in eighteenth-century France and flourished in Victorian Britain, where glass covers kept off the dust. This Scottish example of about 1890 has a fusee, a cone with a chain that evens out the pull of the spring. A pierced brass ring of Roman numerals rises above an oval wooden base.",
+      "source": "https://en.wikipedia.org/wiki/Skeleton_clock",
+      "clue": "Все колёсики напоказ: у этого прибора времени нет ни стенок, ни футляра",
+      "clueEn": "Every wheel on show: this timekeeper has neither walls nor casing"
+    },
+    {
+      "ru": "Музыкальная шкатулка",
+      "en": "Musical box",
+      "text": "Задолго до граммофона гостиную мог развлечь латунный валик, утыканный тончайшими штифтами: вращаясь, они цепляют зубцы стальной гребёнки, и каждый звучит своей нотой. Чуть сдвинув валик вбок, переходят к другой мелодии. Швейцарская вещь около 1880 года сделана из палисандра, а на внутренней стороне крышки красуется цветной листок с программой из восьми пьес, среди них «Вильгельм Телль». Под стеклом блестит сам цилиндр.",
+      "english": "Long before the gramophone, a drawing room could be entertained by a brass cylinder studded with fine pins: as it turns, they pluck the teeth of a steel comb, each sounding its own note. Shifting the cylinder slightly sideways brings up another tune. This Swiss piece of about 1880 is made of rosewood, and inside the lid a colourful card lists a programme of eight airs, William Tell among them. The cylinder itself gleams under glass.",
+      "source": "https://en.wikipedia.org/wiki/Music_box",
+      "clue": "Ящик, где колючий латунный валик сам наигрывает восемь пьес",
+      "clueEn": "A case in which a prickly brass roller plays eight airs by itself"
+    },
+    {
+      "ru": "Гребень с кораллами",
+      "en": "Coral hair comb",
+      "text": "Итальянки середины XIX века вкалывали такое украшение в собранные на затылке волосы, так что над причёской оставалась видна нарядная верхняя планка. Зубья вырезаны из черепахового панциря, а красный коралл представляет собой твёрдый скелет колонии крошечных морских животных. В Италии его издавна считали оберегом, а город Торре-дель-Греко под Неаполем прославился обработкой. На снимке два ряда бусин, цепочки из золотистых шариков и три подвески-капли.",
+      "english": "Italian women of the mid-nineteenth century pushed an ornament like this into hair gathered at the back, leaving the decorated top bar showing above the coiffure. The teeth are cut from tortoiseshell, while red coral is the hard skeleton built by colonies of tiny sea animals. Italy long regarded it as a protective charm, and Torre del Greco near Naples became famous for working it. Seen here are two rows of beads, chains of golden balls and three drop pendants.",
+      "source": "https://en.wikipedia.org/wiki/Comb",
+      "clue": "Украшение причёски с морскими красными бусинами и качающимися каплями",
+      "clueEn": "A hair ornament with red beads from the sea and swinging drops"
+    },
+    {
+      "ru": "Гребень-веер",
+      "en": "Fan-shaped comb",
+      "text": "Чёрные лучи расходятся веером над тремя длинными зубьями, а грани на них ловят свет при каждом повороте головы. Английское украшение около 1870 года соединяет черепаховый панцирь и гагат, окаменевшую древесину, которую издавна добывали и резали в Уитби на побережье Йоркшира. Гагат удивительно лёгок, поэтому даже крупный убор не оттягивал причёску. После смерти принца Альберта в 1861 году королева Виктория носила траур, и чёрные драгоценности вошли в моду.",
+      "english": "Black rays fan out above three long teeth, their facets catching the light at every turn of the head. This English ornament of about 1870 combines tortoiseshell with jet, a fossilised wood famously gathered and carved at Whitby on the Yorkshire coast. Jet is surprisingly light, so even a large headpiece did not drag down the hairstyle. After Prince Albert died in 1861, Queen Victoria wore mourning, and black jewellery became highly fashionable.",
+      "source": "https://en.wikipedia.org/wiki/Comb",
+      "clue": "Чёрное гранёное сияние из окаменевшего дерева над пышной причёской",
+      "clueEn": "A black faceted sunburst of fossil wood rising above piled-up hair"
+    },
+    {
+      "ru": "Парные браслеты из панциря",
+      "en": "Pair of tortoiseshell bracelets",
+      "text": "Инициалы E.J.O., сплетённые в вензель, сразу сообщали, что эти манжеты заказаны для конкретного человека. Материал для них давал панцирь морской черепахи бисса: в горячей воде он становится податливым, принимает нужный изгиб и сохраняет его после остывания. Сегодня международная торговля им запрещена. Оба широких янтарно-бурых кольца сделаны в Англии или Франции около 1870 года, застёгиваются на маленькую шишечку и украшены резными накладными дисками.",
+      "english": "The initials E.J.O., interlaced into a monogram, announced that these cuffs had been ordered for a particular person. Their material came from the shell of the hawksbill sea turtle, which turns pliable in hot water, takes on the desired curve and keeps it after cooling. International trade in it is banned today. Both broad amber-brown bands were made in England or France around 1870, fasten with a tiny knob and carry discs with applied carving.",
+      "source": "https://en.wikipedia.org/wiki/Tortoiseshell_material",
+      "clue": "Две широкие янтарно-бурые манжеты с переплетёнными инициалами",
+      "clueEn": "Two broad amber-brown cuffs bearing interlaced initials"
+    },
+    {
+      "ru": "Гарнитур в футляре",
+      "en": "Parure in its case",
+      "text": "Французское слово «парюра» означает набор украшений, задуманных вместе: в полном могли быть колье и диадема, а скромный состоял из нескольких предметов. Здесь в бордовом футляре с выемками лежат браслет, брошь и пара серёг из золота с бирюзой, украшенные бахромой и рёбрами в духе древних ювелиров. Набор создан около 1870 года, возможно, во Франции. Название самого камня восходит к французскому «турецкий»: в Европу он попадал через турецкие земли.",
+      "english": "The French word parure means a set of jewels designed to be worn together: a full one might include a necklace and tiara, a modest one just a few pieces. Here a fitted burgundy case holds a bracelet, a brooch and a pair of earrings in gold and turquoise, with fringes and ridges that recall ancient goldwork. The suite dates from about 1870 and is possibly French. The stone's own name comes from the French for Turkish, as it reached Europe through Turkish lands.",
+      "source": "https://en.wikipedia.org/wiki/Parure",
+      "clue": "Браслет, брошь и серьги, подобранные друг к другу и уложенные в бархат",
+      "clueEn": "Bracelet, brooch and earrings made to match and nestled in velvet"
+    },
+    {
+      "ru": "Медальон-сердце",
+      "en": "Heart locket",
+      "text": "Внутри этой подвески можно было хранить прядь волос или крошечное изображение дорогого человека: с обратной стороны устроено круглое отделение. Английская вещь около 1850 года покрыта прозрачной алой эмалью, сквозь которую просвечивает узор, нанесённый на металл. В середине горит золотая звёздочка с жемчужиной и мелкими алмазами, а на ушке выстроились ещё три жемчужины. Подобные сувениры дарили в знак любви или носили в память об умерших.",
+      "english": "A lock of hair or a tiny likeness of someone dear could be kept inside this pendant, for a round compartment is set into its back. The English piece of about 1850 is covered in translucent scarlet enamel that lets a pattern worked into the metal shine through. At the centre glows a golden star with a pearl and small diamonds, and three more pearls line the hanging loop. Keepsakes of this kind were given as love tokens or worn in memory of the dead.",
+      "source": "https://en.wikipedia.org/wiki/Locket",
+      "clue": "Алая эмалевая подвеска с тайничком для локона любимого человека",
+      "clueEn": "A scarlet enamel pendant with a secret spot for a loved one's lock"
+    },
+    {
+      "ru": "Портретная миниатюра",
+      "en": "Portrait miniature",
+      "text": "С одной стороны это зеркальце, с другой живописное лицо молодой женщины в чепце и платье, какие носили в XVI веке. Сделана вещь, однако, в XIX столетии, возможно, во Франции, в подражание Ренессансу: золотая прорезная рамка сверкает белой, красной и зелёной эмалью, а по углам сидят жемчужины. К ней прилагался тёмно-лиловый шёлковый мешочек. Само слово «миниатюра» происходит не от «малого», а от латинского minium, красной краски средневековых писцов.",
+      "english": "One side is a looking glass, the other shows the painted face of a young woman in a hood and gown of sixteenth-century style. The object, however, was made in the nineteenth century, possibly in France, in imitation of the Renaissance: its gold openwork frame glitters with white, red and green enamel, with pearls at the corners. A dark purple silk pouch came with it. The word miniature comes not from minimum but from minium, the red paint of medieval scribes.",
+      "source": "https://en.wikipedia.org/wiki/Portrait_miniature",
+      "clue": "Карманное зеркальце, с оборота которого смотрит дама в старинном чепце",
+      "clueEn": "A pocket mirror with a lady in an antique hood gazing from the back"
+    },
+    {
+      "ru": "Подвеска-яйцо",
+      "en": "Enamel egg charm",
+      "text": "На Пасху в дореволюционной России женщинам и девочкам дарили крошечные яички-кулоны, и за много лет из них собиралось целое звенящее ожерелье, своего рода семейная летопись. Это золотое, ростом меньше трёх сантиметров, сделано между 1880 и 1900 годами. Тёмно-зелёная прозрачная эмаль лежит поверх мелкого узора, а по ней рассыпаны белые сердечки в золотых контурах. На ушке выбито клеймо 56: так в России обозначали пробу золота в золотниках.",
+      "english": "At Easter in pre-revolutionary Russia, women and girls were given tiny egg pendants, and over the years these grew into a whole jingling necklace, a kind of family chronicle. This gold one, less than three centimetres tall, was made between 1880 and 1900. Dark green translucent enamel lies over a fine pattern, scattered with white hearts outlined in gold. The loop is stamped 56, the Russian way of marking gold purity in units called zolotniks.",
+      "source": "https://en.wikipedia.org/wiki/Easter_egg",
+      "clue": "Пасхальный подарок на цепочку: зелёная капелька с белыми сердечками",
+      "clueEn": "An Easter gift for a chain: a green bead dotted with white hearts"
+    },
+    {
+      "ru": "Бонбоньерка",
+      "en": "Bonbonnière",
+      "text": "«Вдали от вас ничто не мило», признаётся по-французски белый эмалевый поясок на крышке этой коробочки для конфет. Французский тогда был языком светской любезности, хотя сделана вещь в Лондоне около 1755 года. Лакомства, в том числе душистые драже для свежести дыхания, носили при себе и предлагали собеседникам. Серый полосатый агат оплетён золотыми завитками и цветами в стиле рококо, а всё вместе по форме и размеру напоминает небольшое яйцо.",
+      "english": "\"Away from you nothing is pleasant,\" confesses the French motto on a white enamel band around the lid of this little sweet box. French was then the language of polite gallantry, although the object was made in London about 1755. People carried treats, including scented comfits to sweeten the breath, and offered them in company. Gray banded agate is caged in golden rococo scrolls and flowers, and the whole thing resembles a small egg in shape and size.",
+      "source": "https://en.wikipedia.org/wiki/Bonbonniere",
+      "clue": "Золочёное яйцо с любовным девизом, где прятали сладкие драже",
+      "clueEn": "A gold-wrapped egg with a love motto that hid sugared treats"
+    },
+    {
+      "ru": "Флакон для нюхательного уксуса",
+      "en": "Vinaigrette",
+      "text": "Название этой вещицы происходит от французского слова «уксус» и к салату отношения не имеет. Внутри обычно держали губку с ароматическим уксусом под дырчатой решёткой и вдыхали запах в духоте, при дурноте или на зловонной улице. Шотландский мастер середины XIX века взял закрученный бараний рог, оправил его в серебро с чертополохом, эмблемой страны, и увенчал кернгормом, дымчато-жёлтым кварцем из гор Шотландии. Кольцо на цепочке надевали на палец.",
+      "english": "The name of this little object comes from the French word for vinegar and has nothing to do with salad. Inside there was usually a sponge soaked in aromatic vinegar under a pierced grille, sniffed in stuffy rooms or foul-smelling streets. A Scottish maker of the mid-nineteenth century took a curled horn of a ram, mounted it in silver with thistles, the national emblem, and crowned it with cairngorm, a smoky yellow quartz. The chain ends in a finger ring.",
+      "source": "https://en.wikipedia.org/wiki/Smelling_salts",
+      "clue": "Завиток бараньего рога в серебре, откуда вдыхали острый аромат",
+      "clueEn": "A curl of ram's horn in silver from which a sharp scent was sniffed"
+    },
+    {
+      "ru": "Флакон для духов",
+      "en": "Scent bottle",
+      "text": "Похожий на стеклянную сигару сосудик помещался в ладони и мог висеть на пальце или у пояса на серебряной цепочке. Дама носила в нём немного любимого аромата, чтобы освежить его посреди бала или визита. Американская работа XIX века разделена серебряным ободом: верхняя четверть служит откидной крышкой на шарнире. По прозрачным стенкам вьются светлые завитки и листья. Само слово «парфюм» восходит к латинскому «через дым», то есть к благовонным курениям.",
+      "english": "Shaped like a glass cigar, this little vessel could dangle from a finger or a belt on its silver chain. A lady kept some favourite fragrance in it to refresh herself during a ball or a round of visits. This American work of the nineteenth century is divided by a silver collar, the top quarter serving as a hinged lid. Pale scrolls and leaves wind across the clear walls. The word perfume recalls incense, from the Latin for through smoke.",
+      "source": "https://en.wikipedia.org/wiki/Perfume",
+      "clue": "Стеклянная сигарка на цепочке, хранившая капли любимого аромата",
+      "clueEn": "A glass cigar on a chain that held drops of a favourite fragrance"
+    },
+    {
+      "ru": "Курильница для ароматов",
+      "en": "Perfume burner",
+      "text": "В такие сосуды клали душистые смеси, и аромат расходился по комнате сквозь отверстия в крышке. Слово «попурри», название смеси из сухих лепестков и пряностей, по-французски буквально значит «гнилой горшок». Эту вещицу около 1750–1765 годов сделала мануфактура в Меннеси из мягкого фарфора, почти или вовсе лишённого каолина. На снимке белая нерасписная вазочка с выпуклыми рёбрами внизу, дырчатым куполом и гирляндами лепных цветов.",
+      "english": "Vessels like this held scented mixtures whose fragrance drifted into the room through holes in the lid. The word potpourri, for a blend of dried petals and spices, literally means rotten pot in French. This piece was made around 1750–1765 by the Mennecy factory in soft-paste porcelain, a kind with little or no kaolin clay. The picture shows a white unpainted vase with raised ribs below, a pierced domed lid and garlands of modelled flowers.",
+      "source": "https://en.wikipedia.org/wiki/Potpourri",
+      "clue": "Белый сосуд с дырчатой крышкой, наполнявший комнату благоуханием",
+      "clueEn": "A white lidded vessel with holes that let fragrance fill a room"
+    },
+    {
+      "ru": "Коробочка для мушек",
+      "en": "Patch box",
+      "text": "Мушками называли крошечные чёрные кружки и фигурки из ткани, которые дамы и кавалеры клеили на лицо, чтобы подчеркнуть белизну кожи или скрыть изъян. Запас носили с собой, чтобы вовремя заменить отвалившуюся. Эта английская коробочка сделана около 1785 года из слоновой кости и золота, а крышку покрывают каштановые волосы. На снимке заострённый овал с силуэтом дамы в профиль работы Джона Майерса, известного мастера таких портретов.",
+      "english": "Small black dots and shapes of fabric, called patches, were stuck on the face by women and men to set off pale skin or hide a flaw. People carried spares so that a fallen one could be replaced at once. This English box of about 1785 is made of ivory and gold, and its lid is covered with brown hair. The picture shows a pointed oval bearing a lady's profile silhouette by John Miers, a well-known maker of such shadow portraits.",
+      "source": "https://en.wikipedia.org/wiki/Beauty_mark",
+      "clue": "Футляр с чьим-то теневым профилем для запаса искусственных родинок",
+      "clueEn": "A case with a shadow profile, holding a supply of fake moles"
+    },
+    {
+      "ru": "Эмалевая коробочка для мушек",
+      "en": "Enamel patch box",
+      "text": "Модницам и щёголям XVIII века хватало коробочки в несколько сантиметров, чтобы держать под рукой запас искусственных родинок. Внутри крышки таких вещиц часто помещали зеркальце. Эту сделали в 1760–1780 годах в Билстоне, английском центре росписи по эмали, нанесённой на медь: такой товар выглядел как дорогой фарфор, но стоил дешевле. На снимке синяя коробочка с белыми завитками, а на крышке охотник с ружьём и собакой.",
+      "english": "Fashionable people of the eighteenth century needed only a box a few centimetres long to keep a stock of artificial beauty spots at hand. A little mirror was often fitted inside the lid. This one was made in 1760–80 in Bilston, an English centre for painted enamel on copper, wares that looked like costly porcelain but were cheaper. The picture shows a blue box with white scrolls, and on the lid a hunter with his gun and dog.",
+      "source": "https://en.wikipedia.org/wiki/Beauty_mark",
+      "clue": "Синяя расписная вещица с охотником: внутри хранили наклейки для лица",
+      "clueEn": "A blue painted container with a hunter, once holding face stickers"
+    },
+    {
+      "ru": "Песочница для письма",
+      "en": "Pounce pot",
+      "text": "Дописав страницу, человек XVIII века посыпал свежие строки мелким песком, чтобы чернила не размазались, а затем ссыпал его обратно. Английское слово pounce означает ещё и особый порошок, которым натирали бумагу, чтобы чернила не расплывались, особенно на подчищенных местах. Этот сосуд сделан около 1770 года на Королевской фарфоровой мануфактуре в Берлине. На снимке бочонок с дырочками сверху, букетом на боку и ручкой в виде лозы.",
+      "english": "After finishing a page, an eighteenth-century writer scattered fine sand over the wet lines to stop the ink smearing, then poured it back. The word pounce also means a special powder rubbed into paper so that ink would not spread, especially where a mistake had been scraped out. This pot was made around 1770 at the Royal Porcelain Manufactory in Berlin. The picture shows a little barrel with a pierced top, a painted bouquet and a vine-shaped handle.",
+      "source": "https://en.wikipedia.org/wiki/Pounce_(calligraphy)",
+      "clue": "Дырчатый бочонок, из которого посыпали только что написанные строки",
+      "clueEn": "A holed little barrel used to sprinkle freshly written lines"
+    },
+    {
+      "ru": "Чернильный прибор",
+      "en": "Inkstand",
+      "text": "Всё нужное для письма помещалось в одном низком цилиндре диаметром около десяти сантиметров. В нём есть чернильница под откидным куполком, отделение с крышкой для мелочей и съёмная песочница, чтобы присыпать свежие строки. Перья ставили в три отверстия по краю. Прибор сделан в Нидерландах в середине XIX века из пьютера, сплава на основе олова. На снимке круглая серая коробка, крышка которой разделена на три части, одна с прорезным узором.",
+      "english": "Everything needed for writing fitted into one low cylinder about ten centimetres across. It holds an inkwell under a hinged little dome, a lidded compartment for small items and a removable sand caster for dusting wet lines. Quills stood in three holes along the rim. The set was made in the Netherlands in the mid-nineteenth century of pewter, an alloy based on tin. The picture shows a round grey box whose top is split into three parts, one with openwork.",
+      "source": "https://en.wikipedia.org/wiki/Inkstand",
+      "clue": "Круглый оловянный набор с гнёздами для перьев, куда наливали и сыпали",
+      "clueEn": "A round pewter set with quill holes, filled with both liquid and sand"
+    },
+    {
+      "ru": "Визитница",
+      "en": "Card case",
+      "text": "В приличном обществе XIX века визит часто начинался и заканчивался кусочком картона: гость оставлял слуге свою карточку, даже не увидев хозяев. Загнутый уголок по принятому кое-где обычаю означал, что её привезли лично. Чтобы карточки не мялись, их носили в особых футлярах. Этот сделан в США в начале XIX века из коры и чёрной шерсти, расшитой цветной соломкой. На снимке плоский футляр с выдвижной крышкой, цветами, листьями и завитками.",
+      "english": "In polite nineteenth-century society a call often began and ended with a slip of card: a visitor could leave it with a servant without ever seeing the hosts. In some circles a turned-down corner showed that it had been delivered in person. Special cases kept the cards from creasing. This one was made in the USA in the early nineteenth century of bark and black wool embroidered with coloured straw. The picture shows a flat case with flowers, leaves and curling stems.",
+      "source": "https://en.wikipedia.org/wiki/Visiting_card",
+      "clue": "Плоский футляр для карточек, которые оставляли, приезжая с визитом",
+      "clueEn": "A flat holder for the little cards left behind when paying calls"
+    },
+    {
+      "ru": "Лорнет",
+      "en": "Lorgnette",
+      "text": "Очки на ручке позволяли близорукому рассмотреть сцену или знакомого и тут же опустить стёкла, не нося их на носу. Название происходит от французского глагола lorgner, «поглядывать искоса», и пристальное разглядывание через такую вещь могло сойти за дерзость. Эта, из золота и стекла, сделана во Франции или Англии в середине XIX века. На снимке прямоугольные линзы выскочили на пружинном шарнире из рукояти с гравированными цветами и кольцом.",
+      "english": "Spectacles on a handle let a short-sighted person study the stage or an acquaintance and then lower the lenses, never wearing them on the nose. The name comes from the French verb lorgner, to eye sideways, and a long stare through one could pass for rudeness. This example of gold and glass was made in France or England in the mid-nineteenth century. In the picture rectangular lenses have sprung out on a hinge from a flower-engraved handle with a ring.",
+      "source": "https://en.wikipedia.org/wiki/Lorgnette",
+      "clue": "Стёкла на рукояти, которые подносили к глазам вместо того, чтобы носить",
+      "clueEn": "Lenses on a handle, raised to the eyes instead of being worn"
+    },
+    {
+      "ru": "Кошель для игры",
+      "en": "Gaming purse",
+      "text": "За карточным столом звонкая монета и жетоны требовали надёжного вместилища. Такой кошель с плоским дном и сборчатыми стенками не падал: распустив шнурок, игрок ставил его перед собой, словно чашу, а уходя, стягивал горловину и уносил выигрыш. Этот экземпляр сделан в Италии в XVII веке из красного бархата на атласной подкладке и расшит серебристой металлической нитью. На снимке он открыт, видны волнистый край, петли шнура и стилизованные цветы.",
+      "english": "At the card table, coins and counters needed a safe container. A purse with a flat base and gathered sides would not tip over: with the cord loosened it stood before the player like a bowl, and on leaving one drew the neck shut and carried off the winnings. This example was made in Italy in the seventeenth century of red velvet lined with satin and embroidered in silver metal thread. The picture shows it open, with a wavy rim, cord loops and stylised flowers.",
+      "source": "https://en.wikipedia.org/wiki/Gambling",
+      "clue": "Бархатный мешочек, стоявший перед картёжником, как чаша с монетами",
+      "clueEn": "A velvet bag that stood before a card player like a bowl of coins"
+    },
+    {
+      "ru": "Кошелёк скупца",
+      "en": "Miser's purse",
+      "text": "Длинный узкий кисет с разрезом посередине устроен хитро: монеты опускают в щель, сгоняют к концам и запирают, сдвигая два колечка. Достать деньги быстро не получалось, отсюда, вероятно, и насмешливое название. Посередине его перекидывали через пояс или держали в руке. Этот выполнен в Турции в начале XIX века из шёлка игольным узелковым кружевом, которое называют оя. На снимке зелёная сетка с крошечными цветами, два кольца и ягодки на концах.",
+      "english": "A long narrow pouch with a slit in the middle works cleverly: coins are dropped through the opening, shaken to the ends and locked there by sliding two rings. Getting money out was slow, which probably explains the mocking name. It could be draped over a belt or held in the hand. This one was made in Turkey in the early nineteenth century of silk, in a knotted needle lace known as oya. The picture shows green mesh with tiny flowers, two rings and berry-like tips.",
+      "source": "https://en.wikipedia.org/wiki/Miser's_purse",
+      "clue": "Длинный кошелёк со щелью посередине и двумя скользящими кольцами",
+      "clueEn": "A long money holder with a middle slit and two sliding rings"
+    },
+    {
+      "ru": "Ридикюль",
+      "en": "Reticule",
+      "text": "Когда в конце XVIII века в моду вошли тонкие прямые платья, прятать под юбками объёмные карманы стало неудобно, и дамы взяли сумочку в руки. Остряки переиначивали её французское название в ridicule, то есть «смешной». Внутри носили платок, деньги и прочие мелочи. Эта сделана во Франции из белого коклюшечного кружева, то есть сплетённого на деревянных палочках, поверх розового шёлка. На снимке плоский квадратный мешочек с лентами и букетиками.",
+      "english": "When slim, light gowns came into fashion at the end of the eighteenth century, bulky pockets under the skirts became awkward, and women took to carrying a little bag. Wits twisted its French name into ridicule. It held a handkerchief, money and other small things. This one was made in France of white bobbin lace, which is plaited using wooden bobbins, over rose-pink silk. The picture shows a flat square pouch with ribbons and tiny artificial posies.",
+      "source": "https://en.wikipedia.org/wiki/Handbag",
+      "clue": "Маленькая дамская сумочка на ленте, заменившая карманы под юбкой",
+      "clueEn": "A small ribbon-drawn bag that took over from pockets under skirts"
+    },
+    {
+      "ru": "Пряжки для туфель",
+      "en": "Shoe buckles",
+      "text": "Прежде чем шнурки победили окончательно, туфли нередко застёгивали пряжками, которые снимали и переставляли с одной пары на другую, как украшение. Блеск алмазов им придавал страз: особое стекло, огранённое под драгоценный камень. Эта пара изготовлена в Нью-Йорке около 1840 года, когда в повседневной мужской моде пряжки уже уступили место другим застёжкам. На снимке две золотистые прямоугольные рамки с прозрачными камнями и шпеньками стального цвета.",
+      "english": "Before laces finally won, shoes were often fastened with buckles that could be taken off and moved from pair to pair like jewellery. Their diamond sparkle came from paste, a special glass cut to imitate gems. This pair was made in New York around 1840, by which time buckles had already given way to other fastenings in everyday male dress, though court costume kept them. The picture shows two gilded rectangular frames with clear stones and steel-coloured prongs.",
+      "source": "https://en.wikipedia.org/wiki/Buckle",
+      "clue": "Парные застёжки для обуви, усыпанные стеклянными «бриллиантами»",
+      "clueEn": "A pair of footwear fasteners glittering with imitation diamonds"
+    },
+    {
+      "ru": "Шляпная булавка",
+      "en": "Hatpin",
+      "text": "Пышные шляпы конца XIX века не держались сами, и дамы прикалывали их к причёске длинными иглами с нарядной головкой. Булавки становились такими внушительными, что в начале XX века некоторые американские города ограничили длину торчащих острий: пассажиры в тесноте трамваев опасались за глаза. Эта сделана в США из серебра и поддельных камней. На снимке стержень длиной около восемнадцати сантиметров увенчан свернувшейся змейкой с красным глазом.",
+      "english": "The lavish hats of the late nineteenth century would not stay put by themselves, so women fixed them to their hair with long pins topped by ornamental heads. Some grew so formidable that in the early twentieth century several American cities limited how far points could stick out, as tram riders feared for their eyes. This one was made in the USA of silver and imitation stones. The picture shows a shaft about eighteen centimetres long crowned by a coiled snake.",
+      "source": "https://en.wikipedia.org/wiki/Hatpin",
+      "clue": "Длинная игла с украшенной головкой, удерживавшая убор на причёске",
+      "clueEn": "A long ornamented spike that held headgear to a lady's hairdo"
+    },
+    {
+      "ru": "Трость",
+      "en": "Cane",
+      "text": "Для щёголя XVIII века палка в руке служила скорее знаком положения и манер, чем опорой. С ней прогуливались, жестикулировали, а петля из шнура позволяла повесить её на запястье и освободить пальцы. Эта французская вещь сделана из малакки, гладкого стебля ротанговой пальмы, с отделкой из капа (узорчатого древесного нароста) и позолоченной латуни. Рукоять обломана. На снимке длинный жёлто-коричневый стержень, узорчатая оправа сверху и железный наконечник внизу.",
+      "english": "For an eighteenth-century dandy a stick signalled rank and manners more than any need for support. He gestured with it, and a cord loop let it hang from the wrist, leaving the fingers free. This French one is made of malacca, the smooth stem of a rattan palm, with fittings of burlwood, a knotty figured wood, and gilded brass. Its handle is broken. The picture shows a long yellowish-brown shaft, a patterned mount at the top and an iron tip at the bottom.",
+      "source": "https://en.wikipedia.org/wiki/Walking_stick",
+      "clue": "Тонкая опора из ротанга, служившая щёголю скорее для позы, чем для ходьбы",
+      "clueEn": "A slim rattan prop carried by dandies more for show than support"
+    },
+    {
+      "ru": "Набалдашник трости",
+      "en": "Cane handle",
+      "text": "Верхушку прогулочной палки часто делали отдельно, и именно на неё ювелиры тратили всё мастерство: она лежала в ладони и постоянно была на виду. Эту серебряную рукоять на деревянном основании выполнил в конце XIX века нью-йоркский мастер Генри Радо. На снимке расширяющийся кверху наконечник, сплошь покрытый полосами цветочного орнамента и увенчанный серебряными листьями, а ниже тёмное дерево с кольцевыми перехватами, похожими на коленца тростника.",
+      "english": "The top of a walking stick was often made separately, and it was here that silversmiths spent their skill, since it rested in the palm and was always on view. This silver handle on a wooden stem was made in the late nineteenth century by Henry Rado of New York. The picture shows a grip widening towards the end, densely covered with bands of floral ornament and crowned by silver leaves, with dark wood below ringed by joints that resemble the knots of a reed.",
+      "source": "https://en.wikipedia.org/wiki/Walking_stick",
+      "clue": "Серебряная верхушка с листьями, ложившаяся в ладонь на прогулке",
+      "clueEn": "A silver top crowned with leaves that sat in a stroller's palm"
+    },
+    {
+      "ru": "Стомак",
+      "en": "Stomacher",
+      "text": "Платье XVIII века нередко расходилось спереди, и прореху закрывали отдельной треугольной вставкой острым концом вниз. Её прикалывали булавками или пришнуровывали при каждом одевании, а одну и ту же можно было носить с разными нарядами. Этот экземпляр детский: богатых детей тогда одевали во многом как маленьких взрослых. Он сделан во Франции из бледно-оранжевой тафты, плотного гладкого шёлка. На снимке вышитые симметричные цветы и лопасти по нижнему краю.",
+      "english": "An eighteenth-century gown often gaped in front, and a separate triangle, point down, filled the gap. It was pinned or laced in place at each dressing, and one panel could be worn with different outfits. This example was made for a child, at a time when wealthy children were dressed much like small adults. It is French, of pale orange taffeta, a crisp plain-woven silk. The picture shows symmetrical embroidered flowers and tabs along the lower edge.",
+      "source": "https://en.wikipedia.org/wiki/Stomacher",
+      "clue": "Расшитый треугольник, прикрывавший перед распашного платья",
+      "clueEn": "An embroidered triangle that filled the open front of a gown"
+    },
+    {
+      "ru": "Домашний колпак",
+      "en": "Nightcap",
+      "text": "Вопреки названию, в таком колпаке не обязательно спали. Многие господа XVIII века коротко стригли или брили голову под парик, а дома, сняв его вместе с парадным кафтаном, надевали мягкую шапочку и в ней завтракали, читали или принимали близких друзей. Эта сшита во Франции или Италии из четырёх клиньев жёлтого шёлка. На снимке высокий отворот, голубые и серебряные цветы в духе шинуазри, европейского подражания Китаю, и кружево по швам.",
+      "english": "Despite its name, such a cap was not necessarily for sleeping. Many gentlemen of the 1700s cropped or shaved their heads under a wig, and at home, having shed it and the formal coat, they put on a soft cap to breakfast, read or receive close friends. This one was sewn in France or Italy from four panels of yellow silk. The picture shows a deep turn-up, blue and silver flowers in chinoiserie style, a European imitation of Chinese art, and lace over the seams.",
+      "source": "https://en.wikipedia.org/wiki/Nightcap",
+      "clue": "Жёлтая шёлковая шапка, заменявшая господину парик в домашней обстановке",
+      "clueEn": "A yellow silk cap a gentleman wore at home in place of a wig"
+    },
+    {
+      "ru": "Вышитая мужская шапочка",
+      "en": "Embroidered man's cap",
+      "text": "Английский джентльмен конца XVI века не сидел дома с непокрытой головой: в прохладных комнатах он носил нарядную шапочку с отворотом, часто расшитую так богато, что она говорила о достатке семьи. Эта сделана из льняного полотна, украшенного шёлком, металлической нитью и блёстками. Самое неожиданное в ней сюжет: английская погода со всеми обитателями сырого сада. На снимке ряды радуг и дождевых туч, между которыми прячутся улитки и гусеницы.",
+      "english": "A late sixteenth-century English gentleman did not sit bareheaded at home: in chilly rooms he wore a smart cap with a turned-up edge, often embroidered so richly that it spoke of the family's means. This one is of linen worked with silk, metal thread and spangles. Its most unexpected feature is the subject: rainy weather complete with the creatures of a damp garden. The picture shows rows of rainbows and dripping clouds, with snails and caterpillars tucked between.",
+      "source": "https://en.wikipedia.org/wiki/Nightcap",
+      "clue": "Домашний убор с радугами, дождевыми тучами, улитками и гусеницами",
+      "clueEn": "Indoor headwear stitched with rainbows, rain clouds and snails"
+    },
+    {
+      "ru": "Вышитый жилет",
+      "en": "Embroidered waistcoat",
+      "text": "На снимке не целая вещь, а левая пола: кремовый шёлк, цветы по борту, карманный клапан и россыпь блёсток. Такой жилет французский щёголь около 1775 года носил под распахнутым кафтаном, поэтому самую богатую отделку получали места, открытые взгляду. Вышивку нередко выполняли по контурам будущих деталей, а уже потом портной кроил и подгонял их по фигуре. На спину, скрытую верхней одеждой, дорогую ткань обычно не тратили.",
+      "english": "Not a whole garment but its left front appears here: cream silk, flowers along the edge, a pocket flap and a scattering of sequins. A fashionable Frenchman around 1775 wore such a waistcoat under an open coat, so the richest decoration went where it would be seen. Embroiderers often worked within the outlines of the future pieces, and only then did a tailor cut and fit them to the wearer. The back, hidden by the coat, usually did without costly fabric.",
+      "source": "https://en.wikipedia.org/wiki/Waistcoat",
+      "clue": "Расшитый шёлковый предмет без рукавов, видневшийся из-под кафтана",
+      "clueEn": "A sleeveless embroidered silk layer glimpsed beneath a gentleman's coat"
+    },
+    {
+      "ru": "Придворный кафтан",
+      "en": "Court coat",
+      "text": "Коричневый шёлк, бледные вышитые цветы, крупные пуговицы и зелёная подкладка: так выглядел парадный мужской наряд во Франции 1770-х годов. Полы плавно расходятся назад, открывая жилет, поэтому многие пуговицы служили скорее украшением. Одежду такого покроя называли «французским костюмом», и при дворах Европы она считалась образцом нарядности. Узор покрывает даже карманные клапаны и обшлага, то есть отвороты на концах рукавов.",
+      "english": "Brown silk, pale embroidered flowers, large buttons and a green lining: this was formal menswear in France in the 1770s. The fronts sweep back to reveal the waistcoat, so many of the buttons were mainly for show. A suit cut this way was known as the habit à la française, or French suit, and European courts treated it as a model of elegance. The floral work even covers the pocket flaps and the cuffs, the turned-back bands at the ends of the sleeves.",
+      "source": "https://en.wikipedia.org/wiki/Justacorps",
+      "clue": "Долгополая мужская одежда из шёлка с цветочной вышивкой вдоль бортов",
+      "clueEn": "A long silk garment for a gentleman, with flowers stitched down the front"
+    },
+    {
+      "ru": "Шляпа «на английский лад»",
+      "en": "Hat à l'anglaise",
+      "text": "Это не сам головной убор, а маленькая немецкая гравюра 1770-х годов: дама в профиль, высокая причёска с буклями и широкополая шляпа с оборкой, цветами и нитями жемчуга. Французская подпись называет фасон английским, а ткань пятнистой. В ту пору мода на всё английское увлекала континент, а законодателем вкуса оставалась Франция, чей язык и звучал в подписях. По таким картинкам дамы и модистки узнавали, что носить в этом сезоне.",
+      "english": "This is not the headpiece itself but a small German engraving of the 1770s: a lady in profile, tall curled hair and a broad frilled hat with flowers and strings of pearls. The French caption calls the style English and the fabric tigré, meaning spotted. A taste for things English was then sweeping the Continent, while France still set the tone, and its language labelled the fashions. Pictures like this told ladies and milliners what to wear that season.",
+      "source": "https://en.wikipedia.org/wiki/Hat",
+      "clue": "Гравюра с широкополым убором на высокой причёске и английским фасоном в подписи",
+      "clueEn": "An engraving of a broad English-style creation perched on towering curls"
+    },
+    {
+      "ru": "Верхний халат с журавлями",
+      "en": "Crane surcoat",
+      "text": "По тёмно-синему шёлку в круглых медальонах летят белые журавли с красными хохолками, а чуть ниже начинается полосатый узор морских волн. Этот женский халат создан в Китае в конце XIX века, при маньчжурской династии Цин. Такие накидки с застёжкой спереди надевали поверх другого платья по торжественным случаям. Узор выткан в технике кэсы, где каждый цвет кладут отдельным участком. Внизу бушуют волны, а журавль означает долголетие.",
+      "english": "White cranes with red crests fly in round medallions across dark blue silk, and a striped pattern of sea waves begins just below them. The woman's surcoat was made in China in the late 19th century, under the Qing dynasty founded by the Manchus. Front-opening overgarments like it went over another robe on formal occasions. Its design is kesi, a silk tapestry weave that builds each colour as a separate patch. Waves surge along the hem, and cranes stand for long life.",
+      "source": "https://en.wikipedia.org/wiki/Qing_dynasty",
+      "clue": "Тёмно-синее женское одеяние с журавлями в кругах и волнами по подолу",
+      "clueEn": "A dark blue woman's overgarment with cranes in circles and waves at the hem"
+    },
+    {
+      "ru": "Ливрейный галун",
+      "en": "Livery lace",
+      "text": "Узкая бархатистая полоска из Испании начала XIX века служила отделкой ливреи, форменной одежды слуг богатого дома. Галуны, то есть плотные декоративные тесьмы, нашивали на платье лакеев и кучеров, чтобы издали было видно, кому они служат. На этом образце один над другим вытканы белый замок на красном поле, сложный герб и жёлтый лев на голубом. Само слово «ливрея» восходит к французскому «выданное»: одежду слуге давал господин.",
+      "english": "This narrow velvety strip from early 19th-century Spain trimmed livery, the uniform worn by the servants of a wealthy house. Livery lace was not openwork but a firm band, sewn to the clothes of footmen and coachmen so that onlookers could tell whom they served. Here a white castle on red, a composite coat of arms and a yellow lion on blue are stacked in turn. The word livery comes from the French for something handed out: the master supplied the clothes.",
+      "source": "https://en.wikipedia.org/wiki/Livery",
+      "clue": "Тканая полоска с гербами, по которой узнавали, чьи перед вами слуги",
+      "clueEn": "A woven heraldic strip that showed whose servants you were looking at"
+    },
+    {
+      "ru": "Стул с гербом графа",
+      "en": "Chair with an earl's arms",
+      "text": "В спинку этого английского стула 1724–1736 годов вставлена стеклянная пластина с гербом четвёртого графа Скарсдейла: графская корона, золотые птицы и орнамент на чёрном фоне. Роспись и позолота нанесены с изнанки стекла; такую технику называют верр эгломизе. Орех, позолоченные накладки и гнутые ножки делали вещь нарядной, а герб напоминал гостям о ранге хозяина. Сам графский титул угас в 1730-х годах, а стул остался.",
+      "english": "Set into the back of this English chair of 1724 to 1736 is a glass panel with the arms of the fourth Earl of Scarsdale: an earl's coronet, golden birds and scrollwork on black. The paint and gilding lie on the reverse of the glass, a technique called verre églomisé. Walnut, gilt mounts and curving cabriole legs made a showy piece, while the arms reminded guests of the owner's rank. The earldom itself died out in the 1730s, yet the chair survives.",
+      "source": "https://en.wikipedia.org/wiki/Earl_of_Scarsdale",
+      "clue": "Ореховое сиденье со спинкой, где под графской короной сияет герб",
+      "clueEn": "A walnut seat whose back displays a noble's arms beneath a coronet"
+    },
+    {
+      "ru": "Канделябры",
+      "en": "Candelabra",
+      "text": "Бронзовые женщины в античных одеждах держат на головах целые кроны из позолоченных рожков для свечей, а выше маленькие фигурки поднимают ещё по одному. Эту пару создали в Париже в 1815–1825 годах; мастер Пьер-Филипп Томир был знаменитым бронзовщиком и работал также для двора Наполеона. Высота превышает полтора метра. Тёмный цвет фигур получен намеренной патинировкой, то есть обработкой металла, чтобы золото рядом сияло ярче.",
+      "english": "Bronze women in classical dress balance whole crowns of gilded candle branches on their heads, and small figures above them lift one socket more. This pair was made in Paris between 1815 and 1825 by Pierre-Philippe Thomire, a celebrated bronze maker who had also supplied Napoleon's court. Each stands more than a metre and a half tall. The dark surface of the figures is a deliberate patina, a treatment of the metal that makes the neighbouring gold blaze brighter.",
+      "source": "https://en.wikipedia.org/wiki/Candelabra",
+      "clue": "Высокие многосвечники, которые держат на головах бронзовые женщины",
+      "clueEn": "Tall branched lights carried on the heads of bronze women"
+    },
+    {
+      "ru": "Подсвечник со съёмом для нагара",
+      "en": "Candlestick with snuffers",
+      "text": "Пока фитили не научились сгорать без остатка, свечу приходилось то и дело подрезать, иначе она коптила и тускнела. Во французском наборе около 1720 года из серебра и латуни для этого есть съёмы: ножницы с коробочкой, ловящей нагар, то есть обугленный кончик фитиля. Рядом лежит конус-гасильник, которым накрывали пламя. Двухрожковый подсвечник снабжён кольцевой ручкой, так что свет было удобно нести из комнаты в комнату.",
+      "english": "Before wicks were made that burn away cleanly, a candle needed frequent trimming or it smoked and grew dim. This French set of about 1720, in silver and brass, includes snuffers for the job: scissors with a little box that catches the snuff, the charred end of the wick. Despite their name they were meant for trimming, while the small cone beside them put out the flame. The two-branched candlestick has a ring handle, so the light could be carried from room to room.",
+      "source": "https://en.wikipedia.org/wiki/Candle_snuffer",
+      "clue": "Двухрожковый светильник с ножничками для фитиля и колпачком для пламени",
+      "clueEn": "A two-armed light with wick scissors and a little cone to quench the flame"
+    },
+    {
+      "ru": "Эскиз люстры",
+      "en": "Chandelier design",
+      "text": "Перед нами не светильник, а рисунок пером и акварелью, сделанный в Бельгии в 1810–1825 годах: золотистая чаша на трёх цепях, шесть подсвечников, венец из листьев и букет живых красок посередине. Французская надпись поясняет, что вещь изображена в половину величины, рядом указаны цены. Отдельно крупно показаны рожок и звено цепи. Вероятно, по такому листу заказчик мог решить, стоит ли украшать им гостиную.",
+      "english": "What you see is not a lamp but a pen and watercolour drawing made in Belgium between 1810 and 1825: a golden vessel on three chains, six candle holders, a crown of leaves and a bright bouquet in the middle. A note in French says the object is drawn at half its size, and prices are written nearby. One branch and a single chain link are shown separately in detail. A customer could probably judge from such a sheet whether it suited the drawing room.",
+      "source": "https://en.wikipedia.org/wiki/Chandelier",
+      "clue": "Акварельный проект подвесного светильника на цепях с букетом в чаше",
+      "clueEn": "A watercolour plan for a hanging light on chains with a bowl of flowers"
+    },
+    {
+      "ru": "Спичечница-корона",
+      "en": "Crown matchsafe",
+      "text": "Крошечная позолоченная корона длиной около пяти сантиметров скрывала в себе спички. Ранние спички могли вспыхнуть от случайного трения, поэтому их носили в плотных коробочках, защищавших и от сырости. Около 1900 года в Европе такие футляры делали в самых причудливых формах, и обыденный предмет превращался в карманную игрушку со вкусом. Здесь видны кресты, геральдические лилии, ряды бусинок по дугам и шарик на вершине.",
+      "english": "A tiny gilded crown about five centimetres wide held matches inside. Early matches could flare from accidental rubbing, so people carried them in snug cases that also kept out the damp. Around 1900 European makers produced such containers in all sorts of fanciful shapes, turning a daily necessity into a stylish pocket trinket. This one has crosses, fleurs-de-lis, beading and a ball on top. In English the object is called a matchsafe, a safe place for matches.",
+      "source": "https://en.wikipedia.org/wiki/Matchbox",
+      "clue": "Карманный позолоченный футляр для огня в виде монаршего венца",
+      "clueEn": "A gilded pocket holder for lights, shaped like a monarch's headgear"
+    },
+    {
+      "ru": "Дорожный несессер",
+      "en": "Dressing case",
+      "text": "Открытая шкатулка показывает целый туалетный столик в дороге: флаконы с серебряными крышками, выдвижной ящик для украшений, зеркало, маникюрные инструменты и карманы для бумаг. Набор сделан в Лондоне в 1875 году фирмой «Эспри», чьё имя и адрес на Бонд-стрит читаются под крышкой. Французское слово «несессер» значит «необходимое». В викторианскую эпоху такой ящик говорил о достатке владельца не меньше, чем наряд.",
+      "english": "The open box reveals a whole dressing table made portable: bottles with silver caps, a jewellery drawer, a mirror, manicure tools and pockets for papers. It was made in London in 1875 by the firm of Asprey, whose name and Bond Street address can be read inside the lid. The French word for such a kit, nécessaire, simply means what is necessary. In Victorian times a box like this spoke of its owner's means as clearly as clothes did.",
+      "source": "https://en.wikipedia.org/wiki/Asprey",
+      "clue": "Запирающийся дорожный ящик с флаконами, зеркалом и ящичком для украшений",
+      "clueEn": "A lockable travel box fitted with bottles, a mirror and a jewel drawer"
+    },
+    {
+      "ru": "Игрушечные сани",
+      "en": "Toy sleigh",
+      "text": "Лебединая голова из позолоченного свинца, красные кованые на вид завитки и стёганая спинка: эта игрушка повторяет нарядный выезд для зимних катаний. Её сделали во Франции между 1853 и 1873 годами из крашеной жести, проволоки, искусственной кожи и атласа. В полозьях спрятаны маленькие колёсики, так что по паркету она катилась и без снега. Настоящие прогулки в санях были у состоятельной публики развлечением и поводом показать себя.",
+      "english": "A swan's head of gilded lead, red scrolls like wrought iron and a buttoned seat back: this toy copies a smart turnout for winter pleasure drives. It was made in France between 1853 and 1873 from painted tin, wire, artificial leather and satin. Small wheels are hidden in the runners, so it could roll across a parquet floor without any snow. Real sleigh rides were an entertainment for the well-to-do and also an opportunity to show oneself off.",
+      "source": "https://en.wikipedia.org/wiki/Sleigh",
+      "clue": "Жестяная игрушка на полозьях с двумя сиденьями и лебединой головой",
+      "clueEn": "A tin plaything on runners with two seats and a swan's head in front"
+    },
+    {
+      "ru": "Карета",
+      "en": "Horse-drawn coach",
+      "text": "Раскрашенный лист, изданный в Лондоне Рудольфом Аккерманом в 1825 году, показывает закрытый экипаж с чёрно-жёлтым кузовом, зелёным нутром и тонкими колёсами. Это гравюра, а не сама карета. Дверца распахнута, и видна откидная лесенка, которая на ходу складывалась внутрь. Кучер правил с козел, высокого сиденья впереди, а пассажиров от тряски берегли рессоры. Собственный выезд с лошадьми был одним из самых дорогих знаков положения.",
+      "english": "This hand-coloured sheet, published in London by Rudolph Ackermann in 1825, shows a closed carriage with a black and yellow body, a green interior and slender wheels. It is an engraving, not the vehicle itself. The open door reveals folding steps stowed inside before setting off. The coachman drove from the box, a high seat in front, while springs softened the jolts for passengers. Keeping a private carriage and horses was among the costliest marks of rank.",
+      "source": "https://en.wikipedia.org/wiki/Coach_(carriage)",
+      "clue": "Гравюра закрытого экипажа с козлами, фонарями и откидной лесенкой",
+      "clueEn": "A print of a closed horse-drawn vehicle with lamps and folding steps"
+    },
+    {
+      "ru": "Сувенирная туфелька",
+      "en": "Souvenir shoe",
+      "text": "Чёрная лаковая вещица длиной около восьми сантиметров только притворяется обувью. Крышка на шарнире открывает коробочку, а наждачная бумага на подошве позволяла чиркать спичкой. Сделана она из папье-маше в Европе в конце XIX века, а золотая французская надпись напоминает о Висбадене. Этот немецкий курорт с горячими источниками и игорным домом привлекал знать со всей Европы, и французский был там привычным языком светского общения.",
+      "english": "This glossy black trinket about eight centimetres long only pretends to be footwear. A hinged lid opens into a little box, and sandpaper on the sole gave a surface for striking matches. It was made of papier-mâché, moulded paper pulp, in Europe in the late 19th century, and its golden French lettering recalls Wiesbaden. That German spa, with its hot springs and gaming rooms, drew high society from across Europe, where French was the usual language of polite company.",
+      "source": "https://en.wikipedia.org/wiki/Wiesbaden",
+      "clue": "Памятка с немецкого курорта: спичечный коробок, притворившийся обувью",
+      "clueEn": "A spa-town keepsake: a match box disguised as a piece of footwear"
+    },
+    {
+      "ru": "Узорные чулки",
+      "en": "Patterned stockings",
+      "text": "Полосы розового, жёлтого и зелёного, а поверх них папоротниковые листья и цветы: эта шёлковая пара из Франции начала XIX века сначала была связана, а затем покрыта набивным, то есть напечатанным, рисунком. Высота их всего около 28 сантиметров. У одной пятки заметна штопка, значит, красивую вещь берегли и чинили. Вязать чулки на станке умели давно: такую машину придумал в Англии Уильям Ли ещё в конце XVI века.",
+      "english": "Bands of pink, yellow and green overlaid with ferny leaves and flowers: this silk pair from early 19th-century France was knitted first and then given a printed pattern. They are only about 28 centimetres high. A darn shows near one heel, a sign that a pretty thing was worth mending rather than throwing away. Machine knitting of hose was nothing new by then, since the Englishman William Lee had devised a frame for making stockings in the late 16th century.",
+      "source": "https://en.wikipedia.org/wiki/Stocking",
+      "clue": "Пара шёлковых изделий для ног в разноцветную полоску с набивными цветами",
+      "clueEn": "A silk pair for the feet, striped in soft colours and printed with flowers"
+    }
   ]
 }

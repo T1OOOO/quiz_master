@@ -1158,6 +1158,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.water_outlined,
   ),
   _VarietyItem.guide(
+    id: 'luxuries',
+    title: 'Вещи высшего света',
+    description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',
+    section: 'Культура и досуг',
+    icon: Icons.diamond_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'curios',
     title: 'Вещи с историей',
     description: 'Подлинные предметы, за которыми стоят события и люди',
