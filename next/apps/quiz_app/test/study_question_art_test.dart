@@ -9,20 +9,12 @@ void main() {
         jsonDecode(File('assets/study/$name.json').readAsStringSync());
     final art = read('question-art');
     final images = art['questions'] as Map;
-    final symbols = art['icons'] as Map;
-    final bytes = File('assets/quizipedia/question-symbols.bin')
-        .readAsBytesSync();
-    for (final range in symbols.values) {
-      final offset = range[0] as int;
-      final end = offset + (range[1] as int);
-      expect(end, lessThanOrEqualTo(bytes.length));
-      expect(bytes.sublist(offset, offset + 4), [137, 80, 78, 71]);
-    }
     final modules = [
       ...read('catalog')['modules'],
       for (final file in ['chess-practice', 'guinea-pigs', 'logic-practice'])
         read(file),
     ];
+    final packs = <String, List<int>>{};
     final seen = <String>{};
     final subjects = <String, String>{};
     for (final module in modules) {
@@ -41,8 +33,9 @@ void main() {
         expect(
           const {
             'photo',
-            'focus',
-            'scene',
+            'picture',
+            'pair',
+            'coat',
             'dna',
             'freq',
             'force',
@@ -59,16 +52,37 @@ void main() {
           contains(kind),
           reason: id,
         );
-        if (kind == 'photo' || kind == 'focus' || kind == 'element') {
+        if (kind == 'photo' || kind == 'element') {
           final path = kind == 'element' ? visual.last : visual[1];
           if (path != '')
             expect(File(path).existsSync(), isTrue, reason: '$id · $path');
         }
-        if (kind == 'focus' || kind == 'scene') {
-          final codes = visual.skip(kind == 'focus' ? 2 : 1);
-          expect(codes.length, greaterThanOrEqualTo(2), reason: id);
-          for (final code in codes) {
-            expect(symbols.containsKey(code), isTrue, reason: id);
+        if (kind == 'pair' || kind == 'coat') {
+          expect(File(visual[1]).existsSync(), isTrue);
+          if (kind == 'pair') {
+            expect(File(visual[2]).existsSync(), isTrue);
+          } else {
+            expect(
+              int.parse(visual[2]),
+              inInclusiveRange(0, 3 * int.parse(visual[3]) - 1),
+            );
+          }
+        }
+        if (kind == 'picture') {
+          final bytes = packs.putIfAbsent(
+            visual[1],
+            () => File(visual[1]).readAsBytesSync(),
+          );
+          final start = int.parse(visual[2]);
+          final end = start + int.parse(visual[3]);
+          expect(end, lessThanOrEqualTo(bytes.length), reason: id);
+          expect(ascii.decode(bytes.sublist(start, start + 4)), 'RIFF');
+          expect(ascii.decode(bytes.sublist(start + 8, start + 12)), 'WEBP');
+          if (visual.length > 4) {
+            expect(visual, hasLength(8));
+            expect(visual[5], isNotEmpty);
+            expect(Uri.parse(visual[7]).host, 'commons.wikimedia.org');
+            if (visual[6] != '') expect(Uri.parse(visual[6]).scheme, 'https');
           }
         }
       }

@@ -2706,7 +2706,16 @@ Future<void> _openStudyUrl(String? value) async {
 }
 
 class _ReadingImage extends StatelessWidget {
-  const _ReadingImage({required this.path, this.caption, this.compact = false});
+  const _ReadingImage({
+    required this.path,
+    this.caption,
+    this.compact = false,
+    this.credit,
+    this.bytes,
+  });
+  // Wikimedia author, licence, licence URL and original file page.
+  final List<String>? credit;
+  final Uint8List? bytes;
   final bool compact;
   final String path;
   final String? caption;
@@ -2714,6 +2723,11 @@ class _ReadingImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final alt = caption?.trim();
+    final ImageProvider image = bytes == null
+        ? AssetImage(path)
+        : MemoryImage(bytes!);
+    Widget visibleImage(Image child) =>
+        bytes == null ? child : ColoredBox(color: Colors.white, child: child);
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return Center(
       child: Column(
@@ -2734,14 +2748,54 @@ class _ReadingImage extends StatelessWidget {
                       children: [
                         InteractiveViewer(
                           maxScale: 6,
-                          child: Image.asset(
-                            path,
-                            fit: BoxFit.contain,
-                            semanticLabel: alt,
-                            errorBuilder: (_, _, _) =>
-                                _StudyImageFallback(label: alt),
+                          child: visibleImage(
+                            Image(
+                              image: image,
+                              fit: BoxFit.contain,
+                              semanticLabel: alt,
+                              errorBuilder: (_, _, _) =>
+                                  _StudyImageFallback(label: alt),
+                            ),
                           ),
                         ),
+                        if (credit case final source?)
+                          Positioned(
+                            left: 8,
+                            right: 8,
+                            bottom: 8,
+                            child: Center(
+                              child: Material(
+                                color: const Color(0xe6081425),
+                                borderRadius: BorderRadius.circular(16),
+                                child: Wrap(
+                                  alignment: WrapAlignment.center,
+                                  children: [
+                                    TextButton(
+                                      onPressed: () =>
+                                          launchUrl(Uri.parse(source[3])),
+                                      child: Text(
+                                        source[0].isEmpty
+                                            ? (ru ? 'Источник' : 'Source')
+                                            : source[0],
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => launchUrl(
+                                        Uri.parse(
+                                          source[2].isEmpty
+                                              ? source[3]
+                                              : source[2],
+                                        ),
+                                      ),
+                                      child: Text(source[1]),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
                         Positioned(
                           top: 10,
                           right: 10,
@@ -2774,21 +2828,26 @@ class _ReadingImage extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.bottomRight,
                     children: [
-                      Image.asset(
-                        path,
-                        cacheWidth: _studyImageCacheWidth(context),
-                        semanticLabel: alt,
-                        excludeFromSemantics: alt == null || alt.isEmpty,
-                        fit: BoxFit.contain,
-                        frameBuilder: (_, child, frame, sync) =>
-                            sync || frame != null
-                            ? child
-                            : const _StudyImageFallback(
-                                label: null,
-                                loading: true,
-                              ),
-                        errorBuilder: (_, _, _) =>
-                            const _StudyImageFallback(label: null),
+                      visibleImage(
+                        Image(
+                          image: ResizeImage.resizeIfNeeded(
+                            _studyImageCacheWidth(context),
+                            null,
+                            image,
+                          ),
+                          semanticLabel: alt,
+                          excludeFromSemantics: alt == null || alt.isEmpty,
+                          fit: BoxFit.contain,
+                          frameBuilder: (_, child, frame, sync) =>
+                              sync || frame != null
+                              ? child
+                              : const _StudyImageFallback(
+                                  label: null,
+                                  loading: true,
+                                ),
+                          errorBuilder: (_, _, _) =>
+                              const _StudyImageFallback(label: null),
+                        ),
                       ),
                       const Padding(
                         padding: EdgeInsets.all(8),

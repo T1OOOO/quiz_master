@@ -3,31 +3,43 @@ part of 'main.dart';
 /// Theory only. The bank also contains visual answers, so practice must
 /// never consult this index while a round is in progress.
 class _StudyArtIndex {
-  _StudyArtIndex(this.rows, this.icons);
-  final Map<String, dynamic> rows, icons;
+  _StudyArtIndex(this.rows);
+  final Map<String, dynamic> rows;
   static final instance = _load();
+  // Read only the volume containing the selected articles. Copy each
+  // WebP so the Flutter image cache cannot pin entire volumes in memory.
+  final _volumes = <String, Future<ByteData>>{};
+  final _pictures = <String, Future<Uint8List>>{};
+  Future<Uint8List> picture(List<String> item) {
+    final file = item[1];
+    final key = '$file:${item[2]}';
+    final cached = _pictures[key];
+    if (cached != null) return cached;
+    if (_pictures.length >= 80) _pictures.remove(_pictures.keys.first);
+    if (!_volumes.containsKey(file) && _volumes.length >= 2) {
+      _volumes.remove(_volumes.keys.first);
+    }
+    final volume = _volumes.putIfAbsent(file, () => rootBundle.load(file));
+    return _pictures[key] = volume.then(
+      (bytes) {
+        final offset = int.parse(item[2]);
+        return Uint8List.fromList(
+          Uint8List.sublistView(bytes, offset, offset + int.parse(item[3])),
+        );
+      },
+      onError: (Object error) {
+        _pictures.remove(key);
+        if (_volumes[file] == volume) _volumes.remove(file);
+        throw error;
+      },
+    );
+  }
+
   static Future<_StudyArtIndex> _load() async {
     final json = jsonDecode(
       await rootBundle.loadString('assets/study/question-art.json'),
     ) as Map<String, dynamic>;
-    return _StudyArtIndex(json['questions'], json['icons']);
-  }
-
-  late final _pack = rootBundle.load('assets/quizipedia/question-symbols.bin');
-  final _bytes = <String, Uint8List>{};
-  Future<List<Uint8List>> symbols(List<String> codes) async {
-    final pack = await _pack;
-    return [
-      for (final code in codes)
-        _bytes.putIfAbsent(code, () {
-          final offset = icons[code][0] as int;
-          return Uint8List.sublistView(
-            pack,
-            offset,
-            offset + (icons[code][1] as int),
-          );
-        }),
-    ];
+    return _StudyArtIndex(json['questions']);
   }
 }
 
@@ -57,10 +69,124 @@ class _QuestionArt extends StatelessWidget {
                 child: child,
               ),
             );
-      if (item.first == 'photo')
-        return frame(_ReadingImage(path: item[1], compact: compact));
-      final focus = item.first == 'focus';
-      final scene = item.first == 'scene' || focus;
+      if (item.first == 'pair') {
+        return frame(
+          Row(
+            children: [
+              for (final path in item.skip(1))
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: _ReadingImage(path: path, compact: compact),
+                  ),
+                ),
+            ],
+          ),
+        );
+      }
+      if (item.first == 'coat') {
+        final cell = int.parse(item[2]);
+        final rows = int.parse(item[3]);
+        final label = ru ? 'ИИ-иллюстрация' : 'AI illustration';
+        Widget coat() => ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRect(
+                  child: FractionallySizedBox(
+                    widthFactor: 3,
+                    heightFactor: rows.toDouble(),
+                    alignment: Alignment(
+                      cell % 3 - 1.0,
+                      2 * (cell ~/ 3) / (rows - 1) - 1,
+                    ),
+                    child: Image.asset(
+                      item[1],
+                      fit: BoxFit.fill,
+                      semanticLabel: label,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: ColoredBox(
+                    color: const Color(0xb0081425),
+                    child: FittedBox(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          label,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        return frame(
+          InkWell(
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (ctx) => Dialog(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Stack(
+                    children: [
+                      coat(),
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: CloseButton(onPressed: () => Navigator.pop(ctx)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            child: coat(),
+          ),
+        );
+      }
+      if (item.first == 'picture') {
+        return frame(
+          FutureBuilder<Uint8List>(
+            key: ValueKey(question.id),
+            future: index.picture(item),
+            builder: (_, data) {
+              if (data.hasError) return const _StudyImageFallback(label: null);
+              if (!data.hasData)
+                return const Center(child: CircularProgressIndicator());
+              return _ReadingImage(
+                path: item[1],
+                bytes: data.data,
+                compact: compact,
+                credit: item.length > 4 ? item.sublist(4) : null,
+              );
+            },
+          ),
+        );
+      }
+      if (item.first == 'photo') {
+        return frame(
+          _ReadingImage(
+            path: item[1],
+            compact: compact,
+            credit: item.length > 2 ? item.sublist(2) : null,
+          ),
+        );
+      }
       Widget diagram() => ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: ColoredBox(
@@ -72,120 +198,33 @@ class _QuestionArt extends StatelessWidget {
               child: SizedBox(
                 width: 330,
                 height: 200,
-                child: scene
-                    ? FutureBuilder<List<Uint8List>>(
-                        future: index.symbols(item.sublist(focus ? 2 : 1)),
-                        builder: (_, images) {
-                          final data = images.data;
-                          if (data == null) return const SizedBox.shrink();
-                          return Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              if (focus)
-                                Positioned(
-                                  left: 6,
-                                  top: 6,
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(14),
-                                    child: Image.asset(
-                                      item[1],
-                                      width: 194,
-                                      height: 188,
-                                      fit: BoxFit.contain,
-                                    ),
-                                  ),
-                                ),
-                              for (final (i, bytes) in data.indexed.map(
-                                (e) => (e.$1 + (focus ? 1 : 0), e.$2),
-                              ))
-                                Positioned(
-                                  left: focus
-                                      ? 216
-                                      : i == 0
-                                      ? 25
-                                      : i == 1
-                                      ? 193
-                                      : 218,
-                                  top: i == 0
-                                      ? 20
-                                      : i == 1
-                                      ? 3
-                                      : 97,
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: i == 0
-                                          ? const Color(0xffa5d8f3)
-                                          : const Color(0xffd8ecf3),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(7),
-                                      child: Image.memory(
-                                        bytes,
-                                        width: i == 0 ? 146 : 82,
-                                        height: i == 0 ? 146 : 82,
-                                        excludeFromSemantics: true,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          );
-                        },
-                      )
-                    : Stack(
-                        children: [
-                          Positioned.fill(
-                            child: CustomPaint(painter: _QuestionDiagram(item)),
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: CustomPaint(painter: _QuestionDiagram(item)),
+                    ),
+                    if (item.first == 'element' && item[4].isNotEmpty)
+                      Positioned(
+                        right: 12,
+                        top: 34,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.asset(
+                            item[4],
+                            width: 136,
+                            height: 132,
+                            fit: BoxFit.contain,
                           ),
-                          if (item.first == 'element' && item[4].isNotEmpty)
-                            Positioned(
-                              right: 12,
-                              top: 34,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(14),
-                                child: Image.asset(
-                                  item[4],
-                                  width: 136,
-                                  height: 132,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            ),
-                        ],
+                        ),
                       ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       );
-      Widget expanded() => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          frameForDetail(diagram()),
-          if (scene)
-            Wrap(
-              alignment: WrapAlignment.center,
-              children: [
-                TextButton(
-                  onPressed: () =>
-                      launchUrl(Uri.parse('https://openmoji.org/')),
-                  child: Text(
-                    ru ? 'Ассоциации · OpenMoji' : 'Visual cues · OpenMoji',
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => launchUrl(
-                    Uri.parse(
-                      'https://creativecommons.org/licenses/by-sa/4.0/',
-                    ),
-                  ),
-                  child: const Text('CC BY-SA 4.0'),
-                ),
-              ],
-            ),
-        ],
-      );
+      Widget expanded() => frameForDetail(diagram());
       if (!compact) return expanded();
       return frame(
         Semantics(
