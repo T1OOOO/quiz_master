@@ -48448,5 +48448,293 @@
     "offset": 832412,
     "size": 17270,
     "sha256": "d983260cdd7a31dc1331a6cd18bcc7a5f81f00cf176e2a8423d4fb3eb4eac825"
+  },
+  "instruments/Piano": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 0,
+    "size": 9672,
+    "sha256": "9531ede9e49023ff2e06bf19f07a1b16d0b15776ccad16c3aab0c83254734253"
+  },
+  "instruments/Clavichord": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 9672,
+    "size": 10578,
+    "sha256": "df45cc63936e1285e82214b341ec1b62f650289fc85df9117038fe7546976bd6"
+  },
+  "instruments/Nyckelharpa": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 20250,
+    "size": 25230,
+    "sha256": "c4fc860514f5ef0970718045a49545e18bc78b240d645c229d3fab3c08bb5685"
+  },
+  "instruments/Harp": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 45480,
+    "size": 14560,
+    "sha256": "e12347c482d58e01c76170fa42cefa56bfd9312846e9545ab02efe99984a5826"
+  },
+  "instruments/Lyre": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 60040,
+    "size": 25268,
+    "sha256": "065f8c4e3ed14dff8d9319434e9e1697af0f630f810a7b559cc21e556fc128ee"
+  },
+  "instruments/Kantele": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 85308,
+    "size": 24348,
+    "sha256": "c3ea31d8224d9b53ac484b86b96a1c495a5e88cf1bc88455eae592a233de4de2"
+  },
+  "instruments/Zither": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 109656,
+    "size": 22274,
+    "sha256": "010c52f5ff750c330ffe6d9bd9613a77d97f09fa3c82d71716960ee23d549e14"
+  },
+  "instruments/Lute": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 131930,
+    "size": 22294,
+    "sha256": "eab7023922ae2d4175125f836cffbcba37c0b76e7f0e48d652e29fff07e6676b"
+  },
+  "instruments/Mandolin": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 154224,
+    "size": 19894,
+    "sha256": "f4ac2f8336f0f7da4fcbf667684d201eb5a31341d7bc5b5b397dff0cf6b81f3d"
+  },
+  "instruments/Classical guitar": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 174118,
+    "size": 20512,
+    "sha256": "e43989a7cd69ece5f0e3361fc23384d95fa0633dafc792d3337b0f8ecccad920"
+  },
+  "instruments/Bağlama": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 194630,
+    "size": 13842,
+    "sha256": "914c2b6e109b9c3a6a0ad714eb3412d4e0b4b2ab92dcc95ad737cc4ee4232fd2"
+  },
+  "instruments/Pipa": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 208472,
+    "size": 22046,
+    "sha256": "a68be94e0fc5eda726b6483c4a2c232569eaf31a02e5889841056ed2532e617d"
+  },
+  "instruments/Morin khuur": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 230518,
+    "size": 12772,
+    "sha256": "f6e4281c8ad6cfff0b6da01cb3cbb62e423621d6e55bd6470d933d943c6fe97a"
+  },
+  "instruments/Double bass": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 243290,
+    "size": 14104,
+    "sha256": "2d1839fe1f4967b7a571fd8ac82174cdb95917023bf6b5b9a1121eec5faa025a"
+  },
+  "instruments/Clarinet": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 257394,
+    "size": 11056,
+    "sha256": "476695da2c5af5a759782ded72b1c804520ab7435d670e1811f089d1b94375e6"
+  },
+  "instruments/Trombone": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 268450,
+    "size": 17250,
+    "sha256": "aabfdfcff78ddb0faa339b8b88622ae6b5c80db85a22a429fc70688ffca084f5"
+  },
+  "instruments/Serpent": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 285700,
+    "size": 15772,
+    "sha256": "4bbbd8e9459de19e6d0555e126c17330d7abca10df7063ee0368e1e7fe563e58"
+  },
+  "instruments/Shakuhachi": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 301472,
+    "size": 11720,
+    "sha256": "50c4ddd4b0f7c26187e1d9a12b44cb98e47fe13148b2cdb3daa1e84ef247c208"
+  },
+  "instruments/Duduk": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 313192,
+    "size": 14828,
+    "sha256": "d4056ca632f48c7f07bd2e84833e7b71c6baca73d2dcf68cb34a45f9634292fc"
+  },
+  "instruments/Ney": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 328020,
+    "size": 10884,
+    "sha256": "726c246db47e16850a89786d20f45cd20e511803e7c62707dfc015e025e3d5ba"
+  },
+  "instruments/Zurna": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 338904,
+    "size": 11972,
+    "sha256": "d0d326db9ac567955dcd727b2f336b0707f943bc0426ee8c7088bd28b7464aab"
+  },
+  "instruments/Pan flute": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 350876,
+    "size": 16900,
+    "sha256": "cf50cf103326e570f1f22915d463b350cd91161ca8996909fef3b3d244053514"
+  },
+  "instruments/Ocarina": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 367776,
+    "size": 10070,
+    "sha256": "6088cce23873d112779feab42e215267ea0cb9748257031ffca824787b49d7fb"
+  },
+  "instruments/Sheng": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 377846,
+    "size": 9538,
+    "sha256": "9ff473ae77bbc1138ecedb7cc6a2c980b4b39504e735c9dffea9e4f3df0baba0"
+  },
+  "instruments/Harmonica": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 387384,
+    "size": 17196,
+    "sha256": "4150a0d41d38aa0668eab385dec3643f667b549f695c0e89a7b2e81cb3ec1d6b"
+  },
+  "instruments/Taiko": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 404580,
+    "size": 24170,
+    "sha256": "89e09540cbaf5dd975486a3a48e9c7e1d3782aa2a4bb311ac46d94890bdbb3d1"
+  },
+  "instruments/Cajón": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 428750,
+    "size": 9390,
+    "sha256": "bf5b854ceeeef0e9e518103e1c4f15a76b803b333b7496f474055fd139f282af"
+  },
+  "instruments/Glockenspiel": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 438140,
+    "size": 14254,
+    "sha256": "a8770c490468c8bcd10093d577ff0b09909f969b7167dd49053ce7bcf0f5170d"
+  },
+  "instruments/Celesta": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 452394,
+    "size": 8318,
+    "sha256": "f02f80ed7a64724d5b1a87510f3f5793e9b90d0c33efeaa5e3bc5ea2f65f20a7"
+  },
+  "instruments/Gamelan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 460712,
+    "size": 20856,
+    "sha256": "05b6691cdc80d5cb9c7f57aed99d415402cfdc597668cfc6d4e7fee2dc1147da"
+  },
+  "instruments/Mbira": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 481568,
+    "size": 16290,
+    "sha256": "9c8aed13b27c8643d3ad429e753bd222595d154c3ad6a493a753a3057cedaf36"
+  },
+  "instruments/Jaw harp": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 497858,
+    "size": 9934,
+    "sha256": "5f795ad3d719a33bfda2b28cb35a3c3edc82b080c277715cecda62e79c5ef992"
+  },
+  "instruments/Castanets": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 507792,
+    "size": 15722,
+    "sha256": "af588336a2c0fa1fa2b0e7354bdc1270df55db6273367e742ca7c5bb7d01224d"
+  },
+  "instruments/Musical saw": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 523514,
+    "size": 16730,
+    "sha256": "9eda2ca57256033319dd6b9febb80640324225d615d712749e8c2c462452f8c5"
+  },
+  "instruments/Bayan": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 540244,
+    "size": 17052,
+    "sha256": "fc4628783a9f34eec4e1f8c92bc1dc8a7ead65f7b8fc6f415cb0b6aa5dcba5d1"
+  },
+  "instruments/Synthesizer": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-209.bin",
+    "offset": 557296,
+    "size": 16878,
+    "sha256": "8c29cd67a87d41654c86f7d34a3f267281735e0117e8ba989ce9ae87f37e8628"
   }
 }
