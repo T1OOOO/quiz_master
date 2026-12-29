@@ -6,17 +6,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/after_midnight.dart';
 
 void main() {
-  test('Each language has 32 distinct questions with four choices', () {
-    expect(midnightRounds.length, 4);
+  test('Each language has 200 distinct questions with four choices', () {
+    expect(midnightRounds.length, 10);
     for (final ru in [true, false]) {
       final prompts = <String>{};
       for (final round in midnightRounds) {
-        expect(round.cards.length, 8);
+        expect(round.cards.length, 20);
         for (final pair in round.cards) {
           final q = ru ? pair.ru : pair.en;
           expect(prompts.add(q.prompt), isTrue);
           expect(q.options.toSet().length, 4);
           expect(q.joke, isNotEmpty);
+          expect(q.options, everyElement(isNotEmpty));
+          expect(q.prompt, isNotEmpty);
         }
       }
     }
@@ -51,15 +53,15 @@ void main() {
 
       if (teams) await tap(find.text('Two teams'));
       await tap(find.text('Block chat'));
-      for (int i = 0; i < 8; i++) {
+      for (int i = 0; i < 20; i++) {
         final key = i.isEven ? 0 : 2;
         await tap(find.byKey(ValueKey('answer-$key')));
         expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
         await tap(find.byType(FilledButton));
       }
-      expect(find.text(teams ? 'Tangerines win!' : '4 / 8'), findsOneWidget);
+      expect(find.text(teams ? 'Tangerines win!' : '10 / 20'), findsOneWidget);
       await tap(find.text('Play again'));
-      expect(find.text('1 / 8'), findsOneWidget);
+      expect(find.text('1 / 20'), findsOneWidget);
       await tap(find.byType(BackButton));
       expect(find.text('Sofa Olympics'), findsOneWidget);
     });
