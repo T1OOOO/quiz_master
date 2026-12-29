@@ -6,6 +6,35 @@ class _StudyArtIndex {
   _StudyArtIndex(this.rows, this.icons);
   final Map<String, dynamic> rows, icons;
   static final instance = _load();
+  // Read only the volume containing the selected articles. Copy each
+  // WebP so the Flutter image cache cannot pin entire volumes in memory.
+  final _volumes = <String, Future<ByteData>>{};
+  final _pictures = <String, Future<Uint8List>>{};
+  Future<Uint8List> picture(List<String> item) {
+    final file = item[1];
+    final key = '$file:${item[2]}';
+    final cached = _pictures[key];
+    if (cached != null) return cached;
+    if (_pictures.length >= 80) _pictures.remove(_pictures.keys.first);
+    if (!_volumes.containsKey(file) && _volumes.length >= 3) {
+      _volumes.remove(_volumes.keys.first);
+    }
+    final volume = _volumes.putIfAbsent(file, () => rootBundle.load(file));
+    return _pictures[key] = volume.then(
+      (bytes) {
+        final offset = int.parse(item[2]);
+        return Uint8List.fromList(
+          Uint8List.sublistView(bytes, offset, offset + int.parse(item[3])),
+        );
+      },
+      onError: (Object error) {
+        _pictures.remove(key);
+        if (_volumes[file] == volume) _volumes.remove(file);
+        throw error;
+      },
+    );
+  }
+
   static Future<_StudyArtIndex> _load() async {
     final json = jsonDecode(
       await rootBundle.loadString('assets/study/question-art.json'),
@@ -48,7 +77,122 @@ class _QuestionArt extends StatelessWidget {
           child: child,
         ),
       );
-      if (item.first == 'photo') return frame(_ReadingImage(path: item[1]));
+      if (item.first == 'pair') {
+        return frame(
+          Row(
+            children: [
+              for (final path in item.skip(1))
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: _ReadingImage(path: path),
+                  ),
+                ),
+            ],
+          ),
+        );
+      }
+      if (item.first == 'coat') {
+        final cell = int.parse(item[2]);
+        final rows = int.parse(item[3]);
+        final label = ru ? 'ИИ-иллюстрация' : 'AI illustration';
+        Widget coat() => ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRect(
+                  child: FractionallySizedBox(
+                    widthFactor: 3,
+                    heightFactor: rows.toDouble(),
+                    alignment: Alignment(
+                      cell % 3 - 1.0,
+                      2 * (cell ~/ 3) / (rows - 1) - 1,
+                    ),
+                    child: Image.asset(
+                      item[1],
+                      fit: BoxFit.fill,
+                      semanticLabel: label,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: ColoredBox(
+                    color: const Color(0xb0081425),
+                    child: FittedBox(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          label,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        return frame(
+          InkWell(
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (ctx) => Dialog(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Stack(
+                    children: [
+                      coat(),
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: CloseButton(onPressed: () => Navigator.pop(ctx)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            child: coat(),
+          ),
+        );
+      }
+      if (item.first == 'picture') {
+        return frame(
+          FutureBuilder<Uint8List>(
+            key: ValueKey(question.id),
+            future: index.picture(item),
+            builder: (_, data) {
+              if (data.hasError) return const _StudyImageFallback(label: null);
+              if (!data.hasData)
+                return const Center(child: CircularProgressIndicator());
+              return _ReadingImage(
+                path: item[1],
+                bytes: data.data,
+                credit: item.length > 4 ? item.sublist(4) : null,
+              );
+            },
+          ),
+        );
+      }
+      if (item.first == 'photo') {
+        return frame(
+          _ReadingImage(
+            path: item[1],
+            credit: item.length > 2 ? item.sublist(2) : null,
+          ),
+        );
+      }
       final focus = item.first == 'focus';
       final scene = item.first == 'scene' || focus;
       Widget diagram() => ClipRRect(
