@@ -69842,5 +69842,1215 @@
     "offset": 1407606,
     "size": 61238,
     "sha256": "750e057e1fcb03b90dd213c64f806e2cd26e5529cb0af598f231952e85588131"
+  },
+  "rareinstruments/Upright serpent": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/500939",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 7080,
+    "sha256": "0966f5ece553c954180f937b451e321f1b9fcf5eb5b6a01827dcbe5e1f4fcdf2"
+  },
+  "rareinstruments/Forveille serpent": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Forveille, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501672",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 7080,
+    "size": 6738,
+    "sha256": "69e800b829c8e35662b925f8469f721ab499721e67999f26f764785369c79f82"
+  },
+  "rareinstruments/Russian bassoon": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501493",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 13818,
+    "size": 7706,
+    "sha256": "d6542921ab34ca9653a73423d65e9163a03964d1b1d0612a92941697d439aa1f"
+  },
+  "rareinstruments/Kamancheh": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/500952",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 21524,
+    "size": 13870,
+    "sha256": "0c3a2832508be0b9562473a9e921fe0e40e8f2c77cf65477bf7d0dec3e25b95b"
+  },
+  "rareinstruments/Earthenware trumpet": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501199",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 35394,
+    "size": 33278,
+    "sha256": "62c0de93d8f57e285d9e1afceca98f0dfb3a20bec76da806c437727c5a659df0"
+  },
+  "rareinstruments/Double recorder": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501516",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 68672,
+    "size": 1942,
+    "sha256": "57309418cf01306d45542a43d1e7a045983035b59bcb9bccfa3415e22a35144e"
+  },
+  "rareinstruments/Lyre guitar": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Gennaro Fabricatore, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501643",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 70614,
+    "size": 23262,
+    "sha256": "b6795780ef18801fbdf44ce9d47169de49a7b4404b59065bd432cfcb6f821958"
+  },
+  "rareinstruments/French pedal harp": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501663",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 93876,
+    "size": 17754,
+    "sha256": "c374a9bed26719b286a96987004d9cf2c0c84f587f4e52bcf60f62862daf0e06"
+  },
+  "rareinstruments/Welsh triple harp": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "John Richards, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501665",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 111630,
+    "size": 17528,
+    "sha256": "27b622222fa82ab2dd0e770d017262bb7e1d5e63ae3e1e7bb8509720cb2043d0"
+  },
+  "rareinstruments/Cornet-trompe": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Alphonse Sax, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501683",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 129158,
+    "size": 13140,
+    "sha256": "b4a501f20144507dffa19a70647019a1e662f5c63b9df6a9884cbbb494b385c6"
+  },
+  "rareinstruments/Cornett": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501710",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 142298,
+    "size": 2180,
+    "sha256": "d3320824a2447e79989bd5ba793befee756ab2665fe3ad0179c9ac2b8ac9a528"
+  },
+  "rareinstruments/Vox humana": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "William Maurice Cahusac, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501711",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 144478,
+    "size": 2468,
+    "sha256": "5ec2cc775eda3236f0beb6a5a24552636b79079aa9d2ae9b3d0c09f70470fd65"
+  },
+  "rareinstruments/Rocking melodeon": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Abraham Prescott, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501765",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 146946,
+    "size": 39410,
+    "sha256": "e84f70728e6b0760c921db43fb97ec024e59e506b9e95f8776781c37103503b7"
+  },
+  "rareinstruments/Work-box piano": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501775",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 186356,
+    "size": 25336,
+    "sha256": "00b3b2e087fb99e0a662bf25b77cdd4fbfbd93fbd70b58eb92215802be0b7cf6"
+  },
+  "rareinstruments/Melophone": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501776",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 211692,
+    "size": 12174,
+    "sha256": "8bf06b23187b01f9a77cbc082a1239b2fa2742666ffd90304792d2aae144ef0d"
+  },
+  "rareinstruments/Italian virginal": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501780",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 223866,
+    "size": 32664,
+    "sha256": "d5c061ada3da00f26ccb3873287b9fd9490c0a5880912af25bc8c386c4e306ea"
+  },
+  "rareinstruments/Clavicytherium": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501791",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 256530,
+    "size": 24478,
+    "sha256": "2eaea9ca0667ba21856e1e939e1d7a4decb1ed499d725abee226dcc3f4678885"
+  },
+  "rareinstruments/Pottery flute and rattle": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501843",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 281008,
+    "size": 27872,
+    "sha256": "7ed8b059b0f014fcaa47796cfff227dcd121bfbae8c39a72a6d17c5124e45446"
+  },
+  "rareinstruments/Basset horn": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501953",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 308880,
+    "size": 5834,
+    "sha256": "070b543f359047d85862a119bcaf491c6bfacb21e1e3ced1b247bed244842896"
+  },
+  "rareinstruments/Harp guitar": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Emilius N. Scherr, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502094",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 314714,
+    "size": 6886,
+    "sha256": "365c7ad3b384a20e779e44ad58829b429c4fb8e56fa89459f56ef36396100454"
+  },
+  "rareinstruments/Early bass clarinet": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502198",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 321600,
+    "size": 7752,
+    "sha256": "7cdaa8d6bd7eaa4866eb9666364ade4c13a5fb0a31b1b6c8db98b71ae2b0eec7"
+  },
+  "rareinstruments/Half-contrabassoon": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Galander, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502238",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 329352,
+    "size": 4556,
+    "sha256": "ea21fe5854b7c1892a86d851481f903cf2612103ea56bce7a42c89e13d961060"
+  },
+  "rareinstruments/Tonggu": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502267",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 333908,
+    "size": 31124,
+    "sha256": "0c376f29f6a766345e516721dd2c4b5e674d5a3946f158f5b839bcb6f0d2fddc"
+  },
+  "rareinstruments/Russian hunting horn": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Nicolas N. Fedorov, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502342",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 365032,
+    "size": 3802,
+    "sha256": "382bb6a56e2d6a5f6c805b49512ecccd63eacbc3340fcdee8d601b2d811999d2"
+  },
+  "rareinstruments/Sarrusophone": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Gautrot-Marquet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502359",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 368834,
+    "size": 4664,
+    "sha256": "e454f7b2359dbb01433585645b7375fb79c6c637bb1b17e5fa510aedd4ce4105"
+  },
+  "rareinstruments/Fireman's trumpet": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502412",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 373498,
+    "size": 11950,
+    "sha256": "375c2fb0564697089eccbbde9f87b0f26168fc3d521962cf26d164390124fb4c"
+  },
+  "rareinstruments/Musical glasses": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "F.H. Smith, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502419",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 385448,
+    "size": 28178,
+    "sha256": "bcc15240fba9d1c598a017057e57e5bd3411c506eec18b06a7aa76d25b77178e"
+  },
+  "rareinstruments/Egyptian clappers": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502442",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 413626,
+    "size": 20596,
+    "sha256": "a0e6adead10152745bd49a36782ca3676b79e3d068b28232a8f8e40e4be2613e"
+  },
+  "rareinstruments/Baryton": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Johann Joseph Stadlmann, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/502450",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 434222,
+    "size": 11272,
+    "sha256": "d221bc57a32a2a2be9e97d28c1276aada6a160178ef57378b1b871defd368d66"
+  },
+  "rareinstruments/Arpeggione": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Johann Georg Staufer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503047",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 445494,
+    "size": 8542,
+    "sha256": "f994c30b2d2bcfeecf43d9fd7de63ca95b5ce96e123204ada9261b17a9cea112"
+  },
+  "rareinstruments/English guitar": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503372",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 454036,
+    "size": 15638,
+    "sha256": "82cd2cea5fb373d499b66e4ef66a3a051fcf100c0d4c2422ad0c6ba30baa7f13"
+  },
+  "rareinstruments/Double virginal by Ruckers": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Hans Ruckers the Elder, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503676",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 469674,
+    "size": 23848,
+    "sha256": "fe4f6626bb9fefa37cbaf4a85083d719e01cb9ad28a6f2787dfaa0eec2d72c85"
+  },
+  "rareinstruments/Hardanger fiddle": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Trond Isaksen Flatebø, Isak Nielsen Botnen, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503795",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 493522,
+    "size": 10424,
+    "sha256": "e17b6c5d92476fb64b3fdd9f91576f1f751722a8562cd33c162fc75a84eed379"
+  },
+  "rareinstruments/Bone trumpet": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503796",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 503946,
+    "size": 6486,
+    "sha256": "a268d0765844e5bc8e228d709fdcdbbb13f6e74fa4a087baf9c813667aaa71c2"
+  },
+  "rareinstruments/Keyed bugle": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Elbridge G. Wright, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503810",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 510432,
+    "size": 13040,
+    "sha256": "ce75dcb6d8cabea8c59bb53f25b9bc2fe9cae8bb2e2bc2ccad7574657661df5d"
+  },
+  "rareinstruments/Positive organ": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503897",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 523472,
+    "size": 37474,
+    "sha256": "7c9296c16e12c9b0d8270b628d97ea1b97c77d6300f9b5b935bfe1c75f421a2d"
+  },
+  "rareinstruments/Omnitonic horn": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Charles Joseph Sax, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503956",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 560946,
+    "size": 18010,
+    "sha256": "6f1361bde1e439cd579cf20904191e0a61db5ddb75aa1a730758716d1ebcdc1b"
+  },
+  "rareinstruments/Musical clock": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Martin Vanlo?, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503974",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 578956,
+    "size": 24880,
+    "sha256": "6d08e6dddf8e976d5681c77e2a6e6a994307f6404fd9b794507a6e3351d27669"
+  },
+  "rareinstruments/Mustel harmonium": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Victor and Auguste Mustel, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504397",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 603836,
+    "size": 23148,
+    "sha256": "5f044e165878a6d64e0f6b711b1d1d00dc1171770e248a81675d0503e7834784"
+  },
+  "rareinstruments/Kin bowl gong": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504431",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 626984,
+    "size": 33512,
+    "sha256": "9f62b66a9a22c2c3273dc31e923cab6c39c936330d1ec6ea64c73ca8f4689a81"
+  },
+  "rareinstruments/Cécilium": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Arthur Quentin de Gromard, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504434",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 660496,
+    "size": 9084,
+    "sha256": "0978828a7817b517e3ef001ad988010e7abbcf2a35a55d3d3d17d9237b6d0f11"
+  },
+  "rareinstruments/Bass saxhorn": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Adolphe Sax, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504593",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 669580,
+    "size": 13830,
+    "sha256": "9f5ab2df2a521ed5dcfa6d528acb38db27b71a87306f098fcd0d890fe96c7d7b"
+  },
+  "rareinstruments/Laba trumpet": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504717",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 683410,
+    "size": 2714,
+    "sha256": "ce185b68e895ecdab645e010b802def3a49c3695a7346d558df4ac43680b3ea0"
+  },
+  "rareinstruments/Ophicleide": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Bartsch, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504737",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 686124,
+    "size": 8316,
+    "sha256": "9659d836b9b57bcfb4e5fc2d3f6260b6c7afd8118a322234a14ffcbcd6225587"
+  },
+  "rareinstruments/Regal": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504753",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 694440,
+    "size": 14646,
+    "sha256": "88a2aafaca5aecf156722d94fac690b2a393c9ef2ea1ab4d19347179aaacbebe"
+  },
+  "rareinstruments/Flageolet": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "De Haze?, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504949",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 709086,
+    "size": 2710,
+    "sha256": "0af219028ce00b7f33fd65687440771f72393e168d4e0c26f2c70ed3613a92d1"
+  },
+  "rareinstruments/Muselar by Ruckers": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Joannes Ruckers, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/505004",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 711796,
+    "size": 27960,
+    "sha256": "f2c75eb16bfd6cf28b7c6a6b9d33a4e2844deaa3123a981fcd8142c79fa4af7e"
+  },
+  "rareinstruments/Claviorganum": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Herman Willenbrock, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/505209",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 739756,
+    "size": 45604,
+    "sha256": "dc7affed7bfccead1813c4d6ac78b19bebd14285fcdf4b21d821cb3b3d16b802"
+  },
+  "rareinstruments/Mahora thuk": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/505332",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 785360,
+    "size": 15728,
+    "sha256": "3850ad7c2387a52ca152dcedf906872a5ac497c510b42b65cdcf23da81e43749"
+  },
+  "rareinstruments/Lyre piano": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Johann Christian Schleip, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/505333",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 801088,
+    "size": 16114,
+    "sha256": "df71b11f3919b74a091603d61b4d599e03d33cc0094ba315c48747fda28cdda6"
+  },
+  "rareinstruments/Soprano dulcian": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/505677",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 817202,
+    "size": 4402,
+    "sha256": "097e8500c4bb4966daab6af7f9410d888073f7b0af2bab7c71c3419ea400c403"
+  },
+  "rareinstruments/Tanjore tambura": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/505818",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 821604,
+    "size": 8972,
+    "sha256": "b61fce0654b31cf0245e7d15cb1ca4ab7fbd52e553928cb47879899017983730"
+  },
+  "rareinstruments/Lavta": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/506063",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 830576,
+    "size": 10960,
+    "sha256": "b72adb474bc5f3032cf5024972e15e06f00ef356d2d00c1120287f4604f8cac7"
+  },
+  "rareinstruments/Valve trombone by Sax": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Adolphe Sax, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/652387",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 841536,
+    "size": 12592,
+    "sha256": "309f45d9a1683be802a2e3895c1062f5e24b150c2ed76bf6bef2f9d118359344"
+  },
+  "rareinstruments/Xiangpu's Treasure": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/670501",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 854128,
+    "size": 5608,
+    "sha256": "6087bb63db05aae3f60d33bedaf1f5d35b7ef47cd49c5ed29b573f7794616e3d"
+  },
+  "rareinstruments/Ekure bell": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/684576",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 859736,
+    "size": 16134,
+    "sha256": "018778a9d9a8dcfebf0a8cf6dcfb6bcab455f88291832d1ae7d1a12505029f9f"
+  },
+  "rareinstruments/Vivi-Tone electric guitar": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Vivi-Tone, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/718444",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 875870,
+    "size": 8740,
+    "sha256": "399279ad78eaf9a6363e2e5c9b701d0ffab4f6f57277eac18de6bb42dc74f90d"
+  },
+  "rareinstruments/Suzu bells": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/500655",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 884610,
+    "size": 6916,
+    "sha256": "9a1b0bda94d1d4afc4be5c9368a3948443eec7043158e42b486d66867dcbcd04"
+  },
+  "rareinstruments/Crystal flute": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Claude Laurent, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/501534",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 891526,
+    "size": 6740,
+    "sha256": "f275db29b0ec0ce4de72021f50966378f4120662ca1de6cafa493f05f32b64f6"
+  },
+  "rareinstruments/Italian spinet of 1540": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503043",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 898266,
+    "size": 13884,
+    "sha256": "ecc8ae9485b6d718e343200ce67d9f6a556e3a5f2c1fba9713e3e467f45cef49"
+  },
+  "rareinstruments/Automaton clock with an organ": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Veit Langenbucher, Samuel Bidermann, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503530",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 912150,
+    "size": 15758,
+    "sha256": "9e48aa49ed0f77ae6b38ad42a6d1735b8aa5fbb1d1e31dee00be0ef47930cf8b"
+  },
+  "rareinstruments/Musette de cour": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503578",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 927908,
+    "size": 12520,
+    "sha256": "37d304e4c63c7a76edc7774cdecb7842b1a23194f13f8defb0d8c0731bb414ac"
+  },
+  "rareinstruments/Archlute": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "David Tecchler, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503613",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 940428,
+    "size": 7518,
+    "sha256": "441adcb4e77fbf78aea59cc932c116a9cfd5a8f0c20c0d6211a6267ad478fd15"
+  },
+  "rareinstruments/Dranyen": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/503939",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 947946,
+    "size": 7780,
+    "sha256": "4f0d107e4c3de27077ff6395ae2fc5a2fc1b220fc7df7fffc65d72100b7b4d1f"
+  },
+  "rareinstruments/Walking-stick flute": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Georg Henrich Scherer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/504497",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 955726,
+    "size": 3906,
+    "sha256": "37688c3f7e6de779f7a3a2a7550c0e4ba684d69c2479c9bb75434ac616ac83fb"
+  },
+  "rareinstruments/Silver kettledrums": {
+    "asset": "assets/quizipedia/guide-photos/rareinstruments.bin",
+    "author": "Franz Peter Bunsen, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/506174",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 959632,
+    "size": 12920,
+    "sha256": "950fca8138f653987e3d8baedd2b31664af14cf673d87c104ae27f8586c567ce"
+  },
+  "paintings/La Grenouillère": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Claude Monet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437135",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 68766,
+    "sha256": "202454d69ec5c1c6a8221eb76f9ac45a922221d27467a6b459f0fd4b4523439c"
+  },
+  "paintings/Bridge over a Pond of Water Lilies": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Claude Monet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437127",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 68766,
+    "size": 98548,
+    "sha256": "ff2d10fb08f3b8e409ff86b680b74135bbf0eecfd9179b4a0cca8b083e957ade"
+  },
+  "paintings/Haystacks (Effect of Snow and Sun)": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Claude Monet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437122",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 167314,
+    "size": 28592,
+    "sha256": "e2fab4eae93c96e060f36c7930211b8588fb5bc7c3a607607a22acf8065179d0"
+  },
+  "paintings/Rouen Cathedral: The Portal (Sunlight)": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Claude Monet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437124",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 195906,
+    "size": 54792,
+    "sha256": "fd1fabe50d5980ce3d1ff4c58e0b4c6dd1ce7ac18402cfc61ee95e5820a507bb"
+  },
+  "paintings/The Houses of Parliament (Effect of Fog)": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Claude Monet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437128",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 250698,
+    "size": 31462,
+    "sha256": "62067a91b40fe6a92730c72ab5e5954dc6a2334a8a353640cbdf483d269af86e"
+  },
+  "paintings/Camille Monet on a Garden Bench": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Claude Monet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/438003",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 282160,
+    "size": 56382,
+    "sha256": "4fb2c4868ab91a09facbd6c86f80bcc699325e51847d1515150652041fe1aa34"
+  },
+  "paintings/Cypresses": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vincent van Gogh, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437980",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 338542,
+    "size": 96308,
+    "sha256": "93ec000265a6f9146d3dd3a9ec5c9a2e6ee1afffbc3a1a2987b51623fd1daef0"
+  },
+  "paintings/L'Arlésienne": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vincent van Gogh, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436529",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 434850,
+    "size": 40480,
+    "sha256": "64bc9b644acb626e08d6da65797a5daa51d50e181e2a2c2ecd7f1c423b3f798e"
+  },
+  "paintings/Oleanders": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vincent van Gogh, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436530",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 475330,
+    "size": 61850,
+    "sha256": "350ba757d9ba2edff33457e70000588e17149200399a7817dbdb1a240ef452d9"
+  },
+  "paintings/Roses": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vincent van Gogh, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436534",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 537180,
+    "size": 60366,
+    "sha256": "de67f9d95fdb4c1c1ced1fd24a20bfdc063c351ccbe3cd2dd9307bf91ca855d7"
+  },
+  "paintings/La Berceuse": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vincent van Gogh, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437984",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 597546,
+    "size": 57984,
+    "sha256": "6c030fa15487c038b34ad1c11da6cf409cbcf95a4da4363bd9afedf3177710b5"
+  },
+  "paintings/The Flowering Orchard": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vincent van Gogh, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436527",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 655530,
+    "size": 101118,
+    "sha256": "49282784b9e6107936348216c0625fc25e65ace1795ee985e53b6244c2130110"
+  },
+  "paintings/The Gulf of Marseilles Seen from L'Estaque": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Paul Cézanne, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435872",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 756648,
+    "size": 35428,
+    "sha256": "171a6e931d56e162281afe650235f13b20407815af800e2f29938e871944bc2f"
+  },
+  "paintings/Still Life with Apples and a Pot of Primroses": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Paul Cézanne, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435882",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 792076,
+    "size": 34782,
+    "sha256": "8ce5d5a3d4ecdf50fa77a42bfe882d6196b08d67a0898e3e8a75c15b7ee0bc43"
+  },
+  "paintings/The Siesta": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Paul Gauguin, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436449",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 826858,
+    "size": 49502,
+    "sha256": "e1fc5d39cdd64959d009d9156854b221db8074c67f44003c21478adab498e1e4"
+  },
+  "paintings/Young Lady in 1866": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Édouard Manet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436964",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 876360,
+    "size": 14304,
+    "sha256": "54ea76a83011745c64075ecd9e5939c20b2dd40c9e98deede1482bdb63bb3729"
+  },
+  "paintings/Mademoiselle V. in the Costume of an Espada": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Édouard Manet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436945",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 890664,
+    "size": 21876,
+    "sha256": "0bdb29cee72c58b0e6e83fe4543fc6087e55b7f6900fb7894a5c42caac93d791"
+  },
+  "paintings/Dancers Practicing at the Barre": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Edgar Degas, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436139",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 912540,
+    "size": 24182,
+    "sha256": "cefe57c4251f5c23abbb792a1af32cc31e20b796d9455df23c7b1b8f2965be55"
+  },
+  "paintings/The Rehearsal of the Ballet Onstage": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Edgar Degas, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436155",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 936722,
+    "size": 37658,
+    "sha256": "e10b440455448255a677d0110f1450c2ca79a2d9e0d0df4b4f30633b36a6bf60"
+  },
+  "paintings/At the Milliner's": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Edgar Degas, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436126",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 974380,
+    "size": 27686,
+    "sha256": "f4910dd3805a17461f7999e0ee3afb94fa93189bb00e6ed65c76142f42d8379f"
+  },
+  "paintings/Young Woman Knitting": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Berthe Morisot, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437159",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1002066,
+    "size": 48856,
+    "sha256": "fbf649703cfe27e00efcbe2c0795020e1eaf517fe3f44f82b9b755099c3135d6"
+  },
+  "paintings/The Garden of the Tuileries on a Winter Afternoon": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Camille Pissarro, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437312",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1050922,
+    "size": 55192,
+    "sha256": "132ba92b74360ad7341a25102079fb30f2c1a3598d08f78fe7a9f1bce8c6924a"
+  },
+  "paintings/Retreat from the Storm": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Jean-François Millet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/438616",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1106114,
+    "size": 28550,
+    "sha256": "0bd0f20e507fbec6a5687365efceee95a0444ba87880210cc1f11e5ff34ece41"
+  },
+  "paintings/The Source of the Loue": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Gustave Courbet, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436023",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1134664,
+    "size": 57672,
+    "sha256": "cacbe930b79c6178a24a3b1f05821791cfd5ef448a99bd4aaf52fd6e45e4aef4"
+  },
+  "paintings/Hagar in the Wilderness": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Camille Corot, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435962",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1192336,
+    "size": 35302,
+    "sha256": "549c3a68b231ce0c270e91015979b6f1c5f6c1a07ed12ec038064d89f75dd234"
+  },
+  "paintings/Tiger and Cubs": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Jean-Léon Gérôme, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436484",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1227638,
+    "size": 21840,
+    "sha256": "45a2f08ac7f609332493dc16472258b3f7710a03ab86a453537947ab46e09276"
+  },
+  "paintings/Weaning the Calves": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Rosa Bonheur, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435703",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1249478,
+    "size": 41330,
+    "sha256": "4299e8212dbe343f3dd60788dc1efe32172c3fceb23b86623400301435b286a1"
+  },
+  "paintings/Allegory of the Catholic Faith": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Johannes Vermeer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437877",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1290808,
+    "size": 27848,
+    "sha256": "572bb2139c34b02c9e97643916befd8864ace9edb54e00125f779af57d9b8c01"
+  },
+  "paintings/Woman with a Lute": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Johannes Vermeer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437880",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1318656,
+    "size": 17986,
+    "sha256": "6ac4d228c1dca0825eaf805f256ab5e920855f7348ee54a8207c9094d86c4101"
+  },
+  "paintings/Flora": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Rembrandt, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437398",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1336642,
+    "size": 24506,
+    "sha256": "f28fbcc0f985a07f0fc18fa1b37608772324ae0697d8cae2bbf385a5150ba005"
+  },
+  "paintings/Man with a Magnifying Glass": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Rembrandt, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437399",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1361148,
+    "size": 8688,
+    "sha256": "f33b8e5ade7386ecd477848dd39c274ed8e2eb05574028dd74eb72e955a951ae"
+  },
+  "paintings/Young Man and Woman in an Inn": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Frans Hals, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436616",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1369836,
+    "size": 23848,
+    "sha256": "34d27321c7a4e05590d58d00c1320a1cafbc823b07d8ab0db02b85b85fcfc898"
+  },
+  "paintings/Merrymakers at Shrovetide": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Frans Hals, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436622",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1393684,
+    "size": 42492,
+    "sha256": "1ab05c6ec70c5f987dd45245a5631aa2382c30f5528b1557df386ce89be4868b"
+  },
+  "paintings/Lucas van Uffel": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Anthony van Dyck, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436253",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1436176,
+    "size": 22440,
+    "sha256": "0f4495ad70dd768d7ca1f742065565fbb94876d127a45cf5a27a0a77faafb394"
+  },
+  "paintings/The Adoration of the Shepherds": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "El Greco, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436570",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1458616,
+    "size": 23774,
+    "sha256": "ff5b5b0b83e073777bf063495948e3720508638ccddfa8112250f36f1d14b53f"
+  },
+  "paintings/The Last Communion of Saint Jerome": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Botticelli, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435728",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1482390,
+    "size": 49236,
+    "sha256": "84fad2445ccb769a5743be9b3338acef7244477e483d00c3fa5b0993980b6cb0"
+  },
+  "paintings/The Meditation on the Passion": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Vittore Carpaccio, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/435851",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1531626,
+    "size": 51684,
+    "sha256": "8be41edd1d134b9f8213e410d3b062a4d7d4104d5c5d8727346fb8e6431502d4"
+  },
+  "paintings/Portrait of a Woman with a Man at a Casement": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Fra Filippo Lippi, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436896",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1583310,
+    "size": 31564,
+    "sha256": "514b6ac390adf00b21cf16462cc085bc2453a4a225a6016bb2b52713d396dfe0"
+  },
+  "paintings/Elizabeth Farren": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Sir Thomas Lawrence, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436851",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1614874,
+    "size": 21508,
+    "sha256": "5c1655cd8fe22cdcdc350b8626fd57eda281b395b9b095727f8a9602d265c5db"
+  },
+  "paintings/Madame Leblanc": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Jean Auguste Dominique Ingres, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436703",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1636382,
+    "size": 37730,
+    "sha256": "7e50d6d131c6a7be7e92dadb66b70f7b086c45f08aeec71e0e6de262bcea16dd"
+  },
+  "paintings/Wolf and Fox Hunt": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Peter Paul Rubens, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437536",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1674112,
+    "size": 47932,
+    "sha256": "cecd811ac58bf071a6b8d499d48129d83ba65708e78f4aeeb8f031f1a2fdc925"
+  },
+  "paintings/Snap the Whip": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Winslow Homer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/11140",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1722044,
+    "size": 42910,
+    "sha256": "32cb0e84c8b65ccfbe22d2cdf89ec27c5bdb439df62e204b6f5933ae7bb2045a"
+  },
+  "paintings/The Veteran in a New Field": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Winslow Homer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/11145",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1764954,
+    "size": 60112,
+    "sha256": "b11b42c4bb6377c8ef3ec35ab26d6f8528f5f5da3290807bd199f0b54f38a8dd"
+  },
+  "paintings/Prisoners from the Front": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Winslow Homer, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/11133",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1825066,
+    "size": 35168,
+    "sha256": "99c3b2ce3a71b8430138861fe183857daf32f9aea9f0a80b196126bd31bf1252"
+  },
+  "paintings/The Wyndham Sisters": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "John Singer Sargent, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/12477",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1860234,
+    "size": 24874,
+    "sha256": "e274a994a4e6820034afba3b68d8d1a2de568db4d10cc3a61c3f5903d84a9f36"
+  },
+  "paintings/Lady at the Tea Table": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Mary Cassatt, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10391",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1885108,
+    "size": 47222,
+    "sha256": "84b0ae18fbb008ebc1ff4848e16007133315fcecf163cea7e6f3d358f03103a8"
+  },
+  "paintings/The Thinker: Portrait of Louis N. Kenton": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Thomas Eakins, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10827",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1932330,
+    "size": 11602,
+    "sha256": "87ab44a7fe5612eee2f848c020d716741405312b4327a003edb5994f81d07659"
+  },
+  "paintings/Approaching Thunder Storm": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Martin Johnson Heade, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/11050",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1943932,
+    "size": 16602,
+    "sha256": "7619e607b6f7b4104fa3e7f1ea91de037b33d2b14b0c2012637ebf6e32d43074"
+  },
+  "paintings/Winter in Union Square": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Childe Hassam, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/16881",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1960534,
+    "size": 63278,
+    "sha256": "7c13e3dfedd6700d88c4cd01fe2903522ed19fcc674c253c37a22bf8114ede54"
+  },
+  "paintings/Aurora Borealis": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Frederic Edwin Church, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://americanart.si.edu/collections/search/artwork/?id=4806",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2023812,
+    "size": 12748,
+    "sha256": "61639c1efe1ab4a8fdd846323f129b80145f90a8de3284ab6a296c7a74c7207e"
+  },
+  "paintings/Among the Sierra Nevada, California": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Albert Bierstadt, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://americanart.si.edu/collections/search/artwork/?id=2059",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2036560,
+    "size": 21912,
+    "sha256": "067492fba64676ca8eacd8c27e140de773d9e4cab2c78aee9b9d8ecedb088207"
+  },
+  "paintings/The Flying Dutchman": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "Albert Pinkham Ryder, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://americanart.si.edu/collections/search/artwork/?id=21446",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2058472,
+    "size": 71860,
+    "sha256": "fa53420882360526ba81b68893304ad2615631201b02582b4b6dcaca1e44e036"
+  },
+  "paintings/The Princess from the Land of Porcelain": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "James McNeill Whistler, Freer Gallery of Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://asia.si.edu/object/F1903.91a-b/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2130332,
+    "size": 50380,
+    "sha256": "f34f6c6b03648fa01ce15d5ee90010840b61add5d4d0a112135763eb8f21293b"
+  },
+  "paintings/Harmony in Green and Rose: The Music Room": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "James McNeill Whistler, Freer Gallery of Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://asia.si.edu/object/F1917.234a-b/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2180712,
+    "size": 42086,
+    "sha256": "f48d7e873b9dbdff6b9458e8cc34770d7108314fe6e56827f265d4741a0aa0d2"
+  },
+  "paintings/Nocturne: Blue and Silver, Battersea Reach": {
+    "asset": "assets/quizipedia/guide-photos/add-225.bin",
+    "author": "James McNeill Whistler, Freer Gallery of Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://asia.si.edu/object/F1902.97a-b/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2222798,
+    "size": 17048,
+    "sha256": "5a429a8bdf7d8d01559f47abedb61e51f45f74f53df139a95b81347bcb24bc84"
   }
 }

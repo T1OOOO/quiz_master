@@ -1003,6 +1003,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.rocket_launch_outlined,
   ),
   _VarietyItem.guide(
+    id: 'rareinstruments',
+    title: 'Редкие музыкальные инструменты',
+    description: 'Серпент, арпеджионе, мелофон и другие музейные диковины',
+    section: 'Культура и досуг',
+    icon: Icons.queue_music_rounded,
+  ),
+  _VarietyItem.guide(
     id: 'instruments',
     title: 'Музыкальные инструменты',
     description:
