@@ -3,6 +3,18 @@
 library;
 
 const studyTitlesEn = <String, String>{
+  'fun-memes': 'Explaining Memes to Grandma',
+  'fun-pets': 'Stars of 2026: Cats, Memes and Beasts',
+  'fun-tracks': 'Name That Tune, No Music',
+  'fun-year': 'What on Earth Was 2026?',
+  'fun-macro': 'Nose to the Glass',
+  'fun-picto': 'Grisha the Robot\'s Picture Puzzles',
+  'fun-ai': 'The AI Has Done It Again',
+  'fun-ignobel': 'Scientists, Are You Serious?',
+  'fun-weird': 'Sounds Like a Fib',
+  'fun-words': 'Lost for Words Abroad',
+  'fun-records': 'World Records in Nonsense',
+  'fun-medic': 'Doctor, Please Don\'t Laugh',
   'fun-jobs': 'What on earth is their job?',
   'fun-alien': 'An Alien Writes Home',
   'fun-things': 'The Household Objects\' Meeting',
