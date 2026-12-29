@@ -1060,6 +1060,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.auto_awesome_outlined,
   ),
   _VarietyItem.guide(
+    id: 'masterworks',
+    title: 'Книги, пьесы и оперы',
+    description: 'Сюжет, автор и картина: от «Илиады» до «Жар-птицы»',
+    section: 'Культура и досуг',
+    icon: Icons.auto_stories_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'arms',
+    title: 'Оружие и доспехи',
+    description: 'Мечи, шлемы, латы и самурайские маски из музея',
+    section: 'Культура и досуг',
+    icon: Icons.shield_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'sports',
     title: 'Виды спорта',
     description: 'От кёрлинга до сумо: правила, снаряды и история',

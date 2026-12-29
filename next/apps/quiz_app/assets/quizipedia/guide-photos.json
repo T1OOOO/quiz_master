@@ -50708,5 +50708,2385 @@
     "offset": 603466,
     "size": 24568,
     "sha256": "ac808698f03a6b12dad8692b8ea36e5ae751be01fb869d52907951c9f014f57b"
+  },
+  "masterworks/Don Quixote": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Honoré Daumier, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436092",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 28178,
+    "sha256": "399a4207f4bcd84c687df412124a6acc0de042549a065e29732b5e79fa884d68"
+  },
+  "masterworks/Hamlet": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eugène Delacroix, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436178",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 28178,
+    "size": 26608,
+    "sha256": "eabd4bbb6a44ea9ff94972cc0aacd85124a4c30e942cbd2530ae3f6bfcd934da"
+  },
+  "masterworks/King Lear": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Edwin Austin Abbey, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10049",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 54786,
+    "size": 16826,
+    "sha256": "3a4ca5e72b42066ed68356559cbe428099d9d01ccf73c3de4957b63eac9e99fc"
+  },
+  "masterworks/Othello": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Henry Perronet Briggs, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4ab4a00e6-ea82-41ff-bf54-0c299c33d0eb",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 71612,
+    "size": 15136,
+    "sha256": "ccab8af0e8f6e2cd387891200bc047dcf0aae2ebfc7ada928087a5f5e112030b"
+  },
+  "masterworks/Macbeth": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eugène Delacroix, William Shakespeare, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/336603",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 86748,
+    "size": 92564,
+    "sha256": "511a46f30ded63ddf6949432dfc88411e69f7fa8a2cc5dc40ea7b70ce67d6f32"
+  },
+  "masterworks/Romeo and Juliet": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Francesco Bartolozzi, William Hamilton, James Birchall, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/376838",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 179312,
+    "size": 51966,
+    "sha256": "5c27802e281c0c4f3404b18903ff44749221705d78fb203567a92b05bc4b3441"
+  },
+  "masterworks/A Midsummer Night's Dream": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Harriet Hosmer, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk727cd0601-f78c-44fc-8a27-0d656000ed6e",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 231278,
+    "size": 12670,
+    "sha256": "ef62e1ebf0634392aeb17ea1d413bd6b24b93b4f46259b5fbd727ed42fc56765"
+  },
+  "masterworks/Antony and Cleopatra": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "John Hall, Matthew William Peters, John Murray, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/395651",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 243948,
+    "size": 69230,
+    "sha256": "1812df55b085fbf0ad47ee061208c4c1659d424c380588a395f1b3225ece2b72"
+  },
+  "masterworks/As You Like It": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Peltro William Tomkins, William Hamilton, William Shakespeare, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/395654",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 313178,
+    "size": 33130,
+    "sha256": "bae5d88747f32eed178bdb04983a9786d562a687dc9817ceeefdff12e001ae00"
+  },
+  "masterworks/Richard III": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Charles Grignion, William Hogarth, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/404776",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 346308,
+    "size": 60906,
+    "sha256": "384d95106984b798b75e8cbe72a0e74f8c554228eed9b25078449924f6fe4368"
+  },
+  "masterworks/The Merchant of Venice": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "John Hamilton Mortimer, William Shakespeare, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/400327",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 407214,
+    "size": 88808,
+    "sha256": "95fb4708fc6e57be8944304e31aa65585278b5e726fcaec2f666761f5d3c49d2"
+  },
+  "masterworks/Twelfth Night": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Thomas Ryder, Johann Heinrich Ramberg, John & Josiah Boydell, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/365592",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 496022,
+    "size": 59258,
+    "sha256": "8616ba58c52386c2c5e4c35aab0c208a76932d4f0c909932524d4e4953cc2ac0"
+  },
+  "masterworks/The Winter's Tale": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Francis Wheatley, James Fittler, John & Josiah Boydell, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/707925",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 555280,
+    "size": 39968,
+    "sha256": "d93290994a6d70b9ba68f9e94e04952f8cf155cb9825842270a745d7cafc39eb"
+  },
+  "masterworks/Divine Comedy": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Cassell, Petter and Galpin, Gustave Doré, Dante Alighieri, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/338114",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 595248,
+    "size": 55066,
+    "sha256": "5fc115fe576b4d0721bd0f8f500b43c2124f0b044943ceaf252c4ec8a42033e0"
+  },
+  "masterworks/Iliad": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Giovanni Maria Benzoni, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/209059",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 650314,
+    "size": 32984,
+    "sha256": "84ecac936fae98989fb870d85073afb02026c0157a8505b07dde3ee078d8cb1f"
+  },
+  "masterworks/Odyssey": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Giovanni Benedetto Castiglione, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/335673",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 683298,
+    "size": 90536,
+    "sha256": "bac102479edc958ae7b45325aeb2c9851d300a3be61b6ae7c286c184aaef042b"
+  },
+  "masterworks/Aeneid": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Master of the Aeneid, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/195295",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 773834,
+    "size": 87148,
+    "sha256": "353529ab00abad29d7ab6acb3b7ca3b319116c5673aec8439aa83621a15d535f"
+  },
+  "masterworks/Metamorphoses": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Hendrick Goltzius, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/343587",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 860982,
+    "size": 75220,
+    "sha256": "fbe90ec67ca18013d7c20d93fcc281d7f01edb831a4b2f9ce5e3b16cb8d1f147"
+  },
+  "masterworks/The Golden Ass": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Andrea Schiavone, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437638",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 936202,
+    "size": 41322,
+    "sha256": "2a8e716ab7efcc474ff984edf90bb263c388073a21abe8060433336f87650538"
+  },
+  "masterworks/Decameron": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Hans Schäufelein, Giovanni Boccaccio, Heinrich Steiner, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/668874",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 977524,
+    "size": 115404,
+    "sha256": "df1c3bac67f117fd854f3993544cccaa2069e3feb4bece7fca30ebbd0faf619a"
+  },
+  "masterworks/Orlando Furioso": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Antoine-Louis Barye, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/191584",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1092928,
+    "size": 36778,
+    "sha256": "8cafa2238f379c4278a909d596f4e0ee3465db1c96f7b1624bd5fbfe16103fc7"
+  },
+  "masterworks/Amadis of Gaul": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Karel van Mander I, Frans Spiering, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/231721",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1129706,
+    "size": 107208,
+    "sha256": "9e863eca08554fee26294ae6db3574a20b41c6c25ac3d137262b5df252a5f8a7"
+  },
+  "masterworks/Jerusalem Delivered": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Nicolas Poussin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437327",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1236914,
+    "size": 41980,
+    "sha256": "2519166b1f410df26550b56e6b46c1946337e7168f6db6e3ba986e30a076a72d"
+  },
+  "masterworks/Paradise Lost": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "William Hogarth, Samuel Ireland, Charles Townley, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/416896",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1278894,
+    "size": 132164,
+    "sha256": "ba76b6500784b580530aa37e6e5cbe2810717433b40c4ee36b3234c177946757"
+  },
+  "masterworks/Gulliver's Travels": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "James Gillray, Hannah Humphrey, Lieutenant Colonel Thomas Braddyll, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/391822",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1411058,
+    "size": 51522,
+    "sha256": "b5475149f0acc75a93ab5d86464fb15e8ae624d04532ee0a3bce42fbef12c98e"
+  },
+  "masterworks/Robinson Crusoe": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/227599",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1462580,
+    "size": 109348,
+    "sha256": "a0c7f10f4cfbbcac1368007f4097ef5a268bdd0a5efc58649fa36711d590aca3"
+  },
+  "masterworks/Alice in Wonderland": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Peter Newell, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/373924",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1571928,
+    "size": 48062,
+    "sha256": "fab659d233375e8244a2a6aa7606d3859886c8baa3f266992cba1b8a5b379c34"
+  },
+  "masterworks/The Raven": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eugene Higgins, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4c871fb89-68db-4b73-adce-3fd9dc49a0c4",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1619990,
+    "size": 56222,
+    "sha256": "f115351a0eaf2a1563a36e9c951da61476d82ede7f8e057cf171b60c2de7958e"
+  },
+  "masterworks/Rip Van Winkle": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "John Rogers, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk79d77044c-36db-4bde-b88c-c88aee1ea615",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1676212,
+    "size": 29938,
+    "sha256": "ec9645cea4c09314343253410a61d62edac8c7fcdc84454fe539ecbcc9eb8034"
+  },
+  "masterworks/The Legend of Sleepy Hollow": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "John Quidor, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk798aae900-38b2-4640-9763-07602df0a1f6",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1706150,
+    "size": 51482,
+    "sha256": "a846a219b7bb9acb91525cd90e911e25d6dc8f622d4e25324c677048d735525a"
+  },
+  "masterworks/The Song of Hiawatha": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Augustus Saint-Gaudens, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/12004",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1757632,
+    "size": 25564,
+    "sha256": "a0636dbcaae9383589fbf6975676023ea8256a817e5be275e24bc7eeb77d93f6"
+  },
+  "masterworks/Evangeline": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Christian Schussele, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk7a1db54f0-c9df-463a-bbb7-25d2db700e45",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1783196,
+    "size": 54952,
+    "sha256": "597e094f673e1714c6fba8c8833bc2af7e24be111ca23a00cafac526e01b9825"
+  },
+  "masterworks/Uncle Tom's Cabin": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Harriet Beecher Stowe, John P. Jewett & Company, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/fd50fa60862-6d1d-41fc-aea1-b204753ada70",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1838148,
+    "size": 29828,
+    "sha256": "501256e1b1e9d9e7f97c88c0ac15ee8f7feb8736ff80f80197b6c7bdf55f33b1"
+  },
+  "masterworks/Paul and Virginia": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Jean Frédéric Schall, Blin le Jeune, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/336064",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1867976,
+    "size": 41722,
+    "sha256": "02798f269ed3df270ee4c26a42ec8f8983836de4b155e58fbc10f81d81334f2d"
+  },
+  "masterworks/Atala": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/219554",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1909698,
+    "size": 82912,
+    "sha256": "10563dd06db3a627564ca6456e1ffab64faeffb97b5384d703dd011530dae46c"
+  },
+  "masterworks/The Sorrows of Young Werther": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "E. Jackson, Thomas Rowlandson, Samuel Collings, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/736926",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1992610,
+    "size": 87188,
+    "sha256": "555e998c552705e0ed804e7be61739201c06e8fce78385465c04dd4383ce15b9"
+  },
+  "masterworks/Les Fleurs du mal": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Félix Bracquemond, Charles Baudelaire, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/345642",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2079798,
+    "size": 60618,
+    "sha256": "5be974710145ead491a7790e660b1cd3401a44a2bdb01bdb0e593875bb8ce480"
+  },
+  "masterworks/Faust": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eugène Delacroix, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/336607",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2140416,
+    "size": 90466,
+    "sha256": "a9576463db37a29dfaf8b0aa6ba651c7f01e1d5f664e96e1f7d6e0ec25e5e8e7"
+  },
+  "masterworks/The Tale of Genji": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Kyo-Kano School, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/44958",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2230882,
+    "size": 59556,
+    "sha256": "003668414b163c3db51c3a5200c20f9ebdf5f693760e39a26bac4214c5d215e1"
+  },
+  "masterworks/The Tale of the Heike": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, National Museum of Asian Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/ye35582332f-e2c7-461c-9b27-df59da947bcc",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2290438,
+    "size": 38278,
+    "sha256": "03c5ae5c96920880bbce112bfbff64eeb38a510d66830402e168ece17792c775"
+  },
+  "masterworks/The Tale of the Heiji": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/53195",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2328716,
+    "size": 71490,
+    "sha256": "0a80231a8c529af187c8aa826a73d4dfaa9c8a551e530a9beb5eb55ccfc8edac"
+  },
+  "masterworks/The Tale of the Bamboo Cutter": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/45361",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2400206,
+    "size": 69702,
+    "sha256": "d168b5497fe3327e04495a4c77622c02bceae820a6fb55fb94a65fda18e5c762"
+  },
+  "masterworks/Chūshingura": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Kitagawa Utamaro, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/37281",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2469908,
+    "size": 51276,
+    "sha256": "649eb40eb2540a847b08f8f126f60433d20773fdadab950d93fa5a512dcaf705"
+  },
+  "masterworks/Dōjōji": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Katsukawa Shunshō, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/54587",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2521184,
+    "size": 35746,
+    "sha256": "0bb58e571242ad541eb580e2e76080f39cc6a77238f12185ccdfd2d9a18e8b06"
+  },
+  "masterworks/Journey to the West": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Yashima Gakutei, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/54818",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2556930,
+    "size": 39118,
+    "sha256": "f56bda80f15904d0b973439d8b7ec7fb3c1c1608c9581866704842bff5c6a20c"
+  },
+  "masterworks/Peach Blossom Spring": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Zhang Hong, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/73650",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2596048,
+    "size": 42594,
+    "sha256": "1ad63f4cbb115849897b79f28da039fea86bd80793c1c2db473f581c013c2dd2"
+  },
+  "masterworks/Odes on the Red Cliff": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sheng Mou, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/44451",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2638642,
+    "size": 40764,
+    "sha256": "1f71ca4eac46a89e973ae9b95f77a1e945b8e40d8d97b6aa3f5de8360c00a259"
+  },
+  "masterworks/Eighteen Songs of a Nomad Flute": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/39569",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2679406,
+    "size": 23528,
+    "sha256": "bfdb8c8036e7f62d22e21c884efa198f8d450b865cae4893352584bdffd4c578"
+  },
+  "masterworks/Shahnameh": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sultan Muhammad, Abu'l Qasim Firdausi, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/452111",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2702934,
+    "size": 78402,
+    "sha256": "9653a10c590cfdc577efd62ec4ab87236c425aab5e438732f15a9bf652c895fd"
+  },
+  "masterworks/The Conference of the Birds": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Farid al-Din `Attar, Habiballah of Sava, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/451725",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2781336,
+    "size": 72066,
+    "sha256": "23fc788820283d9fd356c203ca2a2b0c863c8588d0e91590ed548f10588e9427"
+  },
+  "masterworks/Khosrow and Shirin": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sultan Muhammad Nur, Mahmud Muzahhib, Shaikh Zada, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/446595",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2853402,
+    "size": 54608,
+    "sha256": "f931eea012ef019df6c756e033012ac5811d10bf3711ef87ec6ca5eb94f20c7d"
+  },
+  "masterworks/Layla and Majnun": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/453283",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2908010,
+    "size": 46216,
+    "sha256": "1d532f331f55cd96f64b266b5826e9395186361acf839296e01274acb4deef14"
+  },
+  "masterworks/Divan of Hafiz": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Bihzad, Hafiz, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/446892",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2954226,
+    "size": 59268,
+    "sha256": "b7890d7e2d0552bc57b28a3d74c65e779a2663c93c1d10709baa3f173eddd9b0"
+  },
+  "masterworks/Gulistan": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sa'di, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/452847",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3013494,
+    "size": 38402,
+    "sha256": "15edba28eca8ce3f920ae1e344527c83f77483048ce5e27bcfb703ecf5e80ff4"
+  },
+  "masterworks/Kalila and Dimna": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/451480",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3051896,
+    "size": 57908,
+    "sha256": "f7ca3597c362e7727680edc939e82d5cf7d347d080e06ba3d8f9e3edb32b14c7"
+  },
+  "masterworks/Hamzanama": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Kesav Das, Mah Muhammad, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/447743",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3109804,
+    "size": 85844,
+    "sha256": "024e318fbb6da96804e390cf05f1870ac19a72b96f23182929c4e1b291ab0907"
+  },
+  "masterworks/Ramayana": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/454357",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3195648,
+    "size": 60404,
+    "sha256": "df20a60921cbdf21efe5ce1215e271f018a5cfc6bcfc7864077d6badaa19b4f7"
+  },
+  "masterworks/Mahabharata": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Attributed to Purkhu, National Museum of Asian Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/ye389cc72ff-7006-420d-936e-e1c715a3fe64",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3256052,
+    "size": 64688,
+    "sha256": "3b7cf3218010c6d3efec4dd9d79e1ce1c931c36511c6bddd76559f3a4da8fdba"
+  },
+  "masterworks/Harivamsa": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/448183",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3320740,
+    "size": 58990,
+    "sha256": "041b8a158ed2e5d141fe692a9cc34772f5d23a2301300f0d9c241cc85f0d8f59"
+  },
+  "masterworks/Oedipus Rex": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Gustave Moreau, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437153",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3379730,
+    "size": 41894,
+    "sha256": "7612ef9a4250330e1e37fd47dbb1cdf22fc0bcff2601d52e73bf4c4a75793f06"
+  },
+  "masterworks/Antigone": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Jules-Eugène Lenepveu, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337685",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3421624,
+    "size": 28042,
+    "sha256": "5fcded897d639e76da64e8b0ab89e6f440b0fbdb49edc0688dc57c9c4f3176c7"
+  },
+  "masterworks/Medea": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Corrado Giaquinto, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/441234",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3449666,
+    "size": 22624,
+    "sha256": "25f774d9907921c694910133c8375e89c15d2153974cc437260fdacc95f9e2ad"
+  },
+  "masterworks/Iphigenia in Aulis": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Gaetano Gandolfi, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/665702",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3472290,
+    "size": 18856,
+    "sha256": "6cc5ef85519ee19862599960734c85d9b89d65f591453bcd3c88f8f71938e429"
+  },
+  "masterworks/Phèdre": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Henri de Toulouse-Lautrec, L'Escarmouche, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/334172",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3491146,
+    "size": 45374,
+    "sha256": "61240216185e94d4b25b2422747044835bcbec07bc635b899d5214c9f8890af6"
+  },
+  "masterworks/Salome": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Aubrey Vincent Beardsley, John Lane, The Bodley Head, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/345737",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3536520,
+    "size": 65434,
+    "sha256": "141ab5b08c08052e26a0dbca4ed55370dd4db64aa88a13983e2259682ec1b23b"
+  },
+  "masterworks/Le Morte d'Arthur": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sir Thomas Malory, Aubrey Vincent Beardsley, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/591865",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3601954,
+    "size": 87024,
+    "sha256": "d353704bac6948150026fb23ec0b80f287583e98ae4e87feb76e64a5f0e87ab7"
+  },
+  "masterworks/Idylls of the King": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Julia Margaret Cameron, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/269583",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3688978,
+    "size": 30450,
+    "sha256": "36d4bfc82627b8350abdc6e771e20de3ec9b0e042b66424a3f765d8d47d595f5"
+  },
+  "masterworks/Lancelot and Elaine": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Robert Hinshelwood, Toby Edward Rosenthal, George Barrie, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk75dea98e3-6548-497b-b799-116f91b79e8d",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3719428,
+    "size": 51934,
+    "sha256": "85bd99189e043866ddd4135d2bb373abf33eecd96b6cd24b2650c25f8f7fc005"
+  },
+  "masterworks/The Lady of Shalott": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Dante Gabriel Rossetti, Dalziel Brothers, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/642975",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3771362,
+    "size": 108896,
+    "sha256": "320e8cb938ed69e7d02e9633bbe6d4e12a25e9137a26b7893d5fee057033334a"
+  },
+  "masterworks/Christabel": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Julia Margaret Cameron, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/268709",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3880258,
+    "size": 9558,
+    "sha256": "493f4aad07e87d6039331851288cd55f429272e861db7cb77d3fa930ef023541"
+  },
+  "masterworks/Goblin Market": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Dante Gabriel Rossetti, Morris, Marshall, Faulkner and Co., Christina Georgina Rossetti, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/642949",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3889816,
+    "size": 108870,
+    "sha256": "011ce4bddf7f935c312ba1ae7294de04915e065651f356b613ff4ff45fa785d5"
+  },
+  "masterworks/The Eve of St. Agnes": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Auguste-Thomas-Marie Blanchard, Pilgeram & Lefèvre, Daniel Maclise, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/638293",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 3998686,
+    "size": 25720,
+    "sha256": "eb72db2c3946f795a555c79029a56c5e640d435e062c8676cf129c2cd2bac381"
+  },
+  "masterworks/Nibelungenlied": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eduard Julius Friedrich Bendemann, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/370851",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4024406,
+    "size": 65976,
+    "sha256": "db4c69afe724d8d76a53231e272e7f85041d498eb88821915aa7892a61d76e97"
+  },
+  "masterworks/Aesop's Fables": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Aesop, Francis Barlow, James Kirk, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/344516",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4090382,
+    "size": 87452,
+    "sha256": "a60a3437b18f317e495f01d88a3c7566fc97f34aed6975853d4a8df553902af4"
+  },
+  "masterworks/La Fontaine's Fables": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Jean-Baptiste Oudry, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337911",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4177834,
+    "size": 50334,
+    "sha256": "0f1931a6e87106c22b103a93ce7310a60d620bf4d70f988be28ca8d56fb0e0f6"
+  },
+  "masterworks/Snow White": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "José Guadalupe Posada, Antonio Vanegas Arroyo, José Sanchez, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/717149",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4228168,
+    "size": 63948,
+    "sha256": "d767e498e7b223059120a858ae41844a693302bd2977f748e077db90c1f9ef33"
+  },
+  "masterworks/Beauty and the Beast": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Walter Crane, Edmund Evans, John Lane, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/348106",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4292116,
+    "size": 103936,
+    "sha256": "64cb0f607c316995e5cfc1e7524be67f3cab31353432dd91e7c969235557ce5d"
+  },
+  "masterworks/Goldilocks and the Three Bears": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Seymour Joseph Guy, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/20129",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4396052,
+    "size": 16256,
+    "sha256": "de5440412b1b9208233dc58f22f33b2ad0afb3cc01b5681d327877ffd621f1a5"
+  },
+  "masterworks/Ivanhoe": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eugène Delacroix, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/438814",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4412308,
+    "size": 41474,
+    "sha256": "a686aa6bb1d77f2a83b6555f1313b42e1c0515cee85a5848220d83f4181ee668"
+  },
+  "masterworks/The Giaour": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Eugène Delacroix, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337932",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4453782,
+    "size": 60452,
+    "sha256": "e48808f08ae2f45fa048698fa856bcf91c331d627aa6a7067357717161cac8c1"
+  },
+  "masterworks/Tom Jones": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Thomas Rowlandson, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/738868",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4514234,
+    "size": 83022,
+    "sha256": "56f44294e6339adae740450b5e42e13045bf65f24f7c9d318a42683b340acc89"
+  },
+  "masterworks/Tristram Shandy": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Simon Francis Ravenet, the elder, William Hogarth, Laurence Sterne, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/399160",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4597256,
+    "size": 85906,
+    "sha256": "91a4f28d2660e86045116bc7a0bec1a6e391281041b6cbefbe59ff996af5b6c5"
+  },
+  "masterworks/Les Aventures de Télémaque": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Angelica Kauffmann, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436810",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4683162,
+    "size": 23038,
+    "sha256": "939afd044ce7949a9c658f050a8a77a6ec9e988a37889a26fe499dc3f7f30be1"
+  },
+  "masterworks/William Tell": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Henry Inman, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/11223",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4706200,
+    "size": 14908,
+    "sha256": "d8aa4e03aac928bec70e1e9f100739ee8136c06df84fe187ddffab322579cdf7"
+  },
+  "masterworks/Undine": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Chauncey Bradley Ives, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk77f821261-4c12-41c0-ae3b-cda43eb6acce",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4721108,
+    "size": 9450,
+    "sha256": "a6f2ec17f12f8de4b4a76e43c9934d91387a8a70e8dc48cc6b4321aa6055d5b3"
+  },
+  "masterworks/The Last Days of Pompeii": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Randolph Rogers, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk75614ac70-667d-4d33-a8df-6d306fe9b0b3",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4730558,
+    "size": 11938,
+    "sha256": "1d90dcd3277760cd98adc0dbdfdb0d6aea95aa41cd610a16c2d583119b9402af"
+  },
+  "masterworks/Book of the Dead": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/550899",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4742496,
+    "size": 35252,
+    "sha256": "cf59565dfabbbec40898487115dff6a51e02edae9943fc06f576590d02f5bba3"
+  },
+  "masterworks/Don Juan Tenorio": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Antonio Vanegas Arroyo, José Guadalupe Posada, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/729647",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4777748,
+    "size": 62780,
+    "sha256": "8057190d2f535d2f6388d87c29facb7c2427fba8ac0a821ab82eefacd029bee2"
+  },
+  "masterworks/The Beggar's Opera": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "William Hogarth, John Bowles, John Gay, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/399370",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4840528,
+    "size": 98526,
+    "sha256": "63167016febd4a8de26c916f6bf3c89e9d7cf88074868592db6dd38da042a2db"
+  },
+  "masterworks/The Magic Flute": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Karl Friedrich Thiele, Karl Friedrich Schinkel, Ludwig Wilhelm Wittich, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/359883",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4939054,
+    "size": 42814,
+    "sha256": "2c7fb28d917c51653e032ed0f6bd19218b8012544d1b985fc9b6567afec7a0b2"
+  },
+  "masterworks/The Flying Dutchman": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Albert Pinkham Ryder, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk71de74bdf-7f43-4779-86c5-17583cdbc0fe",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 4981868,
+    "size": 67332,
+    "sha256": "fb8ffc2b2ccdb588d9ab0f8802b0eb2c48fbf030634cfe1fb9006be8b81d1d5e"
+  },
+  "masterworks/Das Rheingold": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Luc-Olivier Merson, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/418335",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5049200,
+    "size": 33054,
+    "sha256": "d5f5fff8ed14f32f945e2ed3116298708a31203388f0e1916eb772d68963d4ea"
+  },
+  "masterworks/Tannhäuser": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sir Frank Dicksee, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/423580",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5082254,
+    "size": 41148,
+    "sha256": "c1389106e4999d23b77bd360076e3ac51e2fff41da7cd7e01106a48e3fad5446"
+  },
+  "masterworks/Robert le diable": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Edgar Degas, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436123",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5123402,
+    "size": 25866,
+    "sha256": "4ec88900b682d853d1121e6e7bd54ddf8f8da4af5cc6746581999ce76d82815f"
+  },
+  "masterworks/Carmen": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Enrico Caruso, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq41c83fed1-a190-4e90-ae7d-9b228a3b3256",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5149268,
+    "size": 19042,
+    "sha256": "25260b7e5ade9f2205b5d288bcfc9f5a6d8028433de13a8ac3ebf5d9a293187e"
+  },
+  "masterworks/Petrushka": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Sergey Sudeykin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/382051",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5168310,
+    "size": 18110,
+    "sha256": "c2b8c8f3cd24e08aeaed06e32732d838330fa8fe29e793553a461646a6c4714b"
+  },
+  "masterworks/The Firebird": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Boris Zvorykin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/335854",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5186420,
+    "size": 46804,
+    "sha256": "09863c5abb14a01ace1bc78465f55340123bace3ca4d6c7df049bd1e41977b0b"
+  },
+  "masterworks/Scheherazade": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Léon Bakst, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/698632",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5233224,
+    "size": 22368,
+    "sha256": "304753ea06ad03b403cc727b466c9c315126dfb70e7252ce627771514a90f3f5"
+  },
+  "masterworks/La Péri": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Léon Bakst, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/335000",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5255592,
+    "size": 47570,
+    "sha256": "48ba360d14320c8f809e101d8a8254b8b1eeae254f4a2f0bd6c0c19f73ccf3cf"
+  },
+  "masterworks/Daphnis et Chloé": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Léon Bakst, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/698631",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5303162,
+    "size": 27024,
+    "sha256": "4e98fb9950060736ac70fd848ec1fe84f38dabd558effe3784fa49e9f76fe934"
+  },
+  "masterworks/The Sleeping Beauty": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Léon Bakst, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/698633",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5330186,
+    "size": 27346,
+    "sha256": "609a2bf34fe50351b8047f402bef019a6d6b8065e9c9a1eff81e25fd65af22c8"
+  },
+  "masterworks/Narcisse": {
+    "asset": "assets/quizipedia/guide-photos/masterworks.bin",
+    "author": "Léon Bakst, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/335002",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 5357532,
+    "size": 52760,
+    "sha256": "1202962be7d64f1f2f6a9c057b524028ba8c28e8f6b66ed8aa421c1752247a44"
+  },
+  "arms/Katana": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21811",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 7272,
+    "sha256": "34c3856d9b1e17ca1deda4198e3b62f02f2242ca7f27d3d5113fcc48126e74dd"
+  },
+  "arms/Tachi": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Naganori, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22102",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 7272,
+    "size": 12784,
+    "sha256": "6f2fea49895b309f756c75fe9e1c088ca2aad764731c820a9d11ed0603427870"
+  },
+  "arms/Tantō": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Rai Kunitoshi, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24948",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 20056,
+    "size": 3714,
+    "sha256": "9c2be46291ae4a474a617ff999c33bdf321bc92e8415f1ec75b16ceab31b38e7"
+  },
+  "arms/Yoroi": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22506",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 23770,
+    "size": 29742,
+    "sha256": "2e3c2877947e6657c12a3b12d7af2ff7b3dc14281f06fee619493cffb2585dfd"
+  },
+  "arms/Tōsei gusoku": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Saotome Iyetada, Myōchin Munesuke, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22521",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 53512,
+    "size": 19252,
+    "sha256": "3c6af41e1a74563951ecd5ab264ccc4090eb34e19a440dda8ac6b34e7a089ad8"
+  },
+  "arms/Kawari kabuto": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22098",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 72764,
+    "size": 17288,
+    "sha256": "d2ad257ddceb84f720c7372b38ba4ed28adc1f87d958838abeb434b6c6f0e04d"
+  },
+  "arms/Menpō": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Myōchin Muneakira, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22739",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 90052,
+    "size": 17488,
+    "sha256": "072d95ca0a94deb2e3255e4e1cd658bf315a3d56bb1d9d0da6e5f1cf595742d9"
+  },
+  "arms/Gunbai": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22487",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 107540,
+    "size": 6366,
+    "sha256": "b2fb96fed00cf4b48cef56aff036e35717683292d1b4a9204371d01a2f90622c"
+  },
+  "arms/Tsuba": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21814",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 113906,
+    "size": 29966,
+    "sha256": "b4d6d208565ce5a5b0b512d26b6634ef9f96d13a4bbfbe8ce4273b273e5cd750"
+  },
+  "arms/Yanone": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22548",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 143872,
+    "size": 7448,
+    "sha256": "3e0b4fd76a171642d4c271a6f805e051cd60ff4cc5b53a5214c44450164c8ec1"
+  },
+  "arms/Turkish bow": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/32139",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 151320,
+    "size": 6650,
+    "sha256": "ee6075bae0cccf0d1f95af95c3c7a945976677b2fe27347d19d7beddc3d9483c"
+  },
+  "arms/Quiver": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/26588",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 157970,
+    "size": 10872,
+    "sha256": "08052375cd40b5e30d5d49f0a97435061923fa0f628c5f4e8cbf15543802d841"
+  },
+  "arms/Crossbow": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Heinrich Heid von Winterthur, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21940",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 168842,
+    "size": 10296,
+    "sha256": "9da9c6af8a5823d41564bf1654c54d027408068ced5d25f1f065aedeedb4b103"
+  },
+  "arms/Cranequin": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24926",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 179138,
+    "size": 14824,
+    "sha256": "41f783ed89b8c3bf5fbf04dc9d9403695cd7d9832f15833590a974e3c26b758c"
+  },
+  "arms/Halberd": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21917",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 193962,
+    "size": 13342,
+    "sha256": "b2c33ac67ecd6db705fa91db73a16649101671831ab508311e51766ffac700ae"
+  },
+  "arms/Partisan": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22188",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 207304,
+    "size": 6832,
+    "sha256": "9e8a66647d5c0d205a00e3488cf734adcac5eb5c37aa0fd92f7ac9deb9d872be"
+  },
+  "arms/Guisarme": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25083",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 214136,
+    "size": 10968,
+    "sha256": "4710c5f57ccf20c1fa9190a5b12eb6ecf7d995632ab2bfac51c9432622fdcb30"
+  },
+  "arms/Glaive": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21951",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 225104,
+    "size": 13442,
+    "sha256": "a13f7dbc57742cc79a572e930a2daa621f6e13ffe5e2bdd24b9924e7df1addb3"
+  },
+  "arms/Fauchard": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22208",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 238546,
+    "size": 7628,
+    "sha256": "cae708a02ba0e1108c1afab4fa2c48e214d466f3cd390a77f588e83e7e945b3a"
+  },
+  "arms/Pollaxe": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25079",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 246174,
+    "size": 7530,
+    "sha256": "e79374f4baf10cdf7a75f0a687575911c2b11c6065925fd88c4f9b0bc92dc755"
+  },
+  "arms/Military fork": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25841",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 253704,
+    "size": 4298,
+    "sha256": "3adc992fb6a8fb3f3a23c9d64778288e824fbc842c1b5a97d2dd40b23ac3675d"
+  },
+  "arms/Corseque": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25839",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 258002,
+    "size": 4992,
+    "sha256": "2fd4e23fa5931500f6270eea325d7e249364b4329d09351e907a6aaab4e64124"
+  },
+  "arms/Boar spear": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25086",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 262994,
+    "size": 10682,
+    "sha256": "977d93b85d4b40fdbabd233631a423949997b717070e8e6291941177b060bceb"
+  },
+  "arms/Mace": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22375",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 273676,
+    "size": 8314,
+    "sha256": "8dcfa3f73e7676b73b78a570d0cc1f00d53fa4b07d8d6e1fc3ee0720e4f3b964"
+  },
+  "arms/Pernach": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24565",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 281990,
+    "size": 11844,
+    "sha256": "ff0dcc3d8e4aec3ea6c2879c8e89aee2220858edf2bf53a6525282e3538fbd62"
+  },
+  "arms/Military flail": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25072",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 293834,
+    "size": 7132,
+    "sha256": "b39184b1e40319732057a23592c4c579ae598fb33093d80a91d7840158dbc0a8"
+  },
+  "arms/Cup-hilted rapier": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21932",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 300966,
+    "size": 15722,
+    "sha256": "dae64f34d668d31c1730472459472d7364960482106ead1ae43bcf1f3ee890c0"
+  },
+  "arms/Parrying dagger": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21944",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 316688,
+    "size": 32694,
+    "sha256": "a99906e861513d98e7534d49875792b0f9078ca3d87fd8a3d93572508a78d7b4"
+  },
+  "arms/Smallsword": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22371",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 349382,
+    "size": 12902,
+    "sha256": "341e083511121ee40e8e939e7e53c53c8d164bbd9ed7736b6175cb640531d416"
+  },
+  "arms/Arming sword": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/23367",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 362284,
+    "size": 4766,
+    "sha256": "d33c19eb4542b39e922df7155331bf673e4dc098f46ed4e93dd7f994718c33af"
+  },
+  "arms/Longsword": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/27966",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 367050,
+    "size": 9486,
+    "sha256": "e1cad901bb3dd33a1c5077bc35c097e821717eca405115c442b93e61e765face"
+  },
+  "arms/Two-handed sword": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25077",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 376536,
+    "size": 2226,
+    "sha256": "fe82361f33fc3de4da0034e0baef662162bcf2c23f641c74ccac2928b01a76c8"
+  },
+  "arms/Viking sword": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24832",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 378762,
+    "size": 2864,
+    "sha256": "9970073d3aabb73f3b6bed1eb444af49dcbeaa9d9e257c6af5c1a4467e0eacd6"
+  },
+  "arms/Falchion": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24904",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 381626,
+    "size": 3028,
+    "sha256": "4dd644db76b79cf282bbc01e243ff1e596df5d3f6ca093e76f26adc0d660df6c"
+  },
+  "arms/Estoc": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25627",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 384654,
+    "size": 14108,
+    "sha256": "5be578ac9674c146e1e0185c009f2d3cb186cb4055ee36cd51a6a463074613c4"
+  },
+  "arms/Cinquedea": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22373",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 398762,
+    "size": 6806,
+    "sha256": "b98ac23e9f804c94d50ca59f2df6c77de70cd6f5009a5d46cfea4f6604e1ef2b"
+  },
+  "arms/Kilij": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24320",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 405568,
+    "size": 6192,
+    "sha256": "f88323b2b4ff17983649a694fe7daa404cf1caf8bdcbc55b52ff91f315d8b0d8"
+  },
+  "arms/Shamshir": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/31130",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 411760,
+    "size": 10332,
+    "sha256": "d2d599545312a9a6413ead1e174976534ab21eb1eded2e71b3a835dbe57ad5ae"
+  },
+  "arms/Yatagan": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Ahmed Tekelü, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24953",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 422092,
+    "size": 6492,
+    "sha256": "cf9a0ad849b66d8354d21ba7bff46e1ec9a8a6e5079a3caaf94d12233d9a2455"
+  },
+  "arms/Kindjal": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24991",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 428584,
+    "size": 12158,
+    "sha256": "f8b44cec15782672c992e2ab86ca068d59868fd497dfa298e310029d49ac8c86"
+  },
+  "arms/Jambiya": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/31745",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 440742,
+    "size": 10862,
+    "sha256": "339c2563d4ad18317543c4a4db1b9ba4f9a8f88c488c0f77db1eca5d0181f45c"
+  },
+  "arms/Katar": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/31861",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 451604,
+    "size": 9472,
+    "sha256": "e7c7cac0033b5026ab0d4a2d5ed480e49698b075913877ff7217c5cee41842d3"
+  },
+  "arms/Pata": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24325",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 461076,
+    "size": 3602,
+    "sha256": "dfd10e45a7100f60b5ce7c7242ee3330e4c4d71a57c3a2e1d6c840a59d2e187a"
+  },
+  "arms/Chakram": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/26877",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 464678,
+    "size": 16852,
+    "sha256": "55d8f52701d8db019a6ebcbba295771651d1b1bf5080acb3d8257c59dc0ba532"
+  },
+  "arms/Mughal dagger": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24907",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 481530,
+    "size": 11274,
+    "sha256": "dc73f8822b670ffe145b99305a420ad46824e21366fb1a0bc47e41964bb7190f"
+  },
+  "arms/Hand cannon": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/26591",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 492804,
+    "size": 5042,
+    "sha256": "f0270c0ae7c965ed64bf4c0cf02188221eb9dec8ff1c94edee5c2eeaddadbda1"
+  },
+  "arms/Wheellock pistol": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21971",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 497846,
+    "size": 14818,
+    "sha256": "511bdfaaba4963fd3b11c5816743f4fba70d513cfd071358bedc5b019c86f2dc"
+  },
+  "arms/Miquelet pistol": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24496",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 512664,
+    "size": 6218,
+    "sha256": "224b19fa096c126932fba1f6aee7312ef41880ebe3d49687b26da13461ba2e87"
+  },
+  "arms/Corinthian helmet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/703054",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 518882,
+    "size": 26628,
+    "sha256": "d94f5a6fc3080bb86139d2d023748d18897cb2f67c457125cc21ea5b1588079b"
+  },
+  "arms/Spangenhelm": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24685",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 545510,
+    "size": 34148,
+    "sha256": "d263b0c5869e9e2fe9a418d572214c15ff92912557af2833d3540f8eb1c06dd8"
+  },
+  "arms/Bascinet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21986",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 579658,
+    "size": 14496,
+    "sha256": "dd23fb07f147d3c11cc29f50d7c80dd3e58c3ed7b893cd20d49f4deab34ae0ee"
+  },
+  "arms/Barbute": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Pietro da Castello, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22223",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 594154,
+    "size": 18904,
+    "sha256": "e2e1172701b520b94669a4a5173ca59071e6ac208801930b0a4a4b9dda9935bc"
+  },
+  "arms/Sallet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Adrian Treytz the Elder, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21984",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 613058,
+    "size": 26776,
+    "sha256": "11ba047d7e07625491ca91c05e0e3aae2e53ec508d1b736d57f58e9f615d4824"
+  },
+  "arms/Armet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Lionardo, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24686",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 639834,
+    "size": 14966,
+    "sha256": "8aa0a78fc17930b48d436baffe64b2641366e71198adf7d4169e35e4461f4474"
+  },
+  "arms/Close helmet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22226",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 654800,
+    "size": 32846,
+    "sha256": "7b97d6f352fcd4c19a238795d42db558887fa8a322b53a6716df35853fbde7a3"
+  },
+  "arms/Burgonet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Filippo Negroli, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22634",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 687646,
+    "size": 24602,
+    "sha256": "77c48e2ccd9945d36232bebc411215b1020c85ccf6f563068e11e721788f49e4"
+  },
+  "arms/Morion": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Martin Schneider the Younger, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22234",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 712248,
+    "size": 25712,
+    "sha256": "75663a96962216f9e3c0e1b5683f4f9d9ac599e2a1afda14975b9a20f25e4658"
+  },
+  "arms/Lobster-tailed pot helmet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/26438",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 737960,
+    "size": 33116,
+    "sha256": "e1154be12699072b944bffe77ba5e2b55679cbd133873ecb3bab69e1f513b53d"
+  },
+  "arms/Siege helmet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/26527",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 771076,
+    "size": 9710,
+    "sha256": "5d4047cc92d1ff62bfd2be948e3fba6e1f25a032afecde05cc53fa29f92b1f28"
+  },
+  "arms/Stechhelm": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/23216",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 780786,
+    "size": 23166,
+    "sha256": "276e6a7257af640718f7bb68a1a64a28dbc2fa045b129c5759e84b7f1547ed88"
+  },
+  "arms/Kolbenturnier helm": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24678",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 803952,
+    "size": 30202,
+    "sha256": "81d5de9e849453a1985745540babb472e68bfb5f8042623dd7c5626b31351485"
+  },
+  "arms/Turban helmet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21976",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 834154,
+    "size": 23002,
+    "sha256": "fc1c53bea52e531738c9264033ba545cc7389529c7a3520fe1ca1db13a53d512"
+  },
+  "arms/Kulah khud": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/25044",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 857156,
+    "size": 31152,
+    "sha256": "ba7f13456974ec4c00f2918868552487540518ca1f9b89ab9317c26b38e49f1e"
+  },
+  "arms/Mail shirt": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22415",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 888308,
+    "size": 53594,
+    "sha256": "a3fc2c50a83c6e0793d03bbd807db2a31ac28abee0bd9ccaa200745bc5eb0df9"
+  },
+  "arms/Brigandine": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/27301",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 941902,
+    "size": 41530,
+    "sha256": "fb3902742009845a44b55f761efee361becafa430f99c0268a868f92d7810ae7"
+  },
+  "arms/Scale armor": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/26565",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 983432,
+    "size": 37932,
+    "sha256": "70f85fe6d79252d953220d39c0034ead98d7921d5b479869f7e980d7d52f3bc5"
+  },
+  "arms/Char-aina": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/24007",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1021364,
+    "size": 42622,
+    "sha256": "4d37b5bcb2377cb3eded0f6aa538f920960d41c9cfb53607ad212c23f1d70b40"
+  },
+  "arms/Plate armor": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Kunz Lochner, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/23944",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1063986,
+    "size": 12540,
+    "sha256": "b96c3c523e7e2b99c97f0e1dcfded4e5f598f67c05178182529f941dc820e82c"
+  },
+  "arms/Greenwich armor": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Jacob Halder, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/23939",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1076526,
+    "size": 21182,
+    "sha256": "c74313dc5db906c49020c9d2063aff6728d305af466e846547408fcb989334a2"
+  },
+  "arms/Half armor": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Martin Schneider the Younger, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22251",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1097708,
+    "size": 21946,
+    "sha256": "d86ea55b71aa2371a6ddf5757473bd33792ca1b2dba5fbff48cefcf9faacc141"
+  },
+  "arms/Jousting armor": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21926",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1119654,
+    "size": 46146,
+    "sha256": "049487e12762ee20c78099253ce74551b045027c1ca9b2c3257c2ec0eb0eb31a"
+  },
+  "arms/Gauntlet": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Ulrich Holzmann, Desiderius Helmschmid, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22339",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1165800,
+    "size": 25042,
+    "sha256": "69b93f8be5bfe959ee97aa083fb14a3fc994550e66f080ae8379302b91181a66"
+  },
+  "arms/Shaffron": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22994",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1190842,
+    "size": 23154,
+    "sha256": "f3fcb261456c7ba77212306a5e1f3bf03891a473409dbc4ed3e386195d09c6af"
+  },
+  "arms/Pavise": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/27251",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1213996,
+    "size": 20756,
+    "sha256": "fbb25cc4c36e39152bdaa86375590b4f4b0a6326fe64ec7848fb416ad950c2e1"
+  },
+  "arms/Targe for jousting": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22876",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1234752,
+    "size": 42672,
+    "sha256": "7b192108d7cd3533fc44d38aea2e53596a3a3aa11bb8ec2fb8a7a3be9f2fac4c"
+  },
+  "arms/Parade shield": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/23948",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1277424,
+    "size": 40596,
+    "sha256": "635be6d2a1873289e76c3593aeceff7cf712cb5eac3ca4b2afa6f97624836708"
+  },
+  "arms/Parade saddle": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/21990",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1318020,
+    "size": 27856,
+    "sha256": "a9b20b031f5bd3100a24427c9a650360d0ac6e7a986051daf8f1776c0c2fac18"
+  },
+  "arms/Vamplate": {
+    "asset": "assets/quizipedia/guide-photos/arms.bin",
+    "author": "Matthes Deutsch, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/22282",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1345876,
+    "size": 8754,
+    "sha256": "0ab5683ebd12287325d4afbd8ca26ec66a9a9b11daedb8b0bf92046135581ed4"
+  },
+  "sports/Tennis": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "George Bellows, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/489559",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 33952,
+    "sha256": "3294f3042383263584b02df7619255f9283abed6e5ddc59ffbbc628a4d63620d"
+  },
+  "sports/Real tennis": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410270",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 33952,
+    "size": 29070,
+    "sha256": "004357aa1b84cf0f2bf3b03b71b3b2c90ffbf8e1250a0a8f28468a9d186378ac"
+  },
+  "sports/Rowing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410143",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 63022,
+    "size": 27450,
+    "sha256": "52766d00acbdb7ced04272be8f89a21fd3ff7a9ebaf6cd7021d6bc2e1db37a3b"
+  },
+  "sports/Boxing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/411267",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 90472,
+    "size": 49566,
+    "sha256": "cf07b3dae9f7b8f616561959ff0ff1ad61c1857c4dce4867ba6476ca62db3a1e"
+  },
+  "sports/Bare-knuckle boxing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "John Hoppner, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436691",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 140038,
+    "size": 16040,
+    "sha256": "055e1ca6dea18f624e6a959f5eb7b4d6be0596e3463db0396278064a24c71bc0"
+  },
+  "sports/Greco-Roman wrestling": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410300",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 156078,
+    "size": 29874,
+    "sha256": "4d82a3f3c8a41ce422f73b9cbab8399785d0b5abf79f43877668600aaf3bc8f0"
+  },
+  "sports/Catch wrestling": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410158",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 185952,
+    "size": 22114,
+    "sha256": "cfce59f66cb84825b580d1fb2ae53eb22e8d5e95c8740a04aa7d8c8fda500a52"
+  },
+  "sports/Kushti": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/684250",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 208066,
+    "size": 36380,
+    "sha256": "80a11209f2cd7486551bc31d3a8da27a921a1f21a6d054d7cc5374f13170bea0"
+  },
+  "sports/Pankration": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Kleophrades Painter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/249067",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 244446,
+    "size": 40334,
+    "sha256": "cc46fa1e6662f4966c8792305634932c93dc82b5c097c5260103471996703b5e"
+  },
+  "sports/Gladiatorial combat": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/254934",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 284780,
+    "size": 14182,
+    "sha256": "c7c9411ed4bfe3064d704312545fc31ee6a03cc94911fb9366eb16e32145dc31"
+  },
+  "sports/Historical European martial arts": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Joachim Meyer, Tobias Stimmer, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/27568",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 298962,
+    "size": 80062,
+    "sha256": "f67c6d55d565f9aa9494cc9883736f29be29d1a9e9efc3c125ca27f728a68265"
+  },
+  "sports/Jousting": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Albrecht Dürer, Lucas Cranach the Elder, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/625289",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 379024,
+    "size": 80218,
+    "sha256": "5bceefc3de72343aec49804df991d881a3e00cd38e1272afafaed2d3360dcedc"
+  },
+  "sports/Mounted archery": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Unknown author, National Museum of Asian Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/ye329516ba4-b732-4df5-a395-c6d7b62e8dd2",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 459242,
+    "size": 17772,
+    "sha256": "877dd98650cad4f4708c86c67071186080f7a8210c757a0d5d52e36fc9a9c19d"
+  },
+  "sports/Target shooting": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410197",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 477014,
+    "size": 26474,
+    "sha256": "49b1c4ecca67b86bd25e0e664cf49bcfa5cb04adf35f2cbed365e1ef58c07010"
+  },
+  "sports/Carom billiards": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410205",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 503488,
+    "size": 24418,
+    "sha256": "8272977deb8b4556a5485dcf23c6adafa913cc9cec161d9eb2cefd43e63ddcd6"
+  },
+  "sports/Pool": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410217",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 527906,
+    "size": 30128,
+    "sha256": "285088d04ccb9cfef9496528f092318e40768d2edb456b754a15d1d528f067fc"
+  },
+  "sports/Penny-farthing racing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410246",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 558034,
+    "size": 33282,
+    "sha256": "a077f43fa1e21410495b77070f0c74d8ac32a696fcc0e08fb26763008de22554"
+  },
+  "sports/Artistic cycling": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410251",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 591316,
+    "size": 27442,
+    "sha256": "62cf34405648862cfb4848fab3eb99470ae8bfc44004fa422a592d8c746dab56"
+  },
+  "sports/Motorcycle racing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Curtiss, National Air and Space Museum, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/nv982175ce2-2df7-430c-80be-1bc3c810271b",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 618758,
+    "size": 41470,
+    "sha256": "47bc0c44fe05365c4eeea309bb4165e513a83223ad5e4610260a412eeb60868c"
+  },
+  "sports/Figure skating": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410302",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 660228,
+    "size": 34132,
+    "sha256": "8e8210f6768194e28c7e0e7c3633dc372363c27b3fcc2418c3d5d20621c13244"
+  },
+  "sports/Roller skating": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Mathew Brady Studio, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/sm4d050aae6-7fef-41d8-8c4a-bd8a7eba7e46",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 694360,
+    "size": 19450,
+    "sha256": "efa86d40b71cf8d71e48372dea546e34d71f0f76821d577ea33899b6843f52aa"
+  },
+  "sports/Alpine skiing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Raichle, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/fd54b484dba-1ac2-4eea-86f3-ddb389f27eb2",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 713810,
+    "size": 12854,
+    "sha256": "108fe4e39c284c3d5f9580ed2d166600d3fbd65db98671d139f27be21340b7ae"
+  },
+  "sports/Tobogganing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/411248",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 726664,
+    "size": 51778,
+    "sha256": "a4ba862cd7505920d9938007647188606152b443aa4f557dbc0f01ea156fa8ab"
+  },
+  "sports/Dog sled racing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Unknown author, National Postal Museum, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/hm8eb733555-4eaa-49ac-a59f-2a2a4d82c08f",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 778442,
+    "size": 24626,
+    "sha256": "8a67b38bbf69b5d64a7ce16dc273b5fdc75503445943ba84b5da14c148eebe88"
+  },
+  "sports/Pole vault": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410303",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 803068,
+    "size": 24990,
+    "sha256": "f1d950a7ff2ef61d22d2c1acb0d2815493fdcbbacd0519eac82c866602532a2b"
+  },
+  "sports/High jump": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410399",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 828058,
+    "size": 25762,
+    "sha256": "b72bd98dcc4507f684845c7cb3ff0b1fd7902e79c44f7bd957fa704516e9a9a8"
+  },
+  "sports/Shot put": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410400",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 853820,
+    "size": 24084,
+    "sha256": "b668b9fc0053037e2c4a154a53ad656f7c03fd21fb53651568c44f47e0ea37c9"
+  },
+  "sports/Discus throw": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Unknown author, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/255382",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 877904,
+    "size": 8018,
+    "sha256": "3dbbcd82839a27adbad960ae36795fb915e06de87d6ed37b6f9d4d17c3622285"
+  },
+  "sports/Racewalking": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410365",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 885922,
+    "size": 32020,
+    "sha256": "5a54b335c6e90439e052a2e4f62afd4fa56fed9094cc2cdcb7e44c2a55193fd1"
+  },
+  "sports/Long-distance running": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410369",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 917942,
+    "size": 29854,
+    "sha256": "27a996e256da7f1a3402ed2c88086b56dc5e3ff38841cfcd6c1148e72262613a"
+  },
+  "sports/Pedestrianism": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410375",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 947796,
+    "size": 30912,
+    "sha256": "d5c362bbd1f62fd4c13109fa74932763abf099dbf02b1d1cb54bc113ec230bdf"
+  },
+  "sports/Stadion race": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Euphiletos Painter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/248902",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 978708,
+    "size": 20422,
+    "sha256": "e2fc1c9219161dc954df1562d9a7ca50d95d16146edc424f524056b3111880bb"
+  },
+  "sports/Marathon swimming": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lindner, Eddy & Claus, Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/410406",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 999130,
+    "size": 36644,
+    "sha256": "1aaeff2448c9c96e43f34de688e29b651e1444ba329b7273429f9bdf54b430fc"
+  },
+  "sports/Yacht racing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Samuel Colman, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10507",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1035774,
+    "size": 19754,
+    "sha256": "9d14f1f697c1551a61bc36aa27517291ed27187db47ac4f95a1e73cf2b0dad1b"
+  },
+  "sports/Angling": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/411303",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1055528,
+    "size": 58446,
+    "sha256": "5e63bcbd8d0129769bae0dfe11ab08ab8a7060f0c6b17a13f041e4039932da16"
+  },
+  "sports/Rings": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "W. Duke, Sons & Co., Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/421057",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1113974,
+    "size": 39970,
+    "sha256": "488d933415050cb6558749312a306f95da3a53b111750cd997100fc663dfaf68"
+  },
+  "sports/Trapeze": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "W. Duke, Sons & Co., Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/421067",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1153944,
+    "size": 40678,
+    "sha256": "2a0decee0cd04774bed7202da95c2e92a26d8e0d93493b411725fb0df9609c70"
+  },
+  "sports/Indian clubs": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "W. Duke, Sons & Co., Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/421055",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1194622,
+    "size": 42340,
+    "sha256": "cd40b1553951afd6c6886b51213e8172a75ab649222268ca355412acdc3a1ae0"
+  },
+  "sports/Horse racing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Edgar Degas, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/437994",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1236962,
+    "size": 39262,
+    "sha256": "f2318c057538d3fb68dba25f5c12cda06f1d153d6b67bca92d690af7f5f13a57"
+  },
+  "sports/Chariot racing": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Painter of Boulogne 441, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/254862",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1276224,
+    "size": 23322,
+    "sha256": "29634ab0534006a26b0e67c76971f43fd84a44a086b6fd81d6f32eb5ec553db9"
+  },
+  "sports/Palio di Siena": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Walter Shirlaw, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4803c621d-c279-48f5-bb97-933fc5b5b386",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1299546,
+    "size": 36622,
+    "sha256": "c7923eb6f1eb8405c273d4fb4c04baef7d09d33d568346eadbdd14e8bfba691a"
+  },
+  "sports/Race of the Barberi": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Jean-Baptiste Carpeaux, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/339155",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1336168,
+    "size": 42384,
+    "sha256": "c237e05ec64edecd07dc3dd85a7a700c4c4f33e938c228ddc6bc7854aec2fbe9"
+  },
+  "sports/Trick riding": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Lawrence W. Ladd, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk7fba2722a-87ae-4afc-bae7-dec108cd9bc6",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1378552,
+    "size": 30720,
+    "sha256": "db96ea753133e37cd17315f7e7c70bf8762d12ec95d0a2fdfb56dad99612dd76"
+  },
+  "sports/Rodeo": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "M. B. Marcell, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/fd5a3ccf096-b246-453b-a8c0-345cc949fab7",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1409272,
+    "size": 13168,
+    "sha256": "1510f0c551b0701816e917ea8b1e9df9c38997092213f72849ed3319e4fcc500"
+  },
+  "sports/Bullfighting": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Goya, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436554",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1422440,
+    "size": 49858,
+    "sha256": "ae0dc0f168134e902b7b40f73f0098a74bd5a2975fbecaff8d42d46f68d1db56"
+  },
+  "sports/Croquet": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Charles Dana Gibson, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq403c3bbb8-e485-4b3d-a5ee-39101dd5fbd3",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1472298,
+    "size": 23416,
+    "sha256": "c947bee7b4268784806e86b21eecab07af0f1ed8a7c6d784183be935cc9f53f6"
+  },
+  "sports/Pall-mall": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Abraham Bosse, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/390715",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1495714,
+    "size": 56544,
+    "sha256": "239c8efc9980ce1d8e681fcde9dbe6f6f52d3595125778de288491f72cf7c1a4"
+  },
+  "sports/Kolf": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Rembrandt, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/391981",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1552258,
+    "size": 84460,
+    "sha256": "3d2e508158d6d8d88fe137c71c4e907351c3bf7dada67104d1066184814f2a12"
+  },
+  "sports/Hanetsuki": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Torii Kiyotomo, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/670930",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1636718,
+    "size": 23500,
+    "sha256": "f6df6727a6c1e66742ff0adad81f94b93386e6da10ce014c2b27723f2b44d69f"
+  },
+  "sports/Kite flying": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Ando Hiroshige, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4d9c6cc1d-a337-496d-ab3a-e9c2ab9773bf",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1660218,
+    "size": 34658,
+    "sha256": "6f927dfbf88848b9b9830ce41380a07edff572b6d1057af16de08cae65548498"
+  },
+  "sports/Stickball": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "George Catlin, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk7328c3d74-2add-401c-b8d5-a773bb75e49a",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1694876,
+    "size": 30132,
+    "sha256": "0ef3b942b9ef6d949d9e5b8fc17e2c377e4bf8930a315bd95e4743a27ab5ae4e"
+  },
+  "sports/Skittles": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Jean-Baptiste Pillement, Pierre-Charles Canot, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq4d73cc2dd-8843-43c6-bf51-2c99dc47e595",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1725008,
+    "size": 53406,
+    "sha256": "ab5c0b707a7a0218dabd50ba32b261c633209e30fda66ebb93be85d7ee4f6720"
+  },
+  "sports/Association football": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Winslow Homer, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/kq491ffb846-9151-4641-abd8-93044d1919ab",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1778414,
+    "size": 63690,
+    "sha256": "b0c0143a9e249f5cc12a26d74c19015ba29b985852b5caacbda984c505d6bcc0"
+  },
+  "sports/American football": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Wilson Sporting Goods Co., National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/fd5c3229c5d-ff9e-4443-ae0c-8b3d0921abc9",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1842104,
+    "size": 9370,
+    "sha256": "0143f9626185881ae3819e71b1e85b2e50bda4b5ef01dd3ebd0d22854b8163fc"
+  },
+  "sports/Basketball": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Denkert Sporting Goods, National Museum of African American History and Culture",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/fd5492d5182-2e1c-42e6-80c1-2ccd84c9544f",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1851474,
+    "size": 17398,
+    "sha256": "702cb745fbf627b009f707ff9e416f6b6f17d8a25cc7691663b4fa9e0dfbe3ab"
+  },
+  "sports/Parachuting": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Follmer, Clogg & Co., National Air and Space Museum, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/nv914b15b0c-ad44-4f3a-ada1-bf2a7643b726",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1868872,
+    "size": 23606,
+    "sha256": "e001a0d6211286919c2df1a97095766b0cdcbe7abaf914a8df66537b2adf2fea"
+  },
+  "sports/Acrobatics": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Douglas Tilden, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk77bc12a5d-3a6f-48e0-8ffe-a76b7c388599",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1892478,
+    "size": 11804,
+    "sha256": "026eedd75bbe9dbd38ea4dc62460c2185a101aba873b7925e56abe18ee20cbd8"
+  },
+  "sports/Juggling": {
+    "asset": "assets/quizipedia/guide-photos/add-214.bin",
+    "author": "Dwight C. Sturges, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk765b62e0b-1fb8-4f7f-acd7-125dd61b433d",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1904282,
+    "size": 59128,
+    "sha256": "408ab3e433098bb45f90cb3ec827a64e0f1c991a90a01b8f400552aaee55d7f6"
   }
 }

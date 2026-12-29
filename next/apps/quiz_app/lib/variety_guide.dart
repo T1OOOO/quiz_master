@@ -853,6 +853,12 @@ class _GuideTilesState extends State<_GuideTiles> {
                       : (e.copy?[ru ? 0 : 1] as String? ??
                             _briefText(e.article));
                   final photo = e?.photo;
+                  // Swords and polearms are too long to crop.
+                  final whole =
+                      photo != null &&
+                      (photo.emblem ||
+                          photo.drawn ||
+                          widget.item.slug == 'arms');
                   final chosen = selected == i && wide;
                   return Card(
                     margin: EdgeInsets.zero,
@@ -895,9 +901,14 @@ class _GuideTilesState extends State<_GuideTiles> {
                                                   .surfaceContainerHigh,
                                         child: Image.memory(
                                           photo.bytes,
-                                          fit: photo.emblem || photo.drawn
+                                          fit: whole
                                               ? BoxFit.contain
                                               : BoxFit.cover,
+                                          // Keeps faces in tall portraits.
+                                          alignment: Alignment(
+                                            0,
+                                            whole ? 0 : -0.75,
+                                          ),
                                           cacheWidth: 420,
                                           excludeFromSemantics: true,
                                           errorBuilder: (_, _, _) => const Icon(
