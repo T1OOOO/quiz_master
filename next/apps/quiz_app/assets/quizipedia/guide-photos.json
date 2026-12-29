@@ -44654,5 +44654,295 @@
     "offset": 1889130,
     "size": 114300,
     "sha256": "34a90ca49ce8cace766fc32d49e44f173ae56e2743b2566969c4aa8ee77ab4c0"
+  },
+  "toys/Balloon": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Photographer: Warren Denning. Creative Director: Stan Weir. Marketing Director: Tim Vlamis",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Congrats_bqt.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 0,
+    "size": 23272,
+    "sha256": "47c58187c7ca77657de66b914823cf6ced0e1384651e5ffa73a6d05ac91d6204"
+  },
+  "toys/Bilboquet": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "DC",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Bilboquet.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "offset": 23272,
+    "size": 40800,
+    "sha256": "812ef485bc57bae6909325274bba14f1eb4669d47c68795c2bdfab6a8ecc0c40"
+  },
+  "toys/Boomerang": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Tilemahos Efthimiadis from Athens, Greece",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Egyptian_boomerang%22_(3210654118).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 64072,
+    "size": 12898,
+    "sha256": "494fba54b8a053e7f2dc94c5c3b5e87f8bf461005eff8db1163cda296eb187c5"
+  },
+  "toys/Daruma doll": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Crisco 1492",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Daruma_doll,_cut_out,_03.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 76970,
+    "size": 26128,
+    "sha256": "1b5d96d0357879882f07b9e4bdbbec7d381cd2b02a69fe925beed05d02f4c579"
+  },
+  "toys/Dollhouse": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Unknown authorUnknown author",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doll%27s_house_(AM_2003.99.12-1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "offset": 103098,
+    "size": 41142,
+    "sha256": "07f8cf428aa507606fdfc08f02601fe8eb5e15a7962b199dc5f2bbde1b336797"
+  },
+  "toys/Dymkovo toy": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Georg Pik",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%8B%D0%BC%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B0_%D0%B2_%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B5_%D0%B3._%D0%9A%D0%B8%D1%80%D0%BE%D0%B2_(%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C).JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 144240,
+    "size": 64202,
+    "sha256": "925cb18597a2e300b100106121955501b03a1d477576c379fc218523bf3d4173"
+  },
+  "toys/Frisbee": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Petey21",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Frisbee_090719.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 208442,
+    "size": 52932,
+    "sha256": "307616508e2cdaeb2e507df81266b48d76c06da6819bca2cff17e5c93e44df9e"
+  },
+  "toys/Hula hoop": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "GeorgeLouis",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Girl_twirling_Hula_Hoop,_1958.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 261374,
+    "size": 89974,
+    "sha256": "94205e1e538349b9d52b76abafb4b028057ee6749ca1f80b1407b22739eadf84"
+  },
+  "toys/Jack-in-the-box": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Museum Rotterdam",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duveltje_in_doosje,_houten_doosje_met_klepdeksel,_met_man_met_hoge_hoed_op_springveer,_springt_tevoorschijn_als_de_deksel_ontgrendeld_wordt,_objectnr_30270.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 351348,
+    "size": 27916,
+    "sha256": "a5e88596cb224eab4d4654d5bc1460e1932ce0bbe4ddf0b989e616d61de7ff31"
+  },
+  "toys/Jigsaw puzzle": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Scouten",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_01_by_Scouten.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 379264,
+    "size": 21482,
+    "sha256": "57c95ab794af5e02862cc56f2538cddddf71184bcc50f9566aa7fe591ca224ea"
+  },
+  "toys/Kaleidoscope": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Kaleidoscope_tube.jpg: BetacommandBot derivative work: Bobek",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaleidoscope_tube_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 400746,
+    "size": 20254,
+    "sha256": "73bbef02f5c83e17e95c784e0fc115e7ebee3aa593926bdc5b0a155ac8fdb31c"
+  },
+  "toys/Kendama": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Gallaz63",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kendama_toy.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "offset": 421000,
+    "size": 61206,
+    "sha256": "c43a169d79004d623c66bd45c52f4d91c1a0c2706e50e3b686252635d17cba61"
+  },
+  "toys/Kite": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Jon Sullivan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitesflying.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 482206,
+    "size": 31840,
+    "sha256": "9cffeaed86683ac1ceabb4c7c24175262008acf11d7a8b071becec0396a06b17"
+  },
+  "toys/Kokeshi": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Batholith (talk)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kokeshi_20101105.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 514046,
+    "size": 14864,
+    "sha256": "5875b247875c5ad6cfbb9b12023ca21c30edad323f39e344a6dd7c0d6440ad8f"
+  },
+  "toys/Maneki-neko": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Unknown author, Wikimedia Commons",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Manekineko1003.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 528910,
+    "size": 44548,
+    "sha256": "597374d6fc2b562920f8812d0f06ec498269c8219cb3b930ac9fee95b92b1d74"
+  },
+  "toys/Marbles": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Wendy",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marble_collector_-_Flickr_-_smkybear.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 573458,
+    "size": 22140,
+    "sha256": "3c8859fcc30352fd2b65dc0ca24d0f149226f316ebd25565d3d51c2b3c5c5107"
+  },
+  "toys/Matryoshka doll": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "No machine-readable author provided. Fanghong assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian-Matroshka.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 595598,
+    "size": 62830,
+    "sha256": "120a7ea8835a0d08e8a4e5435559dae4cc9eceea72d47c5a66136c0940e2ecbe"
+  },
+  "toys/Nutcracker doll": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Raul654",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nutcrackers.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 658428,
+    "size": 77978,
+    "sha256": "f935f0fc4f4d2b7c564491dd7c1f83df114a94a4eb8ea2755da330b706aa7ad6"
+  },
+  "toys/Rubber duck": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "gaetanlee",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubber_duckies_So_many_ducks.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 736406,
+    "size": 15982,
+    "sha256": "e2b82f35980206fe8e5d4cfc8ca48ed087daf6f58145c59a19f8e3d4a96e14f5"
+  },
+  "toys/Rubik's Cube": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Mike Gonzalez (TheCoffee)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubiks_cube_solved.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 752388,
+    "size": 21212,
+    "sha256": "ac781467cd1d06b0d3e0325f6acc20959235d3d997cd1fdc38725f65743ef462"
+  },
+  "toys/Skateboard": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "U.S. Army USAGW by Lisa Bishop",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hainerberg_Skate_Park_Now_Open_(6317086).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 773600,
+    "size": 57844,
+    "sha256": "5e0f4d3890740fc565c7782349674d52cfd4a05c042c1e830f73e69b2a4e19e4"
+  },
+  "toys/Slinky": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Roger McLassus",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006-02-04_Metal_spiral.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 831444,
+    "size": 39214,
+    "sha256": "cc5d8af028bd1be554bb08f455cf6930049793ece7301f724cd402ccf486982c"
+  },
+  "toys/Spinning top": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Davidturnswood",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_tough_gang_of_Spinning_Tops_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 870658,
+    "size": 12388,
+    "sha256": "bb7e4b1d45c109a25b6b9a2af15572f29a1889c9bdfeb2f1b2f268aeb343974b"
+  },
+  "toys/Swing": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "MoSchle",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:MoSchaukel.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 883046,
+    "size": 65384,
+    "sha256": "c73e93655a651b48857f38f5991deff4bc0c7ab10c10d2bcd7208d226ac218dd"
+  },
+  "toys/Tangram": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Nevit Dilmen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tangram_set_00.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 948430,
+    "size": 37020,
+    "sha256": "06db9614bdaf13c5afa449f8e8290c6d6eea1132d56d33f39c69411130e35e1a"
+  },
+  "toys/Teddy bear": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Smithsonian Museum of Natural History",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "offset": 985450,
+    "size": 66314,
+    "sha256": "d318f78699f5d12371055f6acb0def1c1f04143435ac024b3448e081f75532f3"
+  },
+  "toys/Toy soldier": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Jcbutler at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Toy_Soldiers_British_Coldstream_Guards.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1051764,
+    "size": 29816,
+    "sha256": "cc2e046a477ff169821120c07966940ea5afdc4b2f90b4b028756a7f13686a1d"
+  },
+  "toys/Trampoline": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Ludraman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hometrampoline.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1081580,
+    "size": 32730,
+    "sha256": "bcb499856b4e542044d619409a4e981d0bfd65ba3bf1cdbcf7da03560c293aa1"
+  },
+  "toys/Yo-yo": {
+    "asset": "assets/quizipedia/guide-photos/toys.bin",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Yo-Yo-Plastic-Toy-Green.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 1114310,
+    "size": 4812,
+    "sha256": "590dcc79a587b0c56406faa7efd8206c472be6d6374757d9b14a99124ce2df34"
   }
 }

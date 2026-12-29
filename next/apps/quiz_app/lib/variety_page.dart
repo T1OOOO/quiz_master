@@ -1354,6 +1354,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.format_quote_outlined,
   ),
   _VarietyItem.guide(
+    id: 'toys',
+    title: 'Игрушки мира',
+    description: 'Матрёшка, дарума, кэндама, калейдоскоп',
+    section: 'Культура и досуг',
+    icon: Icons.smart_toy_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'chess',
     title: 'Шахматные дебюты',
     description: 'Начала партий и быстрые маты',
