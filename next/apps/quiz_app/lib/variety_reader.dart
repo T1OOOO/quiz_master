@@ -42,6 +42,8 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'jewels': 'Jewellery and trinkets',
+  'prints': 'Prints by great masters',
   'mail': 'Post and stamps',
   'eastpaint': 'Painting of the East',
   'furniture': 'Furniture, lamps and clocks',

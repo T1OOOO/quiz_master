@@ -1200,6 +1200,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.markunread_mailbox_outlined,
   ),
   _VarietyItem.guide(
+    id: 'prints',
+    title: 'Гравюры великих мастеров',
+    description: 'Дюрер, Рембрандт, Пиранези, Гойя, Хокусай',
+    section: 'Культура и досуг',
+    icon: Icons.brush_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'jewels',
+    title: 'Украшения и безделушки',
+    description: 'Броши, гребни, пуговицы, пряжки, спичечницы',
+    section: 'Культура и досуг',
+    icon: Icons.diamond_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'luxuries',
     title: 'Вещи высшего света',
     description: 'Веера, табакерки, лорнеты, шатлены: быт аристократов',
