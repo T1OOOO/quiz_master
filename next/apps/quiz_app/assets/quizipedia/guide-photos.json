@@ -44944,5 +44944,115 @@
     "offset": 1114310,
     "size": 4812,
     "sha256": "590dcc79a587b0c56406faa7efd8206c472be6d6374757d9b14a99124ce2df34"
+  },
+  "games/Billiards": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Sebastian Voigt; upload by Tmv23",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Niels_Feijen_NL.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "offset": 0,
+    "size": 20278,
+    "sha256": "2c01985717b0542b596a88a6535503389d4a7da0b4da6db23bdf464e2f55ab54"
+  },
+  "games/Carrom": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Unknown author, Wikimedia Commons",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrom.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 20278,
+    "size": 47172,
+    "sha256": "8682188bacdb29f55fb47d5e94cfd0a1871f4e0ca31cabf2a72aab58b9b128ae"
+  },
+  "games/Chinese checkers": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "The original uploader was Hephaestos at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChineseCheckersboard.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "offset": 67450,
+    "size": 32152,
+    "sha256": "8f1b8f3acc969d843be83bbf8635fdd0467adc068880e0ed5be6ef948be5c122"
+  },
+  "games/Connect Four": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Jonathan Kellenberg from Seattle, WA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Connect-four.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 99602,
+    "size": 23360,
+    "sha256": "7eeb12dd13883289f2ab24f3f6422bb93a223c19e0085fbd1886bc1e688a89fe"
+  },
+  "games/Darts": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "PeterPan23",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Darts_in_a_dartboard.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 122962,
+    "size": 35792,
+    "sha256": "86dcff3b44397be8510db620470ce5523cb1344efc05e357e33e873a5ceb2895"
+  },
+  "games/Hanafuda": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Marcus Richert",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hanafuda_Koi-Koi_Setup_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "offset": 158754,
+    "size": 43018,
+    "sha256": "e9518cf3370f125c1f716dfc7cdebdb571c3d336fba19836f1d83c8107410c95"
+  },
+  "games/Peg solitaire": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Claude Auguste Berey",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Peg_Solitaire_1687_on_Portrait_of_Princess_Soubise_by_Claude-Auguste_Berey.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "offset": 201772,
+    "size": 122488,
+    "sha256": "94b0a74837ff59d49005a50fe48fd6fc18c459ae66da2c984e846d7f28da4abc"
+  },
+  "games/Playing cards": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Ron Maijen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AcetoFive.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "offset": 324260,
+    "size": 25434,
+    "sha256": "7d6cf8552cdc4d7a0c891b952e4ee24c84bf9fb6b6936286284acb881f0491c3"
+  },
+  "games/Royal Game of Ur": {
+    "asset": "assets/quizipedia/guide-photos/add-202.bin",
+    "author": "Unknown author, Wikimedia Commons",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:British_Museum_Royal_Game_of_Ur.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 349694,
+    "size": 31592,
+    "sha256": "d71553a9fdadcf02d140371cafb2b303384d4db4970a78e9ea569c18220d3301"
+  },
+  "writing/Devanagari": {
+    "asset": "assets/quizipedia/guide-photos/add-203.bin",
+    "author": "Symphonicallyu",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Devanagari_Varnamala.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 0,
+    "size": 20280,
+    "sha256": "a8fcd3459186a66168bfd4a07f32d1f8d10fe505d8ff1002b0cb48e054f8a457"
+  },
+  "writing/Tibetan script": {
+    "asset": "assets/quizipedia/guide-photos/add-203.bin",
+    "author": "Symphonicallyu",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Varnamala.png",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "offset": 20280,
+    "size": 11578,
+    "sha256": "f7c06cc9595c31dbf185d731022da80faafd63dc4ffce34ad33fd0cbfcdab6d6"
   }
 }
