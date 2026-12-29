@@ -1,3 +1,4 @@
+import 'after_midnight.dart';
 import 'contents_layout.dart';
 import 'family_explorer.dart';
 import 'quiz_emblem.dart';
@@ -520,6 +521,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
               onBack: () =>
                   context.canPop() ? context.pop() : context.go('/library'),
             ),
+          ),
+          GoRoute(
+            path: '/after-midnight',
+            builder: (_, _) => const MidnightParty(),
           ),
           GoRoute(path: '/', redirect: (_, _) => '/quizipedia'),
           GoRoute(path: '/session', builder: (_, _) => const CatalogPage()),

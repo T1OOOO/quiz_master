@@ -1846,6 +1846,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     ],
                     if (current != null) const SizedBox(height: 10),
                     if (!short || current != null) searchBox,
+                    if (compact && !short) const MidnightBanner(),
                     if (countryFilters.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       Wrap(

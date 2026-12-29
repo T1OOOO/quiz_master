@@ -313,6 +313,24 @@
       "source": "https://en.wikipedia.org/wiki/Banana_beer",
       "clue": "Хмельной напиток, получаемый сбраживанием фруктового пюре с добавлением муки из сорго, проса или кукурузы ради диких дрожжей.",
       "clueEn": "An alcoholic drink fermented from mashed fruit with sorghum, millet, or maize flour mixed in to provide wild yeast."
+    },
+    {
+      "ru": "Смол-эль",
+      "en": "Small beer",
+      "text": "Лёгкое столовое пиво, также известное в англоязычной традиции как малый эль, представляет собой лагер или эль со значительно более низким содержанием алкоголя, чем у большинства других сортов. Крепость такого напитка обычно составляет от одного до двух процентов. По внешнему виду и консистенции оно нередко бывало нефильтрованным и густым, напоминающим жидкую кашу. В средневековой Европе, колониальной Северной Америке и вплоть до девятнадцатого века этот напиток широко предпочитали более дорогому и крепкому пиву с выраженным опьяняющим действием.",
+      "english": "Small beer, also referred to as small ale or table beer, is a style of ale or lager brewed to contain a much lower alcohol by volume than standard beers, typically ranging between one and two percent. In appearance and texture, historical versions were sometimes unfiltered and thick enough to resemble porridge. From Medieval Europe through colonial North America and into the nineteenth century, it served as a widely favored everyday beverage, chosen over costlier, stronger beers that caused greater intoxication.",
+      "source": "https://en.wikipedia.org/wiki/Small_beer",
+      "clue": "Слабоалкогольный эль или лагер крепостью 1–2%, иногда мутный и густой, популярный в Европе до XIX века.",
+      "clueEn": "A low-alcohol ale or lager of 1% to 2% ABV, sometimes unfiltered and porridge-like, favored before the 19th century."
+    },
+    {
+      "ru": "Риал-эль",
+      "en": "Real ale",
+      "text": "Настоящий эль — термин, введённый организацией Campaign for Real Ale для обозначения пива, изготовленного и подаваемого по классической технологии. Такой напиток варят исключительно из традиционных ингредиентов, после чего он проходит этап созревания за счёт вторичного брожения непосредственно внутри той ёмкости, из которой его затем разливают. Ключевой отличительной особенностью подачи служит полный отказ от использования постороннего углекислого газа для создания давления и газации напитка.",
+      "english": "Real ale is a category of beer whose name was coined by the Campaign for Real Ale to define brews produced and dispensed according to traditional methods. The beverage is brewed strictly from traditional ingredients and undergoes natural maturation through secondary fermentation inside the very container from which it is later poured. A defining characteristic of its service is that it is dispensed without introducing any extraneous carbon dioxide, preserving the natural conditioning achieved within the vessel.",
+      "source": "https://en.wikipedia.org/wiki/Real_ale",
+      "clue": "Эль из традиционных ингредиентов, дображивающий в таре для розлива и подаваемый без внешнего углекислого газа.",
+      "clueEn": "Traditional ale matured via secondary fermentation in its serving container and poured without added carbon dioxide."
     }
   ],
   "wine": [
@@ -1059,6 +1077,51 @@
       "source": "https://en.wikipedia.org/wiki/Arneis",
       "clue": "Белый сорт винограда с холмов Роэро в Пьемонте, дающий сухие полнотелые вина с нотами груши и абрикоса.",
       "clueEn": "A white Piedmontese wine grape from the hills of Roero yielding dry, full-bodied wines with pear and apricot notes."
+    },
+    {
+      "ru": "Пино-блан",
+      "en": "Pinot blanc",
+      "text": "Пино-блан, также известный под итальянским названием Пино бьянко, представляет собой сорт белого винного винограда, возникший в результате точечной генетической мутации красного сорта Пино-нуар. Сорт Пино-нуар отличается генетической нестабильностью, поэтому на его лозе время от времени происходит локальное изменение: весь куст продолжает приносить чёрные ягоды, за исключением одного-единственного побега, на котором формируются белые плоды. Именно такая редкая мутация отдельного побега дала начало этому белому винному сорту, сохранившему тесное происхождение от тёмноягодного родителя.",
+      "english": "Pinot blanc, also known in Italian as Pinot bianco, is a white wine grape variety that originated through a point genetic mutation of Pinot noir. Because Pinot noir is genetically unstable, an individual vine can occasionally undergo a localized mutation in which almost the entire plant continues to bear black fruit while a single cane produces white fruit instead. This white-berried wine grape therefore represents a direct color variant emerging from a black-fruited parent vine, retaining its distinct identity within white winemaking through that specific genetic shift.",
+      "source": "https://en.wikipedia.org/wiki/Pinot_blanc",
+      "clue": "Белоягодный винный сорт, возникающий на одном-единственном мутировавшем побеге лозы, на которой остальные ягоды чёрные.",
+      "clueEn": "A white-berried wine grape that appears on a single mutated cane of a vine otherwise bearing black fruit."
+    },
+    {
+      "ru": "Пино менье",
+      "en": "Pinot Meunier",
+      "text": "Пино менье, известный также как Менье или Шварцрислинг, — красный винный сорт винограда, составляющий около трети всех виноградников Шампани и входящий в тройку основных сортов для производства шампанского наряду с Пино-нуар и Шардоне. Если раньше производители редко упоминали его, отдавая предпочтение другим сортам, то теперь его ценят за полноту и насыщенность, которые он придаёт вину. Это химерная мутация Пино с внутренними слоями клеток, близкими к Пино-нуар или Пино-гри, и особым наружным эпидермальным слоем. Впервые упомянутый в XVI веке, сорт обязан названием «мельник» мучнистому белому пушку на нижней стороне.",
+      "english": "Pinot Meunier, also called Meunier or Schwarzriesling, is a red wine grape accounting for roughly one-third of all vineyards in Champagne and serving alongside Pinot noir and Chardonnay as one of the region's three primary varieties. Once downplayed by producers in favor of the other noble grapes, it is now appreciated for lending body and richness to Champagne. It is a chimeric mutation of Pinot: its inner cell layers resemble Pinot noir or Pinot gris, while its outer epidermal layer carries a distinct mutant genotype. First recorded in the 16th century, its miller-related names reflect a flour-like dusty white down on its underside.",
+      "source": "https://en.wikipedia.org/wiki/Pinot_Meunier",
+      "clue": "Красный винный сорт из Шампани, отличающийся мучнистым белым пушком на нижней стороне, напоминающим муку.",
+      "clueEn": "A red wine grape widely grown in Champagne, marked by a flour-like dusty white down on its underside."
+    },
+    {
+      "ru": "Цвайгельт",
+      "en": "Zweigelt",
+      "text": "Цвайгельт, также известный под названием Ротбургер, представляет собой австрийский сорт винограда, выведенный селекционным путём в 1922 году. Его автором стал австрийский специалист Фридрих Цвайгельт, живший с 1888 по 1964 год. Позднее, в период с 1938 по 1945 год, этот селекционер возглавлял Федеральный институт и опытную станцию виноградарства, плодоводства и садоводства. Данный сорт был получен в результате целенаправленного скрещивания двух других известных сортов винограда — Санкт-Лаурент и Блауфренкиш.",
+      "english": "Zweigelt, also referred to as Rotburger, is an Austrian grape variety developed through deliberate breeding in 1922. The variety was produced by Friedrich Zweigelt, whose life spanned from 1888 to 1964. Later in his career, between 1938 and 1945, he served as Director of the Federal Institute and Experimental Station of Viticulture, Fruit Production and Horticulture. Genetically, this Austrian cultivar is a cross between two distinct parent grape varieties, specifically St. Laurent and Blaufränkisch.",
+      "source": "https://en.wikipedia.org/wiki/Zweigelt",
+      "clue": "Австрийский сорт винограда 1922 года, полученный скрещиванием Санкт-Лаурент и Блауфренкиш, известный и как Ротбургер.",
+      "clueEn": "An Austrian grape variety bred in 1922 by crossing St. Laurent and Blaufränkisch, also known as Rotburger."
+    },
+    {
+      "ru": "Дорнфельдер",
+      "en": "Dornfelder",
+      "text": "Дорнфельдер — немецкий сорт с тёмной кожицей винограда для красного вина, выведенный в 1955 году Августом Херольдом в институте селекции в Вайнсберге, в регионе Вюртемберг. Его получили скрещиванием Хельфенштайнера и Херольдребе, которые Херольд создал десятилетиями ранее. В 1979 году сорт получил сортовую защиту и вышел в культуру; его назвали в честь Иммануэля Августа Людвига Дорнфельда, содействовавшего созданию винодельческой школы в Вайнсберге. В отличие от традиционных светлых и лёгких немецких красных вин, он даёт глубокий цвет и хорошую кислотность.",
+      "english": "Dornfelder is a dark-skinned German red wine grape bred in 1955 by August Herold at the grape breeding institute in Weinsberg, within the Württemberg region. Herold crossed Helfensteiner and Heroldrebe, two earlier crosses he had developed decades before. Granted varietal protection and released for cultivation in 1979, the grape honors Immanuel August Ludwig Dornfeld, a senior civil servant who helped establish the Weinsberg viticultural school. Whereas traditional German reds were mostly pale and light-bodied, this variety yields deeply colored wines with good acidity in an international style.",
+      "source": "https://en.wikipedia.org/wiki/Dornfelder",
+      "clue": "Немецкий темнокожий сорт из Вайнсберга, дающий насыщенные красные вина с хорошей кислотностью вместо светлых и лёгких.",
+      "clueEn": "A dark-skinned German red wine grape bred in Weinsberg in 1955, producing deeply colored reds with good acidity."
+    },
+    {
+      "ru": "Монтепульчано (виноград)",
+      "en": "Montepulciano (grape)",
+      "text": "Монтепульчано — красный итальянский винный сорт винограда, широко выращиваемый в центральной и южной Италии, особенно в Абруццо, Лацио, Марке, Молизе, Умбрии и Апулии. Он разрешён для вин DOC в 20 из 95 провинций страны и служит основой для вин DOCG Конеро, Оффида Россо и Коллине Терамане Монтепульчано д'Абруццо. На севере Италии сорт редок, так как поздно созревает и при раннем сборе бывает слишком «зелёным». Полностью созревшие ягоды дают густо окрашенные вина с умеренной кислотностью и выраженным экстрактом. Не путать с тосканским Вино Нобиле ди Монтепульчано из Санджовезе.",
+      "english": "Montepulciano is a red Italian wine grape widely grown in central and southern Italy, notably in Abruzzo, Lazio, Marche, Molise, Umbria, and Apulia, and permitted in DOC wines across 20 of Italy's 95 provinces. It is the primary grape for DOCG wines like Conero, Offida Rosso, and Colline Teramane Montepulciano d'Abruzzo. Late ripening makes it rare in northern Italy, as early harvests can taste overly \"green.\" Fully ripe fruit yields deeply colored wines with moderate acidity, noticeable extract, and alcohol. It should not be confused with Tuscan Vino Nobile di Montepulciano, made mainly from Sangiovese.",
+      "source": "https://en.wikipedia.org/wiki/Montepulciano_(grape)",
+      "clue": "Позднеспелый красный виноград центральной и южной Италии, дающий тёмные вина с умеренной кислотностью и высоким экстрактом.",
+      "clueEn": "A late-ripening red grape of central and southern Italy that yields deeply colored wines with moderate acidity."
     }
   ],
   "whisky": [
@@ -2119,6 +2182,24 @@
       "source": "https://en.wikipedia.org/wiki/Gundruk",
       "clue": "Тёмная ферментированная листовая зелень из гималайской кухни, подаваемая в качестве гарнира или закуски.",
       "clueEn": "Fermented dark leafy green vegetables from Himalayan home cooking, served alongside meals as a side dish or appetizer."
+    },
+    {
+      "ru": "Мирин",
+      "en": "Mirin",
+      "text": "Мирин — разновидность японского рисового вина, широко применяемая в национальной кулинарии как жидкая приправа. По своему происхождению он близок к саке, однако отличается более низким содержанием алкоголя и заметно большей сладостью. Характерная сладость этого продукта обусловлена сложными углеводами, которые образуются естественным путем в процессе ферментации риса без добавления постороннего сахара. При нагревании во время приготовления блюд доля алкоголя в жидкости дополнительно снижается, оставляя мягкий сладковатый вкус.",
+      "english": "Mirin is a type of rice wine that serves as a staple liquid seasoning in Japanese cooking. While it is closely related to sake, it differs in having a lower alcohol concentration paired with a noticeably higher level of sweetness. This sweetness comes entirely from complex carbohydrates formed naturally during the fermentation process, without any added sugars. When the liquid is heated during cooking, its alcohol content drops even further, allowing cooks to incorporate its gentle, naturally fermented sweetness into a wide range of Japanese dishes.",
+      "source": "https://en.wikipedia.org/wiki/Mirin",
+      "clue": "Сладкое японское рисовое вино для готовки, похожее на саке, но с меньшей крепостью и естественной сладостью ферментации.",
+      "clueEn": "Sweet Japanese cooking rice wine similar to sake, with lower alcohol and natural sweetness formed during fermentation."
+    },
+    {
+      "ru": "Креветочная паста",
+      "en": "Shrimp paste",
+      "text": "Креветочная паста — ферментированная приправа, широко используемая в кухнях Юго-Восточной Азии и в тамильской кулинарии. Ее готовят из мелко измельченных креветок или криля, смешанных с солью и выдержанных в процессе брожения в течение нескольких недель. В зависимости от региональных традиций продукт продают во влажном виде или высушенным на солнце, нарезанным на плотные бруски либо на развес. Паста служит важной основой для карри, соусов, самбала и дипов к рыбе и овощам от Вьетнама, Таиланда и Индонезии до Филиппин и Южной Индии.",
+      "english": "Shrimp paste, also known as shrimp or prawn sauce, is a fermented condiment central to Southeast Asian and Tamil cooking. It is produced by mixing finely crushed shrimp or krill with salt and leaving the mixture to ferment for several weeks. Depending on local tradition, it is sold wet or sun-dried, either in bulk or cut into firm blocks. Widely used across Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Vietnam, and South India, it forms an essential base for curries, sauces, sambal, and dips for fish or vegetables.",
+      "source": "https://en.wikipedia.org/wiki/Shrimp_paste",
+      "clue": "Ферментированная соленая приправа из измельченных ракообразных, продаваемая брусками или во влажном виде для карри и самбала.",
+      "clueEn": "Salted, fermented condiment of crushed crustaceans sold wet or in sun-dried blocks, essential to curries, sambal, and dips."
     }
   ],
   "spirits": [
@@ -2495,6 +2576,15 @@
       "source": "https://en.wikipedia.org/wiki/Amaro_Lucano",
       "clue": "Итальянский травяной ликёр категории амаро от семейной компании из Пистиччи в регионе Базиликата.",
       "clueEn": "An Italian herbal liqueur of the amaro category made by a family-owned producer in Pisticci, Basilicata."
+    },
+    {
+      "ru": "Амаро Сибилла",
+      "en": "Amaro Sibilla",
+      "text": "Амаро Сибилла — итальянский травяной ликёр категории амаро, выпускаемый винокурней Varnelli S.p.A. в Пьевебовильяне в провинции Мачерата региона Марке. Его рецепт создал в 1868 году травник Джироламо Варнелли, и современное производство по-прежнему следует этой технологии. Напиток готовят из приготовленного на дровяном огне настоя трав и корней гор Монти-Сибиллини, местного чистого мёда и спирта, после чего смесь декантируют и выдерживают несколько месяцев. Благодаря высокому содержанию горечавки и хинного дерева Cinchona calisaya в XIX веке ликёр применяли против малярии, а в 1902 году он получил награду в Риме.",
+      "english": "Amaro Sibilla is an Italian herbal liqueur in the amaro style produced by the Varnelli S.p.A. distillery in Pievebovigliana, located in the Macerata province of the Marche region. Herbalist Girolamo Varnelli formulated the recipe in 1868, and the distillery continues to follow the same process today. Herbs and roots gathered from the Monti Sibillini are infused over a wood fire, then combined with pure honey from the same mountains and alcohol before being decanted and aged for several months. Rich in gentian and Cinchona calisaya, it was used in the nineteenth century against malaria and earned its first award in Rome in 1902.",
+      "source": "https://en.wikipedia.org/wiki/Amaro_Sibilla",
+      "clue": "Тёмный итальянский травяной ликёр в классической бутылке с этикеткой винокурни региона Марке.",
+      "clueEn": "A dark Italian herbal liqueur bottled by a historic Marche distillery using mountain botanicals and honey."
     }
   ],
   "drinks": [
@@ -2884,6 +2974,15 @@
       "source": "https://en.wikipedia.org/wiki/Himbeergeist",
       "clue": "Немецкий и эльзасский дистиллят из малины, настоянной на нейтральном спирте; на литр напитка требуется около 7,7 кг ягод.",
       "clueEn": "A German and Alsatian spirit made by steeping raspberries in neutral alcohol before distillation, needing 7.7 kg of fruit per liter."
+    },
+    {
+      "ru": "Киршвассер",
+      "en": "Kirsch",
+      "text": "Киршвассер, название которого переводится с немецкого как «вишнёвая вода» и нередко сокращается во Франции и Швейцарии до «кирш», представляет собой прозрачный бесцветный бренди из Германии, Швейцарии и Франции. Традиционно его получают путём двойной перегонки кислой вишни морель, хотя в настоящее время используют и другие сорта вишни, а иногда перегоняют сброженный вишнёвый сок. Характерной технологической деталью служит то, что косточки не удаляют перед брожением. В отличие от вишнёвых ликёров и сладких фруктовых бренди, этот крепкий напиток лишён сладости.",
+      "english": "Kirsch, formally called Kirschwasser—meaning cherry water in German—is a clear, colorless fruit brandy produced in Germany, Switzerland, and France. Historically crafted through the double distillation of morello cherries, modern versions also incorporate other cherry varieties and are occasionally distilled from fermented cherry juice. A distinctive aspect of its production is that the cherry stones remain intact during fermentation rather than being pitted beforehand. Unlike cherry liqueurs and sweetened cherry brandies, this spirit is completely unsweetened.",
+      "source": "https://en.wikipedia.org/wiki/Kirsch",
+      "clue": "Прозрачный бесцветный несладкий вишнёвый бренди двойной перегонки, сбраживаемый вместе с косточками.",
+      "clueEn": "A clear, colorless, unsweetened cherry brandy from Central Europe fermented with the fruit stones left in."
     }
   ],
   "mixes": [
@@ -3296,6 +3395,24 @@
       "source": "https://en.wikipedia.org/wiki/Diki-diki",
       "clue": "Взбитый со льдом тики-коктейль 1920-х годов из кальвадоса, шведского пунша и грейпфрутового сока.",
       "clueEn": "A shaken 1920s cocktail of Calvados, Swedish Punsch, and grapefruit juice now commonly served as a Tiki drink."
+    },
+    {
+      "ru": "Скорпион-боул",
+      "en": "Scorpion bowl",
+      "text": "Скорпион-боул — это коллективный алкогольный тики-напиток, который подают в большой керамической чаше, традиционно украшенной островными сюжетами с изображением девушек хула, и пьют через длинные соломинки, хотя форма и декор посуды могут заметно различаться. Изначально он возник как порционный коктейль, а широкую популярность в формате общей чаши в тики-культуре связывают с Trader Vic. Классический состав включает светлый ром, бренди, миндальный сироп оршад, апельсиновый и лимонный соки с обильным гарниром. Вариации допускают разные виды рома, джин, вино и соки, а игристое вино доливают поверх смеси в последнюю очередь.",
+      "english": "A Scorpion bowl is a communal alcoholic tiki drink served in a large ceramic vessel traditionally painted with island scenes featuring wahine or hula-girl motifs, though bowl shapes and artwork vary widely. Designed for sharing through long straws, it originated as a single-serve cocktail before Trader Vic popularized the group-sized format within tiki culture. The standard mix combines light rum, brandy, orgeat syrup, orange juice, and lemon juice with generous garnishes. Variations may incorporate dark, white, or overproof rums, gin, fruit juices, and wine, with any sparkling wine floater poured last over the blended ingredients.",
+      "source": "https://en.wikipedia.org/wiki/Scorpion_bowl",
+      "clue": "Большая расписная керамическая чаша с тики-напитком, обильным гарниром и длинными соломинками для компании.",
+      "clueEn": "A large decorated ceramic bowl filled with a heavily garnished tiki drink and long straws for sharing."
+    },
+    {
+      "ru": "Пунш Чатемской артиллерии",
+      "en": "Chatham Artillery punch",
+      "text": "Пунш Чатемской артиллерии — крепкий алкогольный пунш, хорошо известный в городе Саванна в штате Джорджия, расположенном в округе Чатем. Напиток получил своё название в честь местного полка Саванны и стал заметной частью региональной традиции. Его состав отличается высокой крепостью за счёт сочетания сразу четырёх алкогольных основ: рома, виски, бренди и шампанского. Для баланса вкуса в смесь добавляют лимоны и сахар, что смягчает насыщенный спиртной букет и формирует характерный цитрусово-сладкий профиль.",
+      "english": "Chatham Artillery punch is a potent alcoholic punch closely associated with Savannah, Georgia, a city situated in Chatham County. Named in honor of a local Savannah regiment, the beverage has long been a well-known regional specialty. Its notable strength comes from combining four distinct alcoholic components—rum, whisky, brandy, and Champagne—into a single mixed punch. Lemons and sugar are blended into the mixture alongside the spirits and sparkling wine, adding citrus acidity and sweetness to balance the bold multi-spirit base.",
+      "source": "https://en.wikipedia.org/wiki/Chatham_Artillery_punch",
+      "clue": "Крепкий пунш из Саванны в Джорджии на основе рома, виски, бренди и шампанского с добавлением лимонов и сахара.",
+      "clueEn": "A potent Savannah, Georgia punch combining rum, whisky, brandy, and Champagne with lemons and sugar, named for a regiment."
     }
   ],
   "beverages": [
@@ -3705,6 +3822,105 @@
       "source": "https://en.wikipedia.org/wiki/Chinotto_(drink)",
       "clue": "Тёмная итальянская газировка из плодов Citrus myrtifolia, внешне похожая на колу, но с характерным горько-сладким вкусом.",
       "clueEn": "A dark, cola-colored Italian soda brewed from Citrus myrtifolia juice, less sweet than cola with a signature bittersweet taste."
+    },
+    {
+      "ru": "Айрн-Брю",
+      "en": "Irn-Bru",
+      "text": "Айрн-Брю — шотландский газированный напиток, выпускаемый с 1901 года компанией A.G. Barr из Глазго на заводе в Уэстфилде в Северном Ланаркшире. В Шотландии его называют вторым национальным напитком после виски: более века он лидирует по продажам, соперничая с Coca-Cola. Вкус трудно определить: в опросах упоминают тутти-фрутти, жвачку, крем-соду и железный оттенок. Изначально напиток назывался Iron Brew, но в 1946 году имя изменили по закону. Его продают в Великобритании и в шотландских общинах по миру, а у марки есть свой тартан.",
+      "english": "Irn-Bru is a Scottish carbonated soft drink introduced in 1901 and produced in Westfield, Cumbernauld, North Lanarkshire, by Glasgow-based A.G. Barr. Often called Scotland's other national drink after Scotch whisky, it has led soft drink sales in Scotland for over a century, competing with global brands like Coca-Cola. Its elusive flavour is compared in public surveys to tutti frutti, bubble gum, cream soda, and an iron or rust note nicknamed girders. Originally named Iron Brew, it was renamed in 1946 due to a legal change. Sold across the United Kingdom and worldwide where Scottish communities live, the brand even has its own tartan.",
+      "source": "https://en.wikipedia.org/wiki/Irn-Bru",
+      "clue": "Шотландский газированный напиток от компании A.G. Barr с собственным тартаном и трудноописуемым вкусом.",
+      "clueEn": "Scottish carbonated soft drink from A.G. Barr featuring its own tartan and a famously elusive flavour."
+    },
+    {
+      "ru": "Одуванчик и лопух",
+      "en": "Dandelion and burdock",
+      "text": "Напиток из одуванчика и лопуха — традиционный безалкогольный напиток, возникший на Британских островах и широко употребляемый там со времен Средневековья. Изначально он представлял собой разновидность легкого медового напитка, однако с течением столетий его рецептура и характер изменились, и со временем он превратился в коммерчески выпускаемый газированный безалкогольный напиток, знакомый современным покупателям. По традиции основу напитка готовили путем брожения корней одуванчика (Taraxacum officinale) и лопуха (Arctium lappa), что и дало этому британскому напитку его характерное название.",
+      "english": "Dandelion and burdock is a traditional beverage that originated in the British Isles and has been widely drunk across the region since the Middle Ages. In its earliest form, it was prepared as a light style of mead, yet over the centuries its production and character gradually shifted until it became the commercially bottled carbonated soft drink sold today. Historically, makers brewed the drink by fermenting the roots of dandelion (Taraxacum officinale) together with the roots of burdock (Arctium lappa), a botanical pairing that directly gave this long-standing British refreshment its enduring name.",
+      "source": "https://en.wikipedia.org/wiki/Dandelion_and_burdock",
+      "clue": "Британский газированный напиток, ведущий историю от средневекового легкого меда на корнях двух растений.",
+      "clueEn": "British carbonated soft drink descended from a medieval light mead brewed from two fermented roots."
+    },
+    {
+      "ru": "Кальпис",
+      "en": "Calpis",
+      "text": "Кальпис — японский пробиотический молочный напиток, который в Северной Америке продают под названием Calpico. Его производит компания Calpis Co., Ltd., дочернее предприятие Asahi Breweries со штаб-квартирой в токийском районе Сибуя. Напиток получают путем молочнокислого брожения из воды, сухого молока и молочной кислоты, благодаря чему он приобретает легкий, молочный и слегка кисловатый вкус, напоминающий обычный или ванильный йогурт либо Якульт. Обычно его продают как концентрат для разведения водой или молоком, но выпускают также готовый и газированный варианты; им поливают какигори и смешивают коктейли и тюхай.",
+      "english": "Calpis, marketed in North America as Calpico, is a Japanese probiotic milk beverage produced by Calpis Co., Ltd., a subsidiary of Asahi Breweries based in Shibuya, Tokyo. Made through lactic acid fermentation from water, dry milk, and lactic acid, it has a light, milky, mildly acidic taste reminiscent of plain or vanilla yogurt or Yakult. Consumers commonly buy it as a concentrate to dilute with water or milk right before drinking, though pre-diluted Calpis Water and carbonated Calpis Soda are also sold. Beyond plain drinking, it is poured over kakigōri shaved ice and used as a mixer in cocktails and chūhai.",
+      "source": "https://en.wikipedia.org/wiki/Calpis",
+      "clue": "Японский светлый молочнокислый напиток, который разводят водой или молоком и добавляют в какигори и тюхай.",
+      "clueEn": "Japanese milky probiotic beverage diluted before serving and also used to flavour kakigōri and chūhai."
+    },
+    {
+      "ru": "Кашмирский чай",
+      "en": "Noon chai",
+      "text": "Кашмирский чай, также известный как нун-чай, шир-чай, розовый чай и гулаби-чай, — традиционный чайный напиток, происходящий из Кашмирской долины в индийском регионе Джамму и Кашмир. Его характерная особенность — необычный розовый оттенок, который отражен в нескольких его местных и обиходных названиях. Для приготовления этого напитка используют зеленый чай ганпаудер, представляющий собой чайные листья, скрученные в мелкие шарики, а также молоко и пищевую соду. Для нун-чая характерна солоноватая основа, хотя в разных семьях вкус готового напитка смягчают по-разному.",
+      "english": "Noon chai, also known as sheer chai, Kashmiri tea, pink tea, and gulabi chai, is a traditional tea beverage that originated in the Kashmir Valley of Jammu and Kashmir, India. Distinguished by the rosy hue reflected in several of its popular names, the drink is brewed from a specific combination of gunpowder tea—green tea leaves rolled into small pellets—along with milk and baking soda. This distinctive preparation sets it apart from standard spiced milk teas of the region. A savoury, slightly salty taste is typical of traditional noon chai, a striking contrast to its delicate pink colour.",
+      "source": "https://en.wikipedia.org/wiki/Noon_chai",
+      "clue": "Традиционный розовый напиток из скрученных листьев зеленого чая, молока и пищевой соды родом из Индии.",
+      "clueEn": "Traditional pink beverage from northern India brewed with rolled green tea leaves, milk, and baking soda."
+    },
+    {
+      "ru": "Дальгона-кофе",
+      "en": "Dalgona coffee",
+      "text": "Дальгона-кофе, также известный как взбитый вручную кофе, — напиток родом из Макао. Его готовят, взбивая равные части растворимого кофе, сахара и горячей воды до густой кремовой пены, которую затем выкладывают поверх холодного или горячего молока. Иногда сверху добавляют кофейный порошок, какао, крошку печенья или мед. Напиток прославился в соцсетях во время пандемии COVID-19, когда люди оставались дома и снимали видео ручного взбивания без миксера. После распространения в Южной Корее он получил название в честь корейской сахарной конфеты дальгона за сходство вкуса и вида, хотя саму конфету обычно не добавляют.",
+      "english": "Dalgona coffee, also called hand beaten coffee, is a beverage originating in Macau. It is prepared by whipping equal parts instant coffee powder, sugar, and hot water until the mixture turns thick and creamy, then spooning that foam over cold or hot milk, occasionally garnished with cocoa, coffee powder, crumbled biscuits, or honey. The drink surged in popularity on social media during the COVID-19 pandemic as people staying indoors filmed themselves whipping the foam by hand without electric mixers. After reaching South Korea, it was named after dalgona, a Korean sugar candy it resembles in flavour and look, though most versions contain no candy.",
+      "source": "https://en.wikipedia.org/wiki/Dalgona_coffee",
+      "clue": "Слоистый напиток из молока и густой кремовой пены, взбитой вручную из растворимого кофе, сахара и воды.",
+      "clueEn": "Layered drink of milk topped with thick, creamy hand-whipped foam made from instant coffee, sugar, and water."
+    },
+    {
+      "ru": "Камар аль-дин",
+      "en": "Qamar al-din",
+      "text": "Камар аль-дин, чьё арабское название переводится как «луна веры», представляет собой плотную абрикосовую пастилу, из которой готовят сок или густой нектар, традиционно популярный в мусульманский священный месяц Рамадан. Это лакомство упоминается ещё в левантийском рецепте XIII века. Его родиной считается территория современной Сирии, а именно оазис Гута, где впервые вывели наиболее подходящий сорт абрикосов. Напиток широко распространён на Ближнем Востоке, в Северной Африке и Сомали, однако лучшей по-прежнему считают сирийскую пастилу, поскольку нужный сорт плодов растёт лишь в Сирии и на юго-западе Турции.",
+      "english": "Qamar al-din, whose Arabic name translates to Moon of the Faith, is a dried apricot fruit leather dissolved to prepare a thick apricot juice or nectar widely consumed during the Muslim holy month of Ramadan. Documented as early as a thirteenth-century Levantine recipe, it originated in the Ghouta region of present-day Syria, where the ideal apricot variety was first cultivated. Although enjoyed across the Middle East, North Africa, and Somalia, Syrian qamar al-din remains the most prized because the specific apricot cultivar suited to its production grows only in Syria and southwestern Turkey.",
+      "source": "https://en.wikipedia.org/wiki/Qamar_al-din",
+      "clue": "Ярко-оранжевый абрикосовый нектар или тонкие листы абрикосовой пастилы, традиционно подаваемые в Рамадан.",
+      "clueEn": "A bright orange apricot nectar or rolled sheets of dried apricot leather traditionally enjoyed during Ramadan."
+    },
+    {
+      "ru": "Самаламиг",
+      "en": "Samalamig",
+      "text": "Самаламиг, также известный под названием паламиг, — это собирательное обозначение филиппинских сладких охлаждённых напитков, которые уличные торговцы обычно продают как освежающее питьё. В их состав чаще всего входят желейные и жевательные добавки: агар гуламан, шарики саго и тапиоки, плоды сахарной пальмы каонг, кокосовое желе ната де коко и мякоть кокоса, включая макапуно. В англоязычной среде их называют жемчужными или желейными кулерами. Кроме того, к этой категории относят продаваемые теми же торговцами холодные фруктовые соки с кусочками плодов, шоколадные и кофейные напитки даже без добавления желе.",
+      "english": "Samalamig, also known as palamig, is a broad Filipino term for sweet chilled refreshments commonly sold by street vendors in a wide range of flavors. Often called pearl coolers or pearl and jelly coolers in English, these cold drinks typically feature chewy or jelly-like additions such as agar-based gulaman, sago pearls, tapioca pearls, kaong, nata de coco, and coconut including macapuno. The category also encompasses iced fruit juices containing fruit chunks, as well as chilled chocolate and coffee beverages offered by the same street stalls, whether or not jelly ingredients are included.",
+      "source": "https://en.wikipedia.org/wiki/Samalamig",
+      "clue": "Сладкий филиппинский холодный напиток со льдом, кубиками желе, шариками саго или тапиоки и кусочками фруктов.",
+      "clueEn": "A sweet Filipino iced street beverage filled with chewy pearls, jelly cubes, coconut pieces, or fruit chunks."
+    },
+    {
+      "ru": "Тайский чай",
+      "en": "Thai tea",
+      "text": "Тайский чай, известный в Таиланде как ча тай, представляет собой популярный в Юго-Восточной Азии напиток на основе цейлонского чёрного чая, молока и сахара. Его характерный ярко-оранжевый оттенок обычно достигается за счёт пищевого красителя, чаще всего «жёлтого заката» FCF. На родине напиток готовят без пряностей, однако зарубежные рецепты нередко дополняют бадьяном или кардамоном. Его подают горячим либо охлаждённым — холодный вариант называют ча йен. Под тем же названием иногда подразумевают традиционный травяной настой или улун, пропаренный с имбирём (Zingiber officinale), лемонграссом (Cymbopogon citratus) и сельдереем.",
+      "english": "Thai tea, locally called cha thai, is a popular Southeast Asian beverage made by combining Ceylon black tea with milk and sugar. Served either hot or chilled—the cold version is known as cha yen—it stands out for its vivid orange hue, usually produced by food coloring such as Sunset Yellow FCF. Inside Thailand the drink is typically brewed without spices, whereas English-language adaptations often add star anise or cardamom. The same name occasionally denotes traditional herbal infusions or oolong tea steamed with ginger (Zingiber officinale), lemongrass (Cymbopogon citratus), and celery.",
+      "source": "https://en.wikipedia.org/wiki/Thai_tea",
+      "clue": "Ярко-оранжевый сладкий молочный напиток на основе чёрного чая, часто подаваемый со льдом в высоком прозрачном стакане.",
+      "clueEn": "A vivid orange, sweetened milky black-tea beverage typically poured over ice and served in a tall clear glass."
+    },
+    {
+      "ru": "Авил-милк",
+      "en": "Avil Milk",
+      "text": "Авил-милк, также известный как авал-милк, — традиционный безалкогольный напиток кухни индийского штата Керала, который широко продаётся на улицах региона Малабар. Его основой служит авал, представляющий собой поху, или сплющенные рисовые хлопья, придающие напитку характерную плотную текстуру. В процессе приготовления рисовые хлопья соединяют со спелыми бананами, любым видом молока и орехами. Такое сочетание делает этот популярный малабарский уличный напиток сытным и узнаваемым, объединяя сладость спелых бананов с молочной основой и орехами.",
+      "english": "Avil Milk, also known as Aval Milk, is a traditional beverage from Kerala cuisine commonly sold by street vendors across the Malabar region of Kerala, India. Its defining ingredient is aval—flattened or beaten rice flakes also called poha—which gives the drink a hearty, textured body. To prepare it, the beaten rice flakes are combined with ripe bananas, milk of any variety, and nuts. Served as a popular Malabar street refreshment, the drink brings together creamy milk, sweet fruit, rice flakes, and nuts in one serving.",
+      "source": "https://en.wikipedia.org/wiki/Avil_Milk",
+      "clue": "Уличный напиток региона Малабар в индийской Керале из сплющенных рисовых хлопьев, спелых бананов, молока и орехов.",
+      "clueEn": "A street beverage from Kerala's Malabar region combining beaten rice flakes, ripe bananas, any kind of milk, and nuts."
+    },
+    {
+      "ru": "Пэсук",
+      "en": "Baesuk",
+      "text": "Пэсук (кор. 배숙) — традиционный корейский безалкогольный фруктовый пунш, относящийся к семейству напитков хвачхэ. Главным ингредиентом этого ароматного напитка служит корейская груша пэ, которая определяет его мягкую фруктовую основу. В состав также входят горошины чёрного перца, имбирь, вода и подсластитель в виде мёда или сахара. Сочетание сладкой груши с пряной остротой имбиря и чёрного перца создаёт выразительный вкусовой баланс, выделяющий этот напиток среди других разновидностей корейского фруктового пунша хвачхэ.",
+      "english": "Baesuk (Korean: 배숙) is a traditional Korean fruit punch belonging to the hwachae family of beverages. The drink centers on bae, or Korean pear, which provides its gentle, sweet fruit base. Alongside the pear, it is made with water, black peppercorns, ginger, and either honey or sugar as a sweetener. Combining mild pear flavor with the warming spice of ginger and black peppercorns gives this beverage a distinctive sweet-and-spiced profile that sets it apart among traditional varieties of Korean hwachae.",
+      "source": "https://en.wikipedia.org/wiki/Baesuk",
+      "clue": "Традиционный корейский фруктовый пунш хвачхэ из корейской груши, имбиря, горошин чёрного перца, воды и мёда или сахара.",
+      "clueEn": "A traditional Korean hwachae fruit punch prepared with Korean pear, ginger, black peppercorns, water, and honey or sugar."
+    },
+    {
+      "ru": "Бир плеток",
+      "en": "Bir pletok",
+      "text": "Бир плеток — традиционный безалкогольный напиток народа бетави из Джакарты, распространенный преимущественно в Индонезии. Хотя в его названии фигурирует слово «пиво», алкоголя в нем нет. Напиток готовят на основе пряностей и растительного сырья: имбиря, листьев пандана, лемонграсса и отваренной древесины саппанового дерева. Его рецепт возник в период голландского колониального присутствия в Батавии, где европейцы ввели обычай пить спиртное по ночам. Поскольку большинство бетави исповедовали ислам, запрещающий алкоголь, они придумали собственный домашний безалкогольный отвар.",
+      "english": "Bir pletok is a traditional non-alcoholic beverage of the Betawi people in Jakarta, found primarily in Indonesia. Although its name refers to beer, the drink contains no alcohol. It is prepared from ginger, pandan leaves, lemongrass, and boiled sappan wood. The beverage emerged in colonial Batavia after Dutch settlers introduced the habit of drinking alcohol late at night. Because many Betawi residents were Muslim and prohibited from consuming alcohol, they created this homemade spiced infusion as their own alcohol-free counterpart.",
+      "source": "https://en.wikipedia.org/wiki/Bir_pletok",
+      "clue": "Безалкогольный индонезийский напиток из имбиря, пандана, лемонграсса и отваренной древесины саппанового дерева.",
+      "clueEn": "Alcohol-free Indonesian spiced beverage brewed from ginger, pandan leaves, lemongrass, and boiled sappan wood."
     }
   ],
   "mocktails": [
@@ -4409,6 +4625,87 @@
       "source": "https://en.wikipedia.org/wiki/Death_in_the_Afternoon_(cocktail)",
       "clue": "Крепкий коктейль из абсента и ледяного шампанского, приобретающий в бокале характерную опалесцирующую молочную мутность.",
       "clueEn": "A strong Champagne glass cocktail of absinthe topped with iced Champagne until it turns a distinctive opalescent milky hue."
+    },
+    {
+      "ru": "Камикадзе (коктейль)",
+      "en": "Kamikaze (cocktail)",
+      "text": "Камикадзе — классический алкогольный коктейль, в основе которого лежит простая формула из равных частей водки, апельсинового ликёра трипл-сек и свежего сока лайма. Напиток отличается сбалансированным кисло-сладким цитрусовым профилем и обычно подаётся с украшением в виде дольки или спирали из цедры лайма. В современных онлайн-базах рецептов насчитываются десятки вариаций этого микса, часть из которых предусматривает добавление тростникового сахара. Предположительно коктейль получил своё название в честь японских пикирующих бомбардировщиков-камикадзе времён Второй мировой войны.",
+      "english": "The Kamikaze is a classic cocktail built on a straightforward formula of equal parts vodka, triple sec, and lime juice. Mixing these three ingredients produces a crisp, citrus-forward drink that is typically finished with a lime wedge or a twist of lime peel as its garnish. While the foundational recipe remains concise, dozens of variations appear across modern online drink databases, with some versions incorporating cane sugar for added sweetness. The cocktail is believed to take its name from the Japanese Kamikaze dive bombers of World War II.",
+      "source": "https://en.wikipedia.org/wiki/Kamikaze_(cocktail)",
+      "clue": "Прозрачный или слегка мутный цитрусовый коктейль на основе водки и ликёра, украшенный долькой или завитком лайма.",
+      "clueEn": "A pale, citrus-based mixed drink served in a cocktail glass and garnished with a fresh lime wedge or a twist of lime peel."
+    },
+    {
+      "ru": "Парадис (коктейль)",
+      "en": "Paradise (cocktail)",
+      "text": "Парадис — официальный алкогольный коктейль Международной ассоциации барменов, относящийся к категории аперитивов, которые принято подавать перед ужином. Его классический состав строится на сочетании джина, абрикосового бренди и апельсинового сока в строгой пропорции два к одному к одному, а завершает композицию небольшой всплеск лимонного сока. Самый ранний известный печатный рецепт этого напитка был опубликован Гарри Макэлхоуном в 1922 году. Канонический вариант приготовления, закрепившийся в барной культуре, связывают с именем Гарри Крэддока и относят к 1930 году.",
+      "english": "The Paradise is an official cocktail recognized by the International Bartenders Association and categorized as a pre-dinner aperitif. Its established formula combines gin, apricot brandy, and orange juice in a two-to-one-to-one proportion, finished with a small splash of lemon juice. The earliest recorded printed version of this mixed drink was authored by Harry MacElhone in 1922. Eight years later, in 1930, Harry Craddock became associated with the canonical recipe that defines this classic pre-dinner drink in official bartending lists.",
+      "source": "https://en.wikipedia.org/wiki/Paradise_(cocktail)",
+      "clue": "Оранжево-янтарный аперитив из джина, абрикосового бренди, апельсинового и лимонного сока в бокале.",
+      "clueEn": "A pre-dinner aperitif mixed from gin, apricot brandy, orange juice, and a splash of lemon juice."
+    },
+    {
+      "ru": "Бушвакер",
+      "en": "Bushwacker",
+      "text": "Бушвакер — сливочный десертный коктейль, придуманный в 1975 году в баре Sapphire Pub на острове Сент-Томас на Американских Виргинских островах. По вкусу и густой текстуре он напоминает шоколадную пина-коладу. Первоначальный состав объединял водку, кофейный ликёр Kahlua, тёмный шоколадный крем-ликёр, кокосовый крем Coco Lopez, немного трипл-сека и молоко, которые взбивали в блендере со льдом и посыпали тёртым мускатным орехом. Сегодня пропорции меняются: долю водки или рома варьируют от 40 до 75 процентов, иногда алкоголь убирают вовсе, а в сезон добавляют фрукты.",
+      "english": "Bushwacker is a frozen, creamy cocktail created in 1975 at the Ship's Store inside Sapphire Pub at Sapphire Village on St. Thomas in the US Virgin Islands. Resembling a chocolate-flavored piña colada, the original version combined vodka, Kahlua, dark crème de cacao, Coco Lopez coconut cream, a splash of triple sec, and milk blended with ice and finished with freshly grated nutmeg. Recipes now differ across venues, with the vodka or rum portion adjusted from 40 to 75 percent of the drink or omitted altogether, and seasonal fruit occasionally mixed into the frosty glass.",
+      "source": "https://en.wikipedia.org/wiki/Bushwacker_(cocktail)",
+      "clue": "Густой шоколадно-кокосовый коктейль из блендера с тёртым мускатным орехом, придуманный на острове Сент-Томас.",
+      "clueEn": "Frozen chocolate-and-coconut blended cocktail topped with grated nutmeg, originating on St. Thomas."
+    },
+    {
+      "ru": "Кайпироска",
+      "en": "Caipiroska",
+      "text": "Кайпироска, также известная под названиями кайпиводка и кайпиродка, представляет собой южноамериканский коктейль, близкий по характеру и способу подачи к традиционной бразильской кайпиринье. Главным отличием этого напитка выступает крепкая основа: вместо национальной тростниковой кашасы при приготовлении используется водка. Коктейль получил широкое распространение в Бразилии, Парагвае, Уругвае и Аргентине. В последние годы его популярность в регионе заметно выросла благодаря тому, что на южноамериканском рынке стало доступно больше зарубежных марок водки.",
+      "english": "Caipiroska, also called caipivodka or occasionally caipirodka, is a South American cocktail closely modeled on the traditional Brazilian caipirinha. Its defining distinction lies in the base spirit, as bartenders prepare it with vodka rather than cachaça. The drink enjoys wide popularity across Brazil, Paraguay, Uruguay, and Argentina, where it serves as a familiar alternative to the sugarcane-spirit classic. Over recent years, its appeal has expanded steadily throughout South America alongside broader availability and greater variety of international vodka brands.",
+      "source": "https://en.wikipedia.org/wiki/Caipiroska",
+      "clue": "Южноамериканский вариант кайпириньи на основе водки вместо кашасы, популярный в Бразилии и соседних странах.",
+      "clueEn": "South American variation of the caipirinha made with vodka instead of cachaça, popular across four nations."
+    },
+    {
+      "ru": "Кантарито",
+      "en": "Cantarito",
+      "text": "Кантарито — освежающий коктейль-хайбол на основе текилы, родственный паломе, но отличающийся более многослойным цитрусовым составом. Помимо текилы в напиток добавляют свежевыжатые соки апельсина, лимона и лайма, а также нередко включают грейпфрутовый сок, грейпфрутовую газировку и щепотку морской соли. Характерной особенностью подачи служит традиционный глиняный стакан jarrito de barro. Пористые стенки такой керамической посуды помогают дольше сохранять коктейль холодным, выделяя его среди других цитрусовых напитков с текилой.",
+      "english": "Cantarito is a tequila-based highball similar in spirit to a paloma, yet built with a fuller blend of citrus flavors. Alongside tequila, the drink combines orange juice, lemon juice, and lime juice, and recipes frequently incorporate grapefruit juice, grapefruit soda, and a pinch of sea salt for a bright, tangy finish. Its signature feature is the vessel: bartenders serve it in a traditional clay cup called a jarrito de barro. The earthenware container helps keep the mixed citrus cocktail cold, giving it a distinctive rustic presentation.",
+      "source": "https://en.wikipedia.org/wiki/Cantarito",
+      "clue": "Цитрусовый хайбол с текилой, соками и грейпфрутовой содовой, подаваемый в охлаждающем глиняном стакане.",
+      "clueEn": "Tequila and multi-citrus highball with grapefruit soda and sea salt, served cold in a traditional clay cup."
+    },
+    {
+      "ru": "Матадор",
+      "en": "Matador",
+      "text": "Матадор — лаконичный коктейль на основе текилы, который уступает по мировой известности маргарите, но сопоставим с ней по простоте рецептуры. Его основу составляют всего три главных компонента: серебряная текила бланко, ананасовый сок и сок лайма. Сочетание одного крепкого алкоголя с ананасовым соком роднит этот напиток с коктейлем «Отбойный молоток», представляющим собой версию «Отвёртки», где апельсиновый сок заменили ананасовым. В барах напиток подают по-разному, чаще всего выбирая бокал для мартини или узкий фужер для шампанского.",
+      "english": "Matador is a minimalist tequila cocktail that remains less famous than the margarita while sharing its straightforward structure. The drink relies on just three primary ingredients: silver or blanco tequila, pineapple juice, and lime juice. Its pairing of a single clear spirit with pineapple juice parallels the Jackhammer, a Screwdriver variation that swaps orange juice for pineapple juice alongside vodka. Presentation varies from bar to bar, with bartenders commonly serving the chilled citrus-and-pineapple mixture in either a martini glass or a champagne flute.",
+      "source": "https://en.wikipedia.org/wiki/Matador_(cocktail)",
+      "clue": "Трёхкомпонентный коктейль из текилы бланко, ананасового и лаймового сока в бокале для мартини или фужере.",
+      "clueEn": "Three-ingredient cocktail of blanco tequila, pineapple juice, and lime juice served in a martini glass or flute."
+    },
+    {
+      "ru": "Вампиро",
+      "en": "Vampiro",
+      "text": "Вампиро — популярный мексиканский коктейль, считающийся национальным напитком страны. Он сочетает текилу, свежий сок лайма, фруктовую газировку, фруктовый сок и специи, создавая одновременно сладковатый, пряный и слегка шипучий вкус. Своё название напиток получил из-за насыщенного красного оттенка, напоминающего кровь, который придаёт мексиканская сангрита из апельсинового сока и перца чили. В классическом варианте смешивают текилу, лайм, кошерную соль, цитрусовую газировку Squirt и готовую сангриту Viuda de Sanchez, а при её отсутствии используют апельсиновый сок и острую приправу.",
+      "english": "Vampiro is a Mexican cocktail widely regarded as the country's national drink, prized for its fruity, spicy, and lightly carbonated profile. It combines tequila, fresh lime juice, spices, fruit juice, and citrus soda, taking its name from the deep blood-red hue imparted by Mexican sangrita, a mixer of orange juice and chili peppers. A standard recipe pairs tequila, limes, kosher salt, Squirt citrus soda, and Viuda de Sanchez sangrita, a beverage sold in Mexico and parts of the southern United States. When unavailable, fresh orange juice, lime juice, and spicy pico de gallo seasoning substitute.",
+      "source": "https://en.wikipedia.org/wiki/Vampiro_(cocktail)",
+      "clue": "Острый и слегка газированный красный мексиканский коктейль с текилой, цитрусовой содовой и пряной сангритой.",
+      "clueEn": "Spicy, lightly fizzy blood-red Mexican cocktail mixing tequila, citrus soda, lime juice, and chili-spiced sangrita."
+    },
+    {
+      "ru": "Аруба Ариба",
+      "en": "Aruba Ariba",
+      "text": "«Аруба Ариба» — алкогольный коктейль, появившийся на острове Аруба. Этот смешанный напиток рассматривается как местная разновидность карибского ромового пунша, отражающая островную барную традицию. В курортной сфере он занимает особое место и официально считается самым популярным смешанным напитком в туристической индустрии Арубы. Будучи визитной карточкой местного гостеприимства, этот коктейль остаётся главным выбором среди смешанных напитков для путешественников, посещающих остров и знакомящихся с карибским вариантом ромового пунша.",
+      "english": "Originating on the island of Aruba, the Aruba Ariba is a mixed alcoholic beverage recognized as the local Aruban variation of Caribbean rum punch. Within the island's hospitality scene, it holds a prominent position as the single most popular mixed drink in the Aruban tourist industry. Representing a regional take on the broader Caribbean rum punch tradition, the cocktail is closely associated with travel to Aruba and serves as a signature resort drink encountered by visitors across the island's tourism sector.",
+      "source": "https://en.wikipedia.org/wiki/Aruba_Ariba",
+      "clue": "Островная разновидность карибского ромового пунша, занимающая первое место по популярности в местной туристической индустрии.",
+      "clueEn": "An island variation of Caribbean rum punch recognized as the most popular mixed drink in its local tourist industry."
+    },
+    {
+      "ru": "Кокито",
+      "en": "Coquito",
+      "text": "Кокито, название которого буквально переводится как «маленький кокос», — традиционный рождественский алкогольный напиток родом из Пуэрто-Рико. По консистенции и праздничному характеру он напоминает эгг-ног, из-за чего его нередко называют пуэрториканским эгг-ногом. Основу этого густого напитка составляют ром, кокосовое молоко, кокосовые сливки и сгущённое молоко с сахаром. Выразительный пряный аромат и согревающий вкус создаются за счёт добавления ванили, мускатного ореха, гвоздики и корицы, объединяющих сливочную сладость с тёплыми специями.",
+      "english": "Coquito, whose name translates literally as \"little coconut,\" is a traditional Christmas alcoholic drink that originated in Puerto Rico. Because of its rich, festive character and creamy texture, the coconut-based beverage closely resembles eggnog and is frequently called Puerto Rican eggnog. It is prepared by blending rum with coconut milk, cream of coconut, and sweetened condensed milk to form a sweet, smooth base. Warm aromatics—specifically vanilla, nutmeg, clove, and cinnamon—are mixed in to give the holiday drink its signature spiced profile.",
+      "source": "https://en.wikipedia.org/wiki/Coquito",
+      "clue": "Рождественский пуэрториканский напиток с ромом, кокосовым молоком, сгущёнкой, ванилью, корицей, гвоздикой и мускатом.",
+      "clueEn": "A Puerto Rican Christmas drink made with rum, coconut milk, cream of coconut, condensed milk, vanilla, and warm spices."
     }
   ],
   "delicacies": [
@@ -4839,6 +5136,15 @@
       "source": "https://en.wikipedia.org/wiki/Am%C3%AAijoas_%C3%A0_Bulh%C3%A3o_Pato",
       "clue": "Португальская закуска из моллюсков в соусе из оливкового масла, чеснока и свежей кинзы, подаваемая с хрустящим хлебом.",
       "clueEn": "Portuguese clams cooked in olive oil, garlic, and fresh coriander, typically served as a Lisbon appetizer with crusty bread."
+    },
+    {
+      "ru": "Хонъохве",
+      "en": "Hongeo-hoe",
+      "text": "Хонъохве — корейское блюдо из тонко нарезанного сырого ската, которое традиционно подают в двух вариантах: свежем и ферментированном. Ферментированная разновидность, сакхин-хонъохве, особенно тесно связана с провинцией Чолла на юго-западе Кореи. Перед нарезкой рыбу выдерживают до брожения, из-за чего она приобретает резкий, острый вкус и чрезвычайно сильный аммиачный запах. Такое блюдо часто сочетают с кимчи и варёной свининой поссам в классической подаче хонъо-самхап. Схожую традицию употребления ферментированного ската сохраняют в Исландии, где блюдо кэст ската едят 23 декабря.",
+      "english": "Hongeo-hoe is a Korean culinary specialty consisting of thinly sliced raw skate, traditionally prepared either fresh or fermented. The fermented style, called sakin-hongeo-hoe, is closely tied to Jeolla province in southwestern Korea and is famed for its pungent taste and an intense, unmistakable ammonia-like aroma. To make it, the skate is allowed to ferment before being sliced and plated, often alongside kimchi and bossam in a classic trio named hongeo-samhap. A parallel tradition exists in Iceland, where fermented skate known as kæst skata is customarily eaten on December 23, Þorláksmessa.",
+      "source": "https://en.wikipedia.org/wiki/Hongeo-hoe",
+      "clue": "Тонкие полупрозрачные ломтики сырого или ферментированного ската, нередко подаваемые на одном блюде с кимчи и поссамом.",
+      "clueEn": "Thinly sliced pieces of raw or fermented skate, frequently plated alongside kimchi and bossam in a traditional trio."
     }
   ],
   "cheese": [
@@ -5210,6 +5516,78 @@
       "source": "https://en.wikipedia.org/wiki/Cambozola",
       "clue": "Мягкий немецкий сыр из коровьего молока с белой внешней корочкой и голубыми прожилками плесени внутри.",
       "clueEn": "Soft-ripened German cow's milk cheese featuring a white outer rind paired with blue-veined interior paste."
+    },
+    {
+      "ru": "Чеширский сыр",
+      "en": "Cheshire cheese",
+      "text": "Чеширский сыр — традиционный британский сыр, отличающийся плотной и одновременно рассыпчатой текстурой. Его производство географически сосредоточено в английском графстве Чешир, давшем продукту название, а также охватывает прилегающие графства Шропшир и Стаффордшир в Англии и соседние валлийские графства Денбишир и Флинтшир. Сочетание выраженной плотности с характерной крошащейся структурой служит главной отличительной чертой этого регионального сыра из приграничных районов Англии и Уэльса.",
+      "english": "Cheshire cheese is a regional British cheese distinguished by a texture that is both dense and noticeably crumbly. Production is centered in the English county of Cheshire, from which the cheese takes its name, and extends into the neighboring counties of Shropshire and Staffordshire in England as well as Denbighshire and Flintshire across the adjacent border. This combination of firm density and a friable, easily crumbled body defines the character of this traditional cheese from northwest England and northeast Wales.",
+      "source": "https://en.wikipedia.org/wiki/Cheshire_cheese",
+      "clue": "Традиционный сыр из английского графства и соседних округов, отличающийся одновременно плотной и легко крошащейся текстурой.",
+      "clueEn": "Traditional cheese from northwest England and neighboring border counties, recognizable by its firm, dense, yet crumbly texture."
+    },
+    {
+      "ru": "Ярг",
+      "en": "Cornish Yarg",
+      "text": "Ярг — полутвёрдый сыр из коровьего молока, который производят в английском графстве Корнуолл. Главная особенность технологии заключается в том, что перед созреванием головку оборачивают листьями крапивы. В процессе выдержки это растительное покрытие образует съедобную корку с благородной плесенью. Внутренняя структура сыра неоднородна: непосредственно под крапивной оболочкой масса остаётся мягкой и сливочной, тогда как ближе к центру она становится более плотной и рассыпчатой, напоминая сыр кайрфилли.",
+      "english": "Cornish Yarg is a semi-hard cow's milk cheese produced in Cornwall, England. Its defining feature comes from wrapping the cheese in nettle leaves prior to maturation, which develops into a distinctive edible rind covered in natural mold. This leaf wrapping also shapes the interior texture: immediately beneath the nettle coat, the paste becomes soft and creamy, while the center retains a firmer, crumbly consistency similar to Caerphilly cheese. The contrast between the earthy leaf rind and dual-textured interior makes it unmistakable.",
+      "source": "https://en.wikipedia.org/wiki/Cornish_Yarg",
+      "clue": "Полутвёрдый английский сыр из коровьего молока в съедобной корке из листьев крапивы, мягкий у краёв и рассыпчатый в центре.",
+      "clueEn": "Semi-hard English cow's milk cheese wrapped in an edible moldy coat of nettle leaves, creamy near the rind and crumbly at the core."
+    },
+    {
+      "ru": "Кефалотири",
+      "en": "Kefalotyri",
+      "text": "Кефалотири — очень твёрдый солёный сыр, который производят в Греции и на Кипре из овечьего, козьего молока или их смеси. В зависимости от соотношения молока его цвет варьируется от белого до жёлтого. Этот сыр, ведущий свою историю в Греции со времён Византии, созревает от двух-трёх месяцев в молодом виде до года и более, когда становится суше и ярче по вкусу. Его едят самостоятельно, обжаривают в оливковом масле для блюда саганаки, натирают в пасту, мясные и овощные блюда, а также сочетают с фетой в начинке для спанакопиты.",
+      "english": "Kefalotyri is a very hard, salty cheese crafted in Greece and Cyprus from sheep's milk, goat's milk, or a blend of both, with its color ranging from white to yellow depending on the milk ratio. Tracing its roots in Greece to the Byzantine era, it ripens in two to three months when young, while wheels aged a year or longer grow drier and sharper. Especially suited for grating over pasta, meat, and cooked vegetables, it is also eaten plain, pan-fried in olive oil for saganaki, or paired with feta in spanakopita, and appears in specialty shops abroad.",
+      "source": "https://en.wikipedia.org/wiki/Kefalotyri",
+      "clue": "Очень твёрдый солёный греко-кипрский сыр из овечьего или козьего молока, от белого до жёлтого цвета, идеальный для натирания и жарки.",
+      "clueEn": "Very hard, salty white-to-yellow sheep or goat milk cheese from Greece and Cyprus, prized for grating and pan-frying in olive oil."
+    },
+    {
+      "ru": "Манури",
+      "en": "Manouri",
+      "text": "Манури — греческий полумягкий свежий белый сыр из сыворотки и молока коз или овец, который готовят после производства феты преимущественно в Фессалии и Македонии. Его история восходит к Древней Греции, название происходит от греческого слова «manos» («тонкий»), а сам продукт защищён статусом PDO. Благодаря добавлению сливок в сыворотку он значительно сливочнее феты и содержит всего 0,8% соли. Обладая тонким ореховым вкусом с лёгкой кислинкой, сыр подходит для салатов, выпечки, десертов и замены сливочного сыра в чизкейке.",
+      "english": "Manouri is a fresh, semi-soft white Greek cheese made from sheep or goat milk whey as a byproduct of feta production, primarily in Thessaly and Macedonia. Carrying Protected Designation of Origin status and roots in Ancient Greece, its name derives from the Greek word for thin. Adding cream to the whey makes it far creamier than feta, while its 0.8 percent salt content keeps it remarkably mild. With a light, subtly nutty flavor and gentle tang, it is served in salads, pastries, and desserts, or used in place of cream cheese in cheesecake.",
+      "source": "https://en.wikipedia.org/wiki/Manouri",
+      "clue": "Свежий белый греческий сывороточный сыр с добавлением сливок, гораздо менее солёный и более кремовый, чем фета.",
+      "clueEn": "Fresh white Greek milk-whey cheese enriched with cream, far less salty and much creamier than feta, often used in pastries or desserts."
+    },
+    {
+      "ru": "Мизитра",
+      "en": "Mizithra",
+      "text": "Мизитра — традиционный греческий сыр, изготавливаемый из сыворотки или смеси молока и сыворотки овец, коз либо обоих видов животных, обычно в пропорции семь к трём. Основным центром его производства является остров Крит, хотя сыр широко распространён по всей Греции. На рынок он поступает в двух формах: как свежий мягкий сыр, напоминающий итальянскую рикотту, и как солёный подсушенный вариант для натирания, сходный с рикоттой салатой. По составу он близок к антотиросу и кипрскому сыру анари.",
+      "english": "Mizithra is a traditional Greek whey or mixed milk-whey cheese produced from sheep's milk, goat's milk, or a combination of both, typically using a seven-to-three ratio of milk to whey. Although made across Greece, its primary production center is the island of Crete. It is marketed in two distinct styles: a soft fresh cheese resembling Italian ricotta, and a salt-dried grating version comparable to ricotta salata. Closely related to Greek anthotyros, which may include cow's milk, it also has a Cypriot counterpart known as anari.",
+      "source": "https://en.wikipedia.org/wiki/Mizithra",
+      "clue": "Греческий сывороточный сыр с Крита из овечьего или козьего молока, выпускаемый как свежим мягким, так и солёным сухим для натирания.",
+      "clueEn": "Greek sheep or goat milk-whey cheese centered on Crete, sold both fresh like ricotta and salt-dried for grating."
+    },
+    {
+      "ru": "Крещенца",
+      "en": "Stracchino",
+      "text": "Крещенца, также известная как страккино, представляет собой молодой итальянский сыр из коровьего молока, характерный для нескольких северных и центральных областей страны: Ломбардии, Тосканы, Венето, Фриули-Венеции-Джулии и Лигурии. Этот продукт традиционно формуют в виде квадратных блоков. У него полностью отсутствует корочка, а внутри скрывается исключительно мягкая, нежная и кремовая масса. По вкусу такой сыр обычно мягкий, с лёгкой приятной кислинкой. Поскольку его употребляют в пищу совсем свежим, он сохраняет деликатную консистенцию и свежесть молочного вкуса без выдержки.",
+      "english": "Stracchino, which is also referred to as crescenza, is a fresh cow's milk cheese originating from northern and central Italy, where it is traditionally associated with Lombardy, Tuscany, Veneto, Friuli-Venezia Giulia, and Liguria. Unlike aged varieties, it is consumed very young and develops no outer rind whatsoever. Cheesemakers typically shape it into square portions. Its interior is remarkably soft and creamy, offering a gentle flavor profile with a mild, slightly acidic finish that reflects its fresh, unaged character across the Italian regions where it is commonly made.",
+      "source": "https://en.wikipedia.org/wiki/Stracchino",
+      "clue": "Мягкий квадратный итальянский сыр из коровьего молока без корочки, с нежной кремовой текстурой и лёгкой кислинкой.",
+      "clueEn": "A square-shaped, rindless Italian cow's milk cheese eaten very young, featuring a very soft, creamy interior and mild acidity."
+    },
+    {
+      "ru": "Кашкавал",
+      "en": "Kashkaval",
+      "text": "Кашкавал — это разновидность жёлтого сыра, широко распространённая на Балканах, в Турции и странах Леванта. Для его изготовления используют коровье, овечье или козье молоко, а также различные их смеси. В Венгрии это название, звучащее по-венгерски как kaskavál, обозначает именно данный конкретный вид сыра. В то же время на остальной территории Балкан, в Турции и Леванте этим словом нередко называют любые жёлтые сыры или вообще любой сыр, кроме брынзы сирене. В болгарских меню на английском языке его обычно переводят просто как «жёлтый сыр», противопоставляя белому сирене.",
+      "english": "Kashkaval is a yellow cheese widely enjoyed across the Balkans, Turkey, and the Levant. Cheesemakers prepare it using cow's milk, sheep's milk, goat's milk, or a blend of these milks. While the Hungarian term kaskavál denotes this specific variety alone, people elsewhere in the Balkans, Turkey, and the Levant frequently apply the name broadly to any yellow cheese, or even to any cheese apart from sirene. On English-language menus in Bulgaria, this distinction is commonly reflected by translating the name as yellow cheese, whereas sirene appears as white cheese or simply cheese.",
+      "source": "https://en.wikipedia.org/wiki/Kashkaval",
+      "clue": "Популярный на Балканах, в Турции и Леванте жёлтый сыр из коровьего, овечьего или козьего молока, отличаемый от белого сирене.",
+      "clueEn": "A yellow cheese from the Balkans, Turkey, and the Levant made from cow, sheep, or goat milk, often contrasted with white sirene."
+    },
+    {
+      "ru": "Торта-дель-Касар",
+      "en": "Torta del Casar",
+      "text": "Торта-дель-Касар — это испанский овечий сыр из региона Эстремадура, получивший название по городу своего происхождения Касар-де-Касерес. Молоко для него створаживают с помощью растительного коагулянта из пестиков дикого чертополоха — кардона, что придаёт насыщенному и слегка солоноватому вкусу тонкую горчинку. Сыр выдерживают не менее шестидесяти дней, пока его сердцевина не станет кремообразной; едят его, срезая верхнюю часть и вычерпывая мякоть ложкой. С 1999 года продукт имеет защищённое происхождение: его делают только из молока овец пород меринос и энтрефина, причём на килограммовую головку уходит молоко двадцати животных.",
+      "english": "Torta del Casar is a Spanish sheep's milk cheese from the Extremadura region, named after its town of origin, Casar de Cáceres. Its milk is curdled with a natural coagulant extracted from the pistils of the cardoon, a wild thistle that imparts a faint bitterness to the rich, mildly salty flavor. Aged for at least sixty days, the fully matured wheel develops a creamy interior traditionally served by slicing off the top rind and scooping out the paste. Protected-origin rules established in 1999 restrict production to milk from low-yielding Merino and Entrefina sheep, requiring twenty animals to yield a single 1 kg wheel.",
+      "source": "https://en.wikipedia.org/wiki/Torta_del_Casar",
+      "clue": "Испанский овечий сыр из Эстремадуры с кремовой сердцевиной, которую вычерпывают, срезав верхнюю корку; створожен кардоном.",
+      "clueEn": "A Spanish sheep's milk wheel from Extremadura curdled with wild thistle, eaten by slicing off the top to scoop its creamy center."
     }
   ],
   "sausage": [
@@ -5585,6 +5963,24 @@
       "source": "https://en.wikipedia.org/wiki/Prinskorv",
       "clue": "Небольшие шведские сосиски в связках, которые обжаривают на сковороде и подают с щедрой порцией горчицы.",
       "clueEn": "Small Swedish sausages sold in links, typically fried in a pan and served with a generous helping of mustard."
+    },
+    {
+      "ru": "Сервелат",
+      "en": "Cervelat",
+      "text": "Сервелат — европейская колбаса, производимая в Швейцарии, Франции (особенно в Эльзасе и Лионе), Бельгии, Нидерландах и отдельных регионах Германии, где ее рецептура и способы приготовления заметно различаются. Название восходит к латинскому слову cerebrum («мозг») и миланскому термину zervelada, обозначавшему короткую крупную колбасу с мясом и свиными мозгами; впервые слово «сервелат» зафиксировал Рабле в 1552 году. Современный вариант без мозгов сложился в конце XIX века в Базеле. В Германии колбасу нередко называют «лионской» (Lyoner), а в Сааре она считается региональным базовым блюдом.",
+      "english": "Cervelat, also spelled cervelas, servelat, or zervelat depending on language and region, is a sausage produced across Switzerland, France—notably Alsace and Lyon—Belgium, the Netherlands, and parts of Germany, with recipes varying locally. Its name stems from the Latin word cerebrum, meaning brain, via the Milanese term zervelada for a short, thick sausage containing meat and pork brains, first recorded by Rabelais in 1552. Modern brain-free recipes emerged in Basel in the late 19th century. In Germany, it is sometimes called Lyoner, which serves as a regional staple dish in Saarland.",
+      "source": "https://en.wikipedia.org/wiki/Cervelat",
+      "clue": "Европейская колбаса из Швейцарии, Франции и Германии, чье название происходит от латинского слова «мозг» и в Сааре известно как Lyoner.",
+      "clueEn": "European sausage from Switzerland, France, and Germany whose name derives from the Latin word for brain, called Lyoner in Saarland."
+    },
+    {
+      "ru": "Савелой",
+      "en": "Saveloy",
+      "text": "Савелой — разновидность обильно приправленной специями колбасы, широко распространенной на территории Великобритании. Ее главным внешним отличием служит характерная ярко-красная окраска оболочки, благодаря которой продукт легко узнать на прилавке. В традиционной британской уличной кухне эту колбасу чаще всего подают в заведениях, специализирующихся на рыбе с картофелем фри (фиш-энд-чипс). Как правило, савелой готовят путем отваривания, однако в ряде таких закусочных его также предлагают обжаренным в кляре.",
+      "english": "The saveloy is a heavily seasoned sausage widely associated with everyday takeaway food across Britain. Its most immediate visual hallmark is its typically bright red exterior, which sets it apart from paler varieties on display. In British culinary practice, the sausage is a familiar menu item at fish and chip shops throughout the country. It is normally prepared by boiling before serving, though some shops also offer an alternative version in which the sausage is coated and fried in batter.",
+      "source": "https://en.wikipedia.org/wiki/Saveloy",
+      "clue": "Ярко-красная пряная британская колбаса, которую обычно отваривают или жарят в кляре и продают в закусочных фиш-энд-чипс.",
+      "clueEn": "Bright red, heavily seasoned British sausage typically boiled or fried in batter and sold at fish and chip shops."
     }
   ],
   "ham": [
