@@ -3,6 +3,16 @@
 library;
 
 const studyTitlesEn = <String, String>{
+  'fun-jobs': 'What on earth is their job?',
+  'fun-alien': 'An Alien Writes Home',
+  'fun-things': 'The Household Objects\' Meeting',
+  'fun-heroes': 'Superheroes on holiday',
+  'fun-support': 'History Calls Tech Support',
+  'fun-proverbs': 'Proverbs in Office Speak',
+  'fun-sport': 'Grandma Watches Sports',
+  'fun-reviews': 'One Star Out of Five',
+  'fun-body': 'The Body Holds a Staff Meeting',
+  'fun-yard': 'Playground Games: The Police Report',
   'fun-rebus': 'Movies Told in Emoji',
   'fun-retold': 'Movies as Retold by the Neighbor',
   'fun-songs': 'Songs According to a Pedant',

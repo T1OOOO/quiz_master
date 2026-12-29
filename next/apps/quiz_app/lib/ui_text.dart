@@ -71,6 +71,28 @@ String uiText(String template, List<Object?> values) =>
     );
 
 const turkishText = <String, String>{
+  'What on earth is their job?': 'Bu adam ne iş yapıyor?',
+  'Who complains like that?': 'Kim böyle tuhaf dert yanıyor?',
+  'An Alien Writes Home': 'Bir Uzaylı Eve Mektup Yazıyor',
+  'What on Earth are these earthlings doing?':
+      'Bu Dünyalılar ne yapıyor böyle?',
+  'The Household Objects\' Meeting': 'Ev Eşyaları Toplantısı',
+  'Which household object is complaining?':
+      'Şu anda hangi eşya şikâyet ediyor?',
+  'Superheroes on holiday': 'Süper kahramanlar tatilde',
+  'Who is that in our stairwell?': 'Apartmanımızdaki bu kim?',
+  'History Calls Tech Support': 'Ünlüler Destek Hattında',
+  'Who is on hold this time?': 'Hatta bu kez kim bekliyor?',
+  'Proverbs in Office Speak': 'Resmi Dille Atasözleri',
+  'Can you decode the memo?': 'Bu resmi yazı ne demek?',
+  'Grandma Watches Sports': 'Babaannenin Gözünden Spor',
+  'Who is Grandma worrying about today?': 'Babaanne bugün kime üzülüyor?',
+  'One Star Out of Five': 'Beş Üzerinden Bir Yıldız',
+  'Who just got one star?': 'Tek yıldızı kim aldı?',
+  'The Body Holds a Staff Meeting': 'Vücudun Yılbaşı Toplantısı',
+  'Who has the floor on New Year\'s Day?': 'Yılın ilk gününde söz kimde?',
+  'Playground Games: The Police Report': 'Bizim Mahallenin Oyunları',
+  'What on earth are they doing out there?': 'Bahçede neler oluyor?',
   'Movies Told in Emoji': 'Emojilerle Sinema',
   'Which movie is hiding in the emoji?': 'Emojilerde hangi film saklı?',
   'Movies as Retold by the Neighbor': 'Komşunun Anlattığı Filmler',
