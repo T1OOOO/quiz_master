@@ -13017,6 +13017,177 @@
       "source": "https://en.wikipedia.org/wiki/Slip_knot",
       "clue": "Узелок со сложенной петлёй, который распускается одним рывком.",
       "clueEn": "A knot with a tucked fold that comes undone with a single pull."
+    },
+    {
+      "ru": "Бабий узел в топологии",
+      "en": "Granny knot in topology",
+      "text": "Завяжите на одной верёвке два одинаковых трилистника, простейших узла с тремя пересечениями, соедините концы, и получится это переплетение. Трилистники здесь закручены в одну сторону. Узел называют составным, потому что его можно разделить на два узла поменьше. На рисунке слева и справа по трилистнику, а между ними две соединяющие их перемычки. Бытовой бабий узел известен тем, что держит хуже прямого, а в топологии важна лишь форма замкнутой петли.",
+      "english": "Tie two identical trefoils, the simplest knots with three crossings, one after the other on a single rope, join the ends, and this tangle appears. Both trefoils twist the same way. Such a knot is called composite because it splits into two smaller ones. In the drawing a trefoil sits on the left and on the right, with two strands joining them. The everyday granny knot is known for holding worse than the reef knot, but topology cares only about the shape of the closed loop.",
+      "source": "https://en.wikipedia.org/wiki/Granny_knot_(mathematics)",
+      "clue": "Два одинаково закрученных трилистника на одной замкнутой верёвке",
+      "clueEn": "Two trefoils twisted the same way, sharing one closed loop of rope"
+    },
+    {
+      "ru": "Прямой узел в топологии",
+      "en": "Square knot in topology",
+      "text": "Левый трилистник и правый, его зеркальное отражение, соединены здесь в одну петлю с шестью пересечениями. Половины рисунка отражают друг друга, словно посередине стоит зеркало. Многие алгебраические «отпечатки пальцев» у него и у бабьего узла совпадают, хотя превратить один в другой без разрезания нельзя. Зато из этой пары только прямой может служить краем гладкой плёнки без дыр в четырёхмерном пространстве: такие узлы называют срезанными.",
+      "english": "A left-handed trefoil and a right-handed one, its mirror image, are joined here into a single loop with six crossings. The two halves of the drawing reflect each other as if a mirror stood in the middle. Many algebraic \"fingerprints\" of this knot and the granny knot coincide, yet neither can be turned into the other without cutting. Of the two, however, only the square knot can be the edge of a smooth disc without holes in four-dimensional space: such knots are called slice.",
+      "source": "https://en.wikipedia.org/wiki/Square_knot_(mathematics)",
+      "clue": "Трилистник и его зеркальный двойник, соединённые в одну петлю",
+      "clueEn": "A trefoil and its mirror twin joined together into a single loop"
+    },
+    {
+      "ru": "Узел института Миллера",
+      "en": "Miller Institute knot",
+      "text": "Своё имя этот узел получил благодаря эмблеме Института Миллера в Беркли, где поддерживают фундаментальные научные исследования. В таблицах он значится как 6₂: шесть пересечений, второй по счёту в своей группе. Верёвка на рисунке образует переплетённые кольца, проходя то сверху, то снизу. Он простой, то есть не распадается на меньшие узлы, и отличается от своего зеркального отражения: переделать один в другой, не разрезая, не получится.",
+      "english": "This knot owes its name to the emblem of the Miller Institute at Berkeley, which supports basic research in science. Knot tables list it as 6₂: six crossings, second in its group. The rope in the drawing forms interwoven rings, passing alternately over and under itself. It is prime, meaning it does not break down into smaller knots, and it differs from its mirror image: no amount of moving the rope without cutting it will turn one version into the other.",
+      "source": "https://en.wikipedia.org/wiki/6₂_knot",
+      "clue": "Шестикратно пересекающаяся петля с эмблемы научного института в Беркли",
+      "clueEn": "A six-crossing loop from the emblem of a research institute in Berkeley"
+    },
+    {
+      "ru": "Узел 6₃",
+      "en": "6₃ knot",
+      "text": "Отразите этот узел в зеркале, а потом осторожно переложите верёвку: отражение удастся превратить в оригинал без единого разреза. Такое свойство называют амфихиральностью, и у соседей по таблице, узлов 6₁ и 6₂, его нет. Число 6 в обозначении говорит о количестве пересечений, а маленькая тройка даёт порядковый номер. На рисунке одна верёвка сплетается в несколько волнистых колец, чередуя проходы сверху и снизу. Разложить его на два узла попроще нельзя.",
+      "english": "Reflect this knot in a mirror, then carefully rearrange the rope: the reflection can be turned back into the original without a single cut. The property is called amphichirality, and its neighbours in the tables, the knots 6₁ and 6₂, lack it. The large 6 in the name counts the crossings, while the small 3 is its place in line. In the drawing one rope weaves into several wavy rings, alternating between over and under. It cannot be split into two simpler knots.",
+      "source": "https://en.wikipedia.org/wiki/6₃_knot",
+      "clue": "Шесть пересечений, и при этом он неотличим от своего отражения",
+      "clueEn": "Six crossings, yet it is the same knot as its own reflection"
+    },
+    {
+      "ru": "Пара Перко",
+      "en": "Perko pair",
+      "text": "С конца XIX века в таблицах узлов значились два разных узла с десятью пересечениями, в популярной таблице Рольфсена под номерами 10₁₆₁ и 10₁₆₂. В 1973 году Кеннет Перко, юрист, изучавший в своё время теорию узлов, показал, что это один и тот же узел, уложенный по-разному. На рисунке он свит как коса из трёх прядей с соединёнными концами: верёвка кружит по кольцу и даёт десять пересечений. Название «пара» так и осталось за ним.",
+      "english": "From the late nineteenth century, knot tables listed two different specimens with ten crossings, numbered 10₁₆₁ and 10₁₆₂ in Rolfsen's popular table. In 1973 Kenneth Perko, a lawyer who had once studied knot theory, showed that they are one and the same knot laid out in two ways. The drawing shows it as a braid of three strands with its ends joined: the rope circles round a ring and makes ten crossings. The name \"pair\" has stayed with it all the same.",
+      "source": "https://en.wikipedia.org/wiki/Perko_pair",
+      "clue": "Два номера в старых таблицах, за которыми скрывался один и тот же узел",
+      "clueEn": "Two entries in old tables that turned out to be one and the same knot"
+    },
+    {
+      "ru": "Торический узел (3, 5)",
+      "en": "Torus knot 3,5",
+      "text": "Эту петлю можно без самопересечений намотать на поверхность бублика, по-научному тора: в одном направлении она обходит его три раза, в другом пять. На плоском рисунке видны пять больших перекрывающихся дуг и десять пересечений. У того же узла есть ещё два имени: в таблицах он записан как 10₁₂₄, а кроме того, его можно сложить в «крендель» из трёх скрученных жгутов с двумя, тремя и пятью перекрестьями, причём первый закручен в обратную сторону.",
+      "english": "This loop can be wound on the surface of a doughnut, or torus, without ever crossing itself: it goes round three times in one direction and five in the other. The flat drawing shows five large overlapping arcs and ten crossings. The same knot answers to two more names: tables record it as 10₁₂₄, and it can also be arranged as a \"pretzel\" of three twisted columns with two, three and five crossings, the first of them twisted the opposite way to the rest.",
+      "source": "https://en.wikipedia.org/wiki/Torus_knot",
+      "clue": "Обвивает бублик три раза в одну сторону и пять раз в другую",
+      "clueEn": "Winds round a doughnut three times one way and five the other"
+    },
+    {
+      "ru": "Девятилепестковый узел",
+      "en": "Nine-crossing torus knot",
+      "text": "Девять одинаковых лепестков расходятся по кругу, и верёвка обегает весь венок дважды, прежде чем замкнуться. Узел продолжает ряд, который открывает трилистник с тремя пересечениями, а дальше идут пятилистник и семилистник: каждый следующий получает ещё два перекрестья. В таблицах он стоит под обозначением 9₁, а по-английски его называют nonafoil. Если считать пересечения на рисунке, их окажется ровно столько же, сколько лепестков.",
+      "english": "Nine identical petals fan out in a circle, and the rope goes round the whole wreath twice before closing up. The knot continues a series that opens with the three-crossing trefoil, followed by the cinquefoil and the septafoil, each one gaining two more crossings than the last. Tables give it the label 9₁, and in English it is also known as the nonafoil. Count the crossings in the drawing and you will find exactly as many of them as there are petals.",
+      "source": "https://en.wikipedia.org/wiki/Torus_knot",
+      "clue": "Венок из девяти одинаковых лепестков, сплетённый одной верёвкой",
+      "clueEn": "A wreath of nine identical petals woven from a single closed rope"
+    },
+    {
+      "ru": "Узел Лиссажу",
+      "en": "Lissajous knot",
+      "text": "Заставьте точку колебаться сразу по трём направлениям: вправо и влево, вперёд и назад, вверх и вниз, и при удачном подборе частот её путь завяжется в узел. Плоские родственники таких кривых знакомы по фигурам на экране осциллографа. Здесь частоты равны 3, 2 и 7: на рисунке семь пересечений, но верёвку можно переложить так, что останется пять. Получить таким способом удаётся не всякий узел, и даже простой трилистник не выходит.",
+      "english": "Set a point swinging in three directions at once, left and right, back and forth, up and down, and with well chosen rates its path ties itself into a knot. Flat relatives of such curves are familiar from figures on an oscilloscope screen. Here the rates are 3, 2 and 7: the drawing has seven crossings, but the rope can be rearranged to leave only five. Not every knot can be made this way, and even the humble trefoil is out of reach.",
+      "source": "https://en.wikipedia.org/wiki/Lissajous_knot",
+      "clue": "Путь точки, качающейся сразу в трёх направлениях, замкнутый в узел",
+      "clueEn": "The knotted path of a point swinging in three directions at once"
+    },
+    {
+      "ru": "Турецкая голова 3 × 5",
+      "en": "Turk's head 3 by 5",
+      "text": "Такой плетёный ободок из одного шнура моряки и скауты носят как браслет, а скауты ещё и стягивают им шейный платок. Цифры описывают устройство: три хода, то есть шнур трижды обходит кольцо, и пять изгибов по каждому краю. Вяжут его вокруг пальцев или оправки, пропуская конец то над прежними витками, то под ними, а затем часто повторяют весь путь второй и третий раз. На рисунке пять петель складываются в цветок с десятью пересечениями.",
+      "english": "Sailors and scouts wear this woven band made from a single cord as a bracelet, and scouts also use it to hold a neckerchief. The numbers describe its build: three leads, meaning the cord goes round the ring three times, and five bights, the bends along each edge. It is tied around the fingers or a former by taking the end over and under earlier turns, and the path is often followed a second and third time. In the drawing five loops form a flower with ten crossings.",
+      "source": "https://en.wikipedia.org/wiki/Turk's_head_knot",
+      "clue": "Плетёный браслет моряков и скаутов: три хода и пять изгибов по краю",
+      "clueEn": "A woven sailors' and scouts' bracelet with three leads and five bights"
+    },
+    {
+      "ru": "Турецкая голова 4 × 5",
+      "en": "Turk's head 4 by 5",
+      "text": "Рукояти инструментов и поручни иногда оплетают широким узорным кольцом: оно украшает и не даёт ладони скользить. В этом варианте четыре хода и пять изгибов по краю, а пересечений пятнадцать. Поскольку у чисел 4 и 5 нет общего делителя, всё плетение выполняется одним шнуром. Его обматывают вокруг основы, на каждом новом витке ныряя под уже уложенные пряди, пока конец не встретится с началом. Рисунок похож на густую розетку из пяти петель.",
+      "english": "Tool handles and railings are sometimes wrapped in a broad patterned ring that decorates them and keeps the hand from slipping. This version has four leads and five bights along the edge, with fifteen crossings. Since 4 and 5 share no common divisor, the whole weave is made from one cord. It is wound around the base, ducking under strands already laid on each new turn, until the end meets the starting point. The drawing looks like a dense rosette of five loops.",
+      "source": "https://en.wikipedia.org/wiki/Turk's_head_knot",
+      "clue": "Оплётка для рукоятей и поручней: пять изгибов и пятнадцать пересечений",
+      "clueEn": "A wrap for handles and rails with five bights and fifteen crossings"
+    },
+    {
+      "ru": "Турецкая голова 5 × 4",
+      "en": "Turk's head 5 by 4",
+      "text": "Поменяйте местами числа у плетёнки 4 × 5, и выйдет совсем другой узор: пять ходов, четыре изгиба по краю и шестнадцать пересечений. Мастера заранее проверяют эту арифметику. Если у двух чисел есть общий делитель, одним шнуром не обойтись: например, при четырёх ходах и шести изгибах получатся два отдельных кольца. У пятёрки с четвёркой такого делителя нет. На рисунке крупные круглые петли обступают небольшое окошко в центре.",
+      "english": "Swap the numbers of the 4 × 5 weave and a quite different pattern comes out: five leads, four bights along the edge and sixteen crossings. Knot tyers check this arithmetic in advance. If the two numbers share a divisor, one cord is not enough: four leads with six bights, for instance, give two separate interwoven rings. Five and four have no such divisor. In the drawing large round loops crowd around a small window in the middle, building a broad symmetrical medallion.",
+      "source": "https://en.wikipedia.org/wiki/Turk's_head_knot",
+      "clue": "Плетёное кольцо из одного шнура: пять ходов и четыре изгиба по краю",
+      "clueEn": "A one-cord woven ring with five leads and four bights on each edge"
+    },
+    {
+      "ru": "Зацепление-гексаграмма",
+      "en": "Hexagram link",
+      "text": "Два треугольника, один смотрит вверх, другой вниз, продеты друг в друга и образуют шестиконечную звезду. На рисунке жёлтая и синяя верёвки шесть раз меняются местами, проходя поочерёдно сверху и снизу, поэтому разъединить их без разрезания невозможно. Математики называют такую фигуру зацеплением: в ней несколько отдельных замкнутых верёвок, держащихся друг за друга. Шестиконечная звезда встречается в орнаментах и символике многих народов.",
+      "english": "Two triangles, one pointing up and the other down, are threaded through each other to make a six-pointed star. In the drawing a yellow rope and a blue one swap places six times, passing alternately over and under, so they cannot be pulled apart without cutting. Mathematicians call a figure like this a link: several separate closed ropes that hold on to one another. The six-pointed star appears in the ornaments and symbolism of many peoples and traditions.",
+      "source": "https://en.wikipedia.org/wiki/Hexagram",
+      "clue": "Два переплетённых треугольника, образующих шестиконечную звезду",
+      "clueEn": "Two interlaced triangles that together make a six-pointed star"
+    },
+    {
+      "ru": "Валькнут",
+      "en": "Valknut",
+      "text": "Три треугольника, сцепленные вместе, высечены на древних камнях острова Готланд, например из Стура-Хаммарс и Тенгельгорды. Что значил этот знак для резчиков, точно не известно, а само название придумано уже в Новое время. На рисунке выбран особый вариант: жёлтая, красная и синяя верёвки держатся только все втроём. Ни одна пара между собой не сцеплена, и стоит убрать любую, как две другие расходятся. Так же устроены кольца Борромео.",
+      "english": "Three joined triangles are carved on old picture stones of the island of Gotland, among them those from Stora Hammars and Tängelgårda. What the sign meant to the carvers is not known for certain, and its name is a modern one. The drawing shows a particular version: the yellow, red and blue ropes hold only as a threesome. No two of them are linked with each other, so removing any one sets the other two free. The Borromean rings work in the same way.",
+      "source": "https://en.wikipedia.org/wiki/Valknut",
+      "clue": "Три треугольника с камней Готланда, связанные только все вместе",
+      "clueEn": "Three triangles from Gotland stones, here held only as a trio"
+    },
+    {
+      "ru": "Цепочка из трёх звеньев",
+      "en": "Three-link chain",
+      "text": "Самая короткая цепь, у которой есть середина: синее кольцо на рисунке держит и жёлтое, и красное, а крайние друг друга не касаются. Уберите среднее, и боковые сразу разойдутся, но снимите крайнее, и два оставшихся всё ещё сцеплены. Этим она отличается от колец Борромео, где потеря любого освобождает все. Пара продетых друг в друга колец зовётся зацеплением Хопфа, а здесь два таких соединения разделяют общее звено. Пересечений всего четыре.",
+      "english": "The shortest chain that has a middle: the blue ring in the drawing holds both the yellow one and the red one, while the outer two never touch. Take away the centre and the sides fall apart at once, but remove an end ring and the remaining two stay joined. That sets it apart from the Borromean rings, where losing any one frees them all. A pair of rings passed through each other is called a Hopf link, and here two such joins share a ring. There are just four crossings.",
+      "source": "https://en.wikipedia.org/wiki/Link_(knot_theory)",
+      "clue": "Среднее кольцо держит два крайних, не связанных между собой",
+      "clueEn": "A middle ring holds two outer ones that are not joined to each other"
+    },
+    {
+      "ru": "Коса из трёх прядей",
+      "en": "Three-strand braid",
+      "text": "Девичья причёска, праздничный хлеб и витой шнур часто обязаны формой одному простому приёму: крайние пряди по очереди, то левую, то правую, перекладывают поверх средней. На рисунке красная, синяя и жёлтая верёвки сбегают сверху вниз, ровным ритмом меняясь местами. В XX веке математик Эмиль Артин создал теорию кос, где такие перекрещивания можно складывать и отменять почти как числа. Обычная коса служит в ней одним из самых наглядных примеров.",
+      "english": "A girl's hairstyle, a festive loaf and a plaited cord often owe their shape to one simple move: the outer strands take turns, left then right, crossing over the middle one. In the drawing red, blue and yellow ropes run from top to bottom, trading places in a steady rhythm. In the twentieth century the mathematician Emil Artin developed braid theory, in which such crossings can be combined and undone almost like numbers. The ordinary plait is one of its clearest examples.",
+      "source": "https://en.wikipedia.org/wiki/Braid",
+      "clue": "Крайние пряди по очереди ложатся поверх средней: волосы или тесто",
+      "clueEn": "Outer strands take turns crossing the middle one, in hair or dough"
+    },
+    {
+      "ru": "Плетёнка из четырёх прядей",
+      "en": "Four-strand braid",
+      "text": "Кожаные ремешки и шнурки, а также праздничную халу нередко плетут вчетвером: такая лента выходит площе и шире, чем привычная косичка. Каждая прядь идёт наискосок от одного края к другому, ныряя под соседнюю и выныривая над следующей, а дойдя до кромки, поворачивает назад. На рисунке две жёлтые и две синие верёвки образуют ровную решётку из ромбовидных просветов. Мастеру важно держать натяжение одинаковым, иначе узор перекосится.",
+      "english": "Leather straps and laces, as well as festive challah, are often plaited with four: the band comes out flatter and wider than the familiar pigtail. Each strand travels diagonally from one edge to the other, dipping under one neighbour and surfacing over the next, then turns back on reaching the side. In the drawing two yellow and two blue ropes make a regular lattice of diamond-shaped gaps. The maker has to keep the tension even, or the pattern will pull askew.",
+      "source": "https://en.wikipedia.org/wiki/Braid",
+      "clue": "Плоская лента из прядей двух пар: так делают ремешки и халу",
+      "clueEn": "A flat band of two pairs of strands, used for straps and challah"
+    },
+    {
+      "ru": "Плетёнка из пяти прядей",
+      "en": "Five-strand braid",
+      "text": "Пояса, конские поводья и декоративные ленты получают плотными и широкими, когда добавляют пятую прядь. Работают по очереди с двух сторон: крайнюю ведут к середине, сначала поверх соседней, потом под следующей, и то же повторяют с противоположного края. Перешедшая прядь пополняет другую половину пучка, так что их состав всё время меняется. На рисунке красная, синие и жёлтые верёвки складываются в частую косую сетку, похожую на корзинное плетение.",
+      "english": "Belts, horse reins and ornamental ribbons turn out dense and broad when a fifth strand is added. The work alternates between the two sides: the outermost strand is led to the middle, first over its neighbour and then under the next, and the same is repeated from the opposite edge. The strand that has crossed joins the other half of the bundle, so the two halves keep changing. In the drawing a red rope joins blue and yellow ones in a close diagonal mesh resembling basketwork.",
+      "source": "https://en.wikipedia.org/wiki/Braid",
+      "clue": "Плоская плетёнка с нечётным числом прядей для поясов и поводьев",
+      "clueEn": "A flat odd-numbered plait that makes sturdy belts and reins"
+    },
+    {
+      "ru": "Тройной простой узел",
+      "en": "Triple overhand knot",
+      "text": "Сделайте петлю и пропустите через неё рабочий, то есть свободный, конец не один раз, а три: после затягивания получится плотный бочонок, который не даёт верёвке выскользнуть из отверстия. Такие стопоры знакомы альпинистам, а тройные обороты нити применяют и хирурги. На рисунке узел оставлен свободным, чтобы были видны все семь пересечений. Если же соединить концы, выйдет семилистник, замкнутый узел с поверхности бублика.",
+      "english": "Make a loop and pass the working end, the free one, through it three times instead of once: pulled tight, this gives a compact barrel that stops the rope from slipping out of a hole. Climbers know stoppers of this kind, and surgeons also use triple turns of thread. The drawing leaves the knot loose so that all seven crossings can be seen. Join the two ends, and you get the septafoil, a closed knot that can be laid on the surface of a doughnut.",
+      "source": "https://en.wikipedia.org/wiki/Overhand_knot",
+      "clue": "Конец трижды продет в петлю, и на верёвке вырастает толстый стопор",
+      "clueEn": "The end goes through the loop three times to form a chunky stopper"
+    },
+    {
+      "ru": "Узел-крендель (−2, 3, 7)",
+      "en": "Pretzel knot",
+      "text": "Три скрученных столбика, соединённых сверху и снизу: в них два, три и семь пересечений, причём самый короткий закручен в обратную сторону. Этот крендель прославился в топологии после открытия Финтушела и Стерна. Если вырезать из пространства трубку вокруг узла и вклеить обратно особым образом (способы 18 и 19), получится сравнительно простое трёхмерное пространство, называемое линзовым. Таких исключительных способов вклейки у него целых семь.",
+      "english": "Three twisted columns joined at top and bottom hold two, three and seven crossings, and the shortest is twisted the opposite way. This pretzel became famous in topology through a discovery by Fintushel and Stern. Cut a tube around the knot out of space and glue it back in a special manner, the ones numbered 18 and 19, and you get a fairly simple three-dimensional space known as a lens space. The knot has as many as seven such exceptional ways of regluing.",
+      "source": "https://en.wikipedia.org/wiki/(−2,3,7)_pretzel_knot",
+      "clue": "Три жгута с двумя, тремя и семью перекрестьями в одной петле",
+      "clueEn": "Three twisted columns of two, three and seven crossings in one loop"
     }
   ],
   "patterns": [
@@ -19676,6 +19847,820 @@
       "source": "https://en.wikipedia.org/wiki/Can_opener",
       "clue": "Железная рыбка с крюком из багажа президентского сафари",
       "clueEn": "An iron fish with a hooked blade from a president's safari kit"
+    }
+  ],
+  "skulls": [
+    {
+      "ru": "Череп американского барсука",
+      "en": "American badger skull",
+      "text": "На снимке крепкий приплюснутый череп с сомкнутыми челюстями, повёрнутый носом вправо. Крупные клыки и острые зубы выдают хищника, который выкапывает из нор сусликов и других грызунов, а гребень на затылке служил опорой сильным мышцам. Суставную головку нижней челюсти так плотно охватывает костный желобок, что у взрослого барсука она часто не отделяется даже на очищенном черепе. Иногда барсуки охотятся в паре с койотом.",
+      "english": "The photo shows a sturdy, flattish skull with closed jaws, its nose pointing right. Large canines and sharp teeth reveal a predator that digs ground squirrels and other rodents out of their burrows, while the crest at the back anchored strong muscles. A bony groove wraps the hinge of the lower jaw so tightly that in an adult badger the jaw often stays attached even after the skull is cleaned. Badgers sometimes hunt alongside a coyote.",
+      "source": "https://en.wikipedia.org/wiki/American_badger",
+      "clue": "Череп коренастого землекопа, у которого челюсть держится будто на замке",
+      "clueEn": "Skull of a stocky digger whose jaw stays locked onto its head"
+    },
+    {
+      "ru": "Череп бизона",
+      "en": "American bison skull",
+      "text": "Два изогнутых костных стержня с пористой поверхностью при жизни были одеты в роговые чехлы: рога у бизонов носят и самцы, и самки. Нижней челюсти на снимке нет, зато хорошо виден ряд высоких жевательных зубов, перетирающих жёсткие травы прерий. Спереди вверху резцов нет, а глазницы выступают в стороны короткими трубками. Несмотря на грузное сложение, этот зверь способен бежать со скоростью около 50 километров в час.",
+      "english": "Two curved bony cores with a pitted surface were covered in horn sheaths during life, and both male and female bison carry them. The lower jaw is missing here, but a row of tall cheek teeth for grinding tough prairie grasses is clearly visible. There are no upper incisors at the front, and the eye sockets stick out sideways like short tubes. Despite its bulky build, this animal can run at about 50 kilometres per hour.",
+      "source": "https://en.wikipedia.org/wiki/American_bison",
+      "clue": "Череп рогатого великана прерий, едва не истреблённого в XIX веке",
+      "clueEn": "Skull of a horned prairie giant nearly wiped out in the 1800s"
+    },
+    {
+      "ru": "Череп виргинского опоссума",
+      "en": "Virginia opossum skull",
+      "text": "Пятьдесят зубов, больше, чем у любого другого наземного млекопитающего Северной Америки, выдают всеядного зверя. Вытянутая морда с длинными клыками и крошечными резцами занимает здесь большую часть черепа, а мозговая коробка совсем невелика. Высокий гребень на темени, отчётливо видный на фотографии, служил опорой жевательным мышцам. Перед нами сумчатый, который в минуту опасности может впасть в оцепенение и выглядеть мёртвым.",
+      "english": "Fifty teeth, more than any other land mammal in North America has, point to an animal that eats almost anything. A long snout with big canines and tiny incisors makes up much of the skull, while the braincase is quite small. The tall crest along the top, clearly visible in the photograph, held the chewing muscles. This is a marsupial that, when in danger, can slip into a limp state and look convincingly dead.",
+      "source": "https://en.wikipedia.org/wiki/Virginia_opossum",
+      "clue": "Зубастый череп сумчатого, известного умением притворяться мёртвым",
+      "clueEn": "Toothy skull of a marsupial famous for pretending to be dead"
+    },
+    {
+      "ru": "Череп серой крысы",
+      "en": "Brown rat skull",
+      "text": "Изогнутый оранжевый резец в передней части черепа растёт всю жизнь, и крыса стачивает его, постоянно что-нибудь грызя. Цвет эмали связан с содержащимся в ней железом. Между резцом и тремя коренными зубами остаётся широкий беззубый промежуток, обычный для грызунов. Нижняя челюсть на фотографии отсутствует, а круглый костный пузырь сзади окружает среднее ухо. Учёные выяснили, что эти крысы при щекотке «смеются» ультразвуком.",
+      "english": "The curved orange incisor at the front of this skull grows throughout life, and the rat wears it down by constantly gnawing. The colour of the enamel comes from the iron it contains. A wide toothless gap separates the incisor from the three molars, as is usual in rodents. The lower jaw is absent from the photograph, and the round bony bulb at the back encloses the middle ear. Researchers have found that these rats \"laugh\" in ultrasound when tickled.",
+      "source": "https://en.wikipedia.org/wiki/Brown_rat",
+      "clue": "Узкий череп вездесущего грызуна, спутника портов и подвалов",
+      "clueEn": "Narrow skull of a ubiquitous rodent at home in ports and cellars"
+    },
+    {
+      "ru": "Череп ошейникового пекари",
+      "en": "Collared peccary skull",
+      "text": "Длинные прямые клыки, направленные вниз и вверх, плотно трутся друг о друга и оттого всегда остаются острыми. Этим пекари отличается от свиньи, чьи бивни загибаются наружу. Встревоженный зверь громко щёлкает зубами, предупреждая врага. На снимке череп с нижней челюстью: видны глубокие глазницы, высокий затылок и ряд бугорчатых коренных зубов, годных для плодов, корней и даже колючих кактусов. На спине у животного есть пахучая железа.",
+      "english": "Long, straight canines pointing down and up rub tightly against each other and so stay sharp. This sets a peccary apart from a pig, whose tusks curve outwards. An alarmed animal clacks its teeth loudly to warn off an enemy. The photograph shows the skull with its lower jaw, deep eye sockets, a high rear end and a row of knobbly molars suited to fruit, roots and even spiny cacti. On its back the living animal carries a scent gland.",
+      "source": "https://en.wikipedia.org/wiki/Collared_peccary",
+      "clue": "Череп похожего на свинью зверя с прямыми, самозатачивающимися клыками",
+      "clueEn": "Skull of a pig-like beast with straight, self-sharpening canines"
+    },
+    {
+      "ru": "Череп ондатры",
+      "en": "Muskrat skull",
+      "text": "Ярко-оранжевые резцы этого водяного грызуна выступают далеко вперёд, и губы способны смыкаться позади них. Благодаря этому зверёк грызёт растения прямо под водой, не захлёбываясь. На фотографии нижней челюсти нет, зато видны верхние коренные зубы с тёмными складками, перетирающие стебли рогоза и тростника. Между глазницами череп заметно сужен, а широкие скуловые дуги служат местом крепления жевательных мышц.",
+      "english": "The bright orange incisors of this water-loving rodent jut far forward, and its lips can close behind them. That lets it cut plants underwater without getting a mouthful. The lower jaw is missing in the photograph, but the upper molars with dark folds, used to grind the stems of cattails and reeds, are easy to see. The skull narrows noticeably between the eye sockets, and the broad cheek arches give the chewing muscles a place to attach.",
+      "source": "https://en.wikipedia.org/wiki/Muskrat",
+      "clue": "Череп полуводного грызуна, который умеет грызть под водой",
+      "clueEn": "Skull of a semi-aquatic rodent able to gnaw while submerged"
+    },
+    {
+      "ru": "Череп енота-полоскуна",
+      "en": "Raccoon skull",
+      "text": "Округлая просторная мозговая коробка, смотрящие вперёд глазницы и сорок зубов: так выглядит череп ловкого всеядного зверя. Клыки у него острые, а задние зубы с притуплёнными бугорками годятся для ягод, орехов, раков и лягушек. Снимок сделан спереди и сбоку, поэтому хорошо видны носовая полость с тонкими костными перегородками и нижняя челюсть. Видовое латинское название lotor значит «полоскун», хотя на воле пищу он не моет, а скорее ощупывает в воде.",
+      "english": "A roomy rounded braincase, forward-facing eye sockets and forty teeth make up the skull of a nimble omnivore. Its canines are sharp, while the blunt-cusped back teeth can handle berries, nuts, crayfish and frogs. The angled view shows the nasal cavity with its delicate bony scrolls, as well as the lower jaw. The Latin species name lotor means \"washer\", although in the wild the animal is not really cleaning its food but feeling it in the water.",
+      "source": "https://en.wikipedia.org/wiki/Raccoon",
+      "clue": "Череп всеядного зверя в чёрной «маске», с чуткими передними лапами",
+      "clueEn": "Skull of a masked omnivore with remarkably sensitive front paws"
+    },
+    {
+      "ru": "Череп флоридского кролика",
+      "en": "Eastern cottontail skull",
+      "text": "Кружевная, будто изъеденная, боковая стенка морды: такую решётку легко заметить у зайцеобразных. Второй их признак, отличающий от грызунов, заключается в паре маленьких резцов, спрятанных позади больших верхних. На снимке видны огромные глазницы, позволяющие обозревать почти всё вокруг, и складчатые коренные зубы. Чтобы лучше усвоить пищу, этот кролик поедает особые мягкие катышки собственного помёта и переваривает траву повторно.",
+      "english": "A lacy, seemingly moth-eaten side wall of the snout is an easy sign of the rabbit and hare order. Another feature that separates them from rodents is a second pair of small incisors hidden behind the large upper ones. The picture shows huge eye sockets, which give a view of almost everything around, and ridged cheek teeth. To get more out of its food, this rabbit eats special soft droppings of its own and digests the plants a second time.",
+      "source": "https://en.wikipedia.org/wiki/Eastern_cottontail",
+      "clue": "Череп ушастого травоеда с кружевной костью на морде",
+      "clueEn": "Skull of a long-eared grazer with lacy bone on its snout"
+    },
+    {
+      "ru": "Череп домашней кошки",
+      "en": "Domestic cat skull",
+      "text": "Огромные глазницы занимают заметную часть этого короткого округлого черепа и помогают владельцу охотиться в сумерках. Нижняя челюсть не показана, но сверху хорошо виден длинный острый клык, а за ним режущие зубы, не приспособленные для долгого жевания. Всего у взрослой кошки тридцать зубов, меньше, чем у собаки. Высокая скуловая дуга оставляет место для сильных мышц. Удивительно, но сладкий вкус эти мурлыки не различают.",
+      "english": "Huge eye sockets take up a good part of this short, rounded skull and help their owner hunt in dim light. The lower jaw is not shown, but a long sharp upper canine is clear, followed by slicing teeth that are poorly suited to long chewing. An adult cat has thirty teeth in all, fewer than a dog. The strong cheek arch leaves room for powerful muscles. Surprisingly, these purring animals cannot taste sweetness.",
+      "source": "https://en.wikipedia.org/wiki/Cat",
+      "clue": "Короткий череп домашнего мурлыки с огромными глазницами",
+      "clueEn": "Short skull of a purring house hunter with huge eye sockets"
+    },
+    {
+      "ru": "Череп собаки",
+      "en": "Domestic dog skull",
+      "text": "Вытянутая морда, крутой свод черепа и длинный клык хорошо видны на этом образце, снятом без нижней челюсти. У взрослой собаки 42 зуба, среди которых выделяются крупные хищнические: они режут мясо, как ножницы. Глазница сзади не замкнута костным кольцом, что типично для псовых. Породы так различаются формой головы, что черепа мопса и борзой трудно принять за один вид. Собаку приручили ещё до появления земледелия.",
+      "english": "A long muzzle, a high domed cranium and a prominent canine are easy to see on this specimen, photographed without its lower jaw. An adult dog has 42 teeth, including large carnassials that slice meat like scissors. The eye socket is not closed by a ring of bone at the back, which is typical of the dog family. Breeds differ so much in head shape that pug and greyhound skulls hardly seem to belong to one species. Dogs were tamed before farming began.",
+      "source": "https://en.wikipedia.org/wiki/Dog",
+      "clue": "Череп древнейшего четвероногого спутника человека, потомка волков",
+      "clueEn": "Skull of humankind's oldest four-legged companion, born of wolves"
+    },
+    {
+      "ru": "Череп домашней свиньи",
+      "en": "Domestic pig skull",
+      "text": "Мощные изогнутые клыки, торчащие по бокам морды, растут у хряка всю жизнь и затачиваются, когда верхний трётся о нижний. Высокий затылок служит опорой сильной шее, которой свинья взрывает землю рылом. Полный набор насчитывает 44 зуба: бугорчатые коренные годятся почти для любой пищи. На фотографии череп с нижней челюстью виден спереди и сбоку. Потеть, чтобы остыть, свиньи почти не умеют, потому и любят валяться в грязи.",
+      "english": "Stout curved tusks sticking out from the sides of the snout keep growing throughout a boar's life and are honed as the upper one rubs against the lower. The tall back of the skull anchors a strong neck that lets the pig plough up soil with its snout. A full set numbers 44 teeth, and the knobbly molars cope with almost any food. The photograph shows the skull and lower jaw at an angle. Pigs can barely sweat to cool down, which is why they love mud.",
+      "source": "https://en.wikipedia.org/wiki/Pig",
+      "clue": "Череп копытного с загнутыми клыками и высоким затылком, родича кабана",
+      "clueEn": "High-backed skull with curved tusks from a farmyard cousin of the boar"
+    },
+    {
+      "ru": "Череп серой белки",
+      "en": "Eastern gray squirrel skull",
+      "text": "Оранжевый, словно долото, резец и очень большая глазница сразу бросаются в глаза на этом лёгком черепе. Резцы растут без остановки и позволяют вскрывать крепкую скорлупу орехов и желудей, а невысокие коренные перетирают ядра. Нижней челюсти на снимке нет. Обладатель такого черепа прячет припасы по одному в землю, и забытые жёлуди иногда прорастают. Спускаясь по стволу вниз головой, он разворачивает задние лапы назад.",
+      "english": "An orange, chisel-like incisor and a very large eye socket stand out at once on this light skull. The incisors never stop growing and open the hard shells of nuts and acorns, while the low molars grind the kernels. The lower jaw is missing from the picture. The owner of such a skull buries its stores one by one, and forgotten acorns sometimes sprout. When climbing down a trunk head first, it turns its hind feet to point backwards.",
+      "source": "https://en.wikipedia.org/wiki/Eastern_gray_squirrel",
+      "clue": "Череп пушистого запасливого древолаза, закапывающего жёлуди",
+      "clueEn": "Skull of a bushy-tailed tree climber that buries acorns"
+    },
+    {
+      "ru": "Череп гамадрила",
+      "en": "Hamadryas baboon skull",
+      "text": "Вытянутая, почти собачья морда и близко посаженные глазницы под костным валиком отличают череп этой обезьяны. У показанного образца спилен свод мозговой коробки и нет нижней челюсти, зато хорошо видны бугорчатые верхние коренные зубы. Взрослые самцы вооружены огромными клыками, которые демонстрируют соперникам, широко зевая; здесь таких клыков не видно. В Древнем Египте этих обезьян почитали как священных и даже мумифицировали.",
+      "english": "A long, almost dog-like muzzle and close-set eye sockets beneath a bony brow mark the skull of this monkey. On the specimen shown, the top of the braincase has been sawn off and the lower jaw is absent, but the knobbly upper molars are plain to see. Adult males carry huge canines, which they display to rivals with wide yawns, though no such fangs appear here. In ancient Egypt these monkeys were held sacred and were even mummified.",
+      "source": "https://en.wikipedia.org/wiki/Hamadryas_baboon",
+      "clue": "Череп обезьяны с собачьей мордой, священной для древних египтян",
+      "clueEn": "Skull of a dog-faced monkey held sacred by ancient Egyptians"
+    },
+    {
+      "ru": "Череп кенгуру",
+      "en": "Kangaroo skull",
+      "text": "Коренные зубы у этого прыгуна постепенно смещаются вперёд: изношенные передние выпадают, а сзади прорезаются новые. Такой «конвейер» помогает всю жизнь справляться с жёсткой травой. На фотографии показан череп без нижней челюсти, с длинной мордой, большими глазницами и широким беззубым промежутком перед коренными. На самом кончике видны лишь края верхней челюсти, где должны сидеть резцы. Это сумчатое рода Macropus из Австралии.",
+      "english": "In this hopper the molars slowly travel forward: worn front ones fall out while new ones erupt at the back. This \"conveyor belt\" helps it cope with tough grass for life. The photograph shows the skull without its lower jaw, with a long snout, large eye sockets and a wide toothless gap ahead of the cheek teeth. At the very tip only the rim of the upper jaw, where incisors should sit, can be seen. This is an Australian marsupial of the genus Macropus.",
+      "source": "https://en.wikipedia.org/wiki/Kangaroo",
+      "clue": "Череп сумчатого прыгуна, чьи коренные зубы ползут вперёд",
+      "clueEn": "Skull of a hopping marsupial whose molars creep forward"
+    },
+    {
+      "ru": "Череп льва",
+      "en": "Lion skull",
+      "text": "Высокий гребень на затылке и широко расставленные скуловые дуги показывают, какие мощные мышцы смыкали челюсти этой кошки. Нижней челюсти на снимке нет, а спереди зияет пустая лунка крупного зуба; сбоку видны режущие хищнические зубы. От тигриного такой череп отличить непросто: специалисты сравнивают, в частности, насколько далеко назад заходят носовые кости. Рёв обладателя подобной головы разносится на несколько километров.",
+      "english": "A tall crest at the back and widely flaring cheek arches show what mighty muscles closed this cat's jaws. The lower jaw is missing in the picture, an empty socket of a large tooth gapes at the front, and slicing carnassials are visible along the side. Telling such a skull from a tiger's is not easy: specialists compare, among other things, how far back the nasal bones reach. The roar of an animal with a head like this carries for several kilometres.",
+      "source": "https://en.wikipedia.org/wiki/Lion",
+      "clue": "Череп большой кошки, живущей семейными группами в саваннах",
+      "clueEn": "Skull of a big cat that lives in family groups on the savanna"
+    },
+    {
+      "ru": "Череп ламы",
+      "en": "Llama skull",
+      "text": "Высокие складчатые коренные, потемневшие по краям, рассчитаны на долгое пережёвывание грубых растений высокогорья. Глазница замкнута сплошным костным кольцом, а морда вытягивается вперёд узким клином. Нижней челюсти на фотографии нет. Этот родич верблюда, одомашненный в Андах, веками носил грузы по горным тропам. Есть у него и неожиданная особенность: часть антител в крови устроена проще обычного и лишена лёгких цепей.",
+      "english": "Tall, ridged cheek teeth, darkened in places, are built for long chewing of coarse mountain plants. The eye socket is framed by a complete ring of bone, and the face stretches forward into a narrow wedge. No lower jaw appears in the photograph. This relative of the camel, domesticated in the Andes, has carried loads along mountain paths for centuries. It also has an unexpected trait: some antibodies in its blood are simpler than usual and lack light chains.",
+      "source": "https://en.wikipedia.org/wiki/Llama",
+      "clue": "Череп вьючного родича верблюда из высоких гор",
+      "clueEn": "Skull of a mountain pack animal related to the camel"
+    },
+    {
+      "ru": "Череп длиннохвостой ласки",
+      "en": "Long-tailed weasel skull",
+      "text": "Плоский, вытянутый и очень обтекаемый череп позволяет маленькому охотнику протискиваться в норы вслед за мышами и полёвками. Морда у него короткая, а мозговая коробка, напротив, длинная. На снимке без нижней челюсти различимы острые клычки и мелкие режущие зубы. Добычу зверёк обычно убивает укусом в основание черепа. Спаривание происходит летом, но зародыши надолго задерживаются в развитии, и детёныши рождаются только весной.",
+      "english": "A flat, elongated and very streamlined skull lets this little hunter squeeze into burrows after mice and voles. Its face is short, while the braincase is notably long. In this view without the lower jaw, sharp little canines and small cutting teeth can be made out. The animal usually kills its prey with a bite at the base of the skull. Mating takes place in summer, yet the embryos pause their development for months, and the young are not born until spring.",
+      "source": "https://en.wikipedia.org/wiki/Long-tailed_weasel",
+      "clue": "Обтекаемый череп юркого хищника, пролезающего в мышиные норы",
+      "clueEn": "Streamlined skull of a slim hunter that follows mice into burrows"
+    },
+    {
+      "ru": "Череп североамериканского дикобраза",
+      "en": "North American porcupine skull",
+      "text": "Массивные резцы с тёмно-оранжевой эмалью служат этому грызуну, чтобы обдирать кору, которой он во многом кормится зимой. Коренные зубы с плоскими складчатыми вершинами перетирают древесные волокна. Нижняя челюсть на фотографии отсутствует, а морда выглядит высокой и крепкой. Хозяин черепа неплохо лазает по деревьям и защищается тысячами колючих игл. Его детёныш появляется на свет с мягкими иглами, которые твердеют за считаные часы.",
+      "english": "Massive incisors with deep orange enamel let this rodent strip bark, a major part of its winter diet. Cheek teeth with flat, folded crowns grind up the woody fibres. The lower jaw is absent from the photograph, and the snout looks deep and sturdy. The owner of this skull is a good tree climber and defends itself with thousands of barbed quills. Its baby is born with soft quills that harden within a few hours.",
+      "source": "https://en.wikipedia.org/wiki/North_American_porcupine",
+      "clue": "Череп колючего грызуна, который лазает по деревьям и гложет кору",
+      "clueEn": "Skull of a prickly rodent that climbs trees and gnaws bark"
+    },
+    {
+      "ru": "Череп росомахи",
+      "en": "Wolverine skull",
+      "text": "Крепкие челюсти этого крупного представителя куньих способны справиться с мёрзлым мясом и костями, что выручает зимой, когда главной пищей часто становится падаль. На снимке череп повёрнут влево: заметны гребень на затылке, мощная скуловая дуга и стёртые, местами утраченные зубы. Последний верхний коренной у росомахи развёрнут внутрь, хотя сбоку этого не разглядеть. Туши она умеет отыскивать по запаху даже под глубоким снегом.",
+      "english": "The strong jaws of this large member of the weasel family can deal with frozen meat and bone, a great help in winter, when carrion is often its main food. Here the skull faces left, showing a crest at the back, a powerful cheek arch and worn teeth, some of them lost. The last upper molar of a wolverine is turned inwards, although this cannot be seen from the side. It can locate carcasses by smell even under deep snow.",
+      "source": "https://en.wikipedia.org/wiki/Wolverine",
+      "clue": "Череп сильного северного куньего, грызущего мёрзлые кости",
+      "clueEn": "Skull of a tough northern mustelid that crunches frozen bones"
+    },
+    {
+      "ru": "Череп нутрии",
+      "en": "Coypu skull",
+      "text": "Рыжие резцы, загнутые дугой, сразу выдают грызуна: эмаль окрашена соединениями железа и стачивается медленнее, чем дентин позади неё, поэтому зуб сам затачивается. На снимке череп нутрии без нижней челюсти, с рядом плоских жевательных зубов для растений. Через огромное отверстие перед глазницей проходит часть жевательной мышцы. Удивительно, что соски у самки расположены высоко на боках, и детёныши могут сосать молоко, пока мать плавает.",
+      "english": "Curved orange incisors give away a rodent at once: iron compounds colour the enamel, which wears more slowly than the dentine behind it, so each tooth sharpens itself. The photo shows a coypu skull without its lower jaw, with a row of flat cheek teeth for plant food. Part of a chewing muscle passes through the huge opening in front of the eye socket. Surprisingly, the female's teats sit high on her sides, so the young can suckle while she swims.",
+      "source": "https://en.wikipedia.org/wiki/Nutria",
+      "clue": "Череп водного грызуна из Южной Америки с огненно-рыжими резцами",
+      "clueEn": "Skull of a South American water rodent with bright orange incisors"
+    },
+    {
+      "ru": "Череп вилорога",
+      "en": "Pronghorn skull",
+      "text": "Крупные круглые глазницы сидят прямо под основанием рога и сильно выступают в стороны, давая вилорогу широкий обзор на открытой равнине. На снимке череп без нижней челюсти, с заострённым тёмным рогом и рядом высоких жевательных зубов; верхних резцов у этого травоядного нет. Рог состоит из костного стержня и чехла, сходного по составу с ногтем. В отличие от быков и антилоп, вилорог каждый год сбрасывает этот чехол и отращивает новый.",
+      "english": "Large round eye sockets sit right under the base of the horn and bulge sideways, giving the pronghorn a wide view over open plains. The photo shows a skull without its lower jaw, with a pointed dark horn and a row of tall cheek teeth; this plant eater has no upper incisors. The horn consists of a bony core and a sheath made of the same stuff as fingernails. Unlike cattle and antelopes, the pronghorn sheds that sheath every year and grows a new one.",
+      "source": "https://en.wikipedia.org/wiki/Pronghorn",
+      "clue": "Травоядное прерий: рога растут прямо над глазами, чехлы меняются ежегодно",
+      "clueEn": "Prairie grazer whose horns rise above its eyes and get new sheaths yearly"
+    },
+    {
+      "ru": "Череп североамериканского какомицли",
+      "en": "Ringtail skull",
+      "text": "Большая глазница на этом черепе подсказывает, что хозяин выходит на промысел ночью, а острые клыки и зубчатые коренные годятся и для мышей, и для насекомых, и для плодов. На снимке виден череп североамериканского какомицли с нижней челюстью, вздутыми слуховыми капсулами и номером, написанным тушью. Зверёк похож на кошку лишь прозвищем: это родич енота. Он умеет разворачивать задние стопы почти назад и спускаться по скалам головой вниз.",
+      "english": "A large eye socket on this skull hints that its owner hunts at night, while sharp canines and pointed cheek teeth can handle mice, insects and fruit alike. The photo shows a ringtail skull with its lower jaw, swollen ear capsules and a catalogue number written in ink. The animal is sometimes called a ring-tailed cat, yet it is a relative of the raccoon. It can swivel its hind feet to point almost backwards and climb down rocks head first.",
+      "source": "https://en.wikipedia.org/wiki/Ring-tailed_cat",
+      "clue": "Ночной родич енота, который спускается по скалам головой вниз",
+      "clueEn": "A night-time raccoon relative that climbs down cliffs head first"
+    },
+    {
+      "ru": "Череп очкового каймана",
+      "en": "Spectacled caiman skull",
+      "text": "Кости этой длинной плоской морды сплошь изрыты ямками, как пемза, что характерно для крокодилов и их родни. На снимке череп очкового каймана без нижней челюсти: видны редкие конические зубы и высоко поднятые глазницы, позволяющие смотреть из воды, не высовывая всю голову. Название дано за костный валик между глазами, похожий на дужку очков. Пол детёнышей у этого хищника не предопределён заранее: он зависит от температуры в гнезде.",
+      "english": "The bones of this long flat snout are pitted all over like pumice, a typical feature of crocodiles and their relatives. The photo shows a spectacled caiman skull without the lower jaw, with spaced conical teeth and raised eye sockets that let the animal look out of the water while most of its head stays hidden. The name comes from a bony ridge between the eyes, like the bridge of a pair of glasses. The sex of its hatchlings depends on the temperature of the nest.",
+      "source": "https://en.wikipedia.org/wiki/Spectacled_caiman",
+      "clue": "Хищник тропических рек с костным валиком-дужкой между глазами",
+      "clueEn": "A tropical river hunter with a bony ridge like a bridge between its eyes"
+    },
+    {
+      "ru": "Череп белохвостого оленя",
+      "en": "White-tailed deer skull",
+      "text": "Верхних передних зубов у оленя нет: траву и побеги он прижимает нижними резцами к плотной мозолистой подушке. Здесь череп белохвостого оленя показан сбоку вместе с нижней челюстью, в глазнице заметна музейная пружина, а на темени торчит костный пенёк, из какого растут рога. Жевательные зубы с острыми гребнями перетирают листья, а перед глазницей зияет характерный просвет. Рога самец сбрасывает каждый год и отращивает заново всего за несколько месяцев.",
+      "english": "A deer has no upper front teeth: it grips grass and shoots by pressing its lower incisors against a tough pad of gum. This white-tailed deer skull is shown from the side with its lower jaw, a museum spring visible in the eye socket and a bony stump on top, the kind of base antlers grow from. Ridged cheek teeth grind up leaves, and a typical gap opens in front of the eye. A buck sheds his antlers every year and grows a new set in just a few months.",
+      "source": "https://en.wikipedia.org/wiki/White-tailed_deer",
+      "clue": "Лесной житель Америки, который при тревоге поднимает хвост белым флажком",
+      "clueEn": "An American forest dweller that raises its tail like a white flag in alarm"
+    },
+    {
+      "ru": "Череп лесного сурка",
+      "en": "Groundhog skull",
+      "text": "Длинные изогнутые резцы растут всю жизнь, и грызуну приходится постоянно стачивать их друг о друга. У лесного сурка они светлые, а не оранжевые, как у бобра, и это помогает отличать их черепа. На снимке обе челюсти: за широким беззубым промежутком стоят тёмные бугорчатые коренные для травы, а глазницы расположены высоко, удобно для осмотра из норы. Зимой этот зверь впадает в спячку, и сердце его бьётся лишь несколько раз в минуту.",
+      "english": "Long curved incisors keep growing throughout life, so this rodent must constantly wear them against each other. In the groundhog they are pale rather than orange like a beaver's, which helps to tell the two skulls apart. The photo shows both jaws: beyond a wide toothless gap stand dark, knobby cheek teeth for plants, and the eye sockets sit high, handy for peering out of a burrow. In winter the animal hibernates, its heart beating only a few times a minute.",
+      "source": "https://en.wikipedia.org/wiki/Groundhog",
+      "clue": "Норный грызун, в честь которого в США отмечают праздник в начале февраля",
+      "clueEn": "A burrowing rodent honoured by an early February holiday in the US"
+    },
+    {
+      "ru": "Череп капуцина",
+      "en": "Capuchin monkey skull",
+      "text": "Округлая вместительная мозговая коробка говорит о крупном для такого небольшого тела мозге. Глазницы капуцина смотрят вперёд и отгорожены сзади костной стенкой, как у человека. На снимке череп с нижней челюстью и значком самца: заметны длинные клыки и бугорчатые коренные, которые справляются с плодами, орехами и насекомыми. Эти обезьяны натирают шерсть пахучими растениями и многоножками, по-видимому, чтобы отпугнуть кровососов.",
+      "english": "A rounded, roomy braincase points to a brain that is large for such a small body. A capuchin's eye sockets face forward and are walled off with bone at the back, much like ours. The photo shows a skull with its lower jaw and a male symbol inked on it: long canines and bumpy cheek teeth cope with fruit, nuts and insects. These monkeys rub their fur with pungent plants and millipedes, apparently to keep biting pests away from their skin.",
+      "source": "https://en.wikipedia.org/wiki/Capuchin_monkey",
+      "clue": "Смышлёная обезьяна, чьё имя напоминает о монахах в капюшонах",
+      "clueEn": "A clever monkey whose name recalls monks in hooded brown robes"
+    },
+    {
+      "ru": "Череп шерстистой обезьяны",
+      "en": "Woolly monkey skull",
+      "text": "Два больших круглых окна смотрят прямо вперёд: такое зрение помогает точно оценивать расстояние при прыжках по ветвям. Перед нами череп шерстистой обезьяны без нижней челюсти, лежащий на белой подставке; часть передних зубов выпала, оставив пустые лунки. Извилистые швы показывают, где срослись кости свода. Питается этот примат в основном плодами, а цепкий хвост с голой подушечкой на конце способен удерживать всё его тело.",
+      "english": "Two large round openings look straight ahead: such vision helps to judge distance while leaping among branches. This woolly monkey skull rests on a white support without its lower jaw, and several front teeth have dropped out, leaving empty sockets. Wavy seams show where the bones of the braincase meet. The primate feeds mainly on fruit, and its grasping tail, with a patch of bare skin near the tip, is strong enough to hold the whole weight of its body.",
+      "source": "https://en.wikipedia.org/wiki/Woolly_monkey",
+      "clue": "Амазонский примат с густым плюшевым мехом и цепким хвостом",
+      "clueEn": "An Amazonian primate with dense plush fur and a grasping tail"
+    },
+    {
+      "ru": "Череп рыжего кенгурового потору",
+      "en": "Rufous rat-kangaroo skull",
+      "text": "Несмотря на крысиное прозвище, этот зверёк сумчатый и приходится роднёй кенгуру. Череп рыжего кенгурового потору лежит на подставке без нижней челюсти: впереди торчит узкий резец, дальше идёт беззубый промежуток и ряд жевательных зубов. Крупные глазницы выдают ночной образ жизни, а пищу, включая корни, клубни и грибы, он нередко выкапывает из земли. Траву для гнезда этот хозяйственный зверёк переносит, обхватив пучок хвостом.",
+      "english": "Despite the word rat in its name, this animal is a marsupial related to kangaroos. The rufous rat-kangaroo skull rests on a support without its lower jaw: a narrow incisor sticks out in front, followed by a toothless gap and a row of cheek teeth. Large eye sockets betray a nocturnal life, and much of its food, including roots, tubers and fungi, is dug out of the ground. This thrifty creature carries grass for its nest in a bundle held by its curled tail.",
+      "source": "https://en.wikipedia.org/wiki/Rufous_rat-kangaroo",
+      "clue": "Австралийский сумчатый прыгун, носящий траву для гнезда хвостом",
+      "clueEn": "A small Australian hopper that carries nesting grass with its tail"
+    },
+    {
+      "ru": "Череп калана",
+      "en": "Sea otter skull",
+      "text": "Внутри широкого носового отверстия виден тонкий костяной лабиринт: покрытые слизистой завитки согревают и увлажняют вдыхаемый воздух. Череп калана снят спереди и сверху, без нижней челюсти, с крепкими клыками и мелкими резцами. Скрытые снизу коренные у него широкие и тупые, чтобы дробить панцири морских ежей, крабов и раковины. Морская выдра вскрывает добычу камнем, лёжа на спине, а мех у неё самый густой среди животных.",
+      "english": "Inside the wide nasal opening lies a delicate maze of bone: its lining warms and moistens the air the animal breathes in. This sea otter skull is seen from the front and above, without the lower jaw, showing stout canines and small incisors. The cheek teeth hidden underneath are broad and blunt for crushing sea urchins, crabs and shellfish. Floating on its back, the otter cracks prey open with a stone, and its fur is the densest of any animal.",
+      "source": "https://en.wikipedia.org/wiki/Sea_otter",
+      "clue": "Морской хищник, разбивающий раковины камнем, лёжа на спине",
+      "clueEn": "A marine hunter that cracks shells with a stone while floating on its back"
+    },
+    {
+      "ru": "Череп логгерхеда",
+      "en": "Loggerhead turtle skull",
+      "text": "Зубов здесь искать бесполезно: у черепах их заменяет роговой клюв, который у этой морской великанши особенно мощен. На снимке массивный череп логгерхеда без нижней челюсти, с большой округлой глазницей и зигзагами костных швов. Крупная голова вмещает сильные мышцы, чтобы дробить крабов и толстые раковины моллюсков. Поразительно, что эти черепахи ориентируются по магнитному полю Земли и переплывают целые океаны.",
+      "english": "There is no point looking for teeth here: turtles have a horny beak instead, and in this sea giant it is especially powerful. The photo shows a massive loggerhead skull without its lower jaw, with a large rounded eye socket and zigzag seams between the bones. The big head houses strong muscles for crushing crabs and thick mollusc shells. Remarkably, these turtles find their way by sensing the magnetic field of the Earth and travel across whole oceans.",
+      "source": "https://en.wikipedia.org/wiki/Loggerhead_sea_turtle",
+      "clue": "Морская черепаха с огромной головой, дробящая крабов и ракушки",
+      "clueEn": "A marine turtle with a huge head that crushes crabs and hard shells"
+    },
+    {
+      "ru": "Череп серого пеликана",
+      "en": "Spot-billed pelican skull",
+      "text": "Почти всю длину этого черепа занимает узкий плоский клюв, рядом с которым мозговая коробка кажется крошечной. Нижней челюсти серого пеликана здесь нет, а именно на ней у живой птицы растягивается горловой мешок. У основания клюва видно гибкое сочленение, а крупная глазница занимает изрядную часть головы. Мешок служит сачком для ловли рыбы, вода сливается, и добычу глотают; хранение в нём запасов на потом считается мифом.",
+      "english": "A narrow flat bill takes up most of the length of this skull, making the braincase look tiny beside it. The lower jaw of the spot-billed pelican is missing here, although in the living bird it is what the throat pouch hangs from. A flexible joint can be seen at the base of the bill, and a big eye socket fills much of the head. The pouch works as a dip net: water drains out and the fish is swallowed. That it stores food for later is a myth.",
+      "source": "https://en.wikipedia.org/wiki/Spot-billed_pelican",
+      "clue": "Азиатская птица-рыболов с длинным клювом и кожаным мешком под ним",
+      "clueEn": "An Asian fishing bird with a long bill and a stretchy pouch beneath"
+    }
+  ],
+  "reef": [
+    {
+      "ru": "Синяя морская звезда",
+      "en": "Blue sea star",
+      "text": "Живая линкия поражает ярким синим цветом, но этот высушенный экземпляр стал желтовато-песочным. На снимке хорошо видны крошечный центральный диск и пять длинных, почти цилиндрических лучей с закруглёнными концами. Это животное медленно ползает по коралловым рифам Индийского и Тихого океанов, выворачивая желудок и собирая плёнку из микробов и органических остатков. На его теле нередко поселяется паразитическая улитка, сосущая соки хозяина.",
+      "english": "In life this animal is a striking bright blue, but the dried specimen has turned a sandy yellow. The photo clearly shows a tiny central disc and five long, almost cylindrical arms with rounded tips. The blue sea star creeps slowly over coral reefs of the Indian and Pacific Oceans, pushing out its stomach to collect films of microbes and organic scraps. A parasitic snail often settles on its body and feeds on the fluids of its host.",
+      "source": "https://en.wikipedia.org/wiki/Linckia_laevigata",
+      "clue": "Лазурный житель тропических рифов с длинными лучами-колбасками",
+      "clueEn": "An azure reef dweller with a tiny disc and long sausage-like arms"
+    },
+    {
+      "ru": "Подушечная морская звезда",
+      "en": "Cushion sea star",
+      "text": "Толстый выпуклый диск и короткие широкие лучи делают это иглокожее похожим на туго набитую подушку. Высушенный экземпляр охристо-жёлтый, усеян тупыми шипами и покрыт сетчатым узором. Водится животное на песчаных отмелях и морских лугах Карибского моря и соседних вод Атлантики, где выворачивает желудок на грунт и переваривает водоросли и мелкую живность. Молодь, оливковая и пятнистая, так не похожа на взрослых, что прячется в траве почти незаметно.",
+      "english": "A thick domed disc and short broad arms make this echinoderm look like a tightly stuffed cushion. The dried specimen is ochre yellow, studded with blunt spines and covered with a net-like pattern. The animal lives on sandy shallows and seagrass meadows of the Caribbean and nearby Atlantic waters, where it spreads its stomach over the bottom to digest algae and tiny creatures. The young are mottled olive, so unlike the adults that they vanish among the blades.",
+      "source": "https://en.wikipedia.org/wiki/Oreaster_reticulatus",
+      "clue": "Пухлый шипастый обитатель карибских отмелей с сетчатым узором",
+      "clueEn": "A plump spiny animal of Caribbean shallows with a net-like pattern"
+    },
+    {
+      "ru": "Полосатая люидия",
+      "en": "Lined sea star",
+      "text": "Тёмные продольные линии тянутся по жёлтым лучам так ровно, будто их провели по линейке: они складываются из рядов мелких пластинок. На снимке у полосатой люидии пять длинных заострённых лучей и небольшой диск. Живёт она на песчаном и илистом дне западной Атлантики, часто зарываясь в грунт в поисках мелких моллюсков и другой добычи. Ножки у неё не с присосками, а с заострёнными кончиками, удобными для копания и бега по песку.",
+      "english": "Dark lines run along the yellow arms so neatly that they seem ruled, formed by the rows of tiny plates. The photo shows the five long tapering arms and small disc of the lined sea star. It lives on sandy and muddy bottoms of the western Atlantic, often digging into the sediment after small molluscs and other prey. Instead of suckers, its tube feet have pointed tips, which are well suited to digging and to hurrying across loose sand.",
+      "source": "https://en.wikipedia.org/wiki/Luidia_clathrata",
+      "clue": "Обитатель песчаного дна, расчерченный тёмными линиями вдоль лучей",
+      "clueEn": "A sand-bottom animal ruled with dark lines along each of its arms"
+    },
+    {
+      "ru": "Девятилучевая морская звезда",
+      "en": "Nine-armed sea star",
+      "text": "Пять лучей кажутся правилом для морских звёзд, но у этого вида их обычно девять. На снимке бледно-жёлтое животное раскинуло тонкие заострённые отростки, по середине каждого идёт тёмная полоса. Встречается оно на песке и иле тёплой западной Атлантики, от Флориды до Бразилии, где роется в поисках моллюсков и прочей мелкой живности. На конце каждого луча есть светочувствительный глазок, так что эта особа смотрит на мир сразу девятью.",
+      "english": "Five arms may seem the rule for sea stars, but this species usually has nine. The photo shows a pale yellow animal spreading slender pointed rays, each with a dark stripe down the middle. It is found on sand and mud in the warm western Atlantic, from Florida to Brazil, where it digs for molluscs and other small creatures. A light-sensitive eyespot sits at the tip of every arm, so this individual looks out at the underwater world with nine of them.",
+      "source": "https://en.wikipedia.org/wiki/Luidia_senegalensis",
+      "clue": "Бледно-жёлтый житель дна с лучами числом больше, чем пальцев на руке",
+      "clueEn": "A pale seabed animal with more arms than you have fingers on one hand"
+    },
+    {
+      "ru": "Обыкновенная морская звезда",
+      "en": "Common starfish",
+      "text": "Створки мидии не спасают от этого хищника: он обхватывает раковину лучами, долго тянет и просовывает вывернутый желудок в узкую щель, переваривая моллюска прямо в его доме. На снимке сухая золотисто-коричневая звезда с пятью лучами, шершавая от мелких шипиков. Обитает она на севере Атлантики, в том числе у берегов Европы, в Белом и Баренцевом морях. Живые особи бывают оранжевыми или лиловатыми, а утраченный луч отрастает вновь.",
+      "english": "A mussel's shell is poor protection against this hunter: it wraps its arms around it, pulls patiently and slips its turned-out stomach through a narrow gap, digesting the mollusc in its own home. The photo shows a dry golden-brown starfish with five arms, rough with tiny spines. It lives in the North Atlantic, including the coasts of Europe and the White and Barents Seas. Living animals may be orange or purplish, and a lost arm grows back.",
+      "source": "https://en.wikipedia.org/wiki/Common_starfish",
+      "clue": "Пятилучевой охотник на мидий из холодных северных вод",
+      "clueEn": "A five-armed mussel hunter from cool northern coastal waters"
+    },
+    {
+      "ru": "Звезда-печенье",
+      "en": "Biscuit sea star",
+      "text": "Оранжево-жёлтое тело с ровной каймой из крупных пластинок и впрямь похоже на фигурное печенье. Диск у этого животного широкий, лучи короткие, а в середине торчат тупые бугорки, сидящие в круглых ямках. Живёт оно на дне тёплых вод Атлантики, где родичи по семейству кормятся осадком и сидячими организмами вроде губок. Видовое латинское имя означает «мозаичный», и каждая пластинка такого скелета оптически ведёт себя как единый кристалл кальцита.",
+      "english": "An orange-yellow body with a tidy border of large plates really does resemble a shaped biscuit. This animal has a broad disc and short arms, with blunt knobs sitting in round hollows near the middle. It lives on the bottom of warm Atlantic waters, where members of its family feed on sediment and fixed creatures such as sponges. Its Latin species name means tiled, and each plate of such a skeleton behaves optically like a single crystal of calcite.",
+      "source": "https://en.wikipedia.org/wiki/Goniaster_tessellatus",
+      "clue": "Пятиугольный житель дна, обрамлённый крупными пластинками, как плиткой",
+      "clueEn": "A nearly five-cornered sea animal framed by large tile-like plates"
+    },
+    {
+      "ru": "Двушипый астропектен",
+      "en": "Two-spined sea star",
+      "text": "По краям каждого луча идут крупные пластинки с бахромой шипов, похожей на зубья гребешка, а середина будто посыпана мелкой крупой. На снимке высушенный астропектен песочно-жёлтого цвета с пятью ровными лучами. Он живёт на мягком дне западной Атлантики и Карибского моря, ловко зарываясь в песок, и заглатывает мелких моллюсков целиком. Заднепроходного отверстия у него нет, поэтому пустые раковины возвращаются наружу через рот.",
+      "english": "Large plates with a fringe of spines like the teeth of a comb line each arm, while the middle looks sprinkled with fine grain. The photo shows a dried two-spined sea star, sandy yellow with five even arms. It lives on soft bottoms of the western Atlantic and the Caribbean, burrows deftly into sand and swallows small molluscs whole. Having no anus, the animal has to send the empty shells back out the same way they came in, through its mouth.",
+      "source": "https://en.wikipedia.org/wiki/Astropecten_duplicatus",
+      "clue": "Зарывающийся в песок хищник с гребёнкой шипов по краям лучей",
+      "clueEn": "A burrowing predator with comb-like fringes of spines along its arms"
+    },
+    {
+      "ru": "Пёстрая эвастерия",
+      "en": "Mottled star",
+      "text": "Пять длинных рук и небольшой центральный диск выдают обитательницу холодных берегов от Аляски до Калифорнии. На снимке сухой охристо-жёлтый экземпляр, густо усыпанный мелкими бугорками, а живые звёзды бывают оранжевыми, бурыми или серо-голубыми, нередко в пятнах. Охотится она на мидий, морских желудей и улиток, выворачивая желудок наружу и переваривая добычу прямо в раковине. На её теле часто селится червь-чешуйчатка, которому такая квартира по душе.",
+      "english": "Five long arms around a small central disc mark this dweller of cool shores from Alaska to California. The picture shows a dry ochre-yellow specimen densely covered in small bumps, while living stars may be orange, brown or blue-grey and are often blotched. It hunts mussels, barnacles and snails, pushing its stomach out of its body to digest a victim inside its own shell. A scale worm often settles on this sea star and lives there as a lodger.",
+      "source": "https://en.wikipedia.org/wiki/Evasterias_troschelii",
+      "clue": "Морская звезда с пятью тонкими лучами и пятнистой окраской",
+      "clueEn": "A slender-armed five-rayed hunter of mussels with blotchy colouring"
+    },
+    {
+      "ru": "Антарктическая солнечная звезда",
+      "en": "Antarctic sun starfish",
+      "text": "Лучей у этого хищника из Южного океана не пять, а несколько десятков. Он приподнимает гибкие руки в толщу воды, и стоит рачку криля коснуться одной из них, как крошечные щипчики на коже захватывают добычу. Затем луч изгибается и передаёт улов ко рту. На фотографии высушенный экземпляр: бурые руки с рядами светлых колючек собраны в пучок вокруг тёмного отверстия в центре. Потерянный луч такая звезда способна отрастить заново.",
+      "english": "This predator of the Southern Ocean has not five arms but several dozen. It raises the flexible rays into the water, and when a krill brushes against one, tiny pincers on the skin snap shut and hold it. The arm then curls round and passes the catch to the mouth. The photo shows a dried specimen, its brown arms lined with pale spines and bunched around a dark opening in the middle. A star of this kind can grow a lost ray again.",
+      "source": "https://en.wikipedia.org/wiki/Labidiaster_annulatus",
+      "clue": "Многорукий хищник, ловящий криль щипчиками в ледяных водах",
+      "clueEn": "A many-armed hunter that snatches krill with tiny pincers in icy seas"
+    },
+    {
+      "ru": "Чёрный коралл",
+      "en": "Black coral",
+      "text": "Вопреки названию, живая колония часто выглядит яркой: жёлтой, рыжей, белой или зелёной, а чёрным остаётся лишь внутренний роговой скелет, покрытый мелкими шипиками. Эти животные встречаются в океанах по всему миру, особенно на глубине, и ловят щупальцами проплывающий планктон. На снимке ветвистый веер из тонких тёмных прутьев, прикреплённый к комку грунта. Некоторые глубоководные чёрные кораллы доживают до нескольких тысяч лет.",
+      "english": "Despite the name, a living colony is often bright yellow, orange, white or green, and only the horny inner skeleton, studded with tiny spines, is black. These animals occur in oceans around the world, especially in deep water, where their tentacles catch drifting plankton. The picture shows a branching fan of thin dark twigs still attached to a lump of the seabed. Some deep-sea black corals reach an age of several thousand years.",
+      "source": "https://en.wikipedia.org/wiki/Black_coral",
+      "clue": "Морские колонии с тёмным колючим скелетом под яркой живой тканью",
+      "clueEn": "Colonies with a dark thorny skeleton hidden under colourful tissue"
+    },
+    {
+      "ru": "Голубой коралл",
+      "en": "Blue coral",
+      "text": "Цвет этого рифостроителя скрыт внутри: живая колония кажется буроватой или зеленовато-серой, зато известковый скелет под тканью синий от особого пигмента. Растёт он на тёплых мелководьях Индийского и Тихого океанов и приходится роднёй не каменистым кораллам, а мягким: у каждого полипа по восемь перистых щупалец. На фото серо-голубые лопасти, усеянные тёмными порами, на светлом камне. Предки этого животного известны ещё с мелового периода.",
+      "english": "The colour of this reef builder hides inside: a living colony looks brownish or greenish grey, yet the limy skeleton under the tissue is blue with a special pigment. It grows in warm shallows of the Indian and Pacific Oceans and is related not to stony corals but to soft ones, each polyp carrying eight feathery tentacles. The photo shows grey-blue lobes dotted with dark pores on a pale rock. Its lineage goes back to the Cretaceous period.",
+      "source": "https://en.wikipedia.org/wiki/Blue_coral",
+      "clue": "Рифостроитель с восьмищупальцевыми полипами и цветным скелетом",
+      "clueEn": "A reef builder with eight-tentacled polyps and a tinted skeleton"
+    },
+    {
+      "ru": "Коралл-мозговик",
+      "en": "Brain coral",
+      "text": "Извилистые борозды этого полушария сложило не растение и не камень, а колония крошечных животных. Полипы сидят в долинах рядами, тесно соединённые друг с другом, днём живут за счёт водорослей в своих тканях, а ночью вытягивают щупальца и ловят планктон. На снимке белый сухой скелет диплории с выемкой у основания. Растут такие кораллы Карибского моря всего на несколько миллиметров в год, и крупные глыбы могут насчитывать сотни лет.",
+      "english": "The winding grooves of this dome were built neither by a plant nor by stone itself but by a colony of tiny animals. The polyps sit joined in rows along the valleys, rely by day on algae living in their tissues and reach out at night to catch plankton. The picture shows a white dry skeleton of Diploria with a hollow at its base. Such Caribbean corals grow only a few millimetres a year, and large boulders can be hundreds of years old.",
+      "source": "https://en.wikipedia.org/wiki/Brain_coral",
+      "clue": "Живой купол, сплошь покрытый извилистыми гребнями и долинками",
+      "clueEn": "A living dome covered all over in winding ridges and valleys"
+    },
+    {
+      "ru": "Коралл «цветная капуста»",
+      "en": "Cauliflower coral",
+      "text": "Плотный куст с бородавчатыми веточками встречается на рифах от Восточной Африки до тихоокеанских берегов Америки. На фотографии кремово-белый скелет, среди отростков которого застряла полосатая раковинка, а при жизни колония бывает бурой, зеленоватой или розовой. Полипы ловят планктон и получают пищу от водорослей-симбионтов. Личинки нередко появляются на свет по лунному расписанию, а крабы-жильцы отгоняют от своего дома морские звёзды.",
+      "english": "A dense bush of warty branchlets, this coral lives on reefs from East Africa to the Pacific shores of America. The photo shows a creamy white skeleton with a striped shell lodged among its twigs, though a living colony may be brown, greenish or pink. Its polyps catch plankton and also receive food from partner algae. Larvae are often released on a lunar schedule, and small resident crabs drive coral-eating sea stars away from their home.",
+      "source": "https://en.wikipedia.org/wiki/Pocillopora_damicornis",
+      "clue": "Кустистая колония с бородавками, которую охраняют крабы-жильцы",
+      "clueEn": "A warty bushy colony that is guarded by its own resident crabs"
+    },
+    {
+      "ru": "Пальчатая монтипора",
+      "en": "Finger coral",
+      "text": "Толстые узловатые отростки этой колонии похожи на скрюченные пальцы, выросшие из общего основания. Обитает она на мелководных рифовых отмелях и в лагунах Индийского и Тихого океанов, где порой образует целые заросли. На снимке выбеленный кремовый скелет, испещрённый крошечными порами, в каждой из которых сидел полип. Яйца монтипор уже содержат водоросли-симбионты, так что потомство получает кормильцев прямо в наследство от родителей.",
+      "english": "Thick knobbly branches make this colony look like a bunch of crooked fingers rising from one base. It lives on shallow reef flats and in lagoons of the Indian and Pacific Oceans, where it can form whole thickets. The picture shows a bleached cream skeleton peppered with tiny pores, each of which once housed a polyp. Eggs of Montipora corals already contain partner algae, so the young inherit their food suppliers directly from the parent.",
+      "source": "https://en.wikipedia.org/wiki/Montipora_digitata",
+      "clue": "Колония узловатых отростков с крошечными порами на мелководье",
+      "clueEn": "A shallow-water colony of knobbly digits covered in tiny pores"
+    },
+    {
+      "ru": "Дисковидная фунгия",
+      "en": "Disc coral",
+      "text": "Этот плоский кружок с лучистыми перегородками не колония, а один огромный по коралловым меркам полип. Взрослая фунгия ни к чему не прикреплена и свободно лежит на дне рифов Индийского и Тихого океанов или Красного моря. На фото желтоватый скелет с узкой щелью посередине, где располагался рот. Молодняк сначала растёт на ножке, потом отламывается, а перевёрнутый волной взрослый способен, раздувая ткани, перевернуться обратно.",
+      "english": "This flat round plate with radiating partitions is not a colony but a single polyp, huge by coral standards. An adult Fungia is attached to nothing and simply rests on reefs of the Indian and Pacific Oceans and the Red Sea. The photo shows a yellowish skeleton with a narrow slit in the middle where the mouth lay. The young first grow on a stalk and then break off, and an adult flipped by waves can inflate its tissues and turn itself back.",
+      "source": "https://en.wikipedia.org/wiki/Fungia",
+      "clue": "Одиночный свободный полип с лучистыми перегородками, как у гриба",
+      "clueEn": "A lone unattached polyp with radiating blades like mushroom gills"
+    },
+    {
+      "ru": "Коралл «птичье гнездо»",
+      "en": "Bird's nest coral",
+      "text": "Тонкие острые веточки переплетаются так густо, что в колонии охотно прячутся мелкие рыбы и крабы. На снимке два светлых ажурных куста, на которых видны ряды мельчайших пор. Живёт это животное на рифах Индийского и Тихого океанов, ловит планктон и пользуется пищей, которую вырабатывают водоросли в его тканях. При сильном стрессе отдельные полипы могут покинуть скелет и уплыть, чтобы попытаться обосноваться на новом месте.",
+      "english": "Slender pointed twigs tangle so tightly that small fish and crabs readily hide inside the colony. The picture shows two pale lacy bushes marked with rows of very fine pores. This animal lives on reefs of the Indian and Pacific Oceans, catching plankton and using food made by algae inside its tissues. Under severe stress individual polyps can abandon the skeleton altogether and drift away, trying to settle and start life again somewhere else.",
+      "source": "https://en.wikipedia.org/wiki/Seriatopora_hystrix",
+      "clue": "Ажурный куст из тонких острых веточек, укрытие для мелких рыб",
+      "clueEn": "A lacy bush of thin sharp twigs that shelters small reef fish"
+    },
+    {
+      "ru": "Чёрный солнечный коралл",
+      "en": "Black sun coral",
+      "text": "Живая тубастрея этого вида тёмно-зелёная, почти чёрная, но на музейной фотографии виден лишь светлый ветвистый скелет с круглыми чашечками, закреплённый на чёрной подставке. Водорослей-помощниц у неё нет, поэтому свет ей не нужен и пищу приходится добывать щупальцами из проплывающего планктона. Родом она из Индийского и Тихого океанов, а в Атлантике освоилась на нефтяных платформах. Колонии напоминают деревца.",
+      "english": "In life this Tubastraea is dark green, almost black, yet the museum picture shows only its pale branching skeleton with round cups, mounted on a black stand. It has no partner algae, so it does not depend on light and must take all its food from drifting plankton with its tentacles. Native to the Indian and Pacific Oceans, it has also gained a foothold on oil platforms in the Atlantic. Its colonies look like small trees.",
+      "source": "https://en.wikipedia.org/wiki/Tubastraea_micranthus",
+      "clue": "Тёмное деревце с чашечками, которому не нужен солнечный свет",
+      "clueEn": "A dark tree-like colony with cups that can live without sunlight"
+    },
+    {
+      "ru": "Трубчатая кладокора",
+      "en": "Tube coral",
+      "text": "Пучок коротких трубочек, каждая с круглой звёздчатой чашечкой на конце, образует этот небольшой кустик из Западной Атлантики. Он растёт на песке и среди морских трав у Флориды и в Карибском море, нередко вовсе не прикрепляясь ко дну, и неплохо переносит мутную воду. На снимке жёлто-бежевые и белые веточки, плотно собранные в округлый ком. Видовое название arbuscula переводится с латыни как «деревце».",
+      "english": "A cluster of short tubes, each ending in a round star-shaped cup, makes up this small bush from the western Atlantic. It grows on sand and among seagrass off Florida and in the Caribbean, often without being fixed to the bottom at all, and copes well with murky water. The picture shows yellow-tan and white branches packed into a rounded clump. The species name arbuscula is Latin for a little tree, which suits its many forking stems.",
+      "source": "https://en.wikipedia.org/wiki/Cladocora_arbuscula",
+      "clue": "Кустик из коротких трубочек, часто лежащий свободно среди трав",
+      "clueEn": "A little bush of short tubes, often lying loose among seagrass"
+    },
+    {
+      "ru": "Коралл «лосиные рога»",
+      "en": "Elkhorn coral",
+      "text": "Широкие уплощённые ветви этой акропоры напоминают рога крупного зверя и гасят волны на мелководьях Карибского моря, Флориды и Багамских островов. На фотографии часть такой лопасти: белая пластина с неровным краем, сплошь покрытая мелкими бугорками. Для коралла растёт он быстро, а отломанный штормом кусок может прирасти ко дну и дать новую колонию. Это животное одним из первых кораллов попало под охрану американского закона о видах под угрозой.",
+      "english": "Broad flattened branches, much like the antlers of a great beast, let this Acropora break waves in the shallows of the Caribbean, Florida and the Bahamas. The photo shows part of one blade: a white plate with a ragged edge, entirely covered in small bumps. It grows fast for a coral, and a piece snapped off by a storm can reattach and found a new colony. It was among the first corals protected by the United States Endangered Species Act.",
+      "source": "https://en.wikipedia.org/wiki/Elkhorn_coral",
+      "clue": "Широкие плоские ветви, похожие на лопаты, в полосе прибоя",
+      "clueEn": "Broad flat branches like paddles standing in the surf zone of reefs"
+    },
+    {
+      "ru": "Ветвистый огненный коралл",
+      "en": "Branching fire coral",
+      "text": "Несмотря на имя, это не настоящий коралл, а гидроид, родственник гидры и медуз. Крошечные полипы выглядывают из мельчайших пор известкового скелета и больно жалят, оставляя жгучий след на коже неосторожного пловца. Встречается это животное на рифах Карибского моря и тропической Атлантики. На снимке белые гладкие веточки миллепоры, приросшие к куску серой породы. В цикле её жизни есть и мельчайшие свободные медузы.",
+      "english": "Despite its name this is not a true coral but a hydrozoan, a relative of hydras and jellyfish. Tiny polyps peep out of minute pores in the limy skeleton and sting sharply, leaving a burning mark on the skin of a careless swimmer. The animal is found on reefs of the Caribbean and the tropical Atlantic. The picture shows smooth white Millepora branches grown onto a lump of grey rubble. Its life cycle also includes minute free-swimming medusae.",
+      "source": "https://en.wikipedia.org/wiki/Millepora_alcicornis",
+      "clue": "Жгучий родственник медуз, строящий ветвистый известковый скелет",
+      "clueEn": "A stinging jellyfish relative that builds a branching limy skeleton"
+    },
+    {
+      "ru": "Зелёная пальчатая губка",
+      "en": "Green finger sponge",
+      "text": "Эта губка из Карибского моря растёт неровными пальцевидными ветвями такого тёмного зелёного оттенка, что на фото они кажутся почти чёрными, местами с песочно-серым налётом. Перед нами животное без мышц, нервов и рта: оно прогоняет воду через бесчисленные поры и отцеживает из неё бактерии и мелкую взвесь. Латинское имя birotulata дано за микроскопические иглы скелета, похожие на пару колёсиков, соединённых осью.",
+      "english": "This Caribbean sponge grows in uneven finger-like branches of so dark a green that they look almost black in the photo, with sandy grey crusts in places. Here is an animal without muscles, nerves or a mouth: it drives water through countless pores and strains out bacteria and other fine particles. Its Latin name birotulata comes from microscopic skeletal spicules shaped like a pair of little wheels joined by an axle.",
+      "source": "https://en.wikipedia.org/wiki/Iotrochota_birotulata",
+      "clue": "Тёмные пальцевидные ветви животного без рта, цедящего воду",
+      "clueEn": "Dark finger-like branches of a mouthless animal that filters water"
+    },
+    {
+      "ru": "Коралл «кустик слоновой кости»",
+      "en": "Ivory bush coral",
+      "text": "Название рода Oculina намекает на глазки: так выглядят маленькие приподнятые чашечки, рассыпанные по гладким ветвям. Колонии этого вида образуют густые кустики в лагунах и на мелководьях Карибского моря, Флориды и Бермуд, где спокойно переносят ил и мутную воду. На снимке белоснежный скелет, ощетинившийся множеством веточек с круглыми бугорками. Один из его родичей строит рифы на тёмной глубине у Флориды, обходясь без водорослей.",
+      "english": "The genus name Oculina hints at little eyes, which is what the small raised cups scattered over the branches resemble. Colonies of this species form dense shrubs in lagoons and shallows of the Caribbean, Florida and Bermuda, where they put up well with silt and cloudy water. The picture shows a snow-white skeleton bristling with many twigs covered in round knobs. One of its relatives builds reefs in the dim depths off Florida without any algae at all.",
+      "source": "https://en.wikipedia.org/wiki/Oculina",
+      "clue": "Белый кустарник с чашечками-глазками на тонких ветвях",
+      "clueEn": "A white shrub whose raised cups look like little eyes on the twigs"
+    },
+    {
+      "ru": "Бугристый мозговик",
+      "en": "Knobby brain coral",
+      "text": "Тончайший лабиринт, покрывающий эту плиту, оставили ряды полипов, живших бок о бок в узких извилистых долинках. Перед нами кусок скелета песочного цвета с белёсыми пятнами и маленьким круглым отверстием у края. Такие мозговики растут на мелководьях Западной Атлантики корками или куполами с выпуклыми шишками, за что и получили прозвище бугристых. Ночью они охотятся щупальцами, а захватывая место, могут переваривать ткани соседей.",
+      "english": "An exceedingly fine maze covering this slab was left by rows of polyps that lived side by side in narrow winding valleys. What we see is a sand-coloured piece of skeleton with whitish patches and a small round hole near one edge. In western Atlantic shallows such brain corals grow as crusts or domes raised into lumps, hence the word knobby. At night they hunt with their tentacles, and in the fight for space they can digest the tissues of neighbours.",
+      "source": "https://en.wikipedia.org/wiki/Pseudodiploria_clivosa",
+      "clue": "Бугристые корки с мельчайшим лабиринтом узких борозд",
+      "clueEn": "Lumpy crusts covered in a very fine maze of narrow grooves"
+    },
+    {
+      "ru": "Крупнобороздчатый мозговик",
+      "en": "Boulder brain coral",
+      "text": "Глубокие широкие долины и высокие гребни делают этот мозговик заметным даже рядом с близкими по облику соседями. По вершинам гребней часто тянется ещё одна ложбинка, помогающая узнать кольпофиллию. На фото кремово-бежевый скелет с частыми тонкими перегородками, похожими на пластинки гриба. Живёт она в Карибском море и Западной Атлантике, образуя округлые глыбы, которые иногда достигают двух метров в поперечнике и растут веками.",
+      "english": "Deep broad valleys and tall ridges make this brain coral stand out even beside neighbours of similar appearance. A second shallow groove often runs along the top of each ridge, a useful clue for recognising Colpophyllia. The photo shows a cream-beige skeleton with closely set thin partitions resembling the gills of a mushroom. It lives in the Caribbean and western Atlantic, forming rounded boulders that can reach two metres across and take centuries to grow.",
+      "source": "https://en.wikipedia.org/wiki/Colpophyllia",
+      "clue": "Округлая глыба с широкими долинами и бороздками на гребнях",
+      "clueEn": "A rounded boulder with broad valleys and grooves along its ridges"
+    },
+    {
+      "ru": "Коралл «кактус»",
+      "en": "Cactus coral",
+      "text": "Тонкие волнистые пластины, стоящие торчком, придают этой колонии вид пышного кочана салата. Обе стороны каждого листа заняты мелкими полипами, которые ловят планктон и делят кров с водорослями. Павона растёт в лагунах и на защищённых склонах рифов Индийского и Тихого океанов. На снимке белый гофрированный скелет на неровном светлом основании. Хрупкие лопасти легко ломаются, и из обломков поднимаются новые заросли, генетически равные родителю.",
+      "english": "Thin wavy blades standing on edge give this colony the look of a frilly head of lettuce. Both faces of every leaf are occupied by small polyps that catch plankton and share their home with algae. Pavona grows in lagoons and on sheltered reef slopes of the Indian and Pacific Oceans. The picture shows its white ruffled skeleton on a rough pale base. The brittle blades break easily, and the fragments grow into new thickets genetically identical to the parent.",
+      "source": "https://en.wikipedia.org/wiki/Pavona_cactus",
+      "clue": "Тонкие стоячие оборки, похожие на листья салата под водой",
+      "clueEn": "Thin upright frills resembling lettuce leaves under the sea"
+    },
+    {
+      "ru": "Язычковый коралл",
+      "en": "Tongue coral",
+      "text": "Вытянутый, как язык, скелет ктенактиса (Ctenactis echinata) принадлежит животному, которое не прирастает ко дну, а свободно лежит на рифах Индийского и Тихого океанов. На снимке виден бок белёсого скелета с частыми зубчатыми пластинками. У живого коралла рот тянется в длинной борозде вдоль спины, а щупальца помогают ловить мелкую добычу. Удивительнее всего то, что эти кораллы способны менять пол, причём не только в одну сторону.",
+      "english": "Stretched out like a tongue, the skeleton of Ctenactis echinata belongs to an animal that does not stay fixed to the bottom but lies loose on Indian and Pacific Ocean reefs. The photo shows the side of the pale skeleton with its crowded, toothed plates. In the living coral the mouth runs along a long furrow on the upper side, and tentacles help to catch small prey. Most surprising of all, these corals can change sex, and not just in one direction.",
+      "source": "https://en.wikipedia.org/wiki/Ctenactis_echinata",
+      "clue": "Свободно лежащий на рифе удлинённый скелет с частыми зубчатыми пластинами",
+      "clueEn": "A loose, elongated reef skeleton crowded with fine toothed plates"
+    },
+    {
+      "ru": "Грибовидный коралл",
+      "en": "Mushroom coral",
+      "text": "Фунгия (Fungia fungites) похожа на перевёрнутую шляпку гриба, хотя это скелет крупного одиночного полипа с рифов Индо-Тихоокеанской области. На желтоватом диске со снимка от центра расходятся тонкие перегородки, а сверху сидят маленькие «грибочки», молодые кораллы. Такая поросль может появляться на повреждённом или гибнущем родителе, давая ему своего рода вторую жизнь. Юный коралл растёт на ножке, потом отламывается и живёт свободно.",
+      "english": "Fungia fungites looks like the underside of a mushroom cap, yet it is the skeleton of a large solitary polyp from Indo-Pacific reefs. On the yellowish disc in the photo thin partitions radiate from the centre, and small young corals sit on top like tiny mushrooms. Such offspring can sprout from a damaged or dying parent, giving it a kind of second life. A young coral of this sort first grows on a stalk, then breaks off and lives unattached.",
+      "source": "https://en.wikipedia.org/wiki/Fungia_fungites",
+      "clue": "Круглый диск с лучами перегородок, похожий на изнанку шляпки гриба",
+      "clueEn": "A round disc of radiating blades like the underside of a toadstool cap"
+    },
+    {
+      "ru": "Грифельный ёж",
+      "en": "Slate pencil urchin",
+      "text": "Толстые тупые иглы гетероцентротуса (Heterocentrotus trigonarius) так прочны, что родственные виды прозвали грифельными: такими палочками можно было писать по доске. Зверь обитает на прибойных рифах Индийского и Тихого океанов, днём заклинивается в щелях, а ночью соскребает водоросли. На снимке оливково-бурые иглы с рыжими концами, а с очищенной стороны видны крупные круглые бугорки панциря. Каждая игла построена как единый кристалл кальцита.",
+      "english": "The thick, blunt spines of Heterocentrotus trigonarius and its relatives earned them the name slate pencil urchins, since such sticks could mark a slate. The animal lives on wave-washed Indo-Pacific reefs, wedging itself into crevices by day and scraping algae at night. In the photo olive-brown spines end in rusty tips, while the cleared side shows large round knobs on the shell. Remarkably, each spine is built like a single crystal of calcite.",
+      "source": "https://en.wikipedia.org/wiki/Heterocentrotus_trigonarius",
+      "clue": "Морской обитатель с толстыми палочками вместо игл, ими писали по доске",
+      "clueEn": "Sea creature whose chunky sticks for spines could write on a slate"
+    },
+    {
+      "ru": "Атлантический пурпурный ёж",
+      "en": "Atlantic purple sea urchin",
+      "text": "Арбацию (Arbacia punctulata) хорошо знают биологи: на её крупных запасах икры и прозрачных зародышах давно изучают, как из одной клетки возникает организм. Водится она у западных берегов Атлантики, от Новой Англии до Карибского бассейна, на камнях и ракушечниках. Высушенный экземпляр на снимке густо покрыт тёмно-фиолетовыми иглами. Меню не ограничено водорослями: животное поедает и губки, и другую сидячую живность.",
+      "english": "Biologists know Arbacia punctulata well: its plentiful eggs and clear embryos have long been used to study how a single cell becomes a whole organism. It lives in the western Atlantic, from New England to the Caribbean, on rocks and shell bottoms. The dried specimen in the photo bristles with dark purple spines. Its menu goes beyond seaweed, for it also grazes on sponges and other creatures that cannot move away.",
+      "source": "https://en.wikipedia.org/wiki/Arbacia_punctulata",
+      "clue": "Тёмно-фиолетовый колючий шар, любимец биологов, изучающих зародыши",
+      "clueEn": "A dark violet prickly ball favoured by biologists who study embryos"
+    },
+    {
+      "ru": "Красный благородный коралл",
+      "en": "Precious coral",
+      "text": "Ювелиры ценят красный коралл (Corallium rubrum) с античности, а древний миф выводил его из водорослей, окаменевших от взгляда головы Медузы. На деле это колония животных из Средиземного моря и соседних вод Атлантики, живущая в тенистых гротах и на глубоких скалах. Белые восьмищупальцевые полипы ловят планктон вокруг твёрдой алой оси. На снимке кусок с отполированным блестящим стволом и шершавым участком в порах. Растёт колония крайне медленно.",
+      "english": "Jewellers have prized red coral (Corallium rubrum) since antiquity, and an old myth traced it to seaweed turned to stone by Medusa's severed head. In fact it is a colony of animals from the Mediterranean and nearby Atlantic, living in shady caves and on deep rocks. White polyps with eight tentacles catch plankton around a hard scarlet core. The photo shows a piece with a glossy polished branch and a rough, pitted patch. The colony grows very slowly.",
+      "source": "https://en.wikipedia.org/wiki/Corallium_rubrum",
+      "clue": "Алая твёрдая ветвь из морских глубин, из которой издавна делают бусы",
+      "clueEn": "A hard scarlet branch from the deep, long turned into beads"
+    },
+    {
+      "ru": "Кружевной коралл дистихопора",
+      "en": "Lace coral",
+      "text": "Плоский оранжевый веер на снимке принадлежит дистихопоре, колонии животных, которые ближе к гидрам, чем к настоящим рифостроящим кораллам. Её известковый скелет сохраняет яркий цвет и после гибели полипов. Вдоль краёв веточек тянутся ряды крошечных пор: из средних высовываются питающие полипы, из боковых выходят охотничьи, жалящие добычу. Отсюда и научное имя, напоминающее о рядах. Селятся такие колонии в тёплых морях, часто под нависающими скалами.",
+      "english": "The flat orange fan in the photo is Distichopora, a colony of animals more closely related to hydras than to true reef-building corals. Its limy skeleton keeps its bright colour even after the polyps die. Lines of tiny pores run along the edges of the branches: feeding polyps emerge from the middle row, and stinging hunters from the rows beside it. The scientific name itself refers to these rows. Such colonies favour warm seas, often beneath overhangs.",
+      "source": "https://en.wikipedia.org/wiki/Distichopora",
+      "clue": "Яркий плоский веер с рядами пор по краям веточек, родич гидры",
+      "clueEn": "A bright flat fan with rows of pores along its edges, kin to hydras"
+    },
+    {
+      "ru": "Розовый стиластер",
+      "en": "Rose lace coral",
+      "text": "У стиластера обязанности в колонии строго поделены: полипы без рта только ловят и жалят добычу, а едят за всех соседи, окружённые этими стражами. Их гнёзда в скелете напоминают звёздочки, хотя перед нами родственник гидр, а не настоящий коралл. Виды этого рода встречаются во многих морях, от тропиков до холодных вод. На снимке розово-оранжевый ажурный кустик в мелких крапинках, сидящий на желтоватом основании.",
+      "english": "Stylaster colonies divide their labour strictly: mouthless polyps do nothing but catch and sting prey, while the neighbours they surround do the eating for everyone. Their sockets in the skeleton look like little stars, yet this is a relative of hydras rather than a true coral. Species of the genus occur in many seas, from the tropics to cold waters. The photo shows a lacy pink-orange bush speckled with tiny dots and perched on a yellowish base.",
+      "source": "https://en.wikipedia.org/wiki/Stylaster",
+      "clue": "Розовый ажурный кустик, где одни полипы ловят добычу, а другие едят",
+      "clueEn": "A pink lacy bush where some polyps catch the food and others eat it"
+    },
+    {
+      "ru": "Красный сердцевидный ёж",
+      "en": "Red heart urchin",
+      "text": "Этот ёж не катается по рифу, а зарывается в песок Карибского моря и пропускает его через кишечник, усваивая органические крошки. У меомы (Meoma ventricosa), в отличие от круглых сородичей, есть ясно выраженные перед и зад. На снимке сухой буроватый панцирь в коротких щетинках, с глубокими бороздами, расходящимися как лепестки. Вместо длинных колючек у него густой «мех», не мешающий двигаться в грунте. Среди игл нередко прячутся крошечные крабы.",
+      "english": "Instead of roaming over the reef, Meoma ventricosa ploughs into Caribbean sand and passes it through its gut, digesting the organic crumbs. Unlike its round relatives, it has a clear front and back. The photo shows a dry brownish shell covered in short bristles, with deep furrows spreading like petals. In place of long prickles it wears a dense fur that does not hinder movement through the sediment. Tiny crabs often hide among these spines.",
+      "source": "https://en.wikipedia.org/wiki/Meoma_ventricosa",
+      "clue": "Мохнатый бурый землекоп с лепестковым узором, глотающий песок",
+      "clueEn": "A furry brown sand-swallowing burrower marked with a petal pattern"
+    },
+    {
+      "ru": "Коралл-роза",
+      "en": "Rose coral",
+      "text": "Четыре небольших скелета на снимке, извилистые, как складки мозга, принадлежат маницине (Manicina areolata). Живёт она на мелководьях Карибского бассейна, среди морской травы и на песке, где к камню обычно не прикреплена. Перевернувшись, колония способна раздуть мягкие ткани водой и постепенно встать как надо. Ночью полипы ловят добычу щупальцами, а днём их подкармливают живущие внутри водоросли. Снизу видно коническое основание.",
+      "english": "Folded like the surface of a brain, the four small skeletons in the photo belong to Manicina areolata. It lives in Caribbean shallows, on sand and among seagrass, where it is usually not fixed to any rock. If overturned, the colony can swell its soft tissues with water and gradually set itself upright again. At night the polyps catch prey with their tentacles, and by day algae living inside them supply extra food. One specimen shows its underside.",
+      "source": "https://en.wikipedia.org/wiki/Manicina_areolata",
+      "clue": "Маленькая извилистая колония с песка, умеющая переворачиваться обратно",
+      "clueEn": "A small folded colony on sand that can turn itself the right way up"
+    },
+    {
+      "ru": "Вест-индское «морское яйцо»",
+      "en": "West Indian sea egg",
+      "text": "На Барбадосе этого ежа называют морским яйцом и ценят за икру, которую едят как деликатес. Трипнеустес (Tripneustes ventricosus) пасётся на лугах морской травы в тёплой Атлантике и часто прикрывается её обрывками, будто зонтиком. На снимке лежит почти голый купол панциря: по желтоватой поверхности идут светлые и тёмные полосы, усыпанные круглыми бугорками. У живого животного тело тёмное, а короткие иглы обычно белые.",
+      "english": "In Barbados this urchin is known as the sea egg and valued for its roe, eaten as a delicacy. Tripneustes ventricosus grazes seagrass meadows in the warm Atlantic and often shades itself with torn blades, as if holding a parasol. The photo shows an almost bare domed shell, with pale and darker bands running over the yellowish surface and rows of round knobs. In the living animal the body is dark, while the short spines are usually white.",
+      "source": "https://en.wikipedia.org/wiki/Tripneustes_ventricosus",
+      "clue": "Обитатель травяных лугов моря, чью икру ценят на Барбадосе",
+      "clueEn": "A seagrass grazer whose roe is a prized treat in Barbados"
+    },
+    {
+      "ru": "Пёстрый морской ёж",
+      "en": "Variegated sea urchin",
+      "text": "Шесть пустых панцирей разложены на снимке, словно пуговицы: зеленоватые, с чередующимися полосами и отверстием посередине. Это литехинус (Lytechinus variegatus) из западной Атлантики, от Каролины до Бразилии. Его окраска очень изменчива, о чём напоминает видовое имя. Живой ёж носит на себе раковинки, камешки и листья морской травы, придерживая их гибкими ножками. Питается он в основном растительностью, скобля её пятью зубами.",
+      "english": "Six empty shells are laid out in the photo like buttons, greenish, striped and each with a hole in the middle. They belong to Lytechinus variegatus of the western Atlantic, found from the Carolinas to Brazil. Its colouring varies a great deal, as the species name suggests. A living animal carries shell bits, pebbles and seagrass leaves on its back, holding them with flexible tube feet. It feeds mostly on plants, scraping them up with five teeth.",
+      "source": "https://en.wikipedia.org/wiki/Lytechinus_variegatus",
+      "clue": "Изменчивый по цвету колючий модник, носящий на спине ракушки и траву",
+      "clueEn": "A prickly creature of varied hues that wears shells and grass as a hat"
+    },
+    {
+      "ru": "Камнеточец эхинометра",
+      "en": "Rock-boring urchin",
+      "text": "Эхинометра способна выточить в известняке рифа собственную канавку или нору, работая зубами и иглами. Этот обитатель Индийского и Тихого океанов сидит в укрытии и ловит приносимые водой куски водорослей, а чужаков может выталкивать прочь. На снимке два сухих экземпляра формы oblonga с тёмными заострёнными иглами; у крупного обнажён светлый панцирь с бугорками. Из-за таких землекопов рифовая порода понемногу превращается в песок.",
+      "english": "Using its teeth and spines, Echinometra mathaei can carve its own groove or burrow into reef limestone. This Indian and Pacific Ocean dweller sits in its shelter, seizing drifting scraps of algae, and may shove intruders out. The photo shows two dried specimens of the oblonga form with dark pointed spines; the larger one reveals a pale knobbed shell. Thanks to diggers like these, reef rock is gradually ground down into sand, a process scientists call bioerosion.",
+      "source": "https://en.wikipedia.org/wiki/Echinometra_mathaei",
+      "clue": "Колючий камнерез, вытачивающий себе канавку прямо в известняке рифа",
+      "clueEn": "A spiny stonecutter that grinds its own groove into reef limestone"
+    },
+    {
+      "ru": "Ёж-мина",
+      "en": "Mine urchin",
+      "text": "Крупные тупые иглы эуцидариса (Eucidaris tribuloides) лишены живой кожицы, поэтому обрастают водорослями и мелкими животными, словно старые сваи. На снимке белёсые палочки с налётом торчат во все стороны, а между ними плотно лежат короткие бурые пластинки. Живёт этот ёж в тёплой Атлантике, прячась среди камней, обломков кораллов и морской травы. Ест он разнообразную пищу, от водорослей до губок. Его родня известна из очень древних пород.",
+      "english": "The stout blunt spines of Eucidaris tribuloides have no living skin, so algae and small animals settle on them as they would on old wooden pilings. In the photo crusted whitish rods stick out in every direction, with short brown blades packed between them. This urchin lives in the warm Atlantic, hiding among stones, coral rubble and seagrass. Its diet is varied, ranging from algae to sponges. Relatives of its group are known from very ancient rocks.",
+      "source": "https://en.wikipedia.org/wiki/Eucidaris_tribuloides",
+      "clue": "Редкие толстые шипы этого существа обрастают, как старые морские сваи",
+      "clueEn": "Its few stout spikes gather growth like old pilings in the sea"
+    },
+    {
+      "ru": "Длинноиглый ёж диадема",
+      "en": "Long-spined sea urchin",
+      "text": "Диадема (Diadema setosum) замечает тень и поворачивает в её сторону свои тончайшие иглы, хотя привычных глаз у неё нет. Эти длинные хрупкие пики жалят, легко ломаясь в коже. Встречается она на рифах от Красного моря до западной части Тихого океана, где по ночам скоблит водоросли. На сухом экземпляре со снимка иглы рыжевато-бурые, а у живых чаще чёрные, с оранжевым кольцом на макушке. Между ними укрываются мелкие рыбки.",
+      "english": "Diadema setosum notices a passing shadow and swings its needle-thin spines towards it, although it has no ordinary eyes. These long brittle lances sting and break off easily in the skin. The species lives on reefs from the Red Sea to the western Pacific, scraping algae at night. The dried specimen in the photo has reddish-brown spines, whereas living ones are mostly black, with an orange ring on top. Small fish take shelter among the needles.",
+      "source": "https://en.wikipedia.org/wiki/Diadema_setosum",
+      "clue": "Безглазое существо с тончайшими жалящими пиками, следящее за тенями",
+      "clueEn": "An eyeless bearer of needle-thin stinging lances that reacts to shadows"
+    },
+    {
+      "ru": "Зелёный морской ёж",
+      "en": "Green sea urchin",
+      "text": "Научное имя droebachiensis увековечило норвежский городок Дрёбак, хотя живёт этот ёж по всему холодному северу, в Атлантике, Тихом и Ледовитом океанах. Большие скопления способны объесть подводные заросли бурых водорослей до голых камней. На снимке пустой панцирь без игл: салатовые полосы, светлые бугорки с колечками и зубчатое отверстие в центре. Мелкие поры служили выходом для ножек с присосками, на которых животное ползает.",
+      "english": "The scientific name droebachiensis commemorates the Norwegian town of Drøbak, yet this urchin lives all across the cold north, in the Atlantic, Pacific and Arctic oceans. Large crowds of them can strip underwater kelp forests down to bare rock. The photo shows an empty shell without spines: light green bands, pale ringed knobs and a notched opening in the centre. Tiny pores once let through the sucker-tipped feet on which the animal crawls.",
+      "source": "https://en.wikipedia.org/wiki/Strongylocentrotus_droebachiensis",
+      "clue": "Зеленоватый северный любитель бурых водорослей, названный по городку",
+      "clueEn": "A greenish northern kelp eater whose Latin name honours a small town"
+    },
+    {
+      "ru": "Сердцевидный ёж",
+      "en": "Heart urchin",
+      "text": "Четыре высохших панциря брисастера (Brisaster fragilis) на снимке похожи на мелкие булочки с глубокой бороздой спереди и лепестковым рисунком. Этот ёж населяет холодные воды северной Атлантики, где закапывается в мягкий ил на глубине. В отличие от круглых родичей, взрослый не имеет жевательного аппарата: он заглатывает осадок и переваривает органику. Видовое название fragilis, то есть «хрупкий», намекает на тонкость скорлупы.",
+      "english": "Four dried shells of Brisaster fragilis in the photo resemble little buns with a deep front groove and a petal-like design. This urchin inhabits cold North Atlantic waters, where it buries itself in soft mud well below the shore zone. Unlike its round cousins, the adult has no chewing apparatus: it simply swallows sediment and digests the organic matter in it. The species name fragilis, meaning fragile, hints at how thin the shell is.",
+      "source": "https://en.wikipedia.org/wiki/Brisaster_fragilis",
+      "clue": "Хрупкий житель холодного ила с глубокой бороздой и без зубов",
+      "clueEn": "A fragile toothless dweller of cold mud with a deep front groove"
+    },
+    {
+      "ru": "Плоский ёж «замочная скважина»",
+      "en": "Keyhole sand dollar",
+      "text": "Пять сквозных щелей в плоском диске этого ежа не поломки, а часть его строения, отражённая в имени quinquiesperforata, «пятикратно продырявленный». Считается, что они помогают не переворачиваться в потоке и переправлять пищу ко рту снизу. Животное обитает на песчаных мелководьях западной Атлантики и чуть зарывается, выбирая органические частицы. На снимке буро-серый диск, щели которого оторочены короткими светлыми иголками.",
+      "english": "Five slits passing right through this flat urchin are not damage but part of its design, recorded in the name quinquiesperforata, or five times pierced. They are thought to keep it from being flipped by currents and to help move food to the mouth underneath. The animal lives in sandy shallows of the western Atlantic, burrowing just under the surface and picking out organic particles. The photo shows a grey-brown disc with slits fringed by short pale spines.",
+      "source": "https://en.wikipedia.org/wiki/Mellita_quinquiesperforata",
+      "clue": "Плоский диск с пятью сквозными щелями, ползающий в прибрежном песке",
+      "clueEn": "A flat disc with five slots right through it, creeping in coastal sand"
+    },
+    {
+      "ru": "Песчаный доллар",
+      "en": "Sand dollar",
+      "text": "Молодой дендрастер (Dendraster excentricus) глотает тяжёлые крупинки железистых минералов и носит их в себе как балласт, чтобы волны не унесли. Взрослые на тихоокеанском побережье Северной Америки часто стоят в песке ребром, рядами, и ловят пищу из течения. На снимке два побелевших пустых панциря: пятилепестковый цветок на них смещён от середины. При жизни диск покрыт бархатом коротких тёмных иголок, серо-лиловых или почти чёрных.",
+      "english": "Young Dendraster excentricus swallow heavy grains of iron minerals and carry them inside as ballast so that waves will not sweep them away. Adults on the Pacific coast of North America often stand on edge in the sand, row upon row, catching food from the current. The photo shows two bleached empty shells, each with a five-petalled flower set off centre. In life the disc wears a velvet of short dark spines, greyish purple to nearly black.",
+      "source": "https://en.wikipedia.org/wiki/Dendraster_excentricus",
+      "clue": "Плоский кружок с цветком не по центру, стоящий в песке на ребре",
+      "clueEn": "A flat round with an off-centre flower that stands on edge in sand"
+    },
+    {
+      "ru": "Черепичный ёж",
+      "en": "Shingle urchin",
+      "text": "Там, где прибой колотит о скалы Гавайев и других тихоокеанских островов, колобоцентротус (Colobocentrotus atratus) сидит как приклеенный. Его верхние иглы превратились в плотную мозаику многоугольных плиток, а по краю торчит бахрома плоских лопаточек. Такой низкий купол плохо поддаётся ударам волн, а снизу ежа держат сильные ножки с присосками. Кормится он водорослями на камнях. На снимке хорошо видна оливково-зелёная «брусчатка».",
+      "english": "Where surf pounds the rocks of Hawaii and other Pacific islands, Colobocentrotus atratus clings as if glued. Its upper spines have turned into a tight mosaic of many-sided tiles, and a fringe of flat paddles sticks out around the rim. Waves get little purchase on such a low dome, while strong sucker feet hold the animal from below. It feeds on algae growing on the stone. The photo clearly shows the olive-green paving seen from above.",
+      "source": "https://en.wikipedia.org/wiki/Colobocentrotus_atratus",
+      "clue": "Купол из плотной мозаики плиток, не боящийся удара прибоя",
+      "clueEn": "A dome paved with tight tiles that shrugs off the pounding surf"
+    },
+    {
+      "ru": "Коралл «оленьи рога»",
+      "en": "Staghorn coral",
+      "text": "Ветвистые заросли этого кораллового животного поднимаются на освещённых мелководьях Карибского моря и соседних вод. Колония состоит из крохотных полипов: они ловят планктон щупальцами, а часть пищи получают от живущих в тканях водорослей. На снимке белый сухой скелет с тонкими отростками, усеянными чашечками. Удивительно, что отломившаяся ветка способна прирасти ко дну и дать начало новой колонии, хотя она точная генетическая копия прежней.",
+      "english": "Branching thickets of this coral animal rise in sunlit shallows of the Caribbean and neighbouring waters. A colony consists of tiny polyps that catch plankton with their tentacles and also receive food from algae living in their tissues. The picture shows a white dry skeleton with slender branches studded with little cups. Remarkably, a broken-off branch can attach to the bottom and start a new colony, although it is a genetic copy of the old one.",
+      "source": "https://en.wikipedia.org/wiki/Staghorn_coral",
+      "clue": "Карибский строитель рифов с тонкими сучьями, растущий и из обломков",
+      "clueEn": "A Caribbean reef builder with slender limbs that regrows from fragments"
+    },
+    {
+      "ru": "Звёздчатый коралл",
+      "en": "Starlet coral",
+      "text": "Мелкие воды Западной Атлантики, включая луга морских трав, населяет этот неприхотливый коралл. Его полипы, настоящие животные, способны ловить частицы пищи, а водоросли в тканях снабжают их продуктами фотосинтеза. На снимке бледный овальный купол, сплошь покрытый звёздочками чашечек, с жёлто-оранжевым пятном сбоку. Он стойко переносит ил и перепады солёности, а иногда растёт свободным шаром, который волны перекатывают по дну.",
+      "english": "Shallow waters of the western Atlantic, including seagrass meadows, are home to this hardy coral. Its polyps, which are true animals, can catch food particles, while algae in their tissues supply them with products of photosynthesis. The picture shows a pale oval dome covered all over in star-shaped cups, with a yellow-orange stain on one side. It copes well with silt and changing salinity, and sometimes grows as a free ball that waves roll over the bottom.",
+      "source": "https://en.wikipedia.org/wiki/Siderastrea_radians",
+      "clue": "Выносливый купол в мелких розетках, порой катающийся по дну шаром",
+      "clueEn": "A tough dome dotted with tiny rosettes, sometimes rolling loose as a ball"
+    },
+    {
+      "ru": "Трубчатая губка",
+      "en": "Tube sponge",
+      "text": "Неподвижные трубки на тропических рифах принадлежат животным без рта, желудка и нервов. Губки семейства каллиспонгиид прогоняют воду сквозь мелкие поры в стенках, отцеживают бактерии и другие частицы, а затем выбрасывают струю через широкие отверстия наверху. На снимке связка серовато-бежевых трубок с шершавой, усеянной точками поверхностью. Поразительно, что клетки некоторых губок, разделённые через мелкое сито, способны снова собраться в живой организм.",
+      "english": "Motionless tubes on tropical reefs belong to animals with no mouth, stomach or nerves. Sponges of the family Callyspongiidae draw water through small pores in their walls, strain out bacteria and other particles, and then push the stream out through wide openings at the top. The picture shows a cluster of greyish-beige tubes with a rough, dotted surface. Astonishingly, the cells of some sponges, separated through a fine sieve, can gather again into a living organism.",
+      "source": "https://en.wikipedia.org/wiki/Callyspongia",
+      "clue": "Связка полых столбиков на рифе, пьющих воду стенками и без всякого рта",
+      "clueEn": "A bunch of hollow columns that drink through their walls and have no mouth"
+    },
+    {
+      "ru": "Губка-ваза",
+      "en": "Vase sponge",
+      "text": "На мелководьях Карибского бассейна и у Флориды встречаются крупные чаши с жёсткими упругими стенками. Это животное из рода Ircinia: оно всасывает воду снаружи, задерживает микроскопическую пищу и выпускает струю внутрь полости. На снимке бурый ажурный кубок с проломом, где отчётливо видна сетка волокон и застрявшие крошки. Свежие губки этого рода известны резким неприятным запахом, а в их ходах и полостях находят приют мелкие морские жители.",
+      "english": "Large bowls with tough springy walls occur in the shallows of the Caribbean region and off Florida. This animal of the genus Ircinia sucks in water from outside, traps microscopic food and releases the flow into its central cavity. The picture shows a brown openwork cup with a gap in its side, where the mesh of fibres and lodged grit are clearly visible. Fresh sponges of this genus are known for a strong unpleasant smell, and small sea creatures shelter in their passages.",
+      "source": "https://en.wikipedia.org/wiki/Ircinia_campana",
+      "clue": "Животное в форме кубка с сетью волокон и дурным запахом в свежем виде",
+      "clueEn": "A cup-shaped animal with a fibrous mesh and a foul smell when fresh"
+    },
+    {
+      "ru": "Бархатная губка",
+      "en": "Velvet sponge",
+      "text": "Тёплые отмели Западной Атлантики, включая воды Флориды и Багамских островов, дали миру эту промысловую губку. Как и прочие губки, это животное: оно прогоняет воду через свои ходы и отцеживает из неё бактерии. На снимке светло-жёлтый шар с множеством тёмных отверстий, установленный на подставке с номером. После обработки остаётся лишь упругий волокнистый скелет, а город Тарпон-Спрингс во Флориде прославился греческими ловцами губок.",
+      "english": "Warm shallows of the western Atlantic, including the waters of Florida and the Bahamas, gave the world this commercial sponge. Like other sponges it is an animal: it drives water through its channels and strains bacteria out of it. The picture shows a pale yellow ball with many dark openings, mounted on a numbered stand. After processing only the springy fibrous skeleton remains, and the town of Tarpon Springs in Florida became famous for its Greek sponge fishers.",
+      "source": "https://en.wikipedia.org/wiki/Hippospongia",
+      "clue": "Пушистый на ощупь жёлтый комок, за которым охотились ловцы у Флориды",
+      "clueEn": "A soft fuzzy yellow lump once sought by fishers off Florida and the Bahamas"
+    },
+    {
+      "ru": "Перчатка русалки",
+      "en": "Mermaid's glove",
+      "text": "Прохладные воды Северной Атлантики стали домом для губки, чьи ветви напоминают растопыренные пальцы. Она прикрепляется к камням и раковинам и кормится, процеживая сквозь тело воду с бактериями и органическими крошками. На снимке кремовый высушенный экземпляр с пучком узких отростков, усеянных крошечными порами. Видовое название oculata значит «глазчатая» из-за заметных отверстий на ветвях, хотя никаких глаз у этого животного нет.",
+      "english": "Cool waters of the North Atlantic are home to a sponge whose branches look like spread fingers. It anchors to stones and shells and feeds by filtering water with bacteria and organic crumbs through its body. The picture shows a cream-coloured dried specimen with a bunch of narrow branches peppered with tiny pores. The species name oculata means having eyes, after the distinct openings along the branches, although this animal has no eyes at all.",
+      "source": "https://en.wikipedia.org/wiki/Haliclona_oculata",
+      "clue": "Ветвистый фильтровальщик холодных вод, будто кисть из морской сказки",
+      "clueEn": "A branching cold-water filter feeder shaped like a hand from a sea tale"
+    },
+    {
+      "ru": "Губка-логгерхед",
+      "en": "Loggerhead sponge",
+      "text": "Массивные бурые бочонки этой губки можно встретить на мелководьях Флориды, Мексиканского залива и Карибского моря. Животное прокачивает воду через бесчисленные ходы и вылавливает из неё мельчайшую пищу. На снимке высокий цилиндр с изрытой порами поверхностью и глубокой выемкой сверху, закреплённый на музейной подставке. Внутри живой губки порой селятся тысячи раков-щелкунов, так что она служит настоящим многоквартирным домом.",
+      "english": "Massive brown barrels of this sponge can be found in the shallows of Florida, the Gulf of Mexico and the Caribbean Sea. The animal pumps water through countless channels and captures minute food from it. The picture shows a tall cylinder with a pitted, porous surface and a deep hollow on top, fixed on a museum stand. Thousands of snapping shrimps sometimes live inside a single living sponge, turning it into a true apartment block for small crustaceans.",
+      "source": "https://en.wikipedia.org/wiki/Spheciospongia_vesparium",
+      "clue": "Бурый морской бочонок, внутри которого ютятся тысячи щёлкающих рачков",
+      "clueEn": "A brown sea barrel that can house thousands of snapping crustaceans"
+    },
+    {
+      "ru": "Туалетная губка",
+      "en": "Bath sponge",
+      "text": "Мягкий скелет этого средиземноморского животного люди добывают со времён античности. Живая губка сидит на камнях, гонит воду через поры и отфильтровывает бактерии, а снаружи обычно выглядит тёмной. На снимке очищенный жёлтый экземпляр в виде большой чаши с ребристой внутренней стороной, совсем не похожий на привычный круглый комок. Секрет его впитывающей способности в густой сети упругих волокон из белка спонгина.",
+      "english": "People have been gathering the soft skeleton of this Mediterranean animal since ancient times. The living sponge sits on rocks, drives water through its pores and filters out bacteria, and on the outside it usually looks dark. The picture shows a cleaned yellow specimen shaped like a large bowl with a ridged inner side, quite unlike the familiar round lump. The secret of its ability to soak up water is a dense network of springy fibres made of the protein spongin.",
+      "source": "https://en.wikipedia.org/wiki/Spongia_officinalis",
+      "clue": "Его мягкий упругий скелет ныряльщики поднимают со дна со времён древности",
+      "clueEn": "Divers have fetched its soft springy skeleton since ancient times"
+    },
+    {
+      "ru": "Морской хлыст",
+      "en": "Sea whip",
+      "text": "Вдоль западного побережья Атлантики, от восточных штатов США до Бразилии, на твёрдом дне колышутся гибкие колонии этого мягкого коралла. Каждый крошечный полип с восемью щупальцами ловит проплывающий планктон. На снимке перистый куст из тонких розоватых веточек, поднимающихся от светлого основания. На таких колониях живёт особая улитка, которая перенимает их окраску и потому, питаясь их тканями, почти незаметна среди ветвей.",
+      "english": "Along the western Atlantic coast, from the eastern United States to Brazil, flexible colonies of this soft coral sway on hard bottoms. Each tiny polyp with eight tentacles catches drifting plankton. The picture shows a feathery bush of thin pinkish branches rising from a pale base. A particular snail lives on such colonies and takes on their colour, which makes it almost invisible among the branches while it feeds on the host's own tissue.",
+      "source": "https://en.wikipedia.org/wiki/Leptogorgia_virgulata",
+      "clue": "Гибкий коралловый куст из тонких прутьев, качающийся вместе с волнами",
+      "clueEn": "A flexible colony of slender rods that sways with the passing waves"
+    },
+    {
+      "ru": "Корзинка Венеры",
+      "en": "Venus' flower basket",
+      "text": "Глубоко в западной части Тихого океана, особенно у Филиппин, растёт губка с кружевным скелетом из кремнезёма. Она закрепляется в мягком дне пучком стеклянных нитей и отцеживает из воды мелкие частицы. На снимке белая изогнутая трубка с тонкой решёткой и расширенным корнем внизу. Внутри нередко живёт пара креветок, которые не могут выбраться наружу, поэтому в Японии такие скелеты дарили на свадьбу как символ верности.",
+      "english": "Deep in the western Pacific, notably off the Philippines, grows a sponge with a lacy skeleton made of silica. It anchors in the soft bottom with a tuft of glassy threads and strains small particles from the water. The picture shows a white curved tube with a delicate lattice and a root tuft at the bottom. A pair of shrimps often lives inside, unable to get out, and so in Japan such skeletons were given as wedding presents symbolising lifelong fidelity.",
+      "source": "https://en.wikipedia.org/wiki/Venus'_flower_basket",
+      "clue": "Стеклянное кружево из глубин, где пара рачков проводит всю жизнь",
+      "clueEn": "Glassy lacework of the deep where a pair of shrimps spends its life"
+    },
+    {
+      "ru": "Морская лилия",
+      "en": "Sea lily",
+      "text": "Несмотря на цветочное название, это животное, родственник морских звёзд и ежей. Вид Neocrinus decorus обитает в глубоких водах Карибского региона, где расправляет перистые руки против течения и ловит плывущие частицы, передавая их ко рту. На снимке белый скелет: тонкий членистый стебель и пышная крона, похожая на пальму. Учёные сняли, как такие лилии ползут по дну на руках, волоча стебель за собой.",
+      "english": "Despite its flowery name, this is an animal, a relative of sea stars and sea urchins. The species Neocrinus decorus lives in deep waters of the Caribbean region, where it spreads feathery arms against the current, catches drifting particles and passes them to its mouth. The picture shows a white skeleton with a thin jointed stalk and a lush crown resembling a palm. Scientists have filmed such sea lilies crawling over the seabed on their arms, dragging the stalk behind.",
+      "source": "https://en.wikipedia.org/wiki/Crinoid",
+      "clue": "Глубоководный родич звёзд на стебле, с виду похожий на белую пальму",
+      "clueEn": "A stalked deep-sea cousin of starfish that looks like a small palm"
+    },
+    {
+      "ru": "Офиура",
+      "en": "Brittle star",
+      "text": "Под камнями и в щелях тропических рифов прячутся родственники морских звёзд из семейства Ophiocomidae. Они подбирают органические остатки с дна или улавливают их из воды, передвигаясь быстрыми змеиными изгибами лучей. На снимке тёмный округлый диск и пять длинных членистых рук, резко отделённых от него. Схваченный хищником луч может отломиться и позже отрасти, а один карибский представитель семейства чувствует свет всем телом.",
+      "english": "Relatives of sea stars from the family Ophiocomidae hide under stones and in crevices of tropical reefs. They pick organic scraps off the bottom or trap them from the water, and move with quick snake-like bends of their arms. The picture shows a dark rounded disc with five long jointed arms sharply set off from it. An arm seized by a predator can break away and later grow back, and one Caribbean member of the family senses light with its whole body.",
+      "source": "https://en.wikipedia.org/wiki/Brittle_star",
+      "clue": "Тёмный диск с пятью змеящимися лучами, которые легко отрастают заново",
+      "clueEn": "A dark disc with five snaking arms that readily grow back"
+    },
+    {
+      "ru": "Атлантический мечехвост",
+      "en": "Atlantic horseshoe crab",
+      "text": "Вопреки названию «краб» в английском языке, это создание ближе к паукам и скорпионам, чем к ракам. Оно роется в песке и иле у восточного побережья Северной Америки и Юкатана, поедая червей и мелких моллюсков. На снимке бурый подковообразный щит, зубчатое брюшко и длинный шип хвоста, которым животное помогает себе перевернуться. Кровь у него на воздухе голубая из-за меди, а весной пары массово выходят на пляжи откладывать икру.",
+      "english": "Despite being called a crab, this creature is closer to spiders and scorpions than to true crabs. It burrows in sand and mud off eastern North America and the Yucatán, eating worms and small clams. The picture shows a brown horseshoe-shaped shield, a toothed rear section and a long tail spike, which the animal uses to help turn itself over. Its blood turns blue in air because it carries copper, and in spring the pairs crowd onto beaches to lay eggs.",
+      "source": "https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab",
+      "clue": "Родич пауков под бурой подковой щита, с длинным шипом вместо хвоста",
+      "clueEn": "A spider relative under a horseshoe shield, trailing a long tail spike"
+    },
+    {
+      "ru": "Краб карпилиус",
+      "en": "Coral crab",
+      "text": "Гладкий широкий панцирь и мощные клешни отличают крабов рода Carpilius, живущих на коралловых рифах Карибского моря и Индо-Тихоокеанской области. Днём они обычно укрываются, а ночью ищут улиток и других животных с раковинами, которые способны раскалывать. На снимке светлое тело с оранжево-красным узором, рядом разложены отделившиеся ноги. Один тихоокеанский вид за крупные пятна на спине прозвали на Гавайях «крабом семь-одиннадцать».",
+      "english": "A smooth broad shell and powerful claws mark crabs of the genus Carpilius, which live on coral reefs of the Caribbean and the Indo-Pacific. By day they usually stay hidden, and at night they seek snails and other shelled animals that their claws can crack. The picture shows a pale body with an orange-red pattern, with detached legs laid out around it. One Pacific species with large spots on its back is nicknamed the seven-eleven crab in Hawaii.",
+      "source": "https://en.wikipedia.org/wiki/Carpilius",
+      "clue": "Гладкий рифовый силач, раскалывающий раковины улиток крепкими клешнями",
+      "clueEn": "A smooth reef strongman that cracks snail shells with hefty claws"
+    },
+    {
+      "ru": "Бородавчатый анемон",
+      "en": "Red warty anemone",
+      "text": "Каменистые мелководья Карибского моря и тёплой Западной Атлантики населяет хищное животное, похожее на цветок. Жгучими щупальцами оно хватает мелких рачков и другую добычу и направляет её в рот посреди диска. На снимке бледно-розовый экземпляр: видны венец коротких щупалец, ротовое отверстие и бугорки на стенке тела. При отливе такая актиния втягивает щупальца и сжимается в комок, сохраняя внутри влагу.",
+      "english": "Rocky shallows of the Caribbean and the warm western Atlantic are home to a predatory animal that resembles a flower. With stinging tentacles it seizes small crustaceans and other prey and moves them to the mouth in the middle of its disc. The picture shows a pale pink specimen with a crown of short tentacles, the mouth opening and bumps on the body wall. At low tide such an anemone pulls in its tentacles and shrinks into a lump, keeping moisture inside.",
+      "source": "https://en.wikipedia.org/wiki/Bunodosoma_granuliferum",
+      "clue": "Хищный «цветок» в пупырышках, ужаливающий добычу венцом щупалец",
+      "clueEn": "A bumpy predatory sea flower that stings prey with a ring of tentacles"
     }
   ]
 }

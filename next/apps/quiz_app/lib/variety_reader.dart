@@ -42,6 +42,8 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'reef': 'Corals, urchins and sea stars',
+  'skulls': 'Animal skulls',
   'curios': 'Objects with a story',
   'fossils': 'Fossils',
   'rocks': 'Rocks',

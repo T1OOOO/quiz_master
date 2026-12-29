@@ -1144,6 +1144,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.biotech_outlined,
   ),
   _VarietyItem.guide(
+    id: 'skulls',
+    title: 'Черепа животных',
+    description: 'Чей это череп: зубы, клювы и глазницы рассказывают о хозяине',
+    section: 'Животные',
+    icon: Icons.pets_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'reef',
+    title: 'Кораллы, ежи и морские звёзды',
+    description: 'Обитатели морского дна: кораллы, губки, ежи, звёзды',
+    section: 'Животные',
+    icon: Icons.water_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'curios',
     title: 'Вещи с историей',
     description: 'Подлинные предметы, за которыми стоят события и люди',

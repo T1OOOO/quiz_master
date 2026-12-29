@@ -58668,5 +58668,1057 @@
     "offset": 862974,
     "size": 8852,
     "sha256": "4a4819034f500693e1442fb1a492683ae2ae58519c711f4b85ffbd7dcbe364fb"
+  },
+  "skulls/American badger skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067134_SKULL_American_Badger_Taxidea_taxus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 24388,
+    "sha256": "e6cfc38a670309573aef3dedeb4496978b7869e9dbba633301303043f19a8f45"
+  },
+  "skulls/American bison skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067152_SKULL_American_Bison_Bison_bison_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 24388,
+    "size": 19946,
+    "sha256": "1bd4342b6ccfb81616a2894a6c3515a4907edda3f0453bce7dbba1e04a613b2d"
+  },
+  "skulls/Virginia opossum skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067002_SKULL_American_Opossum_Didelphis_virginiana_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 44334,
+    "size": 19350,
+    "sha256": "e1edf53334bd5a3d2e119be28c0e65aa35606d8aeb8deda3f4d54e33cbe4f832"
+  },
+  "skulls/Brown rat skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067330_SKULL_Brown_Rat_Rattus_norvegicus_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 63684,
+    "size": 12094,
+    "sha256": "5709a02e92209948db1f3e8d0f2c7ba1461a5713115198c03333432b43d4346a"
+  },
+  "skulls/Collared peccary skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067196_SKULL_Collared_Peccary_Pecari_tajacu_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 75778,
+    "size": 16034,
+    "sha256": "ca13eb9fde3ee098310acda88f0115589e2eb00d6f2c38136beaac13e64de3a1"
+  },
+  "skulls/Muskrat skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067081_SKULL_Common_Muskrat_Ondatra_zibethicus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 91812,
+    "size": 16714,
+    "sha256": "de3ed4a31c2afb761028311a6fedc1cc0d31582d8043b9c4e246ef3f77c0be92"
+  },
+  "skulls/Raccoon skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067126_SKULL_Common_Raccoon_Procyon_lotor_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 108526,
+    "size": 23410,
+    "sha256": "c719263cad1a1195cd53c9487bb741961c722627c6625f422566d52036a0b1b9"
+  },
+  "skulls/Eastern cottontail skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067038_SKULL_Cottontail_Rabbit_Sylvilagus_floridanus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 131936,
+    "size": 27032,
+    "sha256": "2f352c644e58260008ff96b470f7667807c434b7a67df3302a93c88d77c4fc35"
+  },
+  "skulls/Domestic cat skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_068002_SKULL_Domestic_Cat_Felis_catus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 158968,
+    "size": 21474,
+    "sha256": "0849d239262e6b2f6d7e4e6ddb9495ccee34506216272eb59cac6db81ec571c9"
+  },
+  "skulls/Domestic dog skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067343_SKULL_Domestic_Dog_Canis_familiaris_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 180442,
+    "size": 17042,
+    "sha256": "94654fb1455a42ac83864159945d4431d2a0cda7bc2fb24fb8f9b1de5649818d"
+  },
+  "skulls/Domestic pig skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067684_SKULL_Domestic_Pig_Sus_scrofa_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 197484,
+    "size": 29996,
+    "sha256": "f6406299f2385b3c94915146d09a2b667d0e83a806b1b0ee5573a1996a2c7ecc"
+  },
+  "skulls/Eastern gray squirrel skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067041_SKULL_Eastern_Gray_Tree_Squirrel_Sciurus_americanus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 227480,
+    "size": 14784,
+    "sha256": "6da3d97bdfd4a25968c4ea4fefd111658724cbc3d014d6e598fc9fcae327912a"
+  },
+  "skulls/Hamadryas baboon skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067733_SKULL_Hamadryas_Baboon_Papio_hamadryas_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 242264,
+    "size": 15218,
+    "sha256": "7ce3410fc2f0eefa68c751f1d6072ca84614e0a8d2ec16f2e7abf06dedf24dbe"
+  },
+  "skulls/Kangaroo skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067689_SKULL_Kangaroo_Macropus_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 257482,
+    "size": 13108,
+    "sha256": "8eb15c6d3e258903356364431c24a24dbb41ae2a330edeeb60a4029f61ada438"
+  },
+  "skulls/Lion skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067340_SKULL_Lion_Panthera_leo_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 270590,
+    "size": 29178,
+    "sha256": "b2bd218598943ba08716590cb0bd9635040e451da88a056506a6252cd736fc6c"
+  },
+  "skulls/Llama skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067239_SKULL_Llama_Lama_glama_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 299768,
+    "size": 11638,
+    "sha256": "10e6bd6e1bda5ddc54c8b94fc66966016b25abfc296b7b10d39ae75eb64ff3ad"
+  },
+  "skulls/Long-tailed weasel skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067176_SKULL_Long_Tailed_Weasel_Mustela_frenata_noveboracensis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 311406,
+    "size": 8730,
+    "sha256": "a71afa4f85b011a8e5412631a385e58628f9c2fa3b972dcfef473fd3a0f3c77c"
+  },
+  "skulls/North American porcupine skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067096_SKULL_North_American_Porcupine_Erethizon_dorsatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 320136,
+    "size": 18824,
+    "sha256": "cdf1d5cfe4212f769adbfd9607db00949f72994633969449c855219fccc85ee4"
+  },
+  "skulls/Wolverine skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067165_SKULL_North_American_Wolverine_Gulo_gulo_luscus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 338960,
+    "size": 15014,
+    "sha256": "d9c6e27bd52a3d945793327e34f01dfd6282d649efb0925734c5221b5698c7dd"
+  },
+  "skulls/Coypu skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067182_SKULL_Nutria_Myocastor_coypus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 353974,
+    "size": 14554,
+    "sha256": "0834f04b0abf5d59e2e6cec10f831dd25278f0b672c5780f317ce43d7e6fdc21"
+  },
+  "skulls/Pronghorn skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067177_SKULL_Pronghorn_Antelope_Antilocapra_americana_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 368528,
+    "size": 15806,
+    "sha256": "ca7aaa2e3be63027a26dc3896f2c02e1c9355a06b90d343902de1692008edddd"
+  },
+  "skulls/Ringtail skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067184_SKULL_Ring_Tailed_Cat_Bassariscus_astutus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 384334,
+    "size": 13100,
+    "sha256": "30b438339652a1651efa9666b5a81949c38e7a377ae44a001d3ebe47d638d615"
+  },
+  "skulls/Spectacled caiman skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_063049_SKULL_Spectacled_Caiman_Caiman_crocodilus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 397434,
+    "size": 16788,
+    "sha256": "1bcf927ee4c43c960e1a47be50c9bab0d09f8e88cd2553f412339b91f9d3f1d3"
+  },
+  "skulls/White-tailed deer skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067147_SKULL_White_Tailed_Deer_Odocoileus_virginianus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 414222,
+    "size": 22158,
+    "sha256": "1f7186b47f7ad651b48358dd01b1a7c5bc61ddf963cdea68143296fd1b95fe6f"
+  },
+  "skulls/Groundhog skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067633_SKULL_Woodchuck_Marmota_monax_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 436380,
+    "size": 21088,
+    "sha256": "cbc5b8cb4eaae02af163913bdbdce253a342efaecae3a665ae3c4546c0f3a421"
+  },
+  "skulls/Capuchin monkey skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067258_SKULL_Capuchin_Monkey_Cebus_capucinus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 457468,
+    "size": 17688,
+    "sha256": "d94f7cf2c5860110bfcf139ceb6bba300859336c026eb4079640d040606a5806"
+  },
+  "skulls/Woolly monkey skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067725_SKULL_Humboldts_Woolly_Monkey_Lagothrix_lagotricha_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 475156,
+    "size": 20520,
+    "sha256": "9361e13958be08e410f0f78837a9d7192be352b20f9c59afa93222c28359ec80"
+  },
+  "skulls/Rufous rat-kangaroo skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067420_SKULL_Rufous_Rat_Kangaroo_Aepyprymnus_rufenscens_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 495676,
+    "size": 11200,
+    "sha256": "65d4a2a977381b6b906eccb532c0c7c82d715d13b7742be1eda1ad39355ef3b2"
+  },
+  "skulls/Sea otter skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_067756_Sea_Otter_Enhydra_lutris_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 506876,
+    "size": 30110,
+    "sha256": "f58eae70c773c74f7ea5799dd37720fbe1d3d031fee5152702993808016ce65a"
+  },
+  "skulls/Loggerhead turtle skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_063146_Loggerhead_Sea_Turtle_Caretta_caretta_002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 536986,
+    "size": 43018,
+    "sha256": "8d9acb5391f6df8d26dccbe2a0fcaad27dacad69d66b270e62920a481a1f8405"
+  },
+  "skulls/Spot-billed pelican skull": {
+    "asset": "assets/quizipedia/guide-photos/skulls.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_071041_Spot_Billed_Pelican_Pelecanus_philippensis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 580004,
+    "size": 3132,
+    "sha256": "f1c436cbc72264808979a37d08253f28f1a54ef9e3675227c04ca722c820e024"
+  },
+  "reef/Blue sea star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032523_Azure_Sea_Star_Linckia_laevigata_001-000002.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 12814,
+    "sha256": "53d48005128da450df8d8c02aec29c3d038dbd90f8e43608ac664a24eecb7b5a"
+  },
+  "reef/Cushion sea star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032530_Cushion_Sea_Star_Oreaster_reticulatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 12814,
+    "size": 40738,
+    "sha256": "45696d9cbb3714de3b7e017d465926bf850347ddf7bb1ef1d5933048b625956d"
+  },
+  "reef/Lined sea star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032521_Lined_Sea_Star_Luidia_clathrata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 53552,
+    "size": 34442,
+    "sha256": "1185cea2020efa2c3c7e88f72e2c2499e33548b249d4e962da81559ccb16dcad"
+  },
+  "reef/Nine-armed sea star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032543_Nine_Armed_Sea_Star_Luidia_senegalensis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 87994,
+    "size": 28904,
+    "sha256": "2bd30b70143c6acd1844d735659e3f4e4911268f1c3d2b5156c8321142ab78a3"
+  },
+  "reef/Common starfish": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032529_Northern_Sea_Star_Asterias_rubens_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 116898,
+    "size": 37804,
+    "sha256": "02bbba30217dd3a6aa63b71b94a305e8bd9ace17c9884bd87c306f43fcaccde4"
+  },
+  "reef/Biscuit sea star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032528_Sea_Star_Goniaster_tessellatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 154702,
+    "size": 33250,
+    "sha256": "a7bfc1a0e0c97e7360f813c0b372a984a28186e6b28f7ce3bf2144453aa95bdd"
+  },
+  "reef/Two-spined sea star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032520_Sea_Star_Astropecten_duplicatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 187952,
+    "size": 29910,
+    "sha256": "8d7c12def627b9d29e4f9340d07b7cec032bf0bef1687e6dfd5c52ac4a9f1bdd"
+  },
+  "reef/Mottled star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032591_Starfish_Evasterias_troschelii_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 217862,
+    "size": 40422,
+    "sha256": "58e2fdeeac15b996a878164e2e6bb148b0c1326f5fbe192c707c83328952788e"
+  },
+  "reef/Antarctic sun starfish": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400574_Starfish_Labidaster_annulatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 258284,
+    "size": 100866,
+    "sha256": "f73a47f15c98d5e03afa433f19a7c7295cd078e6a78a36b1dff0d9b1d812e39f"
+  },
+  "reef/Black coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032338_Black_Coral_Antipathes_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 359150,
+    "size": 66292,
+    "sha256": "4e91b0098797ff90019f59b4391288f8f90737716d66108decf99d7936ceca04"
+  },
+  "reef/Blue coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033297_Blue_Coral_Heliopora_coerulea_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 425442,
+    "size": 25102,
+    "sha256": "748457b05b22eddc0c49da22efa1d9ec87468d1847ab5a03a6d7de43675515f9"
+  },
+  "reef/Brain coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033358_Brain_Coral_Diploria_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 450544,
+    "size": 38464,
+    "sha256": "d744546ebeaf160f2f70fa5b8427ebeaf3646ac1ba1f9e4f7238fef46de6b378"
+  },
+  "reef/Cauliflower coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032307_Brazilian_Rose_Coral_Pocillopora_damicornis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 489008,
+    "size": 43626,
+    "sha256": "4cec532e87d0d1883246a1b599f57619e0a721fbe494ace4b0f78b0a6d191104"
+  },
+  "reef/Finger coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033281_Clubbed_Finger_Coral_Montipora_digitata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 532634,
+    "size": 33466,
+    "sha256": "3374bf2d40e68e73cb9b394d7506dec317702ea84ce61a807c86de2d32067317"
+  },
+  "reef/Disc coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033351_Coral_Fungia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 566100,
+    "size": 95170,
+    "sha256": "2604968e060500408dc8335ebdb8a45615c4fe398e0b38cbe6af5196d100ec14"
+  },
+  "reef/Bird's nest coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033387_Coral_Seriatopora_hystrix_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 661270,
+    "size": 14944,
+    "sha256": "fe68b35dd86ba991bd853d55d4e8da39f96921c7ff4223963ef40b59adaf85ba"
+  },
+  "reef/Black sun coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033442_Coral_Tubastraea_micranths_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 676214,
+    "size": 24302,
+    "sha256": "e6abcc907649ab4d851483abab86fe07d4ebc92c281e2299e634233fbe7405a5"
+  },
+  "reef/Tube coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033454_Coral_Cladocora_arbuscula_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 700516,
+    "size": 50578,
+    "sha256": "b865433cb5785ccf1de7b44d39ed76bf60486e2ddf7a3731a7cec56b88fc586f"
+  },
+  "reef/Elkhorn coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033272_Elkhorn_Coral_Acropora_palmata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 751094,
+    "size": 33364,
+    "sha256": "8360f0936682e97e9ab9be54a1beeebca8cd2947af8f69da66b670786745e747"
+  },
+  "reef/Branching fire coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032339_Fire_Coral_Millepora_alcicornis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 784458,
+    "size": 16702,
+    "sha256": "3238473c340dd3bd83bf5581aacb424f6ae713938c45c161c998ca6bf81dd420"
+  },
+  "reef/Green finger sponge": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032345_Green_Finger_Sponge_Iotrochota_birotulata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 801160,
+    "size": 27712,
+    "sha256": "e00b2e3bda9d4776c1b6ac8fa1ffc78d8fac37791ace17b125b6d93bbd437463"
+  },
+  "reef/Ivory bush coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033354_Ivory_Bush_Coral_Oculina_diffusa_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 828872,
+    "size": 38436,
+    "sha256": "c859618b8e404b7f00967a54539d17e72f64f709a1f15703e63b587cd9db30b0"
+  },
+  "reef/Knobby brain coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_051712_Knobby_Brain_Coral_Diploria_clivosa_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 867308,
+    "size": 94090,
+    "sha256": "d8eb3894d4c911ac71e88f770000aee214e47e9b010a5fc9ae8efd951493c96d"
+  },
+  "reef/Boulder brain coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033408_Large_Grooved_Brain_Coral_Colpophyllia_natans_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 961398,
+    "size": 69426,
+    "sha256": "bc1398e5e8d48ebd24d4e9734e6eb7baf6d6313361dbc3060dccecfc55087fc3"
+  },
+  "reef/Cactus coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033165_Lettuce_Coral_Pavona_cactus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1030824,
+    "size": 30186,
+    "sha256": "bfcf5adbaa9fd5a6a0205acbfdfaf06c271b9b8c9a83225986eada0d7ec6f727"
+  },
+  "reef/Tongue coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033260_Mushroom_Coral_Ctenactis_echinata_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1061010,
+    "size": 19926,
+    "sha256": "6d2a51e8c351c2dbbbd0ce230bde4edc7b5fe3646489ccc2f53cf2b7905d4e90"
+  },
+  "reef/Mushroom coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033303_Mushroom_Coral_Fungia_fungites_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1080936,
+    "size": 77712,
+    "sha256": "0620e21a4b26749f452dc4d95d5a2a3c259fddf9cee4bbd6c1524707ff3b0c20"
+  },
+  "reef/Slate pencil urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032518_Pencil_Urchin_Heterocentrotus_trigonarius_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1158648,
+    "size": 39766,
+    "sha256": "a55077f04b32e33e982ef6d795f237f93fd4f00eb163cd9e917bd04acd99faae"
+  },
+  "reef/Atlantic purple sea urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400131_Purple_Spined_Sea_Urchin_Arbacia_punctulata_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1198414,
+    "size": 42784,
+    "sha256": "164fddcab1f5a4defc67aa1415144d6360edb1d7430272c92c75bdc6d07c6033"
+  },
+  "reef/Precious coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033293_Red_Coral_Corallium_rubrum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1241198,
+    "size": 46244,
+    "sha256": "d9a61e7ed50713e5734171da153ae5926bfb109f83df271495fc3070d815a11f"
+  },
+  "reef/Lace coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033294_Red_Coral_Distichopora_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1287442,
+    "size": 37034,
+    "sha256": "4a29840566d87aae34b8019ac5cd3a78396b51223345370a884dc2d9c4715cb7"
+  },
+  "reef/Rose lace coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033452_Red_Coral_Stylaster_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1324476,
+    "size": 25612,
+    "sha256": "65039f81baa929ac4e9da5957636bbe64d8b4100887401a9f804726c87947e27"
+  },
+  "reef/Red heart urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032519_Red_Heart_Urchin_Meoma_ventricosa_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1350088,
+    "size": 102818,
+    "sha256": "cbd1b66d009db5b430b9a7b8efac5d31295dddce4d072ab9145063bff5abad3b"
+  },
+  "reef/Rose coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033129_Rose_Coral_Manicina_areolata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1452906,
+    "size": 27000,
+    "sha256": "c215f422b849a21e2f4388532247bfc1f2daf2c8e8f93b28abb2ed6b3b4c5879"
+  },
+  "reef/West Indian sea egg": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032507_Sea_Egg_Tripneustes_ventricosus_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1479906,
+    "size": 53374,
+    "sha256": "14d1d91649901be5e1072b3ab19b7c7e79e3721ecfb58160d7c4291bff783320"
+  },
+  "reef/Variegated sea urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032575_Sea_Urchin_Lytechinus_variegatus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1533280,
+    "size": 25722,
+    "sha256": "b82efe43abc9598f9d3930fdbf8bf44188bf2778818524d868abaee288c048f3"
+  },
+  "reef/Rock-boring urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032577_Sea_Urchin_Echinometra_mathaei_oblonga_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1559002,
+    "size": 31114,
+    "sha256": "7d798e398b4e3a5ecaf6da3d4806506eacbaf39a16fde1e3f683cb404766dcfb"
+  },
+  "reef/Mine urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032618_Sea_Urchin_Eucidaris_tribuloides_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1590116,
+    "size": 48662,
+    "sha256": "45bc3f4211b825cc61fd111ed55039fbd07cbb4648f0b1eee940862d94f5a9b4"
+  },
+  "reef/Long-spined sea urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033047_Sea_Urchin_Diadema_setosum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1638778,
+    "size": 43382,
+    "sha256": "94ef7a29dcddf0acd248429649f33209ca73efd569e691bb20fd2ffd4f93af82"
+  },
+  "reef/Green sea urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032556_Green_Sea_Urchin_Strongylocentrotus_droebachiensis_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1682160,
+    "size": 70396,
+    "sha256": "7eb2786a820ad03c001086695d19041256dea67c9b6686e4fa4c21a72d00b3f4"
+  },
+  "reef/Heart urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032576_Heart_Urchin_Briaster_fragilis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1752556,
+    "size": 31514,
+    "sha256": "bb7055295f14e2b9500bd2f522b246a816b75f07f6cc177ebf10168a20aea701"
+  },
+  "reef/Keyhole sand dollar": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400140_Keyhole_Urchin_Mellita_quinquiesperforata_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1784070,
+    "size": 94252,
+    "sha256": "ec4b2ca88c2b46a86eaab5397332469641a0c58153514e2f07e81f2f3b95b992"
+  },
+  "reef/Sand dollar": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032565_Sand_Dollar_Dendraster_excentricus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1878322,
+    "size": 7624,
+    "sha256": "5fda66123680df81b8e6e7ecde21f429eee2a403203370d353f83961edf7fb88"
+  },
+  "reef/Shingle urchin": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032581_Shingle_Urchin_Colobocentrotus_atratus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1885946,
+    "size": 59670,
+    "sha256": "8ca838cd99bb083429027769e3775640fec3c7c1d573733241e9e340d833ef83"
+  },
+  "reef/Staghorn coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033111_Staghorn_Coral_Acropora_cervicornis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1945616,
+    "size": 6252,
+    "sha256": "685569a54eb5f0952ebc683673d3bb7e69d31a1cef03a7e5cf39c3663b0ddb8b"
+  },
+  "reef/Starlet coral": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033307_Starlet_Coral_Siderastrea_radians_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1951868,
+    "size": 36220,
+    "sha256": "4d85ac0e095a484b13da126d8f68542e82ec024d5c2f5859f1537ea711d808a6"
+  },
+  "reef/Tube sponge": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032334_Tube_Sponge_Callyspongiidae_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1988088,
+    "size": 43344,
+    "sha256": "35b4f9e9f856bda15de2e16508cedf567f52b87573aafe0f93aaecb00f6cd637"
+  },
+  "reef/Vase sponge": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032336_Vase_Sponge_Iricinia_campana_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2031432,
+    "size": 92000,
+    "sha256": "d2b3c236809d1d603d2353454a6d43819f84e3007c53051553d287081a5929f5"
+  },
+  "reef/Velvet sponge": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033225_Velvet_Sponge_Hippospongia_gossypina_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2123432,
+    "size": 60040,
+    "sha256": "8a64cfa401d3f83c12c580ae9fbaf9bfef2071bd2d08c26a59611cca10836c10"
+  },
+  "reef/Mermaid's glove": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_032337_Finger_Sponge_Haliclona_oculata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2183472,
+    "size": 7418,
+    "sha256": "6dc4e416d4a5965c5bc9d7fabb364d04b67c79221cdc72195aeef22b6d9bc4e9"
+  },
+  "reef/Loggerhead sponge": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033230_Loggerhead_Sponge_Spheciospongia_vesparia_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2190890,
+    "size": 61950,
+    "sha256": "a7cd3e53f642b0e229f49b2a3d9910e7edecb085b00c886317879199d34787fa"
+  },
+  "reef/Bath sponge": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033227_Dalmation_Sponge_Spongia_officinalis_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2252840,
+    "size": 42498,
+    "sha256": "b20cdf6b7ee231eb572252611c5e268b3e3ec4e8ace748135fb71fd22fbb9846"
+  },
+  "reef/Sea whip": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033205_Sea_Whip_Leptogorgia_virgulata_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2295338,
+    "size": 42550,
+    "sha256": "a85e48473e69eb3e0b949358f764663b1c2b080d0ba42bd2d58104e088594e3a"
+  },
+  "reef/Venus' flower basket": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033432_Venus_Flower_Basket_Euplectella_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2337888,
+    "size": 6706,
+    "sha256": "ba6f066a1116d96a03aef07e86849b84df66547a688062b3e62238bedc1cb2e9"
+  },
+  "reef/Sea lily": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033078_Sea_Lily_Neocrinus_decorus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2344594,
+    "size": 9150,
+    "sha256": "e606409db182b15fb559933f4968eed86776e37a1ffddd9d676a177e703972fd"
+  },
+  "reef/Brittle star": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_400126_Brittle_Star_Ophiocomidae_001-000001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2353744,
+    "size": 22866,
+    "sha256": "65fc45054dbb6437d8749cf5e0f6396f837825e0eb405b4922be8ec7f02ec2ff"
+  },
+  "reef/Atlantic horseshoe crab": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_029605_Horseshoe_Crab_Limulus_polyphemus_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2376610,
+    "size": 20520,
+    "sha256": "a8c1ba6d4747afcfbbbae9fafe7a83cebc47964026d7a1514100ffdf678a1064"
+  },
+  "reef/Coral crab": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_404727_Crab_Carpilius_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2397130,
+    "size": 21052,
+    "sha256": "211d0503dea666d387a1d4426f884b6298db26cc830ea9c524c5c46cf1b26259"
+  },
+  "reef/Red warty anemone": {
+    "asset": "assets/quizipedia/guide-photos/reef.bin",
+    "author": "National Museum of Natural History, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://smithsonian-open-access.s3.amazonaws.com/media/nmnh/NMNH-EO_033081_Sea_Anemone_Bundosoma_granuliferum_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2418182,
+    "size": 22134,
+    "sha256": "55fb6c6c09b27f4a81b0d3214d22b9536c780ca89b017ab3b1b331cd70b2c584"
+  },
+  "knots/Granny knot in topology": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 0,
+    "size": 28462,
+    "sha256": "027242020936d4067c230b30f5d6b77f059d40ab2c1fff5cc8401acc084290fb"
+  },
+  "knots/Square knot in topology": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 28462,
+    "size": 28534,
+    "sha256": "d68e5549aaa48009f5a7e58235c946e8ceac1e1b2d64da2cbaac8e77f4049d96"
+  },
+  "knots/Miller Institute knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 56996,
+    "size": 45406,
+    "sha256": "855f91894d368e01151ff20c51d3fd6fbf039e3d477b91a3b1bacd09b5d605a8"
+  },
+  "knots/6₃ knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 102402,
+    "size": 45930,
+    "sha256": "94c84fb995fee7491bc565091112121b050a7a78a906d0912276a3700b76ac84"
+  },
+  "knots/Perko pair": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 148332,
+    "size": 46720,
+    "sha256": "225048a6e54200016ecbf932faa0e61f806d21cf7a4f98f84db4539100574258"
+  },
+  "knots/Torus knot 3,5": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 195052,
+    "size": 45212,
+    "sha256": "ed713611cb56cd23633cca4729da6ad9ddd7b1b3dea86615cc4b46c83ed37e67"
+  },
+  "knots/Nine-crossing torus knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 240264,
+    "size": 38934,
+    "sha256": "5bec1aa48c6ba36864d2a9ab041e6be7949bbbc82b05991ecca725243c7d53f9"
+  },
+  "knots/Lissajous knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 279198,
+    "size": 43102,
+    "sha256": "fbe93a8d651d1b9b32d9477e57aca31576e8aae683c02ea4a77f0c46fd1ecb90"
+  },
+  "knots/Turk's head 3 by 5": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 322300,
+    "size": 43368,
+    "sha256": "5cb4f223c3eae9a28602c7f9db8ad75ad3c4b9c6020f9282d4b823768eb6b734"
+  },
+  "knots/Turk's head 4 by 5": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 365668,
+    "size": 51178,
+    "sha256": "001318cfda7a2d41872e61d16738dadc6046cb645ed4510680a6d68391d4a35b"
+  },
+  "knots/Turk's head 5 by 4": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 416846,
+    "size": 58448,
+    "sha256": "109927d8081c284c91df2669eabbd30bcfe182373e2a143461d064cf9b57d695"
+  },
+  "knots/Hexagram link": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 475294,
+    "size": 26714,
+    "sha256": "aa2b906e65ca40023e0bdbdd9efb1fa4439241b0cd8fcae7ce0b183ab22dc434"
+  },
+  "knots/Valknut": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 502008,
+    "size": 33176,
+    "sha256": "3be7b534ca4b4927cb10e06b64795cb4696d4f73e402414f6af09da6dbffe5a7"
+  },
+  "knots/Three-link chain": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 535184,
+    "size": 19102,
+    "sha256": "c703f109d70e0f99811d2e65626dee64ceffa3bfd8f6a376e406358a020f5227"
+  },
+  "knots/Three-strand braid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 554286,
+    "size": 28594,
+    "sha256": "23ffa8faa45b5d5e88d30f6621be18ebd21a00ec4f0230b12f59f355c99d9cb9"
+  },
+  "knots/Four-strand braid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 582880,
+    "size": 37322,
+    "sha256": "fcb7c4f9dd5f1dc5dbcb6b4901eb291f95ac2470f675f163a79de202217da8e0"
+  },
+  "knots/Five-strand braid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 620202,
+    "size": 47660,
+    "sha256": "2ec1341bd22206029e0e96ada53dcb83948ce43f671cf0f6aba49b5c5fbd7982"
+  },
+  "knots/Triple overhand knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 667862,
+    "size": 27972,
+    "sha256": "089da5a3c4942c9089f137e5055d8dfd18594a5ac88522284118d039a234b567"
+  },
+  "knots/Pretzel knot": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-218.bin",
+    "offset": 695834,
+    "size": 44352,
+    "sha256": "fa5ffb94c3415ad7359679a55287095fa187cf2390ad51ec926585916f7cf3de"
   }
 }
