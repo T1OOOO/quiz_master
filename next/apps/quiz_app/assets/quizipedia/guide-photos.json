@@ -49646,5 +49646,915 @@
     "offset": 3550006,
     "size": 71750,
     "sha256": "569c3fa31a0b698180304e52b8722c0b5ae03451837fbccb3bb8b199ff6372de"
+  },
+  "writers/Walt Whitman": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "John White Alexander, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10068",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 7442,
+    "sha256": "5fdd7d33f4915c6d49291bb95e06c299b7f820b883fae4741d073f8d277f1437"
+  },
+  "writers/Nathaniel Hawthorne": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Emanuel Gottlieb Leutze, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.65.55",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 7442,
+    "size": 11224,
+    "sha256": "981cbba47f385a683063ae45947bd1b7bdad6894b1f17cdc1f9794777f85e838"
+  },
+  "writers/Henry David Thoreau": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Benjamin Dexter Maxham, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.72.119",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 18666,
+    "size": 18292,
+    "sha256": "fa1fac7f0f6ec2ac8129082a0211f6bc49a6d13ba11ddeab71eb60be550d9c8b"
+  },
+  "writers/Ralph Waldo Emerson": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "George Kendall Warren, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.79.21",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 36958,
+    "size": 20910,
+    "sha256": "354b117b4015c5588110b4c3b097619be83b39a609933ffc7bbc77241b2dd684"
+  },
+  "writers/Harriet Beecher Stowe": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Alanson Fisher, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.68.1",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 57868,
+    "size": 12098,
+    "sha256": "5cd72f8c732c14d17f7287814201d38b39d5b43c0bf2e4df9af0275d23332dc1"
+  },
+  "writers/Henry Wadsworth Longfellow": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Thomas Buchanan Read, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2017.20",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 69966,
+    "size": 8162,
+    "sha256": "f4eca8bb6837846eb6b15aaaeb30661bc44384b2f0862c474d408b3204daa7c8"
+  },
+  "writers/Washington Irving": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Daniel Huntington, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.69.23",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 78128,
+    "size": 31826,
+    "sha256": "41c525fafab5518d1e18dc7a14c06ce134c98d43f65400a04f6e3be50c21e8a8"
+  },
+  "writers/James Fenimore Cooper": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Charles Loring Elliott, Mathew B. Brady, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.66.97",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 109954,
+    "size": 8686,
+    "sha256": "5123f9fed554baa499dca513369cf6a67e410e5ceaeceb3be8e368dfb3c76044"
+  },
+  "writers/Louisa May Alcott": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "George Kendall Warren Studio, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_S_NPG.77.139",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 118640,
+    "size": 18274,
+    "sha256": "527df4e7a077aee16a11808129e737eb4f5de41cc2fd05378fae6e7d101e7564"
+  },
+  "writers/Henry James": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Ellen Gertrude Emmet Rand, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.98.74",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 136914,
+    "size": 15114,
+    "sha256": "ceba5dec754c152ab7ae746b0b7973ab95b7a3796b69797597f53ada8ddf013e"
+  },
+  "writers/Edith Wharton": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Edward Harrison May, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.82.136",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 152028,
+    "size": 23034,
+    "sha256": "7e384eb0ff869378ee0d7e0f2876b2fed43adcd797b832aa82b778df07265fbd"
+  },
+  "writers/Robert Frost": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Doris Ulmann, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_S_NPG.77.80",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 175062,
+    "size": 26934,
+    "sha256": "bf03f9f2d7926ac302617f522278493b07de32c147d5c65c280da7abc3097842"
+  },
+  "writers/Langston Hughes": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Underwood & Underwood, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2011.101",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 201996,
+    "size": 12354,
+    "sha256": "e25e10f9f3c44defedbbadec2509bbf7a056173caa54ab6a7adafe4fd01a5dd6"
+  },
+  "writers/Gertrude Stein": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Samuel Johnson Woolf, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.87.123",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 214350,
+    "size": 33708,
+    "sha256": "9e827dcef3276b17aca2a2c88e5b19a8707e515cde6ef537c4ab3cc011d8e317"
+  },
+  "writers/Theodore Dreiser": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Underwood & Underwood, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2007.287",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 248058,
+    "size": 24772,
+    "sha256": "5cb407d8c42ab8192e0c2a7b6f758185eca2e67aea3f9cfa1886da06385d062e"
+  },
+  "writers/Sinclair Lewis": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Oscar White, Pach Brothers Studio, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.93.388.23",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 272830,
+    "size": 23508,
+    "sha256": "346d0e632a44519002c095c32e93b40f31b27b220576f007b29b1618ea513c07"
+  },
+  "writers/Phillis Wheatley": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Unidentified Artist, A. Bell Publisher, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_S_NPG.88.51",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 296338,
+    "size": 91144,
+    "sha256": "c8ffc73aa235b4a44bf10de1f287ba5d5762caea37db376602720c03a988b30c"
+  },
+  "writers/Frederick Douglass": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Unidentified Artist, Elisha Livermore Hammond, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.74.45",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 387482,
+    "size": 8792,
+    "sha256": "ef16781b5c61a77a4c3dc3cc1c96485d49596d0badc86d72ad4b50a4dd77c48c"
+  },
+  "writers/George Bernard Shaw": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Frederick H. Evans, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/271764",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 396274,
+    "size": 7792,
+    "sha256": "42bf18b693646c29912d0b1c48b9555d9b35aabc6887410def1ff2bc7877ccd1"
+  },
+  "writers/William Butler Yeats": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Alvin Langdon Coburn, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_S_NPG.87.288.S",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 404066,
+    "size": 23866,
+    "sha256": "9551ceb0c5d176ddfcac66228f6c92d1d1e1b8d2d0f63c76b90376897dc73ac2"
+  },
+  "writers/Thomas Mann": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Samuel Johnson Woolf, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.78.TC557",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 427932,
+    "size": 23996,
+    "sha256": "7f17fed70adfc72737d1a54ab4f22e028281e9b1d2a6d540f85d26f124a6cf3f"
+  },
+  "writers/George Sand": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Luigi Calamatta, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/397349",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 451928,
+    "size": 47840,
+    "sha256": "814704e8f1e8ee2d1a099cbd6dffef0e054462a0a08e06be95d90184da55eff8"
+  },
+  "writers/Charles Baudelaire": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Goupil et Cie, Étienne Carjat, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/270956",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 499768,
+    "size": 10560,
+    "sha256": "c794439e74f71389cdb6668041e6848a9f3423102c188acb873de7a6c263878e"
+  },
+  "writers/Émile Zola": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Alexandre-Louis-Marie Charpentier, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/207880",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 510328,
+    "size": 28918,
+    "sha256": "379162184d9ab32a0138f1dca01cb46516473ae4b7966dd92b131f8e613c5a70"
+  },
+  "writers/Voltaire": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Godefroy Engelmann I, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk797400132-9f81-4480-8e2f-fc100f11d37d",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 539246,
+    "size": 68326,
+    "sha256": "a76c3f7797043cea7c4df2152c7d8f5b5f82bbc37f94000a1c1318ebd98d8a69"
+  },
+  "writers/Jean-Jacques Rousseau": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Pierre Michel Alix, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/639443",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 607572,
+    "size": 26350,
+    "sha256": "955d2f3b61db464b947a748110cbf4af10fb65db5c6561b18be1e7677a5413f8"
+  },
+  "writers/Denis Diderot": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Jean Antoine Houdon, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/205719",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 633922,
+    "size": 7834,
+    "sha256": "b2fe5b501f907620f64d91ee97ab7bfc72e4d74ad6eef4e0218a1aed9f321c3d"
+  },
+  "writers/Dante Alighieri": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Jan van der Straet, called Stradanus, Cornelis Galle I, Philips Galle, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/724632",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 641756,
+    "size": 92260,
+    "sha256": "8e7a6d14d6e272527fec8396f9c21273682f5ca9c89b8811a3879145cbaba56c"
+  },
+  "writers/Sophocles": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Paulus Pontius, Peter Paul Rubens, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/398619",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 734016,
+    "size": 93106,
+    "sha256": "ccf32dd7b4a6f1f0aee68122dd6b05160604acf60d29fbc7beb9149e1508f531"
+  },
+  "writers/Alexander Pope": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Joseph Nollekens, Louis François Roubiliac, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/206795",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 827122,
+    "size": 7822,
+    "sha256": "8d7bd3e5b942987ff9a4052e5389ff73a1477f55dc6b2cd4b6195cb1cc2c793c"
+  },
+  "writers/Jonathan Swift": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Nathaniel Bermingham, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/384761",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 834944,
+    "size": 73088,
+    "sha256": "6e1e416ea067a6f6c51132d9ceeca2af9d8c6c951a33f63d1a9f3ebd66713af0"
+  },
+  "writers/Robert Burns": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Henry S. Sadd, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://n2t.net/ark:/65665/vk72f4fc617-aaed-4111-b2dc-a23d63c9184a",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 908032,
+    "size": 15812,
+    "sha256": "e9cf529889b445a98d11c165299db1bd5360b54ed9e8d278d85d19d782ccb35d"
+  },
+  "writers/Robert Browning": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Julia Margaret Cameron, The Autotype Company, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/267768",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 923844,
+    "size": 23848,
+    "sha256": "16e4f77926b3c68b1ecf23c9b35e57463b67730794fc812030a70fdcb9392a92"
+  },
+  "writers/Torquato Tasso": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Anonymous, Federico Zuccaro (Zuccari), Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/654265",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 947692,
+    "size": 39832,
+    "sha256": "ac6a9a59d0c7b660611c6d10dc7468da85d76c45fe7888be0146d4d123a5b23d"
+  },
+  "writers/Michel de Montaigne": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Augustin de Saint-Aubin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/423179",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 987524,
+    "size": 76502,
+    "sha256": "f51ba86d599de537f257366b4fbee2d2bbe10163535490e8aaff12b2113c5382"
+  },
+  "writers/Stendhal": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Pierre Jean David d'Angers, Richard Frères, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/188467",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1064026,
+    "size": 31872,
+    "sha256": "caeecb99a400521ccee0a55dff2c6f2f192fab6285982ac606cd0e81ec97e9bb"
+  },
+  "writers/Stéphane Mallarmé": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Paul Gauguin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/337818",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1095898,
+    "size": 63930,
+    "sha256": "c6dd1a07e8650e32b03edf7580addfb2f368634f374ef4fca4b1319cb5cf85d2"
+  },
+  "writers/Alphonse de Lamartine": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Pierre Jean David d'Angers, Eck et Durand, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/236752",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1159828,
+    "size": 83052,
+    "sha256": "cd5124973d7d4ce9a41f219f082eddb02f3fc168028a039d073977700d586837"
+  },
+  "writers/Kahlil Gibran": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "F. Holland Day, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/267777",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1242880,
+    "size": 12570,
+    "sha256": "91ed692602666cec0c42a28d123db7b1e2d5b56055e7b8498d4584c2182c7e8f"
+  },
+  "composers/Duke Ellington": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "William Paul Gottlieb, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.92.58",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1255450,
+    "size": 41024,
+    "sha256": "c22162aa292101b7567e039c14b1e3e87327c89eee94de0f187045ac0e7c3db8"
+  },
+  "composers/John Philip Sousa": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Harry Franklin Waltman, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.69.24",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1296474,
+    "size": 22788,
+    "sha256": "920ace1603324e0d363164e04772824ab8e6586e153141d8fa87f6972bac5467"
+  },
+  "composers/Irving Berlin": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Pach Brothers Studio, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.93.388.3",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1319262,
+    "size": 14128,
+    "sha256": "19036d86901cd79fee1f68f021112f369309ed9bf4fd076ad8c4e999049b283d"
+  },
+  "composers/Louis Moreau Gottschalk": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "J. H. Bigelow, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_S_NPG.77.178",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1333390,
+    "size": 12728,
+    "sha256": "4e9ab15b5be5d69d1c0f592acf03093f558f3f59cc9e5652515712f3fe3f067f"
+  },
+  "composers/Gioachino Rossini": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Nadar, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/266902",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1346118,
+    "size": 12880,
+    "sha256": "9814eba7d27b5697f91ddf9086e8a9efb57156215426c3fd58dc6d1e1d26a0b7"
+  },
+  "composers/Charles Gounod": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Jules-Clément Chaplain, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/187538",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1358998,
+    "size": 31260,
+    "sha256": "2b5e999ad49188f4497bbd69fe7afd80fba72e46f90288df2b75f4087b764d4e"
+  },
+  "composers/Christoph Willibald Gluck": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Augustin de Saint-Aubin, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/423010",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1390258,
+    "size": 91084,
+    "sha256": "1b4baa41a4502415740412bd45d54c27b1ec03951db3b1d803c2ba976f10650b"
+  },
+  "composers/Jean-Baptiste Lully": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Augustin de Saint-Aubin, Charles Nicolas Cochin II, Gaspard Colignon, François Joullain, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/423192",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1481342,
+    "size": 138050,
+    "sha256": "3ce54cda1d97431c9b92ba825cd2bff0d4c6e9328ea478b69940934b1fda2d5e"
+  },
+  "composers/Giacomo Meyerbeer": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Pierre Jean David d'Angers, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/210060",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1619392,
+    "size": 44738,
+    "sha256": "0741c53a586d65d992bfd0d8da55d89d22f2ead0a113023acea7473628057d54"
+  },
+  "composers/Ignacy Jan Paderewski": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Emil Fuchs, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.78.257",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1664130,
+    "size": 62714,
+    "sha256": "5411e4346a8f117721f7ed03346ca43c3651d3611c12e7546c2eaeea57b01724"
+  },
+  "composers/André Grétry": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Jean-Baptiste Stouf, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/205107",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1726844,
+    "size": 14956,
+    "sha256": "371aa7b0ee55fb129ee6358eefe82239020a9f7a55a3823430b579ae00de9c54"
+  },
+  "composers/George M. Cohan": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Samuel Johnson Woolf, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.78.TC309",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1741800,
+    "size": 38862,
+    "sha256": "3ad38934ae992bb66d791049133ba6bc6158b2f3e4a5d2691e2b65cdcdab7d50"
+  },
+  "scientists/Benjamin Franklin": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Joseph Siffred Duplessis, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.87.43",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1780662,
+    "size": 11950,
+    "sha256": "12264328332421443e129fc92892d1bcf09b986abd2b63c0c9bb2d476e4d1a09"
+  },
+  "scientists/Thomas Edison": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Abraham Archibald Anderson, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.65.23",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1792612,
+    "size": 15648,
+    "sha256": "185af25985ce33cdb95fef2abcb27dfd0fce530a06d3d727a9fb848fc1835c0c"
+  },
+  "scientists/Alexander Graham Bell": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "John Wycliffe Lowes Forster, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.85.74",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1808260,
+    "size": 13914,
+    "sha256": "7b138be9ad4e3b79884f9914c1cd0bb99c9915352fbef82983eecf98f643cafe"
+  },
+  "scientists/Samuel Morse": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Edward Lind Morse, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.71.23",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1822174,
+    "size": 22572,
+    "sha256": "2bd2d8fb39d1b4216f883ece48ca28a77a174d93188efcf061bbf9fc415e7109"
+  },
+  "scientists/Joseph Henry": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Daniel Huntington, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2019.10",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1844746,
+    "size": 7004,
+    "sha256": "03a6ce28d4b3dd5ba65935703241ab353dbfd656f8528929f90d200249f26a61"
+  },
+  "scientists/Asa Gray": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "John Adams Whipple, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.77.174",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1851750,
+    "size": 17322,
+    "sha256": "4f72ef00057bc90496e2ebad0cd99b5a52b05a2e122fd5b942de248fc838dd1e"
+  },
+  "scientists/John James Audubon": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Unidentified Artist, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.65.67",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1869072,
+    "size": 24554,
+    "sha256": "90e36a46ef557f3c4c369a101c68e313c35fa75a74ba2c04d9650d5b93507dc4"
+  },
+  "scientists/George Washington Carver": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Clifton Johnson, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.92.156",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1893626,
+    "size": 70214,
+    "sha256": "5ec897bb9c529c2953a6f1e464e5ad7b931c5775ddf4d7860d62a8323e855b07"
+  },
+  "scientists/Robert Fulton": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Jean Antoine Houdon, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/207810",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1963840,
+    "size": 15728,
+    "sha256": "b60ab8876dfedf54bcbb5b12b840e9680b8a92cb54af01525a11ae34acf759de"
+  },
+  "scientists/Eli Whitney": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "David C. Hinman, Charles Bird King, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.86.86",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1979568,
+    "size": 44594,
+    "sha256": "46765a7d58731360510c35dee4f46797705d5525eefcb7b2bb72168df3384651"
+  },
+  "scientists/Samuel Colt": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Allen & Ginter, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/420646",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2024162,
+    "size": 48120,
+    "sha256": "f6abbd0abd4d4ba2a0243a72611cc6b65bbf319fd7ab1dfa265f2735e5898433"
+  },
+  "scientists/Cyrus McCormick": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Charles Loring Elliott, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.75.2",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2072282,
+    "size": 39956,
+    "sha256": "88bb562049dfec92bbc8acc1a913186f2f24e2fd9c4ecb2cfe118b011c76527b"
+  },
+  "scientists/Elias Howe": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Southworth and Hawes, Albert Sands Southworth, Josiah Johnson Hawes, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/268324",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2112238,
+    "size": 27992,
+    "sha256": "7b039adf31fb0c6356d8655801a615cf79fdfaaf576f936e8c1a8fdb28953a9a"
+  },
+  "scientists/Charles Goodyear": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Alexander Gardner, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.79.221",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2140230,
+    "size": 11944,
+    "sha256": "8ad9c08a3861d95744a85348ef9f0589cfc778f626d62dfbdc6e81bf12c61aff"
+  },
+  "scientists/Joseph Priestley": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Thomas Holloway, William Artaud, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.77.359",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2152174,
+    "size": 83668,
+    "sha256": "4bbecf4d72efb888bcd417683f700e771b6e4d3f324044920987f86a425491c6"
+  },
+  "scientists/David Rittenhouse": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Charles Willson Peale, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.98.73",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2235842,
+    "size": 18284,
+    "sha256": "5e13da247a28927d353048864fc14606b66abcec59c5877df030dc3d45f8e5a9"
+  },
+  "scientists/Benjamin Rush": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Edward Savage, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.86.178",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2254126,
+    "size": 14160,
+    "sha256": "26b7fc4a61ec83596106d27d1749cd570cbbf3872bae4ab3d51b9396d0632e53"
+  },
+  "scientists/Wilbur Wright": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Léon Bollée, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.91.101",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2268286,
+    "size": 25892,
+    "sha256": "1c076b3dd637bc2c929b0b568d458d5c7229198c151459f4dcc4a4f6398e2b01"
+  },
+  "scientists/George Eastman": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Nadar, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.68.11",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2294178,
+    "size": 9800,
+    "sha256": "3dc6f47f4cd36b6116247da06d04379cd016a7fbf68f73a7e464dae4640f4b4f"
+  },
+  "scientists/Luther Burbank": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Charles William Alisky, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.77.135",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2303978,
+    "size": 18244,
+    "sha256": "7d6ebe02fa71956bce55efcc109daafc331b0e5486a9d38206348b8a21d82ae8"
+  },
+  "scientists/George Westinghouse": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Joseph Gaylord Gessford, Gessford Studio, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.85.18",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2322222,
+    "size": 10202,
+    "sha256": "ed31392dce51c9546aa9ce6a8c85b50d845a97da300ca78085d06e99c4a2a8cd"
+  },
+  "scientists/Robert Millikan": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Samuel Johnson Woolf, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2008.102",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2332424,
+    "size": 28044,
+    "sha256": "aad66db53173f089cb9d08ca677c1d2190dcfbb31a104876aab95b1e830552fd"
+  },
+  "scientists/John Herschel": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Julia Margaret Cameron, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/283097",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2360468,
+    "size": 13984,
+    "sha256": "e8aed1ed18f12140a70174f7f5a425a3280eee01abc9f11e7a864457f801953d"
+  },
+  "scientists/William James": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Vistus Balch, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_S_NPG.78.148",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2374452,
+    "size": 16932,
+    "sha256": "a82e52dfcdc5e0c4fbf68cc5697794b808443ffffcf874cb2112054a398e31f6"
+  },
+  "scientists/John Dewey": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Samuel Johnson Woolf, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.87.181",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2391384,
+    "size": 35372,
+    "sha256": "a911b73bf9ea6e20b259d7c438d906e28027a8052f5c561ed1a5170aeea7bd57"
+  },
+  "scientists/Elizabeth Blackwell": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "William Arthur Thomas, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2020.44",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2426756,
+    "size": 13734,
+    "sha256": "afa556ec4a92467a677bf4ea6251864d0a9bd3e627a5944abe5d73415464dfb8"
+  },
+  "scientists/James Dwight Dana": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Rudolf Hoffmann, Mathew B. Brady, J. Haller, George Andre Lenoir, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.88.26",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2440490,
+    "size": 32756,
+    "sha256": "0eb5441f340f860023ea00acf46a39dc249d78785f15bf85fc828008706120d0"
+  },
+  "scientists/Count Rumford": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Joseph Peter Paul Rauschmayr, Georg Dillis, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.77.98",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2473246,
+    "size": 74414,
+    "sha256": "a7b6a4b3bcff229d0233f74477c226f3bc93573bfc87b5a44c51f26048b09acd"
+  },
+  "scientists/James Watt": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "William Wyon, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/210261",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2547660,
+    "size": 25948,
+    "sha256": "dd48518ae43dfceeb68083e23d4ecf1e1a007789f034a54181830031a690af14"
+  },
+  "scientists/Comte de Buffon": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Jean Antoine Houdon, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/205514",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2573608,
+    "size": 10864,
+    "sha256": "a93b71d83dcca405433900002f7f49ad5f8d89f4ba330699eb3c2265e945f91f"
+  },
+  "scientists/Galileo Galilei": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Francesco Villamena, Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/358902",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2584472,
+    "size": 65824,
+    "sha256": "9aa48672c016089bf29cbdea3d067184d0f4c9c97d79315d658cb95c2a8b9029"
+  },
+  "scientists/Clara Barton": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Mathew B. Brady, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2013.2",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2650296,
+    "size": 19904,
+    "sha256": "84e8d34dc8d4726a9f9b87ec285bb209168ca5da472775c093cae1bef40b68c2"
+  },
+  "explorers/Meriwether Lewis": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Charles Balthazar Julien Févret de Saint-Mémin, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2019.219",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2670200,
+    "size": 11776,
+    "sha256": "1c6f1591e15abde581b24d5d7418f5d30e7e14d3698f2d6ce287ed51bf2f6d42"
+  },
+  "explorers/William Clark": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "George Catlin, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.71.36",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2681976,
+    "size": 11926,
+    "sha256": "0d57c225763673bf3b52d2cd9a1a2c7acce3688e9766476f690376ebdc570f58"
+  },
+  "explorers/John Smith": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Unidentified Artist, Simon van de Passe, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.72.113",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2693902,
+    "size": 106600,
+    "sha256": "c506dd2a205a9aaf2fe0832fd87d4ff95426b021675c975e616d47280fad87fb"
+  },
+  "explorers/Daniel Boone": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Chester Harding, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.2015.102",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2800502,
+    "size": 10830,
+    "sha256": "6f619ce6c8819b1b6e8dff1e33b050049cb19b43ba5c0d64018359cf82a00559"
+  },
+  "explorers/John C. Frémont": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Ehrgott & Forbriger Lithography Company, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.99.126.18",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2811332,
+    "size": 33840,
+    "sha256": "1016abb787e61736d758e7cac82cd71bc640dde1bc2875945d2f806c0ed3fa56"
+  },
+  "explorers/Elisha Kent Kane": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Giuseppe Fagnani, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.68.45",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2845172,
+    "size": 9746,
+    "sha256": "85aae298f9fd9d2d6a4022a8eeedd1789222ac3d0786ab9f1f549be023fe7e06"
+  },
+  "explorers/Richard E. Byrd": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Richard B. Adam, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.91.1",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2854918,
+    "size": 49352,
+    "sha256": "a13dec821b811c55dd5aaff6f432011c28b587381ee4d1a63108a319b9cc2819"
+  },
+  "explorers/John Muir": {
+    "asset": "assets/quizipedia/guide-photos/add-212.bin",
+    "author": "Orlando Rouland, National Portrait Gallery, Washington",
+    "license": "CC0 1.0",
+    "source": "https://npg.si.edu/object/npg_NPG.65.79",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 2904270,
+    "size": 12618,
+    "sha256": "ddc9b1088ffae8e10aa3dd3065058416b90ae06838c56be7c66b92634003ae1d"
   }
 }
