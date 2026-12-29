@@ -39,6 +39,12 @@ void main() {
           reason: id,
         );
         final kind = visual!.first;
+        // A Windows file lookup accepts separators that fail in asset URLs.
+        for (final value in visual.whereType<String>()) {
+          if (value.startsWith('assets')) {
+            expect(value, isNot(contains(r'\')), reason: '$id · $value');
+          }
+        }
         expect(
           const {
             'photo',

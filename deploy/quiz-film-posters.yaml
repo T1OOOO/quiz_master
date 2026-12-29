@@ -1,0 +1,30 @@
+# Optional production overlay for the public film gallery. The reader fetches
+# 50 covers at once. Keep the same sustained rate as the main ingress.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: quiz-poster-rate-limit
+  namespace: quiz-master
+spec:
+  rateLimit:
+    average: 20
+    burst: 64
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: quiz-film-posters
+  namespace: quiz-master
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`quiz.kotopedia.org`) && Method(`GET`) && PathPrefix(`/assets/assets/quizipedia/cinema_posters/`)
+      middlewares:
+        - name: quiz-poster-rate-limit
+      services:
+        - name: quiz-master
+          port: 80
+  tls:
+    secretName: quiz-master-tls
