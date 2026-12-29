@@ -1333,6 +1333,14 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.nightlife_outlined,
   ),
   _VarietyItem.guide(
+    id: 'knotart',
+    title: 'Узлы в искусстве',
+    description:
+        'Амулеты, украшения, сети и канаты с узлами из музейных собраний',
+    section: 'Культура и досуг',
+    icon: Icons.all_inclusive_rounded,
+  ),
+  _VarietyItem.guide(
     id: 'knots',
     title: 'Узлы',
     description: 'Морские, альпинистские, рыбацкие и декоративные',

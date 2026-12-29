@@ -14124,6 +14124,42 @@
       "source": "https://en.wikipedia.org/wiki/(−2,3,7)_pretzel_knot",
       "clue": "Три жгута с двумя, тремя и семью перекрестьями в одной петле",
       "clueEn": "Three twisted columns of two, three and seven crossings in one loop"
+    },
+    {
+      "ru": "Замкнутая цепь из четырёх колец",
+      "en": "Closed chain of four rings",
+      "text": "Возьмите короткую цепочку из четырёх звеньев и сцепите первое с последним: у неё больше нет ни начала, ни конца. Каждое кольцо держится только за двух соседей и никак не касается того, что напротив. Разрежьте любое, и остальные три останутся обычной открытой цепочкой, а вот кольца Борромео от такого разреза рассыпаются все. На чертеже две жёлтые петли, синяя и красная образуют подобие рамки. По такому же принципу собран браслет, застёгнутый на руке.",
+      "english": "Take a short chain of four links and hook the first to the last: now it has neither a beginning nor an end. Every ring holds only its two neighbours and never touches the one opposite. Cut any of them and the other three remain an ordinary open chain, whereas a cut through the Borromean rings sets them all free. In the drawing two yellow loops, a blue one and a red one form a kind of frame. A chain bracelet fastened round the wrist is built the same way.",
+      "source": "https://en.wikipedia.org/wiki/Link_(knot_theory)",
+      "clue": "Четыре петли по кругу, и каждая держится только за двух соседок",
+      "clueEn": "Four loops in a circle, each holding on to its two neighbours alone"
+    },
+    {
+      "ru": "Замкнутая цепь из пяти колец",
+      "en": "Closed chain of five rings",
+      "text": "Пять петель идут по кругу, как звенья ожерелья, и последняя продета в первую. В математике такую фигуру называют зацеплением: это несколько замкнутых верёвок, которые нельзя растащить, ничего не разрезав. Соседи пересекаются дважды, поэтому на плоском рисунке десять перекрёстков. Верёвочную модель можно перекрутить, и она будет выглядеть иначе, хотя порядок сцепления сохранится. Кольчужники делают из таких кружков плетёные украшения, добавляя ряд за рядом.",
+      "english": "Five loops run in a circle like the links of a necklace, and the last one passes through the first. Mathematicians call such a figure a link: several closed ropes that cannot be pulled apart without cutting. Neighbours cross twice, so the flat drawing has ten crossings. A rope model can be twisted until it looks quite different, yet the order of the linking stays the same. Makers of chain mail turn circles like this into woven jewellery, adding one row after another.",
+      "source": "https://en.wikipedia.org/wiki/Link_(knot_theory)",
+      "clue": "Ожерелье из пяти петель, где последняя продета в первую",
+      "clueEn": "A necklace of five loops in which the last one passes through the first"
+    },
+    {
+      "ru": "Коса из шести прядей",
+      "en": "Six-strand braid",
+      "text": "Чем больше прядей, тем шире и площе выходит плетение: здесь их шесть, и получается уже не шнур, а лента. Каждая нить идёт наискосок к краю, проходя то над соседкой, то под ней, а у кромки разворачивается обратно. Для наглядности пряди окрашены в три цвета. Косы из шести полос теста пекут на праздничный стол, а из тонких ремешков плетут пояса и поводья. Начинающим советуют закрепить верх и следить, чтобы натяжение было одинаковым.",
+      "english": "The more strands there are, the wider and flatter the plait: with six of them it is a ribbon rather than a cord. Each strand slants towards the edge, passing over one neighbour and under the next, and turns back when it reaches the border. Three colours make the paths easier to follow. Loaves plaited from six strips of dough are baked for festive tables, and thin leather straps are worked into belts and reins. Beginners are told to fix the top and keep the tension even.",
+      "source": "https://en.wikipedia.org/wiki/Braid",
+      "clue": "Плоская лента, где полдюжины нитей ходят наискосок от края к краю",
+      "clueEn": "A flat ribbon in which half a dozen threads slant from edge to edge"
+    },
+    {
+      "ru": "Коса из семи прядей",
+      "en": "Seven-strand braid",
+      "text": "Нечётное число прядей удобно тем, что одна всегда свободна: её поочерёдно ведут к середине то справа, то слева. Семь полос дают широкую тесьму с ровным узором ёлочкой, который хорошо виден на соломе. Из длинных соломенных лент такого рода мастерицы сшивали по спирали поля и тульи летних шляп. Проследите на рисунке за красной нитью: она доходит до кромки, огибает её и возвращается. Переплетение держится само, без узлов, пока закреплены оба конца.",
+      "english": "An odd number of strands is handy because one is always free: it is led to the middle from the right and from the left in turn. Seven strips make a wide band with an even herringbone pattern that shows up well in straw. Long straw ribbons were sewn in a spiral to form the brims and crowns of summer hats. Follow the red strand in the drawing: it runs to the edge, bends round it and comes back. The weave holds by itself, without knots, as long as both ends are fixed.",
+      "source": "https://en.wikipedia.org/wiki/Braid",
+      "clue": "Широкая тесьма с узором ёлочкой, какую сшивали в соломенные шляпы",
+      "clueEn": "A wide herringbone band of the sort once sewn into straw hats"
     }
   ],
   "patterns": [
@@ -29251,6 +29287,413 @@
       "source": "https://en.wikipedia.org/wiki/Lerma_River",
       "clue": "Башня и купол на холме отражаются в реке с барками у берега",
       "clueEn": "A tower and dome on a hill mirrored in a river with dark barges"
+    }
+  ],
+  "knotart": [
+    {
+      "ru": "Узел Исиды",
+      "en": "Isis knot",
+      "text": "Красно-коричневая яшма превращена в фигурку, похожую на анх с опущенными вдоль боков перекладинами. Это тиет, завязанная петлёй лента, которую египтяне связывали с богиней Исидой. Складки и концы ткани намечены тонкими резными линиями. Амулет сделан примерно в 1550-1275 годах до н. э. «Книга мёртвых» велела класть такой знак из красной яшмы на шею умершего и сравнивала его цвет с кровью самой богини, дарующей защиту.",
+      "english": "Reddish-brown jasper has been shaped into a figure resembling an ankh whose side arms hang down. This is the tyet, a looped and tied sash that Egyptians connected with the goddess Isis. Fine incised lines mark the folds and ends of the cloth. The amulet dates from about 1550 to 1275 BC. The Book of the Dead called for such a sign of red jasper to be placed at the neck of the deceased and linked its colour to the blood of the protecting goddess.",
+      "source": "https://en.wikipedia.org/wiki/Tyet",
+      "clue": "Египетский оберег из красного камня: петля наверху и опущенные концы ленты.",
+      "clueEn": "An Egyptian red stone charm with a loop on top and sash ends hanging down."
+    },
+    {
+      "ru": "Амулет-узел «тьес»",
+      "en": "Tjes knot amulet",
+      "text": "Из тёмного эбенового дерева вырезаны два толстых шнура, сцепленные петлями так же, как в привычном прямом узле. Египтяне называли такой знак «тьес», и само это слово означало узел. Концы расширяются плоскими лопастями, на которых процарапаны иероглифы, а внизу виден картуш, овальная рамка царского имени. Вещь создана около 1479-1458 годов до н. э. Завязывание и развязывание узлов играло заметную роль в египетских защитных заклинаниях.",
+      "english": "Two thick cords carved from dark ebony loop through each other just as they do in the familiar reef knot. Egyptians called this sign tjes, a word that itself meant a knot. The ends widen into flat blades scratched with hieroglyphs, and near the bottom sits a cartouche, the oval frame reserved for a royal name. The piece was made around 1479 to 1458 BC. Tying and loosening knots played a notable part in Egyptian protective spells.",
+      "source": "https://en.wikipedia.org/wiki/Reef_knot",
+      "clue": "Оберег из чёрного дерева: два сцепленных шнура и овал с царским именем.",
+      "clueEn": "An ebony charm of two interlocked cords, marked with a royal name in an oval."
+    },
+    {
+      "ru": "Застёжка царевны Сит-Хатхор-Юнет",
+      "en": "Clasp of Princess Sithathoryunet",
+      "text": "Крошечная золотая застёжка повторяет две петли шнура, стянутые друг с другом, причём каждую прядь мастер покрыл ровными поперечными валиками. Наверху заметны два круглых отверстия. Украшение принадлежало царевне Сит-Хатхор-Юнет из XII династии и изготовлено примерно в 1887-1813 годах до н. э. Её гробницу в Лахуне археологи исследовали в 1914 году и нашли там знаменитый набор драгоценностей. Мягкая верёвка здесь навсегда застыла в металле.",
+      "english": "This tiny gold clasp copies two loops of cord drawn tight against one another, and the goldsmith covered every strand with even crosswise ridges. Two round holes can be seen at the top. It belonged to Princess Sithathoryunet of the Twelfth Dynasty and was made around 1887 to 1813 BC. Archaeologists explored her tomb at Lahun in 1914 and recovered a celebrated set of jewels there. Here a soft rope has been frozen for good in precious metal.",
+      "source": "https://en.wikipedia.org/wiki/Sithathoriunet",
+      "clue": "Маленькая золотая деталь убора египетской царевны в виде стянутых петель.",
+      "clueEn": "A small gold fastener of drawn loops from an Egyptian princess's jewels."
+    },
+    {
+      "ru": "Модель узла из гробницы Хатшепсут",
+      "en": "Hatshepsut's model knot",
+      "text": "Перед нами не настоящая верёвка, а деревянная модель узла, обтянутая листовым золотом. Два шнура переплетаются посередине, а их концы расходятся плоскими расширениями; местами позолота осыпалась и открыла основу. Вещица происходит из закладного клада гробницы женщины-фараона Хатшепсут и относится примерно к 1479-1458 годам до н. э. Такие наборы миниатюр и инструментов зарывали в начале строительства, освящая будущее сооружение.",
+      "english": "No real rope is involved here: the knot is a wooden model wrapped in gold leaf. Two cords cross in the middle and their ends spread into flat tips, while patches of lost gilding reveal the material underneath. The little object comes from a foundation deposit for the tomb of Hatshepsut, a woman who ruled as pharaoh, and dates from about 1479 to 1458 BC. Such sets of miniatures and tools were buried as building began, to consecrate the work to come.",
+      "source": "https://en.wikipedia.org/wiki/Hatshepsut",
+      "clue": "Позолоченная деревяшка из клада, зарытого перед стройкой царской гробницы.",
+      "clueEn": "A gilded piece of wood buried as work began on the tomb of a female pharaoh."
+    },
+    {
+      "ru": "Египетские браслеты-узелки",
+      "en": "Egyptian knot bracelets",
+      "text": "Четыре серебряных обруча лежат на музейной подставке разомкнутыми половинками. Каждую составляют двойные проволоки, согнутые в петли, а у правого верхнего браслета посередине хорошо виден узел, похожий на восьмёрку. Они сделаны в Египте около 1850-1775 годов до н. э. и со временем почти почернели. Нынешний тёмный вид обманчив: в ранние эпохи египтяне нередко ценили привозное серебро даже выше золота.",
+      "english": "Four silver hoops rest on a museum stand, opened into halves. Each is built from doubled wire bent into loops, and the one at the upper right clearly shows a knot shaped rather like a figure eight in its middle. They were made in Egypt around 1850 to 1775 BC and have since turned almost black. Their dark look today is deceptive, for in early periods Egyptians often prized imported silver even more highly than gold.",
+      "source": "https://en.wikipedia.org/wiki/Jewellery_of_ancient_Egypt",
+      "clue": "Потемневшие серебряные украшения для запястий из двойной гнутой проволоки.",
+      "clueEn": "Darkened silver wrist ornaments made of doubled wire bent into loops."
+    },
+    {
+      "ru": "Браслет с узелками и оком Хора",
+      "en": "Knotted bracelet with an eye amulet",
+      "text": "Тонкий льняной шнурок по всему кругу усеян плотными узелками, а внизу на него нанизан маленький голубой амулет из фаянса. Это уджат, око бога Хора, повреждённое в борьбе с Сетом и затем исцелённое, поэтому египтяне видели в нём знак целости и защиты. Браслет изготовлен примерно в 1000-945 годах до н. э. Узлы в египетской магии нередко завязывали, произнося заклинания. Удивительно, что хрупкая нить пережила тысячелетия.",
+      "english": "A slender linen string is studded all round with tight little knots, and a small blue faience charm hangs threaded at the bottom. It is a wedjat, the eye of the god Horus, injured in his struggle with Seth and then made whole, so Egyptians saw in it a sign of soundness and protection. The bracelet dates from about 1000 to 945 BC. In Egyptian magic knots were often tied while spells were spoken. Remarkably, this fragile thread has outlasted millennia.",
+      "source": "https://en.wikipedia.org/wiki/Eye_of_Horus",
+      "clue": "Льняная нить для запястья с рядом бугорков и голубым глазком из фаянса.",
+      "clueEn": "A linen wrist string full of tiny bumps, carrying a blue faience eye."
+    },
+    {
+      "ru": "Золотая повязка с Геракловым узлом",
+      "en": "Fillet with a Heracles knot",
+      "text": "Два длинных плетёных золотых шнура сходятся к крупному узлу с цветком в середине. По бокам его держат головки животных, а вниз свисают кисточки из цепочек с крошечными колокольчатыми цветами. Такую повязку греческие мастера сделали в конце IV или в III веке до н. э. Узел Геракла, по устройству тот же прямой, считался оберегом. У римлян им завязывали пояс невесты, и развязать его полагалось молодому мужу.",
+      "english": "Two long plaited gold cords run towards a large knot with a flower at its centre. Animal heads grip it on either side, and below them hang tassels of fine chains ending in tiny bell-like blossoms. Greek craftsmen made this headband in the late fourth or the third century BC. The Heracles knot, built like a reef knot, was regarded as a charm against harm. Among the Romans it tied a bride's girdle, which her new husband was expected to undo.",
+      "source": "https://en.wikipedia.org/wiki/Hercules_knot",
+      "clue": "Греческое золотое украшение для головы с цветком в петлях и кисточками.",
+      "clueEn": "A Greek golden head ornament with a blossom inside its loops and tassels."
+    },
+    {
+      "ru": "Браслет с Геракловым узлом и гранатами",
+      "en": "Armband with a Heracles knot",
+      "text": "Ажурный золотой обруч оплетён извилистыми стеблями с листьями и гроздьями, а спереди красуется крупный узел из тёмно-красных гранатов. В его середине зеленеет изумруд, вокруг рассыпаны золотые розетки, кое-где сохранилась эмаль. Греческие ювелиры создали эту вещь в III-II веках до н. э. Мотив связывали с Гераклом, непобедимым героем мифов. Яркие цветные камни особенно полюбились мастерам после походов Александра на Восток.",
+      "english": "An openwork gold hoop is filled with winding stems, leaves and clusters, and at the front sits a bold knot inlaid with deep red garnets. An emerald glows green at its heart, golden rosettes are scattered around it, and traces of enamel survive. Greek jewellers created the piece in the third or second century BC. The motif was linked with Heracles, the unconquerable hero of myth. Vivid coloured stones became a special favourite after Alexander's eastern campaigns.",
+      "source": "https://en.wikipedia.org/wiki/Hercules_knot",
+      "clue": "Ажурное золотое украшение на руку с красными вставками и зелёным камнем.",
+      "clueEn": "An openwork gold arm ornament with red inlays and a single green stone."
+    },
+    {
+      "ru": "Витой золотой браслет с узлом",
+      "en": "Twisted gold bracelet with a knot",
+      "text": "Два массивных золотых жгута, свитых спиралью, образуют двойное кольцо, похожее на корабельный канат. Спереди их соединяет ажурная вставка: петли из гладких и зернёных полосок сцеплены узлом Геракла, а по краям сидят круглые кнопки. Браслет происходит из Египта и относится ко II веку н. э., когда страной правил Рим. Греческий по происхождению мотив оставался модным спустя столетия после эпохи эллинистических царей.",
+      "english": "Two heavy gold strands twisted into spirals form a double ring that recalls a ship's rope. At the front they are joined by an open panel where loops of smooth and beaded bands interlock in a Heracles knot, with round studs at either end. The bracelet comes from Egypt and dates to the second century AD, when Rome governed the country. A motif of Greek origin was thus still in fashion centuries after the age of the Hellenistic kings.",
+      "source": "https://en.wikipedia.org/wiki/Hercules_knot",
+      "clue": "Двойное золотое кольцо на запястье из свитых жгутов времён римского Египта.",
+      "clueEn": "A double golden wrist ring of spiral strands from Egypt under Roman rule."
+    },
+    {
+      "ru": "Жезл с узлами Геракла",
+      "en": "Staff with Heracles knots",
+      "text": "На старом чёрно-белом снимке виден тонкий бронзовый стержень с необычными концами. Сверху переплетённые петли образуют объёмный узел, над которым поднимается фигурка животного, похожего на коня, а снизу стержень завершается маленькой кистью руки. Работа относится к сасанидскому Ирану и датируется примерно III-VI веками. Возможно, предмет служил знаком достоинства, хотя точное его назначение по одному облику определить нельзя.",
+      "english": "An old black-and-white photograph shows a slim bronze rod with unusual ends. At the top, intertwined loops build a rounded knot beneath the figure of an animal that looks like a horse, while the bottom finishes in a small human hand. The work belongs to Sasanian Iran and is dated to roughly the third to sixth century AD. It may have served as a mark of dignity, although its exact purpose cannot be settled from its appearance alone.",
+      "source": "https://en.wikipedia.org/wiki/Staff_of_office",
+      "clue": "Тонкий бронзовый прут с петлями и зверем наверху и ладонью на другом конце.",
+      "clueEn": "A thin bronze rod topped by loops and a beast, ending below in a tiny hand."
+    },
+    {
+      "ru": "Александр разрубает гордиев узел",
+      "en": "Alexander cuts the Gordian knot",
+      "text": "Офорт Антонио Темпесты 1608 года переносит зрителя к колоннам, где среди леса копий Александр стоит у богато украшенной повозки. Её дышло обмотано верёвкой, в руке царя опущенный клинок, а восточные сановники в тюрбанах наблюдают за ним. Латинские стихи внизу напоминают пророчество: распутавшему узел обещана власть над землями. По преданию, это случилось в Гордии в 333 году до н. э.; иные авторы писали, что царь лишь вынул штырь.",
+      "english": "Antonio Tempesta's etching of 1608 takes the viewer to a colonnade where, before a forest of spears, Alexander stands beside a richly carved cart. Rope is wound about its pole, the king holds a lowered blade, and turbaned dignitaries look on. Latin verses below recall the prophecy that whoever undid the knot would rule the lands. Tradition places the episode at Gordium in 333 BC, though some ancient writers said he merely pulled out a pin.",
+      "source": "https://en.wikipedia.org/wiki/Gordian_Knot",
+      "clue": "Старинный офорт: молодой царь с мечом у повозки разом решает загадку.",
+      "clueEn": "An old etching in which a young king with a sword settles a riddle by a cart."
+    },
+    {
+      "ru": "Нефритовый дракон, свёрнутый узлом",
+      "en": "Knotted dragon of jade",
+      "text": "Тело этого нефритового зверя выглядит как туго свитая верёвка, замкнутая в кольцо и завязанная внизу настоящим на вид узлом. Голова с раскрытой пастью ложится поперёк загнутого хвоста, а маленькое сквозное отверстие позволяло подвешивать вещь. Подвеску сделали в Китае в III веке до н. э., в конце эпохи Сражающихся царств. Нефрит слишком твёрд для ножа: такие изгибы терпеливо вытачивали и шлифовали абразивами.",
+      "english": "The body of this nephrite beast looks like a tightly twisted rope bent into a ring and tied at the bottom in a lifelike knot. Its open-jawed head lies across the curled tail, and a small drilled hole allowed the piece to be hung. The pendant was made in China in the third century BC, near the close of the Warring States period. Jade is too hard for a knife to cut, so curves like these had to be patiently ground and polished with abrasives.",
+      "source": "https://en.wikipedia.org/wiki/Chinese_jade",
+      "clue": "Китайская каменная подвеска: змеевидное чудище из витого жгута, кольцом.",
+      "clueEn": "A Chinese stone pendant: a serpentine beast of twisted rope curled in a ring."
+    },
+    {
+      "ru": "Поясной крючок с плетением драконов",
+      "en": "Belt hook with dragon interlace",
+      "text": "Широкая пластина этого бронзового крючка покрыта золотыми телами драконов, которые изгибаются под прямыми углами и проходят друг под другом. Между ними мерцают мелкие серебряные точки, а глазастые морды повторяются почти зеркально. Вещь изготовлена в Китае в IV веке до н. э., длина её около двенадцати сантиметров. Такими крючками, по-китайски дайгоу, застёгивали пояс, и дорогая инкрустация показывала положение владельца.",
+      "english": "Golden dragon bodies cover the broad plate of this bronze hook, turning at sharp angles and passing beneath one another. Tiny silver dots glitter between them, and wide-eyed faces repeat in near mirror symmetry. It was made in China in the fourth century BC and measures about twelve centimetres long. Hooks of this kind, called daigou in Chinese, fastened a belt, and costly inlay of this sort advertised the standing of the person wearing it.",
+      "source": "https://en.wikipedia.org/wiki/Belt_hook",
+      "clue": "Деталь китайского пояса в форме лопатки с золотыми переплетёнными чудищами.",
+      "clueEn": "A spade-shaped Chinese waist fitting with golden beasts woven together."
+    },
+    {
+      "ru": "Крючок для одежды с плетёным узором",
+      "en": "Inlaid hook with interlace",
+      "text": "Узкое бронзовое изделие напоминает вытянутую каплю, переходящую в тонкую шейку с головкой зверя на конце. Всю выпуклую поверхность заполняют золотые ленты и мелкие завитки, которые ветвятся, сходятся и сплетаются вдоль оси. Мастера из Китая выполнили эту инкрустацию в V-IV веках до н. э. Предмет чуть длиннее десяти сантиметров служил застёжкой одежды. Зелёные и тёмные пятна на металле появились за долгие столетия.",
+      "english": "This narrow bronze piece resembles a stretched drop that tapers into a slim neck ending in a small animal head. Its whole rounded surface is filled with gold ribbons and fine curls that branch, meet and plait themselves along the central line. Chinese craftsmen executed the inlay in the fifth or fourth century BC. Little more than ten centimetres long, the object served to fasten a garment. Green and dark patches on the metal have built up over many centuries.",
+      "source": "https://en.wikipedia.org/wiki/Belt_hook",
+      "clue": "Узкая китайская застёжка с головкой зверя и золотыми завитками по бронзе.",
+      "clueEn": "A narrow Chinese fastener with an animal head and gold curls on bronze."
+    },
+    {
+      "ru": "Чаша с драконами в узле",
+      "en": "Bowl with knotted dragons",
+      "text": "Бирюзовая глазурь и чёрная роспись скрывают на дне этого сосуда длинные драконьи тела, свивающиеся вокруг середины. Время покрыло поверхность сеткой трещинок и белёсыми пятнами, поэтому сплетение приходится разглядывать терпеливо. Чашу сделали в Сирии в XII веке из кашина, массы на основе толчёного кварца с добавками глины и стекла. По краю идёт полоса повторяющегося орнамента, обрамляющая фантастических существ.",
+      "english": "Beneath turquoise glaze and black painting, long dragon bodies wind around the middle of this vessel. Time has spread a web of crackle and pale patches over the surface, so the tangle has to be traced with patience. The bowl was made in Syria in the twelfth century from stonepaste, a body of ground quartz with a little clay and glass. A band of repeating ornament runs round the rim and frames the fabulous creatures within.",
+      "source": "https://en.wikipedia.org/wiki/Persian_pottery_from_the_Islamic_period",
+      "clue": "Бирюзовая сирийская посуда с переплетёнными змееподобными чудищами внутри.",
+      "clueEn": "Turquoise Syrian pottery with serpentine monsters tangled inside it."
+    },
+    {
+      "ru": "Чаша с узлом-медальоном",
+      "en": "Bowl with a knotted medallion",
+      "text": "На почти чёрном дне этой глиняной чаши светлая лента завязана в один замысловатый узел: петли ныряют друг под друга, а по краям торчат завитки и острые уголки. Вдоль борта бежит вторая плетёнка, похожая на косу. Сосуд сделан в Иране в X веке, когда на востоке страны правили Саманиды. Мастер расписал его жидкими глинами, чёрной и белой, и покрыл прозрачной глазурью. Пустое тёмное поле вокруг медальона делает узор ещё ярче.",
+      "english": "On the almost black floor of this earthenware bowl a pale band is tied into one intricate knot, its loops diving under each other while curls and sharp corners stick out around it. A second plait, much like a braid, runs along the wall. The vessel was made in Iran in the tenth century, when the Samanids ruled the east of the country. The potter decorated it in black and white slip under a clear glaze. The bare dark field around it makes the design glow.",
+      "source": "https://en.wikipedia.org/wiki/Samanid_Empire",
+      "clue": "Тёмный сосуд, в центре которого светлая лента завязана в замысловатый узор.",
+      "clueEn": "A dark vessel with a pale band tied into an intricate design at its centre."
+    },
+    {
+      "ru": "Подсвечник со сплетёнными драконами",
+      "en": "Candlestick with interlacing dragons",
+      "text": "Латунный усечённый конус опоясан тремя зигзагами инкрустации, и в среднем из них длинные тела драконов скручены в тугие узлы. Это основание большого подсвечника, верхняя часть которого на снимке отсутствует. Его изготовили в первой половине или середине XIII века в северном Ираке, юго-восточной Турции или Сирии. Мастер вбил в металл серебро и медь, а фон заполнил мелкими побегами, так что чудовищ не сразу отличишь от растений.",
+      "english": "Three zigzags of inlay circle this brass cone, and in the middle one the long bodies of dragons are twisted into tight knots. It is the base of a large candlestick, whose upper part is missing from the picture. It was made in the early to mid thirteenth century in northern Iraq, south-eastern Turkey or Syria. The craftsman set silver and copper into the metal and filled the ground with tiny scrolls, so the monsters are not easy to tell apart from the plants.",
+      "source": "https://en.wikipedia.org/wiki/Islamic_metalwork",
+      "clue": "Латунная основа для свечи, где тела чудовищ скручены в узлы.",
+      "clueEn": "A brass stand for a candle where the bodies of monsters are tied in knots."
+    },
+    {
+      "ru": "Каменная панель с геометрическим плетением",
+      "en": "Stone panel with geometric interlace",
+      "text": "Белые полоски камня пересекаются, ломаются под углом и складываются в сеть звёзд и многоугольников, по которой взгляд бродит без конца. Эту стенную панель набрали в Египте XV века, при мамлюках, из разноцветного мрамора: тёмно-красного, чёрного, жёлтого и белого. В сердцевинах многих звёзд сидят зеленоватые вставки. Узор строился с помощью циркуля и линейки, и его можно мысленно продолжать за рамку во все стороны, словно перед нами лишь окошко в огромный орнамент.",
+      "english": "White strips of stone cross, turn at sharp angles and build a web of stars and polygons in which the eye can wander endlessly. This wall panel was assembled in fifteenth-century Egypt, under the Mamluks, from coloured marble in deep red, black, yellow and white. Greenish insets sit at the hearts of many stars. Designs of this kind were laid out with compass and ruler, and one can imagine it running on past the frame into a vast ornament.",
+      "source": "https://en.wikipedia.org/wiki/Islamic_geometric_patterns",
+      "clue": "Мраморная мозаика мамлюкской эпохи: белые линии сплетают звёзды.",
+      "clueEn": "Coloured marble mosaic in which white lines weave a field of stars."
+    },
+    {
+      "ru": "Консоль со сплетёнными акробатами",
+      "en": "Corbel with interlaced acrobats",
+      "text": "Руки, ноги и головы сплелись здесь в такой клубок, что не сразу поймёшь, кому что принадлежит. Французский резчик второй половины XII века, около 1150-1200 годов, уместил в один блок известняка пятерых акробатов, вцепившихся друг другу в волосы. Камень служил консолью: он выступал из стены и поддерживал то, что лежало сверху. Романские мастера охотно помещали на такие опоры гримасничающих циркачей и чудищ, которых прихожане разглядывали, задрав голову.",
+      "english": "Arms, legs and heads are so tangled here that it takes a while to work out what belongs to whom. A French carver of around 1150 to 1200 packed five acrobats, all grabbing one another by the hair, into a single block of limestone. The stone served as a corbel, jutting from a wall to support whatever rested above it. Romanesque sculptors liked to fill such brackets with grimacing performers and monsters, which people below could study only by craning their necks.",
+      "source": "https://en.wikipedia.org/wiki/Corbel",
+      "clue": "Каменная опора, на которой циркачи таскают друг друга за волосы.",
+      "clueEn": "A stone bracket where tumblers pull each other by the hair."
+    },
+    {
+      "ru": "«Первый узел» Дюрера",
+      "en": "Dürer's First Knot",
+      "text": "Белый шнур на чёрном круге выписывает сотни петель, которые складываются в кольца из плетёных квадратов и трилистников, а в середине на узелке висит пустая табличка. Альбрехт Дюрер вырезал этот лист на дереве, повторив итальянскую гравюру из круга Леонардо да Винчи. На образце в центре читалось название некой «Академии Леонардо», о которой почти ничего не известно. В дневнике поездки в Нидерланды немецкий художник упоминает свои «шесть узлов».",
+      "english": "A white cord on a black disc traces hundreds of loops that gather into rings of plaited squares and trefoils, while a blank tablet hangs from a small knot in the middle. Albrecht Dürer had this sheet cut in wood, copying an Italian engraving from the circle of Leonardo da Vinci. The centre of the model bore the name of a mysterious Academy of Leonardo, of which little is known. In the diary of his journey to the Netherlands the German artist mentions his six knots.",
+      "source": "https://en.wikipedia.org/wiki/Albrecht_Dürer",
+      "clue": "Гравюра немецкого мастера: кружевной круг из шнура и пустая табличка.",
+      "clueEn": "A German master's woodcut: a lacy disc of cord around a blank tablet."
+    },
+    {
+      "ru": "«Шестой узел» Дюрера",
+      "en": "Dürer's Sixth Knot",
+      "text": "Семь венков, похожих на свитые цепочки, расположились на большом чёрном диске: один в центре и шесть вокруг него. Пространство между ними заполнено розетками, косичками и крошечными трилистниками из белой нити, а по углам листа сидят ещё четыре плетёнки. Эта гравюра на дереве принадлежит серии из шести «узлов», которую Дюрер скопировал с итальянских образцов, связанных с Леонардо. Вазари писал, что Леонардо увлечённо чертил узоры из верёвок, замкнутые в круг.",
+      "english": "Seven wreaths resembling twisted chains are set on a large black disc, one in the middle and six around it. The space between them is packed with rosettes, little plaits and tiny trefoils of white thread, and four more knotworks sit in the corners of the sheet. This woodcut belongs to a set of six knots that Dürer copied from Italian models linked with Leonardo. Vasari wrote that Leonardo took great care drawing knotted cords within a circle.",
+      "source": "https://en.wikipedia.org/wiki/Albrecht_Dürer",
+      "clue": "Чёрный диск с семью кольцами-венками, оплетёнными белой нитью.",
+      "clueEn": "A black disc with seven ring-shaped wreaths amid white threadwork."
+    },
+    {
+      "ru": "Трафарет «Косы»",
+      "en": "Braid stencil",
+      "text": "Ряды косых светлых клиньев, прорезанных в коричневой бумаге, сливаются в десятки ровных кос. Так выглядит японский трафарет катагами конца XVIII или первой половины XIX века, нужный для окраски тканей: через прорези на материю наносили рисовую пасту, не пропускающую краску. Бумагу из волокон шелковицы пропитывали перебродившим соком хурмы, чтобы она не боялась влаги. Тонкие шёлковые нити, заметные в просветах, не дают хрупким перемычкам расползтись.",
+      "english": "Rows of slanting pale wedges cut into brown paper merge into dozens of even braids. This is a Japanese katagami stencil of the late eighteenth to mid nineteenth century, made for dyeing cloth: a rice paste that keeps out the dye was spread onto fabric through the openings. The mulberry paper was treated with fermented persimmon juice so that it could withstand moisture. Fine silk threads across the gaps keep the fragile bridges of the design in place.",
+      "source": "https://en.wikipedia.org/wiki/Katagami",
+      "clue": "Японский резной лист для окраски тканей с рядами косичек.",
+      "clueEn": "A cut Japanese sheet for dyeing cloth, filled with rows of plaits."
+    },
+    {
+      "ru": "Трафарет со сцепленными кругами",
+      "en": "Stencil of interlaced circles",
+      "text": "Тысячи крошечных отверстий, словно стежки, намечают круги, которые заходят друг на друга и образуют внутри четырёхлепестковые фигуры. Узор называется сиппо, «семь сокровищ», и напоминает о драгоценностях буддийских текстов, среди которых золото, серебро и лазурит. Лист тёмной бумаги, пропитанной соком хурмы, вырезали в Японии с середины XVIII до начала XIX века для набивки тканей. Бесконечную цепь колец часто понимают как пожелание прочных связей.",
+      "english": "Countless tiny holes, like stitches, mark out overlapping circles that form four-petalled shapes. The pattern is called shippo, the seven treasures, and recalls the precious things of Buddhist texts, gold, silver and lapis lazuli among them. The sheet of persimmon-treated paper was cut in Japan in the mid eighteenth to early nineteenth century for printing cloth. The endless rings are often read as a wish for lasting ties.",
+      "source": "https://en.wikipedia.org/wiki/Katagami",
+      "clue": "Бумажный лист из Японии, где кольца из точек цепляются друг за друга.",
+      "clueEn": "A Japanese paper sheet where dotted rings link into one another."
+    },
+    {
+      "ru": "Андская головная тесьма с узлами",
+      "en": "Andean head cord",
+      "text": "Свернувшись спиралью, этот пушистый шнур напоминает тёмную змейку с рыжеватыми поясками. Его сплели и связали узлами из шерсти верблюдовых, то есть родственников ламы и альпаки, в Перу между X и XV веками, возможно на центральном побережье. Плотные косые рядки складываются в рисунок «ёлочкой», а на концах видны кисточки. Такую тесьму носили вокруг головы: в древних Андах убор мог многое сообщить о том, откуда человек родом и какое место занимает.",
+      "english": "Coiled in a spiral, this furry cord looks like a dark little snake with rusty bands. It was braided and knotted from the hair of camelids, relatives of the llama and alpaca, in Peru between the tenth and fifteenth centuries, perhaps on the central coast. Dense slanting rows form a herringbone surface, and small tufts appear at the ends. Such bands were worn around the head, and in the ancient Andes headgear could signal a person's origin and rank.",
+      "source": "https://en.wikipedia.org/wiki/Andean_textiles",
+      "clue": "Пушистый шнур с рыжими поясками, который обвивали вокруг головы в Перу.",
+      "clueEn": "A furry banded cord once wound around the head in ancient Peru."
+    },
+    {
+      "ru": "Плетёная повязка из Анд",
+      "en": "Braided fillet of the Andes",
+      "text": "Толстая тёмная коса из множества тонких хлопковых нитей изогнулась на листе крючком. Среди почти чёрных прядей кое-где вспыхивают светлые и коричневатые волокна, которые помогают проследить, как жгуты переходят друг через друга. Вещь происходит из Перу, предположительно с центрального побережья, и датируется X-XIV веками. Это повязка для головы, дошедшая фрагментом: концы растрепались. Тому, что она вообще уцелела, мы обязаны сухому климату прибрежной пустыни.",
+      "english": "A thick dark braid of fine cotton threads lies bent into a hook. Here and there pale and brownish fibres flash among the nearly black strands, helping the eye follow how one bundle passes over another. The piece comes from Peru, probably the central coast, and dates from the tenth to the fourteenth century. This headband survives only as a fragment with frayed ends. The dry climate of the coastal desert helps explain why such cotton has lasted at all.",
+      "source": "https://en.wikipedia.org/wiki/Andean_textiles",
+      "clue": "Тёмная хлопковая коса из перуанской пустыни, носившаяся на голове.",
+      "clueEn": "A dark cotton plait from coastal Peru, once worn on the head."
+    },
+    {
+      "ru": "Сетчатая ткань древнего Перу",
+      "en": "Netted textile of ancient Peru",
+      "text": "Одна-единственная нить, завязываясь узелок за узелком, превратилась в ажурное полотно величиной меньше раскрытой книги. По мелким ячейкам тянутся плотные двойные полосы, которые ломаются зигзагом. Кусочек создан в Перу примерно в 300-100 годах до нашей эры из волокна агавы. Рядом лежат два длинных шнура: вероятно, ими вещь привязывали, хотя её точное назначение по одному виду определить трудно. Приём рыбацкой сети, как видно, годился и для нарядной вещи.",
+      "english": "A single thread, knotted loop after loop, has become an openwork panel only about twenty centimetres long. Dense double lines cross the small meshes and break into a zigzag. The piece was made in Peru around 300 to 100 BC from maguey, the fibre of an agave. Two long strings come with it, presumably for tying it on, although its exact purpose is hard to judge from its appearance alone. It shows that netting could produce decoration as well as fishing gear.",
+      "source": "https://en.wikipedia.org/wiki/Netting",
+      "clue": "Узловое полотно из волокна агавы с зигзагами, созданное до нашей эры.",
+      "clueEn": "A knotted openwork of agave fibre with zigzags, made before our era."
+    },
+    {
+      "ru": "Коса из пальмовых листьев",
+      "en": "Palm-leaf braid",
+      "text": "Плоские ленточки листьев финиковой пальмы идут наискосок, ныряя то вниз, то наверх, и получается прочная широкая полоса с шахматным рельефом. Её сплели в византийском Египте между 580 и 640 годами; музей связывает находку с коптской культурой. Наверху концы так и остались торчать пучком, словно работу отложили на минуту. Из длинных плетёных полос, сшитых край к краю, делают корзины и циновки. Растительный материал пережил около четырнадцати столетий.",
+      "english": "Flat strips of date palm leaf run diagonally, ducking under and over, to make a sturdy broad band with a chequered relief. It was made in Byzantine Egypt between 580 and 640, and the museum links it with Coptic culture. At the top the ends still stick out in a bunch, as if the work had been set aside for a moment. Long plaits like this could be sewn edge to edge into baskets and mats. The leaf has lasted some fourteen centuries.",
+      "source": "https://en.wikipedia.org/wiki/Palm_branch",
+      "clue": "Полоса из листьев финиковой пальмы, сплетённая в византийскую эпоху.",
+      "clueEn": "A band of date palm leaves plaited in the Byzantine era."
+    },
+    {
+      "ru": "Макраме эпохи Возрождения",
+      "en": "Renaissance macramé",
+      "text": "Узкая кайма состоит из плотной решётки узелков, под которой свисают фестоны с фигурными подвесками, а сверху торчат маленькие острые зубчики. Всё это не соткано и не вышито: нити просто связаны руками между собой. Работа итальянская, XVI или XVII века; в то время подобную технику называли «пунто а группо», узловым швом. Слово «макраме» обычно выводят из восточного названия платка с бахромой. На старом музейном снимке рядом с образцом лежит мерная линейка.",
+      "english": "This narrow border is a tight knotted lattice with scallops and shaped pendants below and small pointed teeth above. Nothing is woven or embroidered: the threads are simply tied by hand. The work is Italian, from the sixteenth or seventeenth century, when such knotting was known as punto a groppo, or knot stitch. The word macramé is usually traced to an Eastern term for a fringed towel or kerchief. An old museum photograph shows a ruler beside it.",
+      "source": "https://en.wikipedia.org/wiki/Macramé",
+      "clue": "Итальянская узелковая кайма с фестонами времён Ренессанса и барокко.",
+      "clueEn": "An Italian knotted border with scallops from the 16th or 17th century."
+    },
+    {
+      "ru": "Карта образцов макраме",
+      "en": "Macramé sample card",
+      "text": "На квадрате картона, как коллекция бабочек, пришиты образцы: зелёные и розовые узорные полосы, пушистая бахрома, красно-чёрный витой шнур, чёрные шнурки с золотистыми бусинами и цепочки для часов. Всего в карте двадцать три примера узлов, плетения и отделки. Её составили в Германии во второй половине XIX века, а при некоторых вещицах сохранились записки по-немецки. Такая подборка позволяла сравнить приёмы и выбрать нужный без готовых изделий.",
+      "english": "Samples are stitched to a square of card like a butterfly collection: green and pink strips, fluffy fringes, a red and black twisted cord, black laces with golden beads and watch fobs. Altogether the card holds twenty-three examples of knotting, braiding and trimming. It was put together in Germany in the second half of the nineteenth century, and German notes survive beside some of the pieces. Such a set let one compare techniques at a glance.",
+      "source": "https://en.wikipedia.org/wiki/Macramé",
+      "clue": "Картон с пришитыми образчиками шнуров, бахромы и узорных тесёмок.",
+      "clueEn": "A cardboard sheet stitched with specimens of cords, fringes and bands."
+    },
+    {
+      "ru": "Соломенная сумка-макраме",
+      "en": "Straw macramé purse",
+      "text": "Крупные ромбы из туго навязанных соломенных жгутов разбегаются по всей передней стенке этой сумки, а внутри них расходятся лучами тонкие пряди. Клапан украшен мелкой сеткой из кружков и застёгивается на деревянную пуговицу. Длинный ремень тоже сплетён узлами. Изнутри вещь подшита редкой соломенной тканью и снабжена накладным карманом. Сделали её в середине или второй половине XX века, и теперь она хранится в Вашингтоне, в музее афроамериканской истории и культуры.",
+      "english": "Large diamonds of knotted straw cord cover the front of this bag, with fine strands fanning like rays inside. The flap carries a finer mesh of little circles and fastens onto a wooden button. The long single strap is knotted too. The lining is open-weave straw with a patch pocket. It dates from the mid to late twentieth century and is kept in Washington, at the National Museum of African American History and Culture.",
+      "source": "https://en.wikipedia.org/wiki/Macramé",
+      "clue": "Плетёная узлами сумка из соломы с деревянной пуговицей на клапане.",
+      "clueEn": "A knotted straw shoulder bag whose flap closes on a wooden button."
+    },
+    {
+      "ru": "Шнур с плетёными кистями",
+      "en": "Cord with knotted tassels",
+      "text": "Льняной шнур длиной 220 см весь покрыт узелками и плетением, так что гладкого места на нём почти не найти. Середина заканчивается простой петлёй, а два конца несут одинаковые кисти, выстроенные ярусами из завитков, бахромы и крошечных помпонов. Сделали его в Италии в конце XVI или начале XVII века. Обошлись без пёстрых ниток и золота: вся роскошь держится на игре объёма и тени в некрашеном на вид льне.",
+      "english": "This linen cord, 220 cm long, is so thickly covered in knotting and braiding that hardly a smooth patch remains. A plain loop marks its middle, while each end carries a matching tassel built up in tiers of curls, fringe and tiny bobbles. It was made in Italy in the late sixteenth or early seventeenth century. No bright threads or gold are needed: all its richness comes from relief and shadow in linen that looks undyed.",
+      "source": "https://en.wikipedia.org/wiki/Tassel",
+      "clue": "Длинная льняная вещь с двумя пышными многоярусными концами из узелков.",
+      "clueEn": "A long linen piece ending in two lavish tiered bunches of knotwork."
+    },
+    {
+      "ru": "Эскизы четырёх брошей-бантов",
+      "en": "Designs for four bow knots",
+      "text": "На одном листе итальянский рисовальщик второй четверти XIX века разместил четыре украшения в виде завязанных лент. Петли задуманы сплошь усыпанными бриллиантами, у двух вариантов в центре сидит крупный круглый камень, а под тремя качается жемчужная капля. Рисунок выполнен пером коричневыми чернилами и подцвечен серой размывкой. Мягкий узел ткани здесь предстояло повторить в металле и камнях, сохранив впечатление лёгкости.",
+      "english": "On a single sheet an Italian draughtsman of the second quarter of the nineteenth century set out four jewels shaped like tied ribbons. The loops were meant to be paved with diamonds, two versions hold a large round stone at the centre, and three dangle a pearl drop. The drawing is in pen and brown ink with a grey wash. A soft knot of fabric was to be repeated here in metal and gems without losing its airy look.",
+      "source": "https://en.wikipedia.org/wiki/Brooch",
+      "clue": "Лист с набросками украшений: алмазные ленты и жемчужные капли.",
+      "clueEn": "A sheet of jewel sketches with diamond ribbons and pearl drops."
+    },
+    {
+      "ru": "Резной бант из ленты",
+      "en": "Carved knot of ribbon",
+      "text": "Три гофрированные петли и два волнистых хвоста кажутся шёлковыми, хотя вырезаны из дерева и покрыты позолотой. Узел в середине заменён круглой розеткой, от которой лента расходится вверх и в стороны. Это французская работа XVIII века, образец декоративной резьбы, особенно любимой в эпоху Людовика XVI. Такими бантами тогда нередко увенчивали рамы и панели, будто тяжёлая вещь легко подвешена на ленточке.",
+      "english": "Three pleated loops and two rippling tails look like silk, yet they are carved from wood and gilded. A round rosette stands in for the knot, and from it the ribbon spreads upward and sideways. This is French work of the eighteenth century, an example of ornamental carving especially loved in the age of Louis XVI. Bows like this often crowned frames and wall panels, as though something heavy were lightly hung from a strip of silk.",
+      "source": "https://en.wikipedia.org/wiki/Louis_XVI_style",
+      "clue": "Позолоченное дерево, притворившееся завязанной гофрированной тесьмой.",
+      "clueEn": "Gilded wood pretending to be a tied strip of pleated silk."
+    },
+    {
+      "ru": "Кисет с нэцкэ на шнуре",
+      "en": "Purse with a netsuke",
+      "text": "В японском костюме не было привычных карманов, поэтому мелочи носили на шнуре, перекинутом через пояс. Здесь синий плетёный шнур соединяет кошелёк-кинтяку с резным костяным брелоком, где теснятся рыбы, а эмалевая бусина стягивает обе пряди. Вещь создана около 1750 года, причём на неё пошла тиснёная посеребрённая кожа из Нидерландов, редкий заморский материал. Брелок цеплялся сверху за пояс и не давал ноше соскользнуть.",
+      "english": "Japanese dress had no pockets of the familiar kind, so small belongings hung from a cord passed behind the sash. Here a blue braided cord links a kinchaku purse to a carved ivory toggle crowded with fish, and an enamelled bead draws the two strands together. Made around 1750, the piece uses stamped and silvered leather from the Netherlands, a rare material from overseas. The toggle caught above the sash and kept the load from slipping away.",
+      "source": "https://en.wikipedia.org/wiki/Netsuke",
+      "clue": "Кожаный кошелёк на синем шнурке с резным противовесом из слоновой кости.",
+      "clueEn": "A leather pouch on a blue cord, balanced by a carved ivory toggle."
+    },
+    {
+      "ru": "Верёвка возрастом четыре тысячи лет",
+      "en": "Four-thousand-year-old rope",
+      "text": "Эти тугие витки легко принять за покупку из хозяйственной лавки, а между тем им около четырёх тысяч лет. Толстый льняной канат свит в Египте эпохи Среднего царства, примерно между 2030 и 1640 годами до н. э. Пряди закручены в одну сторону и уложены вместе в другую, благодаря чему изделие не расплетается под нагрузкой. На концах волокна распушились, и видно, из каких тонких нитей складывается вся его прочность.",
+      "english": "These firm coils could pass for a purchase from a hardware shop, yet they are about four thousand years old. The thick linen rope was laid in Egypt during the Middle Kingdom, roughly between 2030 and 1640 BC. Its strands are twisted one way and then wound together the other, which stops it unravelling under strain. At the ends the fibres have fanned out, revealing the fine threads from which all that strength is built.",
+      "source": "https://en.wikipedia.org/wiki/Rope",
+      "clue": "Египетский льняной канат, который выглядит так, будто свит вчера.",
+      "clueEn": "An Egyptian linen cable that looks as if it was twisted yesterday."
+    },
+    {
+      "ru": "Верёвки из гробницы Уаха",
+      "en": "Ropes from the tomb of Wah",
+      "text": "На старом музейном снимке в ряд разложены льняные мотки: тёмный витой жгут, связки узких полос и смятый комок. Они происходят из захоронения Уаха, управляющего, служившего вельможе Мекетре в Фивах около 1981–1975 годов до н. э. Многие пучки перехвачены посередине, как пряжа в корзине у рукодельницы. Мумия самого Уаха прославилась тем, что рентген в XX веке обнаружил под пеленами спрятанные украшения.",
+      "english": "An old museum photograph lines up hanks of linen: a dark twisted cord, bundles of narrow strips and one crumpled wad. They come from the burial of Wah, an estate manager who served the official Meketre at Thebes, around 1981 to 1975 BC. Many of the bunches are tied at the middle, much like yarn in a needleworker's basket. Wah's own mummy became famous when X-rays in the twentieth century revealed jewellery hidden beneath the wrappings.",
+      "source": "https://en.wikipedia.org/wiki/Rope",
+      "clue": "Льняные мотки из погребения управляющего, выложенные в один ряд.",
+      "clueEn": "Linen hanks from a steward's burial, set out side by side in a row."
+    },
+    {
+      "ru": "Верёвочная подвеска для кувшина",
+      "en": "Rope jar sling",
+      "text": "Чтобы нести или подвесить сосуд без ручек, египтяне оплетали его верёвкой. Перед нами такая снасть из тростникового волокна: кольцо из плотно намотанных узлов и отходящие от него длинные скрученные жгуты. Она относится к Среднему царству, примерно 2030–1640 годам до н. э. Сам кувшин здесь отсутствует, и сплетённая оправа лежит плашмя на прозрачной подставке, сохраняя рыжеватый цвет сухих стеблей.",
+      "english": "To carry or hang a vessel without handles, Egyptians cradled it in cordage. This is one such harness of reed fibre: a ring of tightly wrapped knots with long twisted ropes running from it. It dates from the Middle Kingdom, about 2030 to 1640 BC. The jar itself is missing, so the woven holder now lies flat on a clear support, still keeping the reddish tan of dried stems.",
+      "source": "https://en.wikipedia.org/wiki/Rope",
+      "clue": "Тростниковая оснастка, в которой древние носили глиняные сосуды.",
+      "clueEn": "A reed harness in which the ancients once carried pottery vessels."
+    },
+    {
+      "ru": "Катушка строителя со шнуром",
+      "en": "Builder's reel and cord",
+      "text": "Прямую стену начинают с прямой линии, и египетский строитель получал её с помощью натянутого шнура. Льняная бечёвка намотана клубком на деревянный стержень с рукоятью внизу и шляпкой наверху, чтобы витки не соскакивали. Инструмент датируется широко, примерно 2124–1504 годами до н. э. Египетские мастера также окунали шнуры в красную краску и отщёлкивали ими разметку на стенах, следы которой кое-где видны до сих пор.",
+      "english": "A straight wall begins with a straight line, and an Egyptian builder got one from a stretched cord. Linen twine is wound in a fat bundle on a wooden spindle with a grip below and a cap above to stop the turns slipping off. The tool is dated broadly, to about 2124 to 1504 BC. Egyptian craftsmen also dipped cords in red paint and snapped them against walls to set out guidelines, traces of which can still be seen in places.",
+      "source": "https://en.wikipedia.org/wiki/Ancient_Egyptian_technology",
+      "clue": "Деревянный стержень с бечёвкой для разметки прямых линий на стройке.",
+      "clueEn": "A wooden spindle of twine for setting out straight lines on a site."
+    },
+    {
+      "ru": "Как делают верёвку из юкки",
+      "en": "Making yucca rope",
+      "text": "Рисунок 1933–1943 годов читается слева направо, как наглядное пособие без единого слова. Мужчина с повязкой на голове собирает жёсткие листья возле цветущей юкки, затем из листа выходят волокна, а из них получается скрученная прядь и двойной жгут. В последней сцене пучки катают ладонью по бедру, придавая им кручение. Ремесло такого рода известно у коренных народов Юго-Запада США, где это растение служило настоящей кладовой нитей.",
+      "english": "A drawing from between 1933 and 1943 reads from left to right like a wordless lesson. A man in a headband gathers stiff leaves beside a flowering yucca, then a leaf yields fibres, and these become a twisted strand and a two-ply cord. In the final scene bundles are rolled against the thigh with the palm to give them their twist. Craft of this kind is known among Native peoples of the American Southwest, where the plant was a storehouse of thread.",
+      "source": "https://en.wikipedia.org/wiki/Yucca",
+      "clue": "Наглядный лист: как из жёстких листьев пустыни получается бечёвка.",
+      "clueEn": "A picture lesson showing how stiff desert leaves turn into cordage."
+    },
+    {
+      "ru": "Обрывок древней рыбацкой сети",
+      "en": "Ancient fishing net",
+      "text": "Бурая паутина на белом листе оказывается куском рыболовной снасти из византийского Египта. Её связали из льняной бечёвки примерно в 580–640 годах, закрепив каждую ячейку отдельным узелком, чтобы отверстия не расползались. Кое-где сетка порвана и перекручена, но правильный ромбический строй всё ещё легко проследить. Музей относит находку к коптской культуре, а принцип такого вязания рыбаки используют и в наши дни.",
+      "english": "A brown web on a white mount turns out to be a piece of fishing gear from Byzantine Egypt. It was knotted from linen twine around 580 to 640, with a separate knot fixing every mesh so that the openings could not slide out of shape. It is torn and twisted in places, but the regular diamond pattern is still easy to follow. The museum assigns the find to Coptic culture, and fishermen still rely on the same principle of knotting today.",
+      "source": "https://en.wikipedia.org/wiki/Fishing_net",
+      "clue": "Дырявый кусок льняного кружева, которым некогда ловили добычу в воде.",
+      "clueEn": "A ragged piece of knotted linen mesh once used to catch prey in water."
+    },
+    {
+      "ru": "Игла для плетения сетей",
+      "en": "Netting needle",
+      "text": "Гладкая изогнутая палочка из слоновой кости с круглым отверстием на остром конце помогала вязать рыбацкие снасти. В это ушко продевали бечёвку и проводили её сквозь петли, затягивая один узел за другим. Инструмент изготовлен в Египте эпохи Нового царства, около 1295–1070 годов до н. э. Противоположный край расширен и косо срезан, а красные цифры на боку появились гораздо позже: это музейный учётный номер.",
+      "english": "A smooth, gently curved ivory stick with a round hole near its pointed tip helped to make fishermen's gear. Twine was threaded through this eye and led through loop after loop, with one knot pulled tight after another. The tool was made in Egypt during the New Kingdom, about 1295 to 1070 BC. Its other end widens and is cut at a slant, while the red figures on its side are far younger: they are the museum's inventory number.",
+      "source": "https://en.wikipedia.org/wiki/Netting",
+      "clue": "Костяной помощник египетского рыбака с ушком для бечёвки на конце.",
+      "clueEn": "An Egyptian fisher's ivory helper with an eye for twine at one end."
+    },
+    {
+      "ru": "Мастер сетей из гробницы Ипуи",
+      "en": "Net maker from the tomb of Ipuy",
+      "text": "Сидя на изогнутом табурете под раскидистой зеленью, человек неторопливо вяжет огромную сеть, клетки которой художник прорисовал красными линиями. Рядом лежат крупные рыбы, словно напоминая, ради чего идёт работа. Это копия темперой росписи из гробницы скульптора Ипуи в Дейр-эль-Медине, датируемой примерно 1295–1213 годами до н. э., на которые приходится и царствование Рамсеса II. Копиист Норман де Гарис Дэвис сохранил даже трещины и выбоины стены.",
+      "english": "Perched on a curved stool beneath spreading foliage, a man patiently works on a huge net whose squares the painter ruled in red. Large fish lie nearby, a reminder of what the labour is for. This is a tempera copy of a painting in the tomb of the sculptor Ipuy at Deir el-Medina, dated to about 1295 to 1213 BC, a span that includes the reign of Ramesses II. The copyist, Norman de Garis Davies, preserved even the cracks and gaps in the wall.",
+      "source": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+      "clue": "Копия гробничной росписи: мастер на табурете за вязанием улова впрок.",
+      "clueEn": "A tomb painting copy: a seated man knotting a trap for future catches."
+    },
+    {
+      "ru": "«Выбирают сеть» Икинса",
+      "en": "Taking Up the Net (Eakins)",
+      "text": "На мелководье рыбаки в жёлтых и бурых куртках тянут снасть, а посреди лодки высится гора уложенной сети. Американец Томас Икинс написал эту акварель в 1881 году, изображая лов шэда на реке Делавэр у Глостера в Нью-Джерси. Тихая вода отражает сапоги, шляпы и борт, так что тяжёлый труд выглядит почти неподвижным. Художник увлекался фотографией и пользовался снимками, работая над сценами этого промысла.",
+      "english": "In the shallows fishermen in yellow and brown coats haul their gear, while a heap of piled netting rises from the middle of the boat. The American Thomas Eakins painted this watercolour in 1881, showing the shad fishery on the Delaware River at Gloucester, New Jersey. Calm water mirrors boots, hats and hull, so that the heavy labour looks almost motionless. Eakins was a keen photographer and drew on snapshots while working on scenes of this trade.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Eakins",
+      "clue": "Американская акварель о рыбаках, выбирающих улов с лодки на отмели.",
+      "clueEn": "An American watercolour of men hauling a catch beside a boat in shallows."
+    },
+    {
+      "ru": "Косодэ с рыбацкой сетью",
+      "en": "Kosode with a fishing net",
+      "text": "По спине этого японского одеяния крупными дугами раскинулись лиловые сети с золотыми ячейками, будто их только что развесили или забросили. Рядом горят большие вышитые иероглифы, превращая наряд в подобие загадки для образованного зрителя. Косодэ, предшественник современного кимоно, создан, вероятно, около 1660-х годов. Мастера соединили атлас с тканым узором, узелковое крашение и вышивку шёлком и металлической нитью.",
+      "english": "Across the back of this Japanese garment, purple nets with golden mesh sweep in great arcs, as if just hung up to dry or cast into water. Large embroidered characters glow beside them, turning the robe into something of a riddle for a literate viewer. The kosode, a forerunner of the modern kimono, was probably made around the 1660s. Its makers combined figured satin, tie dyeing and embroidery in silk and metallic thread.",
+      "source": "https://en.wikipedia.org/wiki/Kosode",
+      "clue": "Японский наряд с золотыми ячеями улова и крупными письменами на спине.",
+      "clueEn": "A Japanese robe with golden meshes and large written signs on its back."
+    },
+    {
+      "ru": "Сращивание океанского кабеля",
+      "en": "Splicing the ocean cable",
+      "text": "На мокрой палубе среди труб и канатов люди склонились над проводом, от которого зависит связь двух материков. Роберт Чарлз Дадли, художник телеграфных экспедиций, изобразил около 1866 года момент, когда береговой конец кабеля соединяли с океанским. Работали на огромном пароходе «Грейт Истерн», способном принять в трюмы тысячи километров линии. В 1866 году он успешно проложил телеграф между Ирландией и Ньюфаундлендом.",
+      "english": "On a wet deck amid funnels and rigging, men stoop over a line on which the link between two continents depends. Robert Charles Dudley, artist of the telegraph expeditions, showed around 1866 the moment when the shore end of the cable was joined to the ocean length. The work took place aboard the giant steamship Great Eastern, which could stow thousands of kilometres of line. In 1866 she successfully laid a telegraph link from Ireland to Newfoundland.",
+      "source": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable",
+      "clue": "Картина о моряках, соединяющих концы телеграфной линии на борту парохода.",
+      "clueEn": "A painting of crewmen joining ends of a telegraph line aboard a steamer."
     }
   ]
 }

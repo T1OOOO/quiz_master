@@ -42,6 +42,7 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'knotart': 'Knots in art',
   'travelart': 'Painters on the road',
   'pastimes': 'Pastimes of the past',
   'jewels': 'Jewellery and trinkets',

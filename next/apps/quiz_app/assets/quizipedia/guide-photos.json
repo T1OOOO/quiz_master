@@ -69360,5 +69360,487 @@
     "offset": 549090,
     "size": 50190,
     "sha256": "a3225eefc9a01c877f0e6b9a52ac4b9c35dbdfb717f6f0b2c2ecbe4407092bae"
+  },
+  "knots/Closed chain of four rings": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-224.bin",
+    "offset": 0,
+    "size": 36194,
+    "sha256": "447cd3aa96837aa6a300cd66454372557b3ff53c08ec3dd32a1438c25a5a14ae"
+  },
+  "knots/Closed chain of five rings": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-224.bin",
+    "offset": 36194,
+    "size": 39164,
+    "sha256": "66fa29a26e0c6a5b09db16d7127dd5a317b4f05f17ba5cbc80f02636c4b54b6c"
+  },
+  "knots/Six-strand braid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-224.bin",
+    "offset": 75358,
+    "size": 57304,
+    "sha256": "0aa6dd5ce83b4cf5d1368bf60682ddbf8230015c8338c0ec88776df5a8021860"
+  },
+  "knots/Seven-strand braid": {
+    "ai": true,
+    "drawn": true,
+    "asset": "assets/quizipedia/guide-photos/add-224.bin",
+    "offset": 132662,
+    "size": 67654,
+    "sha256": "2bbcc91a5247b9eea7ca98a0a66c596061ea0a90a5f48aca19b73afaaeb33797"
+  },
+  "knotart/Isis knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/548207",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 0,
+    "size": 6718,
+    "sha256": "3c77cdd7f4dedc47eae35fca65c79181448a4eb1d49047f4bba46f30001af059"
+  },
+  "knotart/Tjes knot amulet": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/548786",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 6718,
+    "size": 15452,
+    "sha256": "967f6f5b72fc66819a8ca90a38ecdd9ab84a02b88cd513bfcc7a878b0fdd6e9d"
+  },
+  "knotart/Clasp of Princess Sithathoryunet": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/545523",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 22170,
+    "size": 7678,
+    "sha256": "893a55fc2ebb538408027a48738ddd6cff081784024223e23b9bc7d24f208d97"
+  },
+  "knotart/Hatshepsut's model knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/559959",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 29848,
+    "size": 40470,
+    "sha256": "af8bd1172cfbbba12e60b0c1cbb1a2bae61993a99002b300adeb266f31ea0887"
+  },
+  "knotart/Egyptian knot bracelets": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/555820",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 70318,
+    "size": 17990,
+    "sha256": "d72addfd47cfbf852b9265adff96f3860363240110b37376021be7a05925736d"
+  },
+  "knotart/Knotted bracelet with an eye amulet": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/577235",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 88308,
+    "size": 31588,
+    "sha256": "60b74d9a523b8290ef57802451b008cda8ea31219db7a6f93b1c066b9ed80013"
+  },
+  "knotart/Fillet with a Heracles knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/256234",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 119896,
+    "size": 8778,
+    "sha256": "68b9c3e798baaa1663d8634c2e90bd56944eb68819a319b9f53f4c0410311ab1"
+  },
+  "knotart/Armband with a Heracles knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/256970",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 128674,
+    "size": 20368,
+    "sha256": "a5f06f18770931be01e06c42d35401e899914b9b144736e117a50a8715f0faef"
+  },
+  "knotart/Twisted gold bracelet with a knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/547938",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 149042,
+    "size": 22236,
+    "sha256": "e6144d3cc6e3757200ae607e5590db9aa8fd9e376e9e0cbb63ab8a47562e7efa"
+  },
+  "knotart/Staff with Heracles knots": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/325840",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 171278,
+    "size": 4724,
+    "sha256": "bce5c44e8377541f33f175d8f29a9784dbde37c6fe007294bf92e3e75a0585a9"
+  },
+  "knotart/Alexander cuts the Gordian knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Antonio Tempesta, Johannes Baptista Vrints, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/401388",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 176002,
+    "size": 83710,
+    "sha256": "e10719db0d2b2ee5738c65ca95c81ba9121076f92febe2179f957483cbcb4eab"
+  },
+  "knotart/Knotted dragon of jade": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/39637",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 259712,
+    "size": 8688,
+    "sha256": "294cd8227d2804d2e997620c66763360a131cdd116413536c3e47ca24e36749b"
+  },
+  "knotart/Belt hook with dragon interlace": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Freer Gallery of Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://asia.si.edu/object/F1949.6/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 268400,
+    "size": 17514,
+    "sha256": "4681b8112d15753aeca58d7d1f1e2375af63b620202adc3a653c3db9fbe0ca19"
+  },
+  "knotart/Inlaid hook with interlace": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Freer Gallery of Art, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://asia.si.edu/object/F1949.24/",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 285914,
+    "size": 10340,
+    "sha256": "ae18db924fcc12af95e080cd0b38ca5e4903b07648801eeab52bc893590db71b"
+  },
+  "knotart/Bowl with knotted dragons": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/447110",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 296254,
+    "size": 52284,
+    "sha256": "39e6a005d883b5bac954679d93e2a5df9f00d09ee40a4071f52f3c07cfd72ffd"
+  },
+  "knotart/Bowl with a knotted medallion": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/452841",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 348538,
+    "size": 33238,
+    "sha256": "e2c61c7be83b0e4c8d0db0655d6385de44761b2d20d0fa4f9cdc111452c37fe7"
+  },
+  "knotart/Candlestick with interlacing dragons": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/444561",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 381776,
+    "size": 31812,
+    "sha256": "909e27a3cad4df11eef6196f10904f5787153279ff79d0f392596db646ea267d"
+  },
+  "knotart/Stone panel with geometric interlace": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/452203",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 413588,
+    "size": 53718,
+    "sha256": "6f155e87c39a9f4c9d34d3feb48b30b922fd4e72fcc4b1a2126229c453bc8933"
+  },
+  "knotart/Corbel with interlaced acrobats": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/471137",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 467306,
+    "size": 79140,
+    "sha256": "ca9f3686899cc914b700f865ded58a7e7c6266814d0a8e93d46e584d1940f16f"
+  },
+  "knotart/Dürer's First Knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Albrecht Dürer, Leonardo da Vinci, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/388788",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 546446,
+    "size": 81078,
+    "sha256": "3c7435aff2e0a0a0fa68f29c62d68cdecc03680e60b394c56e848de8e780280a"
+  },
+  "knotart/Dürer's Sixth Knot": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Albrecht Dürer, Leonardo da Vinci, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/388375",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 627524,
+    "size": 87884,
+    "sha256": "0981298e506324c9e9d190408c3e69ed37769f5527ab3f1da9e40e3b42ca239b"
+  },
+  "knotart/Braid stencil": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/97871",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 715408,
+    "size": 45968,
+    "sha256": "2dbcb03de4653570ce3de937d841b67daa66b73fea1b409e75c9eec97faa00e2"
+  },
+  "knotart/Stencil of interlaced circles": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/97809",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 761376,
+    "size": 52964,
+    "sha256": "26f6d96aed9441a52c2b72883eec106da4529ee7980de7aa8825b9397d064027"
+  },
+  "knotart/Andean head cord": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/307822",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 814340,
+    "size": 38128,
+    "sha256": "75e214e7bd0674430793e20fae0144ee63ceea6c247a2c7ddc2a5f92f4565f14"
+  },
+  "knotart/Braided fillet of the Andes": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/307808",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 852468,
+    "size": 13112,
+    "sha256": "35fe4545f79a3a050a26887c287461276450bd7dba429b96d335b9a079560719"
+  },
+  "knotart/Netted textile of ancient Peru": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/96680",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 865580,
+    "size": 27566,
+    "sha256": "2b071bd417d959288b0a3b00e2a2f048ee28e6066abfe40476ca7fe8f4d399c1"
+  },
+  "knotart/Palm-leaf braid": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/475029",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 893146,
+    "size": 10452,
+    "sha256": "bf97ac89369cd8b97e8825145ae9f126467fb1a83a7dc9d91b74daf7327262fa"
+  },
+  "knotart/Renaissance macramé": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/215443",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 903598,
+    "size": 22288,
+    "sha256": "f6c12b1a239afc06a7594d30a61c2b792ff4eeeb545f50d719e73e105ba9423d"
+  },
+  "knotart/Macramé sample card": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/186304",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 925886,
+    "size": 74348,
+    "sha256": "e5c9b880da4e358f0ba04f020c2cd7b5661bd70fbe48111aa91174f4cb2524ac"
+  },
+  "knotart/Straw macramé purse": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Black Fashion Museum, National Museum of African American History and Culture, Smithsonian",
+    "license": "CC0 1.0",
+    "source": "https://nmaahc.si.edu/object/nmaahc_2007.3.1056",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1000234,
+    "size": 60440,
+    "sha256": "d989fe4afbe3c5e6a6886ac8895f34c22880df90e2a43d433ab2b7c23097424e"
+  },
+  "knotart/Cord with knotted tassels": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/132989",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1060674,
+    "size": 38846,
+    "sha256": "abb7917372b7d200e8a47e843f80a26d6826a7c590c1d66f29d5de146467abfd"
+  },
+  "knotart/Designs for four bow knots": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/66119",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1099520,
+    "size": 23634,
+    "sha256": "9b18f138e6fad84d6855789af6afa69b9747f9afb39a7885eacb20249526dad0"
+  },
+  "knotart/Carved knot of ribbon": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/189588",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1123154,
+    "size": 22516,
+    "sha256": "2283d91120ddc15ebe7b99d73b44169f36be07d4acc714927c15dd61072d911e"
+  },
+  "knotart/Purse with a netsuke": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Cooper Hewitt, Smithsonian Design Museum",
+    "license": "CC0 1.0",
+    "source": "https://collection.cooperhewitt.org/view/objects/asitem/id/45085",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1145670,
+    "size": 25846,
+    "sha256": "04d9064ed6ac4dc3a794458fe84932dc171a7ff3061e443bab858490ceac2152"
+  },
+  "knotart/Four-thousand-year-old rope": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/572195",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1171516,
+    "size": 21006,
+    "sha256": "8be973d83dc5b0a14c8066005eade7caa80c261bc334d75256f1066fa98531f5"
+  },
+  "knotart/Ropes from the tomb of Wah": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/552471",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1192522,
+    "size": 18146,
+    "sha256": "c24fe6056a07a0710f17114f965960bb59b233ae901276095c67f209bb3f543a"
+  },
+  "knotart/Rope jar sling": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/561813",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1210668,
+    "size": 20348,
+    "sha256": "84e237db7b713e2b33ff918d42821365c419a3cc055d3e411e575ec30800b814"
+  },
+  "knotart/Builder's reel and cord": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/544315",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1231016,
+    "size": 8648,
+    "sha256": "643b66ffbfd245f2bbd421974232f943ca34fa43f3728fca277d9f26e0dde06a"
+  },
+  "knotart/Making yucca rope": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, Smithsonian American Art Museum",
+    "license": "CC0 1.0",
+    "source": "https://americanart.si.edu/collections/search/artwork/?id=25461",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1239664,
+    "size": 37368,
+    "sha256": "b6ef5d1a310dbb1f0778054f6b4254fae10a7607b399ed5c44ff5662834c6b94"
+  },
+  "knotart/Ancient fishing net": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/475024",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1277032,
+    "size": 29500,
+    "sha256": "d1f90a6ee35740b40417085150259df503a4f3acb0842c27302d1e543671f90e"
+  },
+  "knotart/Netting needle": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/555225",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1306532,
+    "size": 3854,
+    "sha256": "ac890ff85793d90d27e74000ec7d462a486383dd70ef31f7a0b46935febca1d2"
+  },
+  "knotart/Net maker from the tomb of Ipuy": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Norman de Garis Davies, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/557822",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1310386,
+    "size": 57014,
+    "sha256": "53d720d84cd260b37049a2daa11be770ed2aeca022de8eeaf9cf5674d5794b6b"
+  },
+  "knotart/Taking Up the Net (Eakins)": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Thomas Eakins, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/10826",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1367400,
+    "size": 25700,
+    "sha256": "7dd20caeee7e4e7dacbe44ff74d94f7f21aa2b7d77d41c721dc5e069a5183a96"
+  },
+  "knotart/Kosode with a fishing net": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Unknown author, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/76731",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1393100,
+    "size": 14506,
+    "sha256": "618a88a73bda214dacafe08120d9a05bb8ec303b7dae6aa2a26400374947d1db"
+  },
+  "knotart/Splicing the ocean cable": {
+    "asset": "assets/quizipedia/guide-photos/knotart.bin",
+    "author": "Robert Charles Dudley, The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "source": "https://www.metmuseum.org/art/collection/search/436228",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "offset": 1407606,
+    "size": 61238,
+    "sha256": "750e057e1fcb03b90dd213c64f806e2cd26e5529cb0af598f231952e85588131"
   }
 }
