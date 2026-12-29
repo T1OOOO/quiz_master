@@ -231,6 +231,15 @@
       "source": "https://en.wikipedia.org/wiki/Steak_frites",
       "clue": "Обжаренный говяжий бифштекс с кровью, политый соусом и поданный на одной тарелке с горкой золотистого картофеля из фритюра.",
       "clueEn": "A seared rare beef cut plated beside a heap of crisp golden deep-fried potato strips, often finished with a rich pan or egg sauce."
+    },
+    {
+      "ru": "Бо лук лак",
+      "en": "Shaking beef",
+      "text": "Бо лук лак — популярное вьетнамское блюдо из говядины, нарезанной небольшими кубиками. Мясо маринуют в смеси рыбного, соевого и устричного соусов, после чего быстро обжаривают в воке вместе с красным луком и болгарским перцем. Готовую говядину выкладывают на подушку из свежего салата или кресс-салата и дополняют ломтиками томатов и огурцов. До периода французской колонизации говядина во Вьетнаме считалась роскошью, поскольку крупный рогатый скот держали главным образом как рабочий и редко забивали ради мяса. Поэтому блюдо подавали на свадебных банкетах и торжествах, но сегодня оно стало повседневным.",
+      "english": "Shaking beef, known in Vietnamese as bo luc lac, is a classic dish prepared from beef cut into small cubes and marinated in fish sauce, soy sauce, and oyster sauce. The seasoned meat is swiftly sauteed in a wok alongside red onion and bell pepper, then plated over a fresh bed of lettuce or watercress garnished with sliced tomato and cucumber. Before French colonization, beef was a rare luxury in Vietnam because cattle were valued primarily as working animals for labor rather than meat. Consequently, the dish was once reserved for formal occasions like wedding banquets and anniversaries, though today it is widely enjoyed as an everyday meal.",
+      "source": "https://en.wikipedia.org/wiki/Shaking_beef",
+      "clue": "Обжаренные в воке кубики говядины с красным луком и сладким перцем на свежих листьях салата с дольками томата и огурца.",
+      "clueEn": "Wok-seared cubes of beef with red onion and bell pepper served over fresh lettuce or watercress with tomato and cucumber."
     }
   ],
   "beef": [
@@ -385,8 +394,8 @@
       "ru": "Три-тип",
       "en": "Tri-tip",
       "source": "https://en.wikipedia.org/wiki/Tri-tip",
-      "text": "Этот треугольный говяжий отруб вырезают из нижней части огузка, и он целиком образован напрягателем широкой фасции бедра. Необработанный кусок весит около двух с половиной килограммов и отличается плотными волокнами, направление которых меняется внутри пласта. В американской классификации мяса ему присвоен код NAMP 185C. Мясо состоит из нежирной мышечной ткани с умеренной мраморностью и слоем наружного жира. Его запекают целиком или жарят на углях, а перед подачей режут тонко поперёк волокон.",
-      "english": "This triangular beef cut comes from the bottom sirloin subprimal and consists entirely of the tensor fasciae latae muscle. Before trimming, a single piece weighs around five pounds and features coarse fibers whose grain shifts direction halfway across. Under the US meat buyers guide, it carries the designation NAMP 185C. Composed of lean muscle with light marbling and an exterior fat cap, it is commonly roasted or grilled over open flames, then carved thinly against the grain to preserve tenderness."
+      "text": "Три-тип — треугольный говяжий отруб из нижней части огузка, целиком образованный напрягателем широкой фасции бедра. Необработанный кусок весит около 0,7–1,1 килограмма и отличается крупными плотными волокнами, направление которых меняется внутри пласта. В американской классификации мяса ему присвоен код NAMP 185C. Отруб состоит из нежирной мышечной ткани с умеренной мраморностью и слоем наружного жира. Его обычно запекают целиком или жарят на углях, а перед подачей нарезают тонкими ломтиками поперёк волокон, чтобы сохранить сочность и нежность мяса.",
+      "english": "Tri-tip is a triangular beef cut from the bottom sirloin subprimal, consisting entirely of the tensor fasciae latae muscle. Before trimming, a single piece weighs about 1.5 to 2.5 pounds (0.7 to 1.1 kilograms) and features coarse fibers whose grain shifts direction midway through the cut. Under the US meat buyers guide, it carries the code NAMP 185C. Made of lean muscle with light marbling and an exterior fat cap, it is commonly roasted whole or grilled over open flames, then carved thinly against the grain to preserve tenderness and juiciness."
     },
     {
       "ru": "Мышечная часть диафрагмы",
@@ -433,11 +442,65 @@
     {
       "ru": "Раунд (отруб говядины)",
       "en": "Round (primal cut of beef)",
-      "text": "Раунд — это крупный первичный отруб говядины из задней части туши, отличающийся нежирным мясом и умеренной жёсткостью. В розничной разделке его делят на внутреннюю, нижнюю и глазную части, с бедренной костью или без неё, а в зависимости от линии отделения от поясницы в состав может входить и колено. Из-за недостатка жира и мраморности при запекании или жарке на гриле мясо легко пересушивается, поэтому перед грилем его обычно маринуют, а дома готовят путём медленного тушения с жидкостью. Отруб нарезают тонкими ломтями, пускают на стейки и часто используют для вяленого мяса.",
+      "text": "Раунд — это крупный первичный отруб говядины из задней части туши, отличающийся нежирным мясом и умеренной жёсткостью. В розничной разделке его делят на внутреннюю, нижнюю и глазную части, с бедренной костью или без неё, а в зависимости от линии отделения от поясницы в состав может входить и оковалок. Из-за недостатка жира и мраморности при запекании или жарке на гриле мясо легко пересушивается, поэтому перед грилем его обычно маринуют, а дома готовят путём медленного тушения с жидкостью. Отруб нарезают тонкими ломтями, пускают на стейки и часто используют для вяленого мяса.",
       "english": "The round is a lean, moderately tough primal cut of beef taken from the rear leg of the cow. Butchers divide it into retail portions such as the top round, bottom round, and eye of round, sold with or without the femur bone, and sometimes including the sirloin tip depending on where the cut meets the loin. Because it has little fat or marbling, dry-heat cooking like roasting or grilling tends to dry it out; therefore, it is usually marinated before grilling or tenderized indoors through slow moist-heat braising. It is commonly sliced thin for serving, cut into steaks, or dried into jerky.",
       "source": "https://en.wikipedia.org/wiki/Round_(primal_cut_of_beef)",
       "clue": "Постный плотный говяжий отруб из задней части туши с минимальной мраморностью, часто нарезаемый тонко.",
       "clueEn": "A lean, firm beef cut from the animal's rear leg with minimal marbling, often braised or sliced thin."
+    },
+    {
+      "ru": "Риб-стейк",
+      "en": "Rib steak",
+      "text": "Риб-стейк представляет собой говяжий стейк, вырезанный из рёберного отруба с сохранённой рёберной костью; в Великобритании его называют кот-де-бёф или томагавк. В США бескостный вариант именуют рибай, хотя во многих регионах оба термина взаимозаменяемы. При разделке в стиле томагавк мясник полностью зачищает длинную кость не менее пяти дюймов, придавая куску сходство с индейским топором. Благодаря работе мышц и выраженной мраморности жира этот отруб отличается насыщенным вкусом и нежностью, поэтому он хорошо подходит для медленного запекания или жарки на гриле до разной степени прожарки.",
+      "english": "Rib steak is a cut of beef taken from the rib primal with the rib bone left attached, and in the United Kingdom it is also called côte de bœuf or tomahawk steak. In the United States, the boneless version is termed rib eye steak, though the two names are frequently used interchangeably elsewhere. When prepared as a tomahawk steak, the butcher french-trims the intact bone to a length of at least five inches, giving it the silhouette of a Native American axe. Because the muscle is actively worked and well-marbled with fat, the cut is tender, flavorful, and well suited to grilling or slow roasting.",
+      "source": "https://en.wikipedia.org/wiki/Rib_steak",
+      "clue": "Говяжий стейк на рёберной кости с выраженной мраморностью, иногда подаваемый с длинной зачищенной костью, похожей на топор.",
+      "clueEn": "A marbled beefsteak cut with the rib bone attached, sometimes french-trimmed with a long bone resembling a Native American axe."
+    },
+    {
+      "ru": "Стейк сирлойн",
+      "en": "Sirloin steak",
+      "text": "Стейк сирлойн в американской разделке говядины представляет собой кусок мяса из пояснично-крестцового отруба, расположенного позади короткой поясничной части, из которой получают ти-бон, портерхаус и стриплойн. Этот отруб подразделяется на несколько секций с разными характеристиками. Наиболее ценной считается верхняя часть, которую продают отдельно под названием топ-сирлойн. Более крупная и менее нежная нижняя часть обычно поступает в продажу просто как стейк сирлойн и примыкает к отрубу для жаркого сирлойн-тип. В разных странах границы и определение этого отруба различаются.",
+      "english": "In American butchery, sirloin steak is a cut of beef taken from the sirloin subprimal, located directly behind the short loin that yields T-bone, porterhouse, and strip steaks. The sirloin itself is subdivided into distinct sections that vary in tenderness and market value. The top sirloin is the most prized portion and is specifically labeled under that name, whereas the larger and less tender bottom sirloin is generally sold simply as sirloin steak and connects to the sirloin tip roast. Across different countries, the exact anatomical definition of this beef cut varies.",
+      "source": "https://en.wikipedia.org/wiki/Sirloin_steak",
+      "clue": "Говяжий стейк из отруба позади короткой поясничной части; его нижняя секция крупнее и менее нежная, чем наиболее ценная верхняя.",
+      "clueEn": "A beefsteak from the section behind the short loin, divided into a prized upper portion and a larger, less tender lower portion."
+    },
+    {
+      "ru": "Стриплойн",
+      "en": "Strip steak",
+      "text": "Стриплойн представляет собой говяжий стейковый отруб, получаемый из поясничной части туши крупного рогатого скота, известной как шорт-лойн. В Великобритании, Канаде, Южной Африке, Австралии и Новой Зеландии этот отруб также называют сирлойн-стейком, а в Австралии и Новой Зеландии за ним дополнительно закрепилось название портерхаус-стейк. Его основу составляет длиннейшая мышца спины, которая испытывает незначительную нагрузку при движении животного, благодаря чему мясо получается особенно нежным. Хотя по мягкости оно уступает расположенной рядом вырезке, значительный размер мышцы позволяет нарезать отруб на более крупные порции.",
+      "english": "Strip steak is a cut of beef taken from the short loin of cattle, known regionally as sirloin steak in Britain, Canada, South Africa, Australia, and New Zealand, and also called porterhouse steak in Australia and New Zealand. The cut is composed of the longissimus, a muscle that performs very little physical work and therefore yields notably tender meat. While it does not match the tenderness of the adjacent psoas major, or tenderloin, the longissimus is substantially larger in cross-section, which enables butchers to portion it into noticeably bigger steaks.",
+      "source": "https://en.wikipedia.org/wiki/Strip_steak",
+      "clue": "Крупный нежный говяжий стейк из длиннейшей мышцы поясничного отдела шорт-лойн, уступающий по мягкости лишь соседней вырезке.",
+      "clueEn": "A sizable, tender beef cut from the longissimus muscle of the short loin, slightly firmer than the adjacent tenderloin."
+    },
+    {
+      "ru": "Говяжий толстый край (хохриппе)",
+      "en": "Hochrippe",
+      "text": "Хохриппе — говяжий спинной отруб из немецкоязычной мясной классификации, расположенный между восьмым и двенадцатым рёбрами. В Швейцарии эту часть называют хорюккен, в Австрии — ростбратен, а в отдельных регионах Германии — высокая реберная часть или шорриппе. Отруб находится между говяжьей шеей и расположенным далее ростбифом, причём граничащая с ним передняя часть может относиться к шее или к этому куску в зависимости от схемы разделки. Анатомически его основу составляет задний грудной отдел мышцы, выпрямляющей позвоночник; в классической кухне центральное ядро отруба известно как круглый ростбиф.",
+      "english": "Hochrippe is the German-language beef cut taken from the back between the eighth and twelfth ribs, known as Hohrücken in Switzerland and Rostbraten in Austria. Positioned between the beef neck and the roast beef further toward the rear, it is also called high or round roast beef, with the latter term referring specifically to the central core in classical cooking. Anatomically, the cut consists of the posterior thoracic portion of the erector spinae muscle. Depending on the butcher's cutting style, the adjacent chuck rib section may be grouped either with the neck or with this rib cut.",
+      "source": "https://de.wikipedia.org/wiki/Hochrippe",
+      "clue": "Спинной отруб говядины с восьмого по двенадцатое ребро, расположенный между шеей и задней частью ростбифа.",
+      "clueEn": "Beef back cut spanning the eighth to twelfth ribs, situated between the neck and the rear roast beef."
+    },
+    {
+      "ru": "Ложное филе",
+      "en": "Mock Tender",
+      "text": "Ложное филе — это отруб из лопаточной части говядины или свинины, образованный надостной мышцей (Musculus supraspinatus). В немецкой кулинарной традиции он известен под разными названиями, включая шультерфиле, бугленде и постный майзель. Внешней формой кусок напоминает настоящую вырезку, однако уступает ей по качеству мяса. Ключевая особенность этого отруба — проходящее сквозь него крепкое сухожилие. Из-за такой структуры мясо не годится для быстрой жарки; его готовят посредством тушения и варки.",
+      "english": "Mock tender is a cut taken from the shoulder of beef or pork, specifically corresponding to the supraspinatus muscle (Musculus supraspinatus). In German-speaking culinary traditions it is known as Falsches Filet, alongside regional synonyms such as Schulterfilet, Buglende, and mageres Meisel. Although its tapered shape visually resembles that of a true tenderloin, the meat itself is of lower quality. Its defining structural feature is a tough sinew running through the center of the muscle. Because of this strong tendon, the cut is unsuitable for quick pan-frying and is instead prepared through slow braising or boiling.",
+      "source": "https://de.wikipedia.org/wiki/Falsches_Filet",
+      "clue": "Лопаточный отруб говядины или свинины, по форме похожий на вырезку, но пронизанный плотным продольным сухожилием.",
+      "clueEn": "Shoulder cut of beef or pork shaped like a tenderloin, distinguished by a tough central sinew running through the muscle."
+    },
+    {
+      "ru": "Поперечное ребро",
+      "en": "Beef Short Ribs",
+      "text": "Поперечное ребро, известное в немецкой кухне как кверриппе, представляет собой переднюю часть говяжьих рёбер, расположенную под шеей и толстым краем. Это умеренно прослоенное жиром мясо продают как без кости, так и на кости; последний вариант называют «лестничным куском» из-за параллельного расположения рёбер, которые после готовки легко отделяются. В Европе этот отруб тушат в гуляше, варят в супах, бульонах и французском потофё. В Японии и Корее он входит в число самых популярных частей говядины: хорошо мраморное мясо нарезают ломтиками толщиной один-два миллиметра и жарят палочками с сезонными овощами прямо за столом на гриле.",
+      "english": "Beef short ribs, known in German as Querrippe, come from the front rib section situated beneath the chuck and ribeye. Moderately marbled, this cut is sold either boneless or bone-in, where the parallel bones resemble ladder rungs and slip out easily once cooked. In European cooking, it is used for braised dishes such as goulash, hearty stews, soups, broths, and French pot-au-feu. In Japan and Korea, it ranks among the most popular beef cuts: well-marbled pieces are sliced one to two millimeters thick and about two fingers wide, then grilled with chopsticks alongside seasonal vegetables on a tabletop grill.",
+      "source": "https://de.wikipedia.org/wiki/Querrippe",
+      "clue": "Передний рёберный отруб говядины с умеренной мраморностью, кости которого расположены параллельно, подобно ступеням лестницы.",
+      "clueEn": "Front beef rib cut with moderate marbling whose parallel bones resemble the rungs of a ladder and loosen easily when cooked."
     }
   ],
   "pork": [
@@ -619,8 +682,8 @@
     {
       "ru": "Секрето иберико",
       "en": "Secreto Ibérico",
-      "text": "Секрето иберико — плоская веерообразная мышца из передней части спины иберийской свиньи, скрытая под жировым слоем рядом с поясницей. Испанское secreto означает «секретный»: при вертикальном разрезе мышца остаётся незаметной, а при горизонтальном раскрывается как тонкое филе. Отруб отличается выраженной внутримышечной мраморностью и не совпадает с привычной свиной корейкой. В испанской классификации свежего иберийского мяса secreto рассматривают отдельно от presa, pluma и lagarto, хотя все эти названия относятся к разным частям одной туши.",
-      "english": "Secreto Ibérico is a flat fan-shaped muscle from the front back of an Iberian pig, hidden under a layer of fat near the loin. The Spanish word secreto means secret. When a carcass is cut vertically the muscle remains concealed, but a horizontal cut reveals it like a thin fillet. The cut is marked by intramuscular marbling and is not the same as an ordinary pork loin. Spanish classifications of fresh Ibérico pork treat secreto separately from presa, pluma, and lagarto, even though all four names describe different muscles from the same carcass.",
+      "text": "Секрето иберико — плоская веерообразная мышца иберийской свиньи, расположенная между лопаткой и грудинкой в подмышечной области и скрытая под слоем жира. Испанское слово secreto означает «секретный»: при вертикальном разрезе отруб остаётся незаметным, а при горизонтальном раскрывается как тонкое филе. Мясо славится богатой внутримышечной мраморностью и не совпадает с обычной свиной корейкой. В испанской кухне секрето быстро обжаривают на раскалённом гриле или планче до румяной корочки, приправляют крупной солью и нарезают поперёк волокон, выделяя его отдельно от presa, pluma и lagarto.",
+      "english": "Secreto Ibérico is a flat, fan-shaped muscle from an Iberian pig, tucked beneath a layer of fat between the shoulder and belly in the armpit region. The Spanish word secreto means secret: a vertical carcass cut leaves the muscle hidden, while a horizontal cut reveals it like a thin fillet. Prized for its rich intramuscular marbling, it differs markedly from standard pork loin. In Spanish cooking, secreto is seared quickly over a hot grill or plancha, seasoned simply with coarse salt, and sliced across the grain, while butchers classify it separately from presa, pluma, and lagarto.",
       "source": "https://www.foodswinesfromspain.com/en/food/products/fresh-meat/iberico-pork-meat"
     },
     {
@@ -652,6 +715,51 @@
       "source": "https://en.wikipedia.org/wiki/Spare_ribs",
       "clue": "Длинные свиные кости из области грудины и брюшины, покрытые мясом и жиром и приготовленные медленным копчением или тушением.",
       "clueEn": "A rack of eleven to thirteen long pork bones from the belly and breastbone, layered with meat and fat and cooked low and slow."
+    },
+    {
+      "ru": "Смалец",
+      "en": "Lard",
+      "text": "Смалец представляет собой полутвёрдый белый жировой продукт, получаемый путём вытапливания жировой ткани свиньи, чем он отличается от аналогичного жира крупного рогатого скота или овец. Вытапливание проводят на пару, варкой или сухим нагревом, и от способа обработки зависят кулинарные свойства продукта: качественно очищенный жир почти не имеет запаха и вкуса. Он содержит много насыщенных жирных кислот, не включает трансжиры и в рознице обычно продаётся в виде обёрнутых бумагой брусков. В разных кухнях его применяют для жарки, как намазку наподобие масла, в колбасах, паштетах, начинках и для придания слоистости выпечке.",
+      "english": "Lard is a semi-solid white fat obtained by rendering the fatty tissue of a pig, setting it apart from tallow derived from cattle or sheep. It can be rendered through steaming, boiling, or dry heat, and proper processing yields a nearly odorless and flavorless fat high in saturated fatty acids and free of trans fat. In retail shops, the refined product is commonly packaged as paper-wrapped blocks. Across many cuisines it serves as a cooking fat, shortening, or spread like butter, appearing in sausages, pâtés, and savoury fillings, while giving pastry a flaky texture despite the wider modern shift toward vegetable oils.",
+      "source": "https://en.wikipedia.org/wiki/Lard",
+      "clue": "Полутвёрдый белый свиной жир, обычно продаваемый в виде обёрнутых бумагой брусков и используемый для жарки и выпечки.",
+      "clueEn": "A semi-solid white rendered pork fat commonly sold in paper-wrapped blocks and used for cooking, pastry, and savoury dishes."
+    },
+    {
+      "ru": "Шкварки",
+      "en": "Cracklings",
+      "text": "Шкварки представляют собой твёрдые кусочки, остающиеся после вытапливания животного жира и кожи при получении смальца, говяжьего, бараньего или птичьего жира, а также образующиеся при запекании мяса. Чаще всего их готовят из свинины, гусятины и курятины, но сырьём также служат другие виды птицы, говядина, ягнятина и баранина. В США это блюдо называют cracklings, а в Великобритании — crackling или scratchings. Полученный продукт едят как самостоятельную закуску, используют в кулинарии при готовке разных блюд, а также перерабатывают в корм для животных.",
+      "english": "Cracklings consist of the solid pieces left behind after animal fat and skin are rendered to produce lard, tallow, or schmaltz, or formed during the roasting of meat. Pork, goose, and chicken serve as the most frequent sources, though cooks also prepare this product from other poultry as well as beef, lamb, and mutton. Terminology differs across English-speaking regions: the plural form is standard in American English, while British English uses the singular crackling alongside the term scratchings. People commonly eat the finished pieces as a snack, incorporate them into cooked dishes, or process them into animal feed.",
+      "source": "https://en.wikipedia.org/wiki/Cracklings",
+      "clue": "Твёрдые поджаристые кусочки кожи и жира, оставшиеся после вытапливания жира или запекания мяса.",
+      "clueEn": "Solid browned pieces of animal fat and skin left behind after rendering fat or roasting meat."
+    },
+    {
+      "ru": "Лардоны",
+      "en": "Lardon",
+      "text": "Лардон представляет собой небольшой брусок или кубик жирного бекона либо свиного, преимущественно подкожного, сала. Этот продукт изготавливают из солёной свинины и обычно не подвергают копчению. В разных кухнях мира его применяют для придания насыщенного вкуса несладким блюдам и салатам. Во французской кулинарии лардоны используют для шпигования, продевая их специальной иглой внутрь мяса перед тушением или запеканием, а также подают горячими в салатах, заправках, омлетах, блюдах с картофелем, тарт фламбе, киш лорене, беф бургиньоне и петухе в вине. Первое упоминание слова отмечено в 1381 году.",
+      "english": "A lardon, sometimes spelled lardoon, is a small strip or cube cut from fatty bacon or occasionally subcutaneous pork fat. Made from salt-cured pork and typically left unsmoked, it adds savory depth to dishes and salads across many culinary traditions. In French cooking, cooks thread these pieces with a needle into meat meant for roasting or braising, and also serve them hot in salads, dressings, omelettes, potato dishes, tartes flambées, Quiche Lorraine, beef bourguignon, and coq au vin. The earliest recorded English use dates to 1381 in The Forme of Cury, which advised inserting them into cranes and herons.",
+      "source": "https://en.wikipedia.org/wiki/Lardon",
+      "clue": "Мелкие кубики или полоски некопчёного солёного бекона либо свиного сала для жарки, салатов и шпигования мяса.",
+      "clueEn": "Small cubes or strips of unsmoked, salt-cured fatty bacon or pork fat used to flavor salads, stews, and roasted meats."
+    },
+    {
+      "ru": "Свиная лопатка (швайнебуг)",
+      "en": "Schweinebug",
+      "text": "Свиная лопатка, известная в немецкой мясной разделке как швайнебуг, представляет собой переднюю ногу свиньи, расположенную непосредственно рядом с шеей. Мясо этого отруба отличается грубыми длинными волокнами, умеренной жирностью около десяти процентов и заметным количеством сухожилий, благодаря чему лучше всего раскрывается при варке и тушении. Чаще всего его обваливают, например для приготовления мясного рулета, но для традиционного блюда шойфеле запекают или варят после посола прямо на кости. Также из этой части делают варёную переднюю ветчину и формованные изделия, а мышцы вместе с лопаткой иногда называют «шуфт».",
+      "english": "Schweinebug is the German culinary term for the pork shoulder and front leg, situated directly beside the neck. Its meat features coarse, long muscle fibers, roughly ten percent fat, and prominent sinews, making slow moist cooking methods such as boiling and braising ideal. Butchers usually bone the cut for preparations like rolled roasts, though regional Schäufele is an exception, cooked on the bone by roasting or by curing and simmering much like pork knuckle. Processors also turn this cut into cooked or formed shoulder ham, and the musculature together with the shoulder blade is additionally referred to as Schuft.",
+      "source": "https://de.wikipedia.org/wiki/Schweinebug",
+      "clue": "Передняя нога свиньи рядом с шеей с грубыми волокнами, сухожилиями и примерно десятью процентами жира.",
+      "clueEn": "Pork front leg cut next to the neck, featuring long coarse fibers, sinews, and around ten percent fat."
+    },
+    {
+      "ru": "Дикке риппе",
+      "en": "Dicke Rippe",
+      "text": "Дикке риппе — немецкий отруб из передней четверти свиной туши, расположенный ниже шеи и лопатки и также называемый грудинной частью. По высокому содержанию жира, достигающему примерно двадцати процентов, это довольно грубоволокнистое мясо близко к свиной брюшине. Его обычно варят или тушат на кости, нередко предварительно маринуя для большей мягкости, а также фаршируют по аналогии с телячьей грудинкой. Чаще всего отруб продают в солёном или копчёном виде для сытных густых супов и рагу. Целый кусок подходит и для медленного гриля при низкой температуре, где обильный жир защищает волокна от пересыхания.",
+      "english": "Dicke Rippe is a German pork cut from the forequarter located beneath the neck and shoulder, also known as the pork breast or brisket tip. Resembling pork belly in richness, its somewhat coarse, long-fibered meat contains about twenty percent fat. Cooks typically boil or braise it on the bone, often marinating it first for tenderness, or stuff it much like veal breast. Because it is most commonly sold cured or smoked, it serves as a staple ingredient in hearty stews. Whole pieces also work well for low-temperature grilling, where the ample fat keeps the meat moist and forgiving during slow cooking.",
+      "source": "https://de.wikipedia.org/wiki/Dicke_Rippe",
+      "clue": "Жирный отруб из передней четверти свиньи под лопаткой с двадцатью процентами жира для тушения и рагу.",
+      "clueEn": "Fatty pork forequarter cut below the shoulder with about twenty percent fat, often cured for hearty stews."
     }
   ],
   "cuts": [
@@ -918,6 +1026,33 @@
       "source": "https://en.wikipedia.org/wiki/Rib_chop",
       "clue": "Порционный кусок свинины или баранины из рёберной части туши, считающийся аналогом говяжьего рибая.",
       "clueEn": "A meat cut from the rib section of pork or lamb, often regarded as the equivalent of a beef ribeye."
+    },
+    {
+      "ru": "Птичья устрица",
+      "en": "Oyster (fowl)",
+      "text": "Птичья устрица представляет собой пару небольших округлых кусочков тёмного мяса, расположенных на спинной части тушки домашней птицы рядом с бедром. Эти фрагменты залегают в естественном углублении на дорсальной стороне подвздошной кости. С анатомической точки зрения данный отруб соответствует мышце iliotrochantericus caudalis. Во французской кулинарной традиции эту часть птицы называют sot-l'y-laisse, что в примерном переводе означает «дурак оставляет её там». Такое название связано с тем, что при разделке тушки неопытные повара нередко не замечают эти кусочки и случайно оставляют их на костяке.",
+      "english": "The poultry oyster consists of a pair of small, rounded morsels of dark meat situated along the back of a bird close to the thigh. Each piece sits tucked inside a shallow cavity on the dorsal surface of the ilium bone. Anatomically, this distinct cut corresponds to the iliotrochantericus caudalis muscle. In French culinary parlance, the cut is known as sot-l'y-laisse, an expression roughly translating to \"the fool leaves it there.\" The phrase reflects how easily these two modest pieces of meat can be overlooked during carving, causing less experienced cooks to leave them behind on the carcass.",
+      "source": "https://en.wikipedia.org/wiki/Oyster_(fowl)",
+      "clue": "Два маленьких округлых кусочка тёмного мяса в углублении подвздошной кости на спине птицы рядом с бедром.",
+      "clueEn": "Two small, rounded morsels of dark meat tucked into the dorsal hollow of the ilium bone near a bird's thigh."
+    },
+    {
+      "ru": "Ягнячий ливер",
+      "en": "Lamb's fry",
+      "text": "Ягнячий ливер представляет собой пищевые субпродукты ягнёнка, которые подают к столу по отдельности или в различных сочетаниях. В широкий состав таких отрубов входят печень, сердце, почки, зобная железа, семенники, а в ряде случаев также мозг и брюшной жир. Конкретное значение этого термина заметно различается в зависимости от региона. В Австралии и Новой Зеландии под этим названием подразумевают исключительно печень ягнёнка. В Соединённых Штатах во множественном числе так обозначают только семенники. В Великобритании понятие традиционно охватывало все субпродукты, однако в последнее время семенники встречаются в нём редко.",
+      "english": "Lamb's fry refers to edible offal from a lamb, prepared and served either as a single organ or in various combinations. Depending on the preparation, the assortment can encompass the liver, heart, kidneys, sweetbreads, and testicles, and occasionally extends to the brain and abdominal fat. Regional usage narrows the meaning considerably across English-speaking countries. Throughout Australia and New Zealand, the term designates lamb liver specifically. In the United States, the plural form refers exclusively to the testicles. In the United Kingdom, it historically covered the full range of offal, though testicles have grown uncommon in recent times.",
+      "source": "https://en.wikipedia.org/wiki/Lamb%27s_fry",
+      "clue": "Пищевые субпродукты ягнёнка, чьё значение меняется по странам: от печени в Океании до семенников в США.",
+      "clueEn": "Edible lamb offal whose meaning shifts by region, denoting liver in Oceania and testicles in the United States."
+    },
+    {
+      "ru": "Язык трески",
+      "en": "Cod tongue",
+      "text": "Язык трески — субпродукт из трески, который вопреки названию не является языком, так как у этой рыбы нет ни языка, ни базигиальной зубной пластины. Фактически это бескостная мякоть нижней челюсти вместе с подбородочным усиком, имеющая треугольную или V-образную форму в зависимости от техники разделки. Блюдо служит деликатесом в рыболовецких общинах Страны Басков, Исландии, Португалии, Ньюфаундленда у Большой банки в Канаде и Северной Норвегии, где его в сезон промысла традиционно собирает молодёжь. Ранее его также заготавливали и ели во Франции и на обоих побережьях США.",
+      "english": "Cod tongue is a variety meat from codfish, though the name is misleading because cod lack both a true tongue and a basihyal tooth plate. The cut consists of the boneless flesh of the lower jaw with the chin barbel, shaped into a triangle or a V depending on the cutting technique. It is regarded as a delicacy in cod-fishing communities of the Basque Country, Iceland, Portugal, Newfoundland near Canada's Grand Banks, and Northern Norway, where local youth traditionally collect it during the fishing season. Historically, it was also prepared and eaten in France and on both coasts of the United States.",
+      "source": "https://en.wikipedia.org/wiki/Cod_tongue",
+      "clue": "Бескостный треугольный или V-образный кусок нижней челюсти трески с подбородочным усиком.",
+      "clueEn": "A boneless triangular or V-shaped cut of lower-jaw flesh with the chin barbel, prized in North Atlantic fisheries."
     }
   ],
   "weather": [
@@ -1178,8 +1313,8 @@
     {
       "ru": "Ветер Хелм",
       "en": "Helm Wind",
-      "text": "Ветер Хелм — сильный северо-восточный фён в английском графстве Камбрия, который стремительно спускается по юго-западному склону уступа Кросс-Фелл. Хотя схожее атмосферное явление при подходящей погоде возникает и в других горах Британии, именно этот поток остаётся единственным ветром на Британских островах с собственным названием. Его предвещает и сопровождает облачная шапка над вершиной, известная как Хелм-Бар. Наблюдения 1884 года связали это обычно сухое явление с антициклоном в Северной Атлантике. Мощные порывы затрудняют управление поездами, а исследователь Гордон Мэнли в 1937 году описал поток у Дан-Фелла как стоячую волну.",
-      "english": "The Helm Wind is a powerful north-easterly Foehn airflow in Cumbria, England, descending along the south-western slope of the Cross Fell escarpment. While similar mountain winds occur elsewhere in Britain under favourable conditions, this stream is the only named wind in the British Isles. A distinct cloud cap or ridge line above Cross Fell, called the Helm Bar, often signals and accompanies it. Observations in 1884 noted it usually stays dry and coincides with a North Atlantic anticyclone. Gusts hinder train crews, and in 1937 Gordon Manley camped below Dun Fell and explained the airflow as a standing wave.",
+      "text": "Ветер Хелм — сильный северо-восточный фён в английском графстве Камбрия, который стремительно спускается по юго-западному склону уступа Кросс-Фелл. Хотя схожее атмосферное явление при подходящей погоде возникает и в других горах Британии, именно этот поток остаётся единственным ветром на Британских островах с собственным названием. Его предвещает облачная шапка Хелм над вершиной и отдельное валовое облако Хелм-Бар с подветренной стороны. Наблюдения 1884 года связали это обычно сухое явление с антициклоном в Северной Атлантике. Мощные порывы мешают поездам, а Гордон Мэнли в 1937 году описал поток как стоячую волну.",
+      "english": "The Helm Wind is a powerful north-easterly Foehn airflow in Cumbria, England, descending along the south-western slope of the Cross Fell escarpment. While similar mountain winds occur elsewhere in Britain under favourable conditions, this stream is the only named wind in the British Isles. It is heralded by a cloud cap over the summit called the Helm, accompanied by a separate leeward roll cloud known as the Helm Bar. Observations in 1884 noted it usually stays dry and coincides with a North Atlantic anticyclone. Gusts hinder train crews, and in 1937 Gordon Manley explained the airflow as a standing wave.",
       "source": "https://en.wikipedia.org/wiki/Helm_Wind",
       "clue": "Северо-восточный горный ветер на севере Англии, сопровождаемый характерной облачной полосой над уступом Кросс-Фелл.",
       "clueEn": "A strong north-easterly mountain wind in Cumbria, England, signalled by a distinct cap of cloud above the Cross Fell ridge."
@@ -1205,7 +1340,7 @@
     {
       "ru": "Хабуб",
       "en": "Haboob",
-      "text": "Хабуб — сильная пыльная буря, возникающую как атмосферное плотностное течение при сильных нисходящих потоках гроз или, реже, на погодных фронтах. Когда холодный грозовой воздух стремительно опускается к поверхности, резкие приземные порывы поднимают в небо густую стену пыли. Подобные бури фиксируются в засушливых и полузасушливых областях Северной Африки, Западной Азии, Австралии и Северной Америки, а также на Марсе и Титане. В суданском Хартуме стена пыли достигала двух километров в высоту, двигалась со скоростью до 70 км/ч, длилась до шести с половиной часов и порой охватывала до тысячи километров.",
+      "text": "Хабуб — сильная пыльная буря, возникающая как атмосферное плотностное течение при мощных нисходящих потоках гроз или, реже, на погодных фронтах. Когда холодный грозовой воздух стремительно опускается к поверхности, резкие приземные порывы поднимают в небо густую стену пыли. Подобные бури фиксируются в засушливых и полузасушливых областях Северной Африки, Западной Азии, Австралии и Северной Америки, а также на Марсе и Титане. В суданском Хартуме стена пыли достигала двух километров в высоту, двигалась со скоростью до 70 км/ч, длилась до шести с половиной часов и порой охватывала до тысячи километров.",
       "english": "A haboob is an intense dust storm driven by an atmospheric density current, most often triggered by thunderstorm downdrafts and occasionally by weather fronts. As dense, cold air plunges from a storm cloud toward the ground, violent surface gusts sweep loose dust high into the sky. These storms arise across arid and semi-arid zones in North Africa, West Asia, Australia, and North America, and similar dust currents have been detected on Mars and Titan. Historical observations in Khartoum, Sudan, recorded walls of dust towering up to 2,000 metres, moving at 70 km/h, lasting over six hours, and sometimes spanning 1,000 kilometres.",
       "source": "https://en.wikipedia.org/wiki/Haboob",
       "clue": "Грозная стена пыли высотой до двух километров, поднимаемая холодными нисходящими потоками гроз в засушливых регионах.",
@@ -1219,6 +1354,60 @@
       "source": "https://en.wikipedia.org/wiki/Monsoon",
       "clue": "Сезонная смена ветров и атмосферной циркуляции в тропиках, приносящая обильные дожди с океана в тёплую фазу цикла.",
       "clueEn": "A seasonal wind reversal tied to the shifting equatorial convergence zone, bringing alternating dry periods and heavy rains."
+    },
+    {
+      "ru": "Высококучевые башенкообразные облака",
+      "en": "Altocumulus castellanus cloud",
+      "text": "Высококучевые башенкообразные облака (Altocumulus castellanus, ACCAS) отличаются башнеподобными выступами, растущими вверх от общего основания на высотах от 2000 до 6000 метров. Они похожи на мощные кучевые облака, но находятся выше и соединены внизу. Такие формы свидетельствуют о неустойчивости средней атмосферы и большом градиенте температуры, часто предвещая ливни и грозы. Если приземная конвекция достигает этого неустойчивого слоя, облака могут развиться в кучево-дождевые. Поскольку им сопутствуют умеренная турбулентность и возможное обледенение, пилоты обычно стараются избегать полёта через них.",
+      "english": "Altocumulus castellanus (ACCAS) is a cloud type marked by turret-like projections rising from a shared base between 2,000 and 6,000 metres high. Visually similar to cumulus congestus, these formations occur at greater altitudes with their heaps joined at the bottom. They indicate mid-atmospheric instability and a steep mid-altitude lapse rate, frequently heralding heavy showers and thunderstorms. If surface convection connects to this unstable mid-tropospheric layer, further growth can yield cumulonimbus clouds. Accompanied by moderate turbulence and icing risk, they are generally avoided by aircraft.",
+      "source": "https://en.wikipedia.org/wiki/Altocumulus_castellanus_cloud",
+      "clue": "Высотные облака с башнеподобными вершинами, соединёнными у общего основания и предвещающими грозу.",
+      "clueEn": "Mid-altitude clouds with turret-like vertical projections joined along a common base, signaling atmospheric instability."
+    },
+    {
+      "ru": "Грозовой воротник",
+      "en": "Arcus cloud",
+      "text": "Грозовой воротник представляет собой низкое горизонтальное облачное образование, которое обычно выступает дополнительным облаком при кучево-дождевой системе. Выделяют две основные разновидности этой формы: шкваловые воротники и валовые облака. Чаще всего они возникают вдоль переднего края гроз или на линии порывов, причём наиболее впечатляющие структуры сопровождают фронты порывов в конвективных системах, порождающих деречо. В то же время валовые облака способны формироваться и без грозовой активности, появляясь вдоль неглубоких потоков холодного воздуха на границах морских бризов и холодных фронтов.",
+      "english": "An arcus cloud is a low-lying, horizontal cloud structure that most commonly develops as an accessory feature attached to or near a cumulonimbus. Meteorologists recognize two primary varieties: shelf clouds and roll clouds. These formations arise most often along the leading edge or gust front of an approaching thunderstorm, and some of the most striking examples outline the gust fronts of convective systems that generate derechos. Roll clouds, however, do not strictly require thunderstorms; they can also develop along shallow currents of cool air found at certain sea breeze boundaries and cold fronts.",
+      "source": "https://en.wikipedia.org/wiki/Arcus_cloud",
+      "clue": "Низкое горизонтальное облако в виде вала или полки, идущее по переднему краю грозы или холодного фронта.",
+      "clueEn": "A low, horizontal shelf- or roll-shaped cloud formation advancing along a thunderstorm gust front or cold boundary."
+    },
+    {
+      "ru": "Стеновое облако",
+      "en": "Wall cloud",
+      "text": "Стеновое облако, известное также под латинским названием murus или как облако-пьедестал, представляет собой крупное, локализованное, устойчивое и нередко резкое понижение облачности под окружающим основанием кучево-дождевого облака. Оно обычно формируется под лишённой осадков частью грозовой базы и отмечает зону наиболее мощного восходящего потока внутри шторма. Именно из таких образований порой развиваются торнадо. Многие стеновые облака заметно вращаются, указывая на наличие мезоциклона в грозе, и большинство сильных торнадо возникает именно из вращающихся структур, хотя встречаются и невращающиеся формы.",
+      "english": "A wall cloud, also termed murus or a pedestal cloud, is a large, localized, persistent, and frequently abrupt lowering of cloud suspended beneath the surrounding base of a cumulonimbus. It typically forms under the rain-free base of a thunderstorm, marking the zone where the storm's updraft is strongest. Tornadoes sometimes descend from this feature. Many wall clouds exhibit visible rotation, which signals the presence of a mesocyclone within the thunderstorm; most intense tornadoes originate from these rotating formations, although non-rotating examples also occur.",
+      "source": "https://en.wikipedia.org/wiki/Wall_cloud",
+      "clue": "Крупное устойчивое понижение под бездождевой базой грозового облака, отмечающее зону сильнейшего восходящего потока.",
+      "clueEn": "A large, persistent lowering beneath a thunderstorm's rain-free base that marks the strongest updraft zone."
+    },
+    {
+      "ru": "Радужные облака",
+      "en": "Cloud iridescence",
+      "text": "Радужные облака, или иризация, — красочный фотометеор, появляющийся в облаках вблизи Солнца или Луны. Переливы напоминают мыльные пузыри, масляную плёнку на воде или перламутр: обычно они пастельные, но бывают яркими, иногда образуя полосы параллельно краю облака. Явление нередко возникает в высококучевых, перисто-кучевых, чечевицеобразных и перистых облаках, а также в редких полярных стратосферных облаках. Рядом с Солнцем его затмевает яркий свет, поэтому наблюдать эффект удобнее, прикрыв светило рукой, деревом или зданием, в тёмных очках либо в отражении воды или выпуклого зеркала.",
+      "english": "Cloud iridescence, also called irisation, is a colorful photometeor appearing within clouds near the Sun or Moon. Its hues resemble soap bubbles, oil films on water, or mother-of-pearl; they are usually pastel yet can be vivid and blended, occasionally forming bands parallel to cloud edges. This fairly common optical effect occurs most frequently in altocumulus, cirrocumulus, lenticular, and cirrus clouds, as well as in far rarer polar stratospheric, or nacreous, clouds. Because solar glare can hide the colors, viewers often block the Sun with a hand, tree, or building, wear dark glasses, or look at sky reflections in water or a convex mirror.",
+      "source": "https://en.wikipedia.org/wiki/Cloud_iridescence",
+      "clue": "Пастельные или перламутровые переливы на облаках вблизи Солнца или Луны, напоминающие мыльные пузыри.",
+      "clueEn": "Pastel or mother-of-pearl bands of color shimmering on clouds near the Sun or Moon like soap bubbles."
+    },
+    {
+      "ru": "Катабатический ветер",
+      "en": "Katabatic wind",
+      "text": "Катабатический ветер представляет собой нисходящий поток, возникающий при стекании плотных воздушных масс с возвышенностей в менее плотный воздух ниже по склону. Название восходит к древнегреческому слову, означающему спуск. Из-за зависимости плотности от температуры такие потоки обычно прохладны или холодны. Примерами служат горно-долинные ветры, гренландский питерак, адриатическая бора, богемский ветер в Рудных горах, Санта-Ана в Калифорнии, японский ороси и новозеландский Барбер. Фён и чинук к ним не относятся, так как спускаются сухими и тёплыми после потери влаги.",
+      "english": "A katabatic wind, also spelled catabatic, is a downslope airflow formed when an elevated, dense air mass slides into lighter air below. Its name comes from an Ancient Greek word meaning descent. Because cooler air is denser, these descending currents are typically cool or cold. Regional examples include mountain breezes, Greenland's piteraq, the Adriatic Bora, the Bohemian Wind in the Ore Mountains, southern California's Santa Ana, Japan's oroshi, and New Zealand's Barber. Unlike them, rain shadow winds such as the föhn and chinook shed moisture upslope and descend drier and warmer.",
+      "source": "https://en.wikipedia.org/wiki/Katabatic_wind",
+      "clue": "Холодный и плотный воздушный поток, стекающий с горных склонов или возвышенностей в долины под действием разницы плотностей.",
+      "clueEn": "A cool, dense airflow sliding down mountain slopes or highlands into lighter air below due to density differences."
+    },
+    {
+      "ru": "Бриз",
+      "en": "Sea breeze",
+      "text": "Морской бриз представляет собой локальный ветер, дующий днём и после полудня от крупного водоёма к суше. Он возникает из-за разницы атмосферного давления, обусловленной неодинаковой теплоёмкостью воды и сухой земли. Под действием солнечного излучения суша нагревается намного быстрее воды, поэтому после восхода солнца на побережьях развивается конвективный поток с моря. После заката земля остывает быстрее, дневной ветер затихает, и его сменяет менее глубокий ночной береговой бриз, направленный к водоёму. Оба явления играют важную роль в формировании ветров прибрежных зон.",
+      "english": "A sea breeze, also called an onshore breeze, is a localized coastal wind that blows in the afternoon from a large body of water onto adjacent land. It develops from air pressure differences caused by the unequal heat capacities of water and dry land. Because land warms much faster than water under solar radiation, this convection-driven airflow commonly forms along coastlines after sunrise. Once the sun sets, dry land cools faster than water, causing the daytime flow to dissipate and give way to a shallower nighttime land breeze moving from shore toward water. Both winds strongly shape coastal wind patterns.",
+      "source": "https://en.wikipedia.org/wiki/Sea_breeze",
+      "clue": "Дневной прибрежный ветер, дующий с моря на прогретую солнцем сушу и сменяющийся ночью обратным потоком от берега.",
+      "clueEn": "A daytime coastal wind blowing from a large body of water onto sun-warmed land, reversing direction toward the water after sunset."
     }
   ],
   "hair": [
@@ -1445,6 +1634,42 @@
       "source": "https://en.wikipedia.org/wiki/Asymmetric_cut",
       "clue": "Причёска без зеркального равновесия, где одна сторона волос заметно длиннее другой или частично выбрита у виска.",
       "clueEn": "A hairstyle lacking left-right balance, with one side visibly longer than the other or shaved close on one side."
+    },
+    {
+      "ru": "Амасунзу",
+      "en": "Amasunzu",
+      "text": "Амасунзу представляет собой сложную традиционную причёску, распространённую в Руанде среди мужчин и незамужних женщин. Волосы при такой укладке формируют в выразительные гребни, очертания которых нередко сравнивают с формой полумесяца. В руандийском обществе подобная стрижка служила заметным показателем социального положения человека. Вплоть до двадцатого века мужчины, не носившие амасунзу, вызывали у окружающих подозрение. Девушки, не состоявшие в браке, начинали носить эту причёску по достижении восемнадцати — двадцати лет, давая понять, что они уже достигли брачного возраста.",
+      "english": "Amasunzu is an intricate traditional hairstyle originating in Rwanda, historically worn by both men and unmarried women. Its defining visual feature consists of hair sculpted into prominent ridges or crests that often resemble crescent shapes. Within Rwandan society, wearing this style communicated social standing, and until the twentieth century, men who went without it were regarded with distrust. Unmarried women adopted the hairstyle once they reached eighteen to twenty years of age, using the distinctive crests to signal to their community that they had come of age for marriage.",
+      "source": "https://en.wikipedia.org/wiki/Amasunzu",
+      "clue": "Традиционная причёска из Руанды с выстриженными гребнями в форме полумесяца, обозначавшая социальный статус.",
+      "clueEn": "Traditional Rwandan hairstyle sculpted into crescent-shaped crests that signaled social standing or marriageable age."
+    },
+    {
+      "ru": "Твисты",
+      "en": "Hair twists",
+      "text": "Твисты, включая плоские и мини-твисты, — популярная во всём мире причёска, которую чаще всего делают на жёстких кудрявых волосах, а иногда и на волосах иной текстуры. Пряди разделяют на секции, скручивают по отдельности, а затем обвивают две скрученные пряди друг вокруг друга; возможен и вариант с одной прядью при помощи расчёски. От более длинных и крупных дредов их отличает аккуратное плетение. Укладку выполняют на влажных после горячей воды волосах, которые при высыхании сжимаются и становятся плотными, либо на сухих. Твисты сочетают с афро и афро-пучками, а на ночь покрывают платком или дюрагом.",
+      "english": "Hair twists, encompassing flat twists and mini-twists, are a globally popular style primarily worn on kinky hair and occasionally on other textures. They are formed by sectioning the hair and winding two twisted strands around each other, though a single-strand technique using a comb is also practiced. Unlike longer, thicker dreadlocks, twists can be shaped on dry hair or on wet curls relaxed in hot water, which shrink into a dense weave as they dry. Wearers often pair them with Afros or afro-puffs and wrap them in a headscarf or durag overnight. In July 2019, California barred natural hair discrimination under the CROWN Act.",
+      "source": "https://en.wikipedia.org/wiki/Hair_twists",
+      "clue": "Скрученные попарно тонкие пряди кудрявых волос, более компактные, чем дреды, которые часто носят вместе с афро.",
+      "clueEn": "Tightly wound paired strands of curly hair, smaller than dreadlocks, often paired with Afros and wrapped overnight."
+    },
+    {
+      "ru": "Стрижка «брокколи»",
+      "en": "Broccoli haircut",
+      "text": "Стрижка «брокколи», известная также как «зумерская завивка», «птичье гнездо», а в Великобритании как «встретимся в Макдоналдсе» или «альпака по бокам и сзади», отличается плавно укороченными боками и пышной шапкой многослойных кудрей на макушке. Для создания характерного объёма сверху нередко прибегают к химической завивке. Эта причёска получила широкое распространение среди мальчиков-подростков и предподросткового возраста в конце 2010-х и в 2020-е годы. Главным двигателем её популярности стала социальная сеть TikTok, благодаря которой образ быстро превратился в узнаваемый интернет-мем.",
+      "english": "The broccoli haircut—also called the Zoomer perm, bird's nest, or, in the United Kingdom, the meet me at McDonald's haircut and alpaca back and sides—combines closely tapered sides with a voluminous crown of layered curls. When natural curls are absent, the rounded top texture is frequently created through a permanent wave. The look gained widespread popularity among tween and teenage boys from the late 2010s into the 2020s. Driven largely by viral exposure on TikTok, this distinctive silhouette became both a defining youth trend and a widely circulated Internet meme during the same period.",
+      "source": "https://en.wikipedia.org/wiki/Broccoli_haircut",
+      "clue": "Подростковая стрижка 2020-х годов с коротко подстриженными висками и пышной шапкой кудрей на макушке.",
+      "clueEn": "Teenage haircut from the late 2010s and 2020s featuring closely tapered sides and a dense crown of layered curls."
+    },
+    {
+      "ru": "Пышная причёска",
+      "en": "Big hair",
+      "text": "Пышная причёска объединяет различные варианты укладки, главным признаком которых служит подчёркнуто большой объём волос. При таком оформлении шевелюра занимает значительное пространство не только над головой, но и вокруг неё, создавая выразительный и массивный силуэт. Само англоязычное обозначение этого направления возникло в конце 1970-х годов, когда подобные масштабные укладки вступали в новый период широкой популярности. Вместе с тем стремление придавать волосам внушительный объём не было исключительно современным явлением: схожие по форме стили входили в моду в самые разные исторические эпохи.",
+      "english": "Big hair refers to a broad category of hairstyles centered on dramatic volume and expansive styling. Its defining visual characteristic is hair arranged to occupy a substantial amount of space both above and around the head, producing a bold, enlarged silhouette. The specific term originated in the late 1970s, coinciding with the onset of a major wave of popularity for heavily volumized looks. Although the label itself emerged in the late twentieth century, the aesthetic was not unprecedented, as comparable high-volume hairstyles had risen to prominence during several earlier periods in history.",
+      "source": "https://en.wikipedia.org/wiki/Big_hair",
+      "clue": "Укладка с подчёркнуто большим объёмом, при которой волосы занимают значительное пространство над и вокруг головы.",
+      "clueEn": "Voluminous hairstyle styled to occupy a large amount of space above and around the head, named in the late 1970s."
     }
   ],
   "branding": [
@@ -1543,8 +1768,8 @@
       "ru": "Intel",
       "en": "Intel",
       "source": "https://en.wikipedia.org/wiki/Intel",
-      "text": "Лаконичная строчная надпись геометрическим шрифтом без засечек с яркой голубой квадратной точкой над буквой i олицетворяет одного из гигантов кремниевой индустрии. Корпорация из калифорнийской Санта-Клары проектирует, производит и продаёт центральные процессоры и компьютерные компоненты для бизнеса и потребителей. В 2024 году компания заняла третье место в мире среди производителей полупроводников по выручке, с 2007 года входит в список Fortune 500 и была среди первых эмитентов Nasdaq.",
-      "english": "Clean geometric lowercase lettering accented by a bright blue square dot above the letter i defines this Santa Clara semiconductor giant. The American technology corporation designs, manufactures, and sells central processing units and related computer hardware for both enterprise and consumer markets. Ranked the world's third-largest chipmaker by revenue in 2024, it has appeared on the Fortune 500 since 2007 and was among the earliest companies listed on Nasdaq."
+      "text": "Intel — американская технологическая корпорация со штаб-квартирой в калифорнийской Санта-Кларе, ставшая одним из ключевых символов кремниевой индустрии. Лаконичная строчная надпись геометрическим шрифтом без засечек с яркой голубой квадратной точкой над буквой i отражает её узнаваемый фирменный стиль. Компания проектирует, производит и продаёт центральные процессоры и компьютерные компоненты для бизнеса и частных пользователей. В 2024 году корпорация заняла третье место в мире среди производителей полупроводников по выручке, с 1983 года входит в список Fortune 500 и была среди первых эмитентов биржи Nasdaq.",
+      "english": "Intel is an American technology corporation headquartered in Santa Clara, California, and one of the defining giants of the semiconductor industry. Its visual identity features clean geometric lowercase lettering accented by a bright blue square dot above the letter i. The company designs, manufactures, and sells central processing units and related computer hardware for both enterprise and consumer markets worldwide. Ranked the world's third-largest chipmaker by revenue in 2024, Intel has appeared on the Fortune 500 list since 1983 and was among the earliest technology companies listed on Nasdaq."
     },
     {
       "ru": "IBM",
@@ -1728,6 +1953,69 @@
       "source": "https://en.wikipedia.org/wiki/Salomon_Group",
       "clue": "Товарный знак французского производителя спортивного снаряжения из Анси, входящего в финский холдинг Amer Sports.",
       "clueEn": "Brand mark of a French sports equipment manufacturer based in Annecy and owned by Finnish group Amer Sports."
+    },
+    {
+      "ru": "J. Barbour & Sons",
+      "en": "Barbour",
+      "text": "J. Barbour & Sons — английский бренд дизайнерской одежды, основанный Джоном Барбуром в 1894 году в Саут-Шилдсе как импортёр промасленной ткани. Компания прославилась вощёными хлопковыми куртками, ставшими узнаваемой частью британского загородного стиля, так что этим именем нередко называют любые подобные куртки. Под марками Barbour и Barbour International она выпускает верхнюю и повседневную одежду, обувь и аксессуары. Бренд имеет королевские патенты на водонепроницаемую защитную одежду от герцога Эдинбургского (1974), Елизаветы II (1982) и Карла III (1987).",
+      "english": "Barbour, legally J. Barbour & Sons, Limited, is an English clothing and lifestyle brand founded by John Barbour in 1894 in South Shields as an oil cloth importer. It became synonymous with British country wear through its waxed cotton jackets, a style so familiar that the name is often used generically. Under the Barbour and Barbour International labels, the firm makes outerwear, ready-to-wear apparel, footwear, and accessories. It holds royal warrants for waterproof protective clothing from the Duke of Edinburgh (1974), Queen Elizabeth II (1982), and King Charles III (1987).",
+      "source": "https://en.wikipedia.org/wiki/Barbour_(company)",
+      "clue": "Английская марка загородной одежды из Саут-Шилдса, прославившаяся вощёными хлопковыми куртками и королевскими патентами.",
+      "clueEn": "An English country-wear brand from South Shields famed for waxed cotton jackets and royal warrants for waterproof clothing."
+    },
+    {
+      "ru": "Benetton Group",
+      "en": "Benetton Group",
+      "text": "Benetton Group S.r.l. — итальянский международный модный бренд, ведущий коммерческую деятельность под торговым названием United Colors of Benetton. Компания была основана в 1965 году и имеет штаб-квартиру в итальянском городе Понцано-Венето. За время своего существования марка выстроила обширную глобальную розничную сеть, которая насчитывает около пяти тысяч магазинов в разных странах мира. С точки зрения корпоративной структуры предприятие является полностью принадлежащей дочерней компанией холдинга Edizione, находящегося в собственности семьи Бенеттон.",
+      "english": "Benetton Group S.r.l. is an Italian global fashion company that operates commercially under the trading name United Colors of Benetton. Established in 1965, the business is headquartered in Ponzano Veneto, Italy, from which it oversees its international fashion operations. The brand maintains a wide worldwide retail presence through a network of approximately 5,000 stores across the globe. In terms of corporate ownership, Benetton Group functions as a wholly owned subsidiary of Edizione, the holding company belonging to the Benetton family.",
+      "source": "https://en.wikipedia.org/wiki/Benetton_Group",
+      "clue": "Итальянский модный бренд из Понцано-Венето, основанный в 1965 году и управляющий сетью примерно из пяти тысяч магазинов.",
+      "clueEn": "An Italian global fashion brand founded in 1965 in Ponzano Veneto, operating roughly 5,000 stores worldwide under a family holding."
+    },
+    {
+      "ru": "Bottega Veneta",
+      "en": "Bottega Veneta",
+      "text": "Bottega Veneta S.r.l. — итальянский дом высокой моды класса люкс, чьё название переводится с итальянского как «венецианский бутик». Штаб-квартира компании расположена в Милане, тогда как её главное ателье находится в Монтебелло неподалёку от Виченцы. Модный дом создаёт коллекции высокой моды и повседневной одежды, а также выпускает сумки, обувь, разнообразные аксессуары, ювелирные изделия и парфюмерию. С 2019 года должность генерального директора занимает Бартоломео Ронгоне, а с 2024 года креативным директором является Луиза Троттер. По итогам 2024 года выручка компании достигла 1,7 миллиарда евро.",
+      "english": "Bottega Veneta S.r.l., whose Italian name translates to \"Venetian Boutique,\" is a luxury fashion house based in Milan, Italy. While its corporate headquarters operate in Milan, the company maintains its primary atelier in Montebello, near Vicenza. The house designs and produces haute couture and ready-to-wear clothing alongside handbags, footwear, accessories, jewellery, and fragrances. Leadership includes Bartolomeo Rongone, who has served as chief executive officer since 2019, and Louise Trotter, who became creative director in 2024. In 2024, the fashion house recorded annual revenue of 1.7 billion euros.",
+      "source": "https://en.wikipedia.org/wiki/Bottega_Veneta",
+      "clue": "Итальянский люксовый модный дом из Милана с ателье в Монтебелло, чьё название переводится как «венецианский бутик».",
+      "clueEn": "An Italian luxury fashion house headquartered in Milan with its main atelier in Montebello, its name meaning \"Venetian Boutique.\""
+    },
+    {
+      "ru": "Champion",
+      "en": "Champion",
+      "text": "Champion, также использующий стилизованное написание Champion U.S.A., представляет собой американский бренд одежды со специализацией на спортивной экипировке. Первоначально компания базировалась в городе Рочестер в штате Нью-Йорк, пока в 1989 году её не приобрела корпорация Sara Lee; в настоящее время маркой владеет и управляет Authentic Brands. Ассортимент производителя охватывает повседневную одежду, включая футболки, худи, спортивные брюки, шорты, куртки и нижнее бельё, а также чулочно-носочные изделия вроде леггинсов и носков. Кроме того, под брендом выходят кроссовки, сандалии, сумки, головные уборы и коллекционные предметы.",
+      "english": "Champion, also stylized as Champion U.S.A., is an American apparel brand specializing in sportswear. Before its 1989 acquisition by Sara Lee, the company was originally headquartered in Rochester, New York, and the label is now owned and marketed by Authentic Brands. Its product catalog spans casual clothing such as t-shirts, hoodies, sweatpants, shorts, jackets, and underwear, alongside hosiery items including leggings and socks. Beyond apparel, the brand manufactures and sells footwear like sneakers and sandals, as well as accessories ranging from bags and hats to collectibles.",
+      "source": "https://en.wikipedia.org/wiki/Champion_(sportswear)",
+      "clue": "Американский бренд спортивной и повседневной одежды родом из Рочестера, ныне принадлежащий компании Authentic Brands.",
+      "clueEn": "An American sportswear and casual apparel brand originally from Rochester, New York, now owned and marketed by Authentic Brands."
+    },
+    {
+      "ru": "Columbia Sportswear",
+      "en": "Columbia Sportswear",
+      "text": "Columbia Sportswear — американская компания, производящая и распространяющая верхнюю и спортивную одежду, обувь, головные уборы, горнолыжную экипировку, туристическое снаряжение и аксессуары для активного отдыха. Предприятие основал в 1938 году Пол Ламфром, отец Герт Бойл. Штаб-квартира фирмы располагается в Сидар-Милле, невключённой территории округа Вашингтон в штате Орегон, входящей в агломерацию Портленда неподалёку от Бивертона. Быстрый рост продаж компании обеспечили её фирменные куртки из дышащей водонепроницаемой ткани со сменными внешними оболочками и подкладками.",
+      "english": "The Columbia Sportswear Company is an American manufacturer and distributor of outerwear, sportswear, and footwear, alongside headgear, ski apparel, camping equipment, and outerwear accessories. Paul Lamfrom, the father of Gert Boyle, founded the business in 1938. Its headquarters are situated in Cedar Mill, an unincorporated community in Washington County, Oregon, within the Portland metropolitan area near Beaverton. A major driver of the company's rapid sales growth has been its line of jackets combining breathable waterproof fabrics with interchangeable outer shells and inner liners.",
+      "source": "https://en.wikipedia.org/wiki/Columbia_Sportswear",
+      "clue": "Американский бренд одежды и снаряжения из Орегона, известный водонепроницаемыми куртками со сменными подкладками.",
+      "clueEn": "An Oregon-based American outerwear maker founded in 1938, known for breathable waterproof jackets with interchangeable liners."
+    },
+    {
+      "ru": "Fila",
+      "en": "Fila",
+      "text": "Спортивная марка одежды и экипировки Fila имеет итальянское происхождение, однако её головной офис располагается в Сеуле, а права на бренд принадлежат компании Misto Holdings. Истоки предприятия восходят к 1911 году, когда братья Этторе и Джансеверо Фила основали семейное дело в итальянской коммуне Коджола. Спустя почти столетие, в 2007 году, контроль над торговой маркой перешёл к южнокорейскому подразделению Fila Korea. В сентябре 2010 года компания провела первичное размещение акций на Корейской бирже, а пост её генерального директора занимает Юн Кынчхан.",
+      "english": "Fila is a sportswear label with Italian roots that now operates from its corporate headquarters in Seoul under the ownership of Misto Holdings. The enterprise began in 1911 in the Italian town of Coggiola, where brothers Ettore and Giansevero Fila established the original business. Almost a century later, in 2007, ownership passed to Fila Korea, shifting the brand's corporate center to South Korea. In September 2010, the business went public through an initial public offering on the Korea Exchange, and it is currently led by chief executive officer Yoon Keun-chang.",
+      "source": "https://en.wikipedia.org/wiki/Fila",
+      "clue": "Спортивный бренд, основанный братьями в итальянской Коджоле в 1911 году, со штаб-квартирой в Сеуле.",
+      "clueEn": "Italian-born sportswear brand founded by two brothers in Coggiola in 1911 and now headquartered in Seoul."
+    },
+    {
+      "ru": "Loewe",
+      "en": "Loewe",
+      "text": "Испанский модный дом класса люкс Loewe S.A., использующий в оформлении написание LOEWE, специализируется на производстве изделий из кожи, одежды, обуви и различных модных аксессуаров. Основанный в Мадриде в 1846 году, он считается вторым по старшинству люксовым домом моды в мире. Основные мастерские и штаб-квартира предприятия находятся в столице Испании, при этом часть команд и операционной деятельности сосредоточена в Париже. С 1996 года бренд входит в состав конгломерата LVMH. С 2016 года компанию возглавляет Паскаль Лепуавр, а с 2025 года креативными директорами являются Джек Макколлоу и Лазаро Эрнандес.",
+      "english": "Loewe S.A., stylized as LOEWE, is a Spanish luxury fashion house focused on leather goods, ready-to-wear clothing, footwear, and fashion accessories. Established in Madrid in 1846, it ranks as the second oldest luxury fashion house in the world. Its primary ateliers and headquarters remain in Madrid, Spain, while additional teams and operations are based in Paris, France. The house has belonged to the LVMH group since 1996. Pascale Lepoivre has served as chief executive officer since 2016, and Jack McCollough alongside Lazaro Hernandez took over as creative directors in 2025.",
+      "source": "https://en.wikipedia.org/wiki/Loewe_(fashion_brand)",
+      "clue": "Испанский люксовый дом моды из Мадрида, основанный в 1846 году и специализирующийся на кожаных изделиях.",
+      "clueEn": "Spanish luxury fashion house founded in Madrid in 1846, known for leather goods and owned by LVMH."
     }
   ],
   "cars": [
@@ -2005,11 +2293,38 @@
     {
       "ru": "Auto Union",
       "en": "Auto Union",
-      "text": "Auto Union — объединение четырёх немецких автопроизводителей, основанное в 1932 году и оформленное в 1936 году в саксонском Хемнице. Концерн свёл под одной крышей марки Audi, Horch, DKW и Wanderer и стал прямым предшественником современной Audi. Гоночный отдел на заводе Horch в Цвиккау создавал «Серебряные стрелы», с 1934 года доминировавшие в Гран-при вместе с Mercedes-Benz и достигшие 432,7 км/ч на дороге общего пользования — этот рекорд держался до 2017 года. После войны компанию возродили в баварском Ингольштадте в 1949 году, в 1964 году её приобрёл Volkswagen, а в 1969 году произошло слияние с NSU Motorenwerke.",
-      "english": "Auto Union was a German automotive group founded in 1932 and established in Chemnitz, Saxony, in 1936, uniting Audi, Horch, DKW, and Wanderer. Its racing team at the Horch plant in Zwickau fielded Silver Arrows that, with Mercedes-Benz, dominated Grand Prix racing from 1934 onward and set a 432.7 km/h public-road speed record lasting until 2017. Nearly ruined after World War II, the company was refounded in Ingolstadt, Bavaria, in 1949. Acquired by Volkswagen in 1964 and merged with NSU Motorenwerke in 1969, it became modern Audi, though Auto Union GmbH still carries the name.",
+      "text": "Auto Union — объединение четырёх немецких автопроизводителей, основанное в 1932 году и окончательно оформленное в 1936 году в саксонском Хемнице. Концерн свёл под одной крышей марки Audi, Horch, DKW и Wanderer и стал прямым предшественником современной Audi. Гоночный отдел на заводе Horch в Цвиккау создавал среднемоторные «Серебряные стрелы», с 1934 года доминировавшие в Гран-при наряду с Mercedes-Benz и установившие немало рекордов скорости. После войны компанию возродили в баварском Ингольштадте в 1949 году, в 1964 году её приобрёл Volkswagen, а в 1969 году произошло слияние с NSU Motorenwerke.",
+      "english": "Auto Union was a German automotive group founded in 1932 and established in Chemnitz, Saxony, in 1936, uniting Audi, Horch, DKW, and Wanderer. Its racing department at the Horch plant in Zwickau built mid-engined Silver Arrows that, alongside Mercedes-Benz, dominated Grand Prix racing from 1934 onward and claimed numerous speed records. Nearly ruined after World War II, the company was refounded in Ingolstadt, Bavaria, in 1949. Acquired by Volkswagen in 1964 and merged with NSU Motorenwerke in 1969, it evolved into modern Audi, while Auto Union GmbH still preserves the historic name.",
       "source": "https://en.wikipedia.org/wiki/Auto_Union",
       "clue": "Немецкий концерн 1932 года, объединивший Audi, Horch, DKW и Wanderer и прославившийся гоночными «Серебряными стрелами».",
       "clueEn": "German 1932 conglomerate uniting Audi, Horch, DKW, and Wanderer, famed for its Silver Arrows Grand Prix race cars."
+    },
+    {
+      "ru": "Morgan Motor Company",
+      "en": "Morgan Motor Company",
+      "text": "Британский автопроизводитель Morgan Motor Company Limited базируется в районе Малверн-Линк города Малверн и принадлежит преимущественно европейской инвестиционной группе InvestIndustrial. Основанная в 1910 году Генри Фредериком Стэнли Морганом, фирма насчитывает около 220 сотрудников и по состоянию на сентябрь 2025 года выпускает 630 автомобилей в год. Отличительной чертой её машин остаётся использование древесины ясеня для каркаса кузова, сохраняющееся уже столетие. При заводе действуют центр впечатлений, музей истории марки с эдвардианской эпохи, экскурсии по производству, дилерский центр и ресторан.",
+      "english": "Morgan Motor Company Limited is a British automobile manufacturer based in Malvern Link, a part of Malvern, with majority ownership held by the European investment group InvestIndustrial. Founded in 1910 by Henry Frederick Stanley Morgan, the firm employs roughly 220 staff and produced 630 vehicles annually as of September 2025. Its cars stand out for retaining ash wood in the framing of their body shells, a construction method maintained for a century into the 21st century. The site also features an Experience Centre, a museum covering its history since Edwardian times, guided factory tours, a dealership, and a restaurant.",
+      "source": "https://en.wikipedia.org/wiki/Morgan_Motor_Company",
+      "clue": "Британский автопроизводитель из Малверна, более века применяющий древесину ясеня для каркаса кузова.",
+      "clueEn": "British carmaker based in Malvern Link that still uses ash wood to frame the body shells of its cars."
+    },
+    {
+      "ru": "Facel Vega",
+      "en": "Facel Vega",
+      "text": "Facel Vega — французский производитель штампованных стальных деталей и комплектных автомобилей собственной разработки. Основанная в декабре 1939 года как дочерняя фирма авиаподрядчика Bronzavia, компания после слияния с Métallon в 1945 году выпускала особые кузова купе и кабриолетов для Simca, Panhard, Delahaye и Ford of France. После распространения несущих кузовов и ухода партнёра в 1953 году предприятие перешло к сборке собственных машин с моторами Chrysler, Volvo и Austin. Первую модель Vega показали в 1954 году; всего вручную изготовили около 2900 машин, а недоработанная Facellia 1959 года принесла убытки.",
+      "english": "Facel Vega was a French maker of pressed-steel automotive parts that evolved into a builder of complete, self-designed cars. Formed in December 1939 as a subsidiary of military aeronautics subcontractor Bronzavia, it merged with Métallon in 1945 to produce short-run coupé and cabriolet bodies for Simca, Ford of France, Panhard, and Delahaye. As unitary bodywork displaced separate chassis and Métallon departed in 1953, the firm began hand-building its own automobiles powered by Chrysler, Volvo, and Austin engines. Its debut Vega appeared in 1954, roughly 2,900 cars were built in total, and the under-developed 1959 Facellia brought heavy losses.",
+      "source": "https://en.wikipedia.org/wiki/Facel_Vega",
+      "clue": "Французский производитель, перешедший от штамповки кузовов к ручной сборке машин с двигателями Chrysler, Volvo и Austin.",
+      "clueEn": "French coachbuilder turned automaker that hand-built roughly 2,900 complete cars using Chrysler, Volvo, and Austin engines."
+    },
+    {
+      "ru": "Ginetta Cars",
+      "en": "Ginetta Cars",
+      "text": "Ginetta Cars — британский специализированный производитель гоночных и спортивных автомобилей, официально зарегистрированный под названием Ginetta Cars Limited. Предприятие базируется в городе Гарфорт, расположенном в административном округе Лидс на территории графства Уэст-Йоркшир в Великобритании. В отличие от массовых автопроизводителей, компания сосредоточена исключительно на нишевом сегменте и занимается созданием специализированных транспортных средств двух основных категорий: машин, предназначенных для автоспортивных соревнований, и спортивных автомобилей.",
+      "english": "Ginetta Cars, formally operating as Ginetta Cars Limited, is a British specialist automobile builder dedicated to the construction of racing and sports cars. The company maintains its base of operations in Garforth, a town within the city of Leeds in the county of West Yorkshire, England. Rather than producing general-purpose passenger vehicles, the enterprise concentrates on specialist automotive manufacturing, focusing its production efforts on two distinct types of performance-oriented vehicles: dedicated racing machines and sports cars built in its West Yorkshire facility.",
+      "source": "https://en.wikipedia.org/wiki/Ginetta_Cars",
+      "clue": "Британский специализированный производитель гоночных и спортивных машин, расположенный в Гарфорте близ Лидса в Уэст-Йоркшире.",
+      "clueEn": "British specialist builder of racing and sports cars headquartered in Garforth, Leeds, within West Yorkshire."
     }
   ],
   "landmarks": [
@@ -2277,6 +2592,69 @@
       "source": "https://en.wikipedia.org/wiki/Villa_Romana_del_Casale",
       "clue": "Раскопанные руины античной резиденции на Сицилии с огромными сохранившимися мозаичными полами и остатками фресок на стенах.",
       "clueEn": "Excavated Roman palace ruins in Sicily featuring vast, well-preserved mosaic and opus sectile floors alongside wall frescoes."
+    },
+    {
+      "ru": "Замок Амбуаз",
+      "en": "Château d'Amboise",
+      "text": "Замок Амбуаз расположен в одноимённом городе французского департамента Эндр и Луара в долине Луары. После конфискации короной в XV веке он превратился в излюбленную королевскую резиденцию и подвергся масштабной перестройке. В 1498 году здесь скончался король Карл VIII, ударившись головой о дверную перемычку. Со второй половины XVI века комплекс пришёл в упадок, и большая часть внутренних построек была впоследствии снесена, однако уцелевшие здания, а также внешнее оборонительное кольцо башен и стен были отреставрированы. С 1840 года объект носит статус исторического памятника Министерства культуры Франции.",
+      "english": "Château d'Amboise stands in the town of Amboise within the Indre-et-Loire department of France's Loire Valley. After the French monarchy confiscated the site in the 15th century, it served as a favored royal residence and underwent extensive rebuilding. In 1498, King Charles VIII died on the premises after striking his head on a door lintel. Decline set in during the second half of the 16th century, and most interior structures were eventually demolished, though surviving buildings and the outer defensive circuit of walls and towers have been restored. It has been listed as a monument historique by the French Ministry of Culture since 1840.",
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_d%27Amboise",
+      "clue": "Королевский замок в долине Луары с сохранившимся кольцом башен и стен, где в 1498 году погиб Карл VIII.",
+      "clueEn": "Loire Valley royal residence with restored outer towers and walls where King Charles VIII died in 1498."
+    },
+    {
+      "ru": "Замок Шеверни",
+      "en": "Château de Cheverny",
+      "text": "Замок Шеверни представляет собой историческую усадьбу-шато, расположенную в коммуне Шеверни на территории французского департамента Луар и Шер. Данный архитектурный объект относится к числу известных замков долины Луары, формирующих географический и культурный ландшафт этого региона Франции. Во французском языке его название произносится с характерным мягким звучанием как «шато де Шеверни». Будучи частью ансамбля луарских резиденций, комплекс служит примером традиционного французского загородного замка, неразрывно связанного с местностью Шеверни и провинцией Луар и Шер.",
+      "english": "Château de Cheverny is a French château situated in the commune of Cheverny within the Loir-et-Cher department of France. It belongs to the group of châteaux of the Loire Valley, a region defined by its concentration of historic estates and country residences. Its French name is pronounced with the regional cadence of the Loire area, linking the building directly to the locality of Cheverny. As one of the recognized Loire Valley châteaux, the estate forms part of the architectural heritage of Loir-et-Cher and represents the tradition of French regional residences in this part of the country.",
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Cheverny",
+      "clue": "Французский замок из числа резиденций долины Луары, расположенный в коммуне департамента Луар и Шер.",
+      "clueEn": "One of the châteaux of the Loire Valley, situated in a commune within the Loir-et-Cher department of France."
+    },
+    {
+      "ru": "Замок Вилландри",
+      "en": "Château de Villandry",
+      "text": "Замок Вилландри — это величественный загородный дом-усадьба во Франции, расположенный в коммуне Вилландри, которая административно относится к департаменту Эндр и Луара. Среди французских загородных резиденций этот комплекс занимает особое место благодаря своему обширному садово-парковому окружению. Главной отличительной особенностью поместья, принесшей ему широкую известность, являются его выразительные сады, составляющие единое целое с самим зданием. Находясь в департаменте Эндр и Луара, усадьба отражает традицию крупных французских загородных домов с развитым ландшафтным оформлением.",
+      "english": "Château de Villandry is a grand French country house located in the commune of Villandry within the département of Indre-et-Loire, France. Among the country estates of the region, the property is set apart primarily by its landscaped grounds rather than by the main residence alone. Its defining feature and main claim to recognition are its gardens, which form the centerpiece of the estate's identity. Situated in Indre-et-Loire, the château exemplifies the French tradition of pairing a large rural house with prominent ornamental grounds that draw attention to the surrounding property.",
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Villandry",
+      "clue": "Крупный загородный дом во французском департаменте Эндр и Луара, прославившийся своими садами.",
+      "clueEn": "Grand country house in the French department of Indre-et-Loire especially recognized for its gardens."
+    },
+    {
+      "ru": "Замок Азе-лё-Ридо",
+      "en": "Château d'Azay-le-Rideau",
+      "text": "Замок Азе-лё-Ридо находится в одноимённом городе французского департамента Эндр и Луара и входит в число наиболее популярных замков долины Луары. Возведённый в период с 1518 по 1527 год, он признан одним из выдающихся образцов ранней архитектуры французского Возрождения. Характерной особенностью расположения этой резиденции служит то, что здание стоит прямо на острове посреди реки Эндр. Водное окружение подчёркивает живописный облик постройки, делая её заметным памятником ренессансного зодчества XVI века и востребованной достопримечательностью региона.",
+      "english": "Château d'Azay-le-Rideau is situated in the town of Azay-le-Rideau in the French département of Indre-et-Loire and ranks among the most visited châteaux of the Loire Valley. Constructed between 1518 and 1527, the building is regarded as one of the foremost examples of early French Renaissance architecture. Its most distinctive geographic feature is its setting directly on an island in the middle of the Indre river. Surrounded by water, the picturesque residence combines 16th-century Renaissance design with a riverfront island location that has made it a major landmark of the valley.",
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_d%27Azay-le-Rideau",
+      "clue": "Замок раннего французского Возрождения 1518–1527 годов, построенный на острове посреди реки Эндр.",
+      "clueEn": "Early French Renaissance château built between 1518 and 1527 on an island in the middle of the Indre river."
+    },
+    {
+      "ru": "Замок Блуа",
+      "en": "Château of Blois",
+      "text": "Замок Блуа расположен в самом центре города Блуа в департаменте Луар и Шер, в долине Луары во Франции. Этот прямоугольный комплекс складывался с тринадцатого по семнадцатый век и объединяет четыре архитектурных стиля: фрагменты средневековой крепости, готическое крыло Людовика Двенадцатого, ренессансное крыло Франциска Первого и классическое крыло Гастона Орлеанского. Резиденция графов Блуа и французских королей служила центром управления графством, герцогством Орлеанским и королевством до 1544 года. В 1429 году Жанна д'Арк получила здесь благословение перед походом на Орлеан, а в готическом крыле работает Музей изящных искусств.",
+      "english": "Standing in central Blois in France's Loire Valley, this royal complex in Loir-et-Cher grew from the thirteenth to the seventeenth century into a rectangular ensemble uniting four architectural styles. Medieval fortress remains sit beside the Gothic wing of Louis XII, the Renaissance wing of Francis I, and the Classical wing of Gaston of Orléans. Once home to the Counts of Blois and French kings, it governed the county, the Duchy of Orléans, and the kingdom from 1498 to 1544. Joan of Arc was blessed here in 1429 before marching to Orléans, and the Gothic wing houses the local Museum of Fine Arts.",
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_of_Blois",
+      "clue": "Прямоугольный замок в центре города долины Луары, объединяющий средневековую крепость, готику, ренессанс и классицизм.",
+      "clueEn": "A rectangular Loire Valley château uniting medieval fortress remains with Gothic, Renaissance, and Classical wings."
+    },
+    {
+      "ru": "Дворец Фонтенбло",
+      "en": "Palace of Fontainebleau",
+      "text": "Дворец Фонтенбло находится в пятидесяти пяти километрах к юго-востоку от центра Парижа и входит в число крупнейших королевских замков Франции. Он служил охотничьей и осенней резиденцией для многих правителей, включая Людовика Седьмого, Франциска Первого, Генриха Второго, Луи-Филиппа, Наполеона Первого и Наполеона Третьего. Проводя здесь лишь несколько месяцев в году, монархи постепенно превратили резиденцию в богато украшенный дворец с обширными художественными собраниями. В 1927 году комплекс стал национальным музеем, а в 1981 году вошёл в список Всемирного наследия ЮНЕСКО.",
+      "english": "Located fifty-five kilometers southeast of central Paris in the commune of Fontainebleau, this vast residence is among France's largest royal châteaux. It functioned as a hunting lodge and autumn retreat for French monarchs including Louis VII, Francis I, Henry II, Louis-Philippe, Napoleon I, and Napoleon III. Although rulers resided there only a few months each year, they gradually transformed the estate into a full palace filled with art and rich decoration. Opened as a national museum in 1927, it became a UNESCO World Heritage Site in 1981 for its architecture and history.",
+      "source": "https://en.wikipedia.org/wiki/Palace_of_Fontainebleau",
+      "clue": "Крупный французский королевский дворец к юго-востоку от Парижа, бывшая осенняя и охотничья резиденция, ныне музей ЮНЕСКО.",
+      "clueEn": "A vast French royal palace southeast of Paris, once an autumn hunting retreat for kings and emperors, now a national museum."
+    },
+    {
+      "ru": "Во-ле-Виконт",
+      "en": "Vaux-le-Vicomte",
+      "text": "Барочный замок Во-ле-Виконт расположен в коммуне Менси близ Мелёна, в пятидесяти пяти километрах к юго-востоку от Парижа, в департаменте Сена и Марна региона Иль-де-Франс. Ансамбль возвели в 1658–1661 годах для суперинтенданта финансов Людовика Четырнадцатого Николя Фуке, маркиза Бель-Иля и виконта Мелёна и Во. Над крупным проектом впервые совместно работали архитектор Луи Лево, ландшафтный мастер Андре Ленотр и живописец-декоратор Шарль Лебрен. Их сотрудничество положило начало стилю Людовика Четырнадцатого, объединившему архитектуру, интерьеры и парк с чётко выраженной зрительной осью.",
+      "english": "Vaux-le-Vicomte is a Baroque French château in Maincy near Melun, fifty-five kilometers southeast of Paris in the Seine-et-Marne department of Île-de-France. Constructed between 1658 and 1661 for Nicolas Fouquet, Superintendent of Finances under Louis XIV and Viscount of Melun and Vaux, the estate became a landmark of mid-seventeenth-century European architecture. For the first time on a grand scale, architect Louis Le Vau, landscape designer André Le Nôtre, and painter-decorator Charles Le Brun worked together here, inaugurating the Louis XIV style that unified building, interiors, and a garden organized along a strong visual axis.",
+      "source": "https://en.wikipedia.org/wiki/Vaux-le-Vicomte",
+      "clue": "Барочный замок XVII века в Иль-де-Франсе с парком на строгой зрительной оси, созданный Лево, Ленотром и Лебреном.",
+      "clueEn": "A seventeenth-century Baroque château southeast of Paris whose formal garden follows a strong central visual axis."
     }
   ],
   "flags": [
@@ -2609,6 +2987,87 @@
       "source": "https://en.wikipedia.org/wiki/Flag_of_Madeira",
       "clue": "Вертикальный триколор из синей, золотой и синей полос с Крестом Христа посередине, напоминающий по схеме знамя Барбадоса.",
       "clueEn": "A vertical blue, gold, and blue triband bearing a Cross of Christ in the center, sharing its striped layout with Barbados."
+    },
+    {
+      "ru": "Флаг Фарерских островов",
+      "en": "Flag of the Faroe Islands",
+      "text": "Флаг Фарерских островов, известный по-фарерски как Меркид, представляет собой белое полотнище со скандинавским крестом красного цвета, окаймлённым синей полосой. Этот рисунок относится к традиции северных крестов и обычно трактуется как христианский символ. Эскиз создали в 1919 году фарерские студенты в Копенгагене во главе с Йенсом Оливером Лисбергом, а впервые знамя подняли на островах в Фомьине 22 июня 1919 года. Во время британской оккупации 25 апреля 1940 года его разрешили использовать на фарерских судах — эта дата отмечается как День флага, а в 1948 году статус закрепили актом о самоуправлении.",
+      "english": "Known in Faroese as Merkið, the Flag of the Faroe Islands places a blue-edged red Nordic cross on a white field, following the Scandinavian cross tradition commonly viewed as a Christian emblem. Faroese students in Copenhagen led by Jens Oliver Lisberg designed it in 1919, and it was first raised on the islands at Fámjin on 22 June that year. During the British wartime occupation, authorities approved its use on Faroese ships on 25 April 1940, a date now celebrated annually as Flaggdagur, or Flag Day. Its official standing was later confirmed in the 1948 home-rule settlement recognizing a distinct Faroese flag.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_the_Faroe_Islands",
+      "clue": "Белое полотнище со смещённым к древку красным скандинавским крестом в синей окантовке.",
+      "clueEn": "A white field bearing a red Nordic cross with blue edging, shifted toward the hoist."
+    },
+    {
+      "ru": "Флаг Аландских островов",
+      "en": "Flag of Åland",
+      "text": "Флаг Аландских островов представляет собой синее полотнище со скандинавским крестом, вертикальная перекладина которого смещена к древку: красный крест заключён в жёлтую кайму. С точки зрения вексиллологии композиция повторяет шведский флаг, дополненный красным крестом как символом Финляндии. Официально региональное знамя утвердили в 1954 году и впервые подняли в Мариехамне 3 апреля того же года. До получения автономии жители пользовались неофициальным горизонтальным сине-жёлто-синим триколором, запрещённым в 1935 году. Последнее воскресенье апреля на островах отмечают как официальный день регионального флага.",
+      "english": "The Flag of Åland displays a red Nordic cross edged in yellow on a blue field, with its upright arm shifted toward the hoist. In vexillological design, it builds on the Swedish flag by placing a red cross inside the yellow one to represent Finland. Authorities formally adopted the banner in 1954, and it was first raised in Mariehamn on 3 April of that year. Before autonomy, an unofficial horizontal blue-yellow-blue triband had been flown until it was banned in 1935. Each year, the last Sunday of April is observed across the archipelago as an official flag day honoring the regional emblem.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_%C3%85land",
+      "clue": "Синее полотнище со смещённым к древку красным скандинавским крестом в широкой жёлтой окантовке.",
+      "clueEn": "A blue field with a yellow-fimbriated red Nordic cross whose vertical arm sits closer to the hoist."
+    },
+    {
+      "ru": "Флаг Азорских островов",
+      "en": "Flag of the Azores",
+      "text": "Флаг Азорских островов, по-португальски называемый «бандейра душ Асореш», является официальным региональным символом португальского автономного региона Азорские острова. Его основу составляет прямоугольное двухцветное полотнище с неравным вертикальным делением поля: синяя часть располагается со стороны древка, а белая — со стороны свободного края. Региональная ассамблея Азорских островов утвердила это знамя 10 апреля 1979 года. В основу его композиции и цветового деления лёг государственный флаг Португалии, действовавший в стране в период с 1830 по 1910 год.",
+      "english": "Known in Portuguese as the bandeira dos Açores, the Flag of the Azores serves as the official regional banner of the Portuguese Autonomous Region of the Azores. Its rectangular field is a bicolour divided unevenly along the vertical, placing blue on the hoist side and white toward the fly. The Regional Assembly of the Azores formally adopted this regional design on 10 April 1979. Rather than inventing an entirely new layout, its two-tone division draws directly on the historical national flag of Portugal that remained in official use from 1830 until 1910.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_the_Azores",
+      "clue": "Прямоугольное двухцветное полотнище с неравным делением: синяя полоса у древка и белая у свободного края.",
+      "clueEn": "A rectangular bicolour unevenly split into blue on the hoist side and white on the fly, recalling 1830–1910 Portugal."
+    },
+    {
+      "ru": "Флаг Канарских островов",
+      "en": "Flag of the Canary Islands",
+      "text": "Флаг Канарских островов — официальный символ автономного сообщества Канарские острова в составе Испании. Полотнище представляет собой вертикальный триколор, образованный тремя равными по ширине полосами белого, синего и жёлтого цветов. Предусмотрены два варианта использования: на государственном флаге в центре средней синей полосы размещается герб Канарских островов, тогда как гражданский вариант обходится без геральдического знака. Оба официальных образца были законодательно закреплены 16 августа 1982 года Статутом автономного сообщества Канарских островов, принятым как Органический закон 10/82.",
+      "english": "The Flag of the Canary Islands represents the Spanish autonomous community of the Canary Islands as a vertical tricolour made up of three equal bands in white, blue, and yellow. Official usage distinguishes between two versions: the state flag places the coat of arms of the Canary Islands on the central blue band, whereas the civil flag leaves the middle stripe plain. Both designs received formal legal status on 16 August 1982 under the Statute of Autonomous Community of the Canary Islands, enacted as Organic Law 10/82.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_the_Canary_Islands",
+      "clue": "Вертикальный триколор из трёх равных полос белого, синего и жёлтого цветов, в государственном варианте с гербом в центре.",
+      "clueEn": "A vertical tricolour of three equal white, blue, and yellow bands, with a regional coat of arms centered on the state version."
+    },
+    {
+      "ru": "Флаг Баварии",
+      "en": "Flag of Bavaria",
+      "text": "Государственная символика Баварии включает два равноправных официальных полотнища, каждое из которых выполнено в белом и синем цветах. Первый вариант представляет собой полосатый флаг, тогда как второй имеет ромбовидный узор, образующий узнаваемую геометрическую поверхность. Оба варианта неразрывно связаны с историей королевской баварской династии Виттельсбахов, правившей на территории Баварии на протяжении более семи веков — с 1180 по 1918 год. Наличие сразу двух утверждённых форм отличает баварский флаг среди региональных символов и позволяет использовать как полосатое, так и ромбовидное полотнище для официального представления земли.",
+      "english": "Bavaria maintains two distinct official flags that share an identical white-and-blue color scheme while differing in their geometric layout. One official version features a striped design, whereas the other displays a lozenge pattern across the cloth. Both designs carry a direct historical connection to the royal Bavarian Wittelsbach family, the ruling house that governed Bavaria continuously from 1180 until 1918. Having two formally recognized variants gives the region a notable heraldic duality, allowing either the striped or the lozenge banner to serve as an official white-and-blue emblem representing Bavaria.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Bavaria",
+      "clue": "Бело-синее официальное полотнище, существующее сразу в двух равноправных вариантах: с полосами или с ромбовидным узором.",
+      "clueEn": "An official white-and-blue banner existing in two recognized forms: one with stripes and the other with a lozenge pattern."
+    },
+    {
+      "ru": "Флаг Фландрии",
+      "en": "Flag of Flanders",
+      "text": "Официальный символ Фламандского сообщества и Фламандского региона в Бельгии широко известен под названиями «Фламандский лев» (Vlaamse Leeuw) и «флаг со львом» (leeuwenvlag). Первоначально это полотнище было официально утверждено в 1973 году Культурным советом Нидерландского культурного сообщества (Cultuurraad voor de Nederlandse Cultuurgemeenschap). Позднее, в 1985 году, его официальный статус подтвердил преемник этого органа — Фламандский парламент. В 1990 году перечень официальных символов Фландрии дополнил герб. Таким образом, полотнище служит главным визуальным знаком как региона, так и сообщества.",
+      "english": "Serving as the official banner of both the Flemish Community and the Flemish Region in Belgium, the flag of Flanders is also referred to as Vlaamse Leeuw, meaning Flemish Lion, or leeuwenvlag, meaning Lion flag. Its formal adoption began in 1973 under the Cultural Council for the Dutch Cultural Community, known in Dutch as Cultuurraad voor de Nederlandse Cultuurgemeenschap. In 1985, the institution's successor, the Flemish Parliament, reaffirmed and adopted the flag anew. Five years later, in 1990, the regional coat of arms was likewise granted official status alongside the banner.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Flanders",
+      "clue": "Бельгийский региональный флаг со львом, утверждённый в 1973 году и подтверждённый местным парламентом в 1985 году.",
+      "clueEn": "A Belgian regional banner nicknamed the Lion flag, first adopted in 1973 and later reaffirmed by the regional parliament in 1985."
+    },
+    {
+      "ru": "Флаг Валлонии",
+      "en": "Flag of Wallonia",
+      "text": "Флаг Валлонии используется Валлонским регионом и Французским сообществом Бельгии. Его композиция отличается выразительным контрастом: на жёлтом поле изображён красный «смелый петух» (coq hardi). Полотнище было создано в 1912–1913 годах и на раннем этапе связывалось с валлонским движением. В 1960-х и 1970-х годах этот знак постепенно утратил узкополитический характер и превратился в общепризнанный аполитичный символ региональной идентичности жителей Валлонии. Официальный статус полотнище получило в 1975 году и с тех пор служит главным визуальным представителем региона и франкоязычного сообщества.",
+      "english": "Used by both the Walloon Region and the French Community of Belgium, the flag of Wallonia displays a striking red bold rooster, known in French as coq hardi, set against a bright yellow field. The emblem was designed between 1912 and 1913 and was initially tied to the Walloon Movement. Over the course of the 1960s and 1970s, its meaning broadened beyond politics, transforming it into an apolitical marker of regional identity throughout Wallonia. The banner was granted official status in 1975, cementing its role as the shared symbol of the region and its French-speaking community.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Wallonia",
+      "clue": "Жёлтое полотнище с красным «смелым петухом», созданное в 1912–1913 годах и ставшее официальным бельгийским региональным символом.",
+      "clueEn": "A yellow banner featuring a red bold rooster, designed in 1912–1913 and officially adopted in 1975 for a Belgian region."
+    },
+    {
+      "ru": "Флаг Гибралтара",
+      "en": "Flag of Gibraltar",
+      "text": "Флаг Гибралтара представляет собой вытянутое гербовое знамя, созданное на основе герба Гибралтара. Этот герб был пожалован королевской грамотой королевы Кастилии Изабеллы I 10 июля 1502 года, что придаёт современному полотнищу глубокую геральдическую основу. Главная отличительная особенность флага заключается в его уникальном статусе среди британских заморских территорий: Гибралтар — единственная из них, на чьём флаге полностью отсутствует британский Юнион Джек в каком-либо виде. При этом сам Юнион Джек широко вывешивается на территории колонии как отдельное самостоятельное полотнище.",
+      "english": "The flag of Gibraltar takes the form of an elongated banner of arms derived directly from Gibraltar's coat of arms. That heraldic grant dates back to 10 July 1502, when it was bestowed by Royal Warrant from Queen Isabella I of Castile. Among all British Overseas Territories, Gibraltar holds a singular distinction: its territorial flag omits the Union Jack entirely, incorporating no trace of the British national emblem in any corner or section. Even so, the Union Jack itself remains widely flown across the territory as a separate, standalone flag alongside local symbols.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Gibraltar",
+      "clue": "Вытянутое гербовое знамя 1502 года, единственное среди флагов британских заморских территорий, где нет Юнион Джека.",
+      "clueEn": "An elongated banner of arms from a 1502 royal grant, uniquely omitting the Union Jack among British Overseas Territories."
+    },
+    {
+      "ru": "Флаг Бермудских Островов",
+      "en": "Flag of Bermuda",
+      "text": "Флаг Британской заморской территории Бермудские Острова представляет собой британский красный кормовой флаг, впервые утверждённый 4 октября 1910 года. В его верхнем левом углу размещён Юнион Джек, а по центру правой половины полотнища находится герб Бермудских Островов. До 1910 года территория, подобно большинству британских колоний того времени, использовала синее полотнище с печатью, на которой был изображён сухой док с тремя парусными судами. В 1999 году дизайн флага обновили до современного вида, заметно увеличив размер герба на красном поле.",
+      "english": "The flag of the British Overseas Territory of Bermuda is a British Red Ensign that was first adopted on 4 October 1910. Its layout places the Union Jack in the upper left corner and the coat of arms of Bermuda centred in the fly half of the red field. Before adopting this red version, Bermuda followed the common practice of most British colonies of that era by using a blue ensign bearing a seal that showed a dry dock with three sailing ships. In 1999, the flag was modified into its present-day appearance by enlarging the coat of arms.",
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Bermuda",
+      "clue": "Британский красный флаг с Юнион Джеком в верхнем левом углу и увеличенным в 1999 году гербом в центре правой половины полотнища.",
+      "clueEn": "A British Red Ensign with the Union Jack in the upper left corner and a territorial coat of arms enlarged in 1999 in the centre of the fly half."
     }
   ]
 }
