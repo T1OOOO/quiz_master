@@ -2833,6 +2833,7 @@ class _ReadingImage extends StatelessWidget {
         bytes == null ? child : ColoredBox(color: Colors.white, child: child);
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return Center(
+      heightFactor: 1,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -67,6 +67,12 @@ void main() {
           if (path != '')
             expect(File(path).existsSync(), isTrue, reason: '$id · $path');
         }
+        if (kind == 'photo' && visual.length > 2) {
+          expect(visual, hasLength(6), reason: id);
+          expect(visual[3], isNotEmpty, reason: id);
+          expect(Uri.parse(visual[4]).scheme, 'https', reason: id);
+          expect(Uri.parse(visual[5]).scheme, 'https', reason: id);
+        }
         if (kind == 'scene') {
           expect(visual.length, greaterThanOrEqualTo(3), reason: id);
           for (final code in visual.skip(1)) {
@@ -132,7 +138,8 @@ void main() {
       var shown = 0;
       for (final row in topics[id]!) {
         final visual = images[row['id']] as List;
-        if (visual.first != 'photo') continue;
+        // Credited atlas photos only illustrate the study guide.
+        if (visual.first != 'photo' || visual.length > 2) continue;
         expect(row['illustration_asset'], visual[1], reason: row['id']);
         pictured[row['text']] = visual[1];
         shown++;
