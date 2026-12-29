@@ -75,7 +75,9 @@ class MidnightBanner extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        ru ? '4 квиза для компании' : '4 party quizzes',
+                        ru
+                            ? '10 квизов по 20 вопросов'
+                            : '10 quizzes · 20 questions each',
                         style: const TextStyle(
                           color: Color(0xffc1daef),
                           fontSize: 14,
@@ -251,12 +253,12 @@ class _PartyState extends State<MidnightParty> {
                             child: Text(
                               teams
                                   ? t(
-                                      'Читайте вслух и передавайте телефон после каждого ответа. По четыре хода на команду.',
-                                      'Read aloud and pass the phone after each answer. Four turns per team.',
+                                      'Читайте вслух и передавайте телефон после каждого ответа. По 10 ходов на команду.',
+                                      'Read aloud and pass the phone after each answer. Ten turns per team.',
                                     )
                                   : t(
-                                      'По восемь вопросов без таймера. После каждого ответа — шутка от кота.',
-                                      'Eight questions each. No timer. The cat gets the last word.',
+                                      'По 20 вопросов без таймера. После каждого ответа — шутка от кота.',
+                                      'Twenty questions each. No timer. The cat gets the last word.',
                                     ),
                             ),
                           ),
@@ -278,6 +280,12 @@ class _PartyState extends State<MidnightParty> {
                                       Icons.sports_score_rounded,
                                       Icons.translate_rounded,
                                       Icons.graphic_eq_rounded,
+                                      Icons.search,
+                                      Icons.public,
+                                      Icons.record_voice_over_outlined,
+                                      Icons.work_outline,
+                                      Icons.headset_mic_outlined,
+                                      Icons.edit_outlined,
                                     ][i],
                                     color: _gold,
                                   ),
@@ -438,9 +446,9 @@ class _PartyState extends State<MidnightParty> {
                         'Победили «${team(n > score.last ? 0 : 1)}»!',
                         '${team(n > score.last ? 0 : 1)} win!',
                       )
-              : n == 8
+              : n == deck.length
               ? t('Кот снимает корону!', 'The cat bows to you!')
-              : n >= 4
+              : n * 2 >= deck.length
               ? t('Можно вести корпоратив!', 'You can host the party!')
               : t(
                   'Зато салат под присмотром!',
