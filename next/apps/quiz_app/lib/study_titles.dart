@@ -3,6 +3,16 @@
 library;
 
 const studyTitlesEn = <String, String>{
+  'fun-rebus': 'Movies Told in Emoji',
+  'fun-retold': 'Movies as Retold by the Neighbor',
+  'fun-songs': 'Songs According to a Pedant',
+  'fun-tales': 'Fairytale Classified Ads',
+  'fun-table': 'The Battle for the Last Tangerine',
+  'fun-gifts': 'What on Earth Did I Just Unwrap?',
+  'fun-santas': 'Santa and Co: a Working Week',
+  'fun-traditions': 'True, or Too Much Festive Spirit?',
+  'fun-animals': 'Paws Under the Christmas Tree',
+  'fun-riddles': 'Riddles After Midnight',
   'geography-countries': 'Geography and countries: reading the world',
   'geography-maps': 'Maps and navigation: relief, scale and direction',
   'greek-mythology': 'Greek mythology: a map of stories',

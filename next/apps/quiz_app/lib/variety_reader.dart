@@ -42,6 +42,8 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'wallpapers': 'Historic wallpapers',
+  'morris': 'William Morris and Arts and Crafts',
   'carpets': 'Carpets, quilts and tapestries',
   'locks': 'Locks, keys and caskets',
   'vases': 'Vases and vessels',

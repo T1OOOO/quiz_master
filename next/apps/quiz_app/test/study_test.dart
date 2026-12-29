@@ -358,7 +358,8 @@ void main() {
         } else {
           expect(
             module.questions.length,
-            greaterThanOrEqualTo(50),
+            // Party quizzes are one short round each.
+            greaterThanOrEqualTo(module.id.startsWith('fun-') ? 20 : 50),
             reason: module.id,
           );
         }

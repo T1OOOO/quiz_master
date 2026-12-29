@@ -523,6 +523,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
     final categories = {...groups.keys, ...readOnly.keys}.toList()
       ..sort((a, b) {
         const order = [
+          'Новый Год',
           'Миксы',
           'Природа',
           'Кино',
@@ -546,7 +547,9 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final difference = rank(a).compareTo(rank(b));
         return difference == 0 ? a.compareTo(b) : difference;
       });
-    String label(String topic) => categoryLabel(context, topic);
+    String label(String topic) => topic == 'Новый Год'
+        ? t('Новый год', 'New Year')
+        : categoryLabel(context, topic);
     final overview = current == null && _query.trim().isEmpty;
     final theory = _theory || (current != null && !groups.containsKey(current));
     final theoryResults = <_GameLink>[
@@ -907,7 +910,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           (
             t('Мир вокруг нас', 'Our world'),
             Icons.public_rounded,
-            const ['Миксы', 'Природа', 'История'],
+            const ['Новый Год', 'Миксы', 'Природа', 'История'],
           ),
           (
             t('Наука и техника', 'Science and technology'),

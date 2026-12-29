@@ -1242,6 +1242,20 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.texture_rounded,
   ),
   _VarietyItem.guide(
+    id: 'morris',
+    title: 'Моррис и «Искусства и ремёсла»',
+    description: 'Обои, ткани, ковры и керамика викторианских мастеров',
+    section: 'Культура и досуг',
+    icon: Icons.local_florist_outlined,
+  ),
+  _VarietyItem.guide(
+    id: 'wallpapers',
+    title: 'Старинные обои',
+    description: 'Панорамы, обманки, павлины и детские стишки',
+    section: 'Культура и досуг',
+    icon: Icons.wallpaper_rounded,
+  ),
+  _VarietyItem.guide(
     id: 'furniture',
     title: 'Мебель, лампы и часы',
     description: 'Кресла, комоды, люстры, часы, замки и ключи',

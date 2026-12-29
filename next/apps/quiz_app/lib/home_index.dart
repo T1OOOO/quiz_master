@@ -67,6 +67,9 @@ List<_Leaf> _leaves(_GameLink game, Map<String, dynamic> index, bool ru) {
       ru ? 'Флаги мира' : 'World flags'.tr,
     _ when key.startsWith('quiz/prep-capitals-') =>
       ru ? 'Столицы мира' : 'World capitals'.tr,
+    // Light party rounds stay together ahead of the serious New Year quizzes.
+    _ when key.startsWith('study/fun-') =>
+      ru ? 'Весёлые квизы' : 'Party quizzes'.tr,
     _ => null,
   };
   final parts = index[key] as List?;
@@ -125,6 +128,8 @@ List<List<_Leaf>> _shelvesOfTen(List<_Leaf> rows) {
   return [
     for (final group in [
       for (final title in const [
+        'Весёлые квизы',
+        'Party quizzes',
         'Флаги мира',
         'World flags',
         'Столицы мира',

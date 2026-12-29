@@ -112,12 +112,12 @@ void main() {
       await tester.pumpAndSettle();
       tester.view.physicalSize = const Size(844, 390);
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('shelf-Миксы')), findsOneWidget);
+      expect(find.byKey(const ValueKey('shelf-Новый Год')), findsOneWidget);
       expect(
-        find.byKey(const ValueKey('/series/study/mix-world?part=0')),
+        find.byKey(const ValueKey('/series/study/fun-rebus?part=0')),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey('block:Миксы')), findsNothing);
+      expect(find.byKey(const ValueKey('block:Новый Год')), findsNothing);
     },
   );
 
@@ -431,7 +431,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final name in ['Природа', 'Миксы']) {
+    for (final name in ['Новый год', 'Миксы']) {
       expect(
         find
             .descendant(
@@ -728,7 +728,8 @@ void main() {
             greaterThan(0),
             reason: label,
           );
-          seen.add(match[1]!);
+          // The category id is capitalised; readers see the usual spelling.
+          seen.add(match[1] == 'Новый год' ? 'Новый Год' : match[1]!);
         }
         await tester.drag(list, const Offset(0, -270));
         await tester.pumpAndSettle();
