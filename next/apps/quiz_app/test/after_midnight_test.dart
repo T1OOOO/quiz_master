@@ -4,10 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/after_midnight.dart';
+import 'package:quiz_app/album_frame.dart';
 
 void main() {
-  test('Each language has 240 distinct questions with four choices', () {
-    expect(midnightRounds.length, 12);
+  test('Each language has 340 distinct questions with four choices', () {
+    expect(midnightRounds.length, 17);
     for (final ru in [true, false]) {
       final prompts = <String>{};
       for (final round in midnightRounds) {
@@ -23,12 +24,32 @@ void main() {
       }
     }
   });
-  test('Both photo rounds cover their entire contact sheet once', () {
-    for (final game in [memoryRound, costumeRound]) {
+  test('Photo rounds cover their entire contact sheet once', () {
+    final games = midnightRounds.where((r) => r.album != null).toList();
+    expect(games.map((r) => r.album).toSet(), {52, 53, 54, 55, 56, 57, 59});
+    for (final game in games) {
       expect(
         game.cards.map((q) => q.tile),
         unorderedEquals(List.generate(20, (i) => i)),
       );
+    }
+  });
+  testWidgets('Spoiler pictures wait for the answer', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: MidnightParty()));
+    for (final (round, before) in [(weirdRound, false), (literalRound, true)]) {
+      await tester.ensureVisible(find.text(round.en));
+      await tester.pump();
+      await tester.tap(find.text(round.en));
+      await tester.pump();
+      expect(find.byType(AlbumFrame), before ? findsOneWidget : findsNothing);
+      await tester.ensureVisible(find.byKey(const ValueKey('answer-1')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('answer-1')));
+      await tester.pump();
+      expect(find.byType(AlbumFrame), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byType(BackButton));
+      await tester.pump();
     }
   });
   for (final teams in [false, true]) {

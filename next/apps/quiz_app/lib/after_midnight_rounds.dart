@@ -1,6 +1,11 @@
 part of 'after_midnight.dart';
 
 const midnightRounds = [
+  weirdRound,
+  literalRound,
+  proverbsRound,
+  songsRound,
+  heroesRound,
   memoryRound,
   costumeRound,
   MidnightRound(
@@ -3429,6 +3434,7 @@ const memoryRound = MidnightRound(
       tile: 19,
     ),
   ],
+  album: 53,
 );
 
 const costumeRound = MidnightRound(
@@ -3736,4 +3742,5 @@ const costumeRound = MidnightRound(
       tile: 19,
     ),
   ],
+  album: 52,
 );

@@ -2,6 +2,7 @@ import 'album_frame.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+part 'after_midnight_ai.dart';
 part 'after_midnight_rounds.dart';
 
 class MidnightQuestion {
@@ -17,7 +18,25 @@ class MidnightPair {
 }
 
 class MidnightRound {
-  const MidnightRound(this.ru, this.en, this.hintRu, this.hintEn, this.cards);
+  const MidnightRound(
+    this.ru,
+    this.en,
+    this.hintRu,
+    this.hintEn,
+    this.cards, {
+    this.album,
+    this.albumEn,
+    this.reveal = false,
+  });
+
+  /// Contact sheet in frame.bin that the cards' tiles point to.
+  final int? album;
+
+  /// Separate sheet for English, when the two languages need other pictures.
+  final int? albumEn;
+
+  /// Show the picture only after the answer, when it would give it away.
+  final bool reveal;
   final String ru, en, hintRu, hintEn;
   final List<MidnightPair> cards;
 }
@@ -79,8 +98,8 @@ class MidnightBanner extends StatelessWidget {
                       ),
                       Text(
                         ru
-                            ? '12 квизов по 20 вопросов'
-                            : '12 quizzes · 20 questions each',
+                            ? '${midnightRounds.length} квизов по 20 вопросов'
+                            : '${midnightRounds.length} quizzes · 20 questions each',
                         style: const TextStyle(
                           color: Color(0xffc1daef),
                           fontSize: 14,
@@ -282,6 +301,11 @@ class _PartyState extends State<MidnightParty> {
                                   ),
                                   leading: Icon(
                                     [
+                                      Icons.celebration_outlined,
+                                      Icons.smart_toy_outlined,
+                                      Icons.menu_book_outlined,
+                                      Icons.music_note_outlined,
+                                      Icons.face_outlined,
                                       Icons.photo_camera_outlined,
                                       Icons.theater_comedy_outlined,
                                       Icons.forum_outlined,
@@ -329,7 +353,8 @@ class _PartyState extends State<MidnightParty> {
   List<Widget> question() {
     final q = _ru(context) ? deck[turn].ru : deck[turn].en;
     final done = choice != null;
-    final memory = midnightRounds[selected!] == memoryRound;
+    final round = midnightRounds[selected!];
+    final memory = round == memoryRound;
     final tile = deck[turn].tile;
     final preview = memory && !hidden;
     final photo = tile == null
@@ -339,7 +364,10 @@ class _PartyState extends State<MidnightParty> {
               borderRadius: BorderRadius.circular(16),
               child: SizedBox.square(
                 dimension: preview ? 260 : 190,
-                child: AlbumFrame(memory ? 53 : 52, tile: tile),
+                child: AlbumFrame(
+                  _ru(context) ? round.album! : round.albumEn ?? round.album!,
+                  tile: tile,
+                ),
               ),
             ),
           );
@@ -384,7 +412,10 @@ class _PartyState extends State<MidnightParty> {
           setState(() => hidden = true);
         }),
       ] else ...[
-        if (!memory && photo != null) ...[photo, const SizedBox(height: 12)],
+        if (!memory && !round.reveal && photo != null) ...[
+          photo,
+          const SizedBox(height: 12),
+        ],
         title(q.prompt),
         const SizedBox(height: 20),
         for (final i in order)
@@ -414,7 +445,7 @@ class _PartyState extends State<MidnightParty> {
             ),
           ),
         if (done) ...[
-          if (memory) ...[const SizedBox(height: 10), photo!],
+          if (memory || round.reveal) ...[const SizedBox(height: 10), photo!],
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
