@@ -10,6 +10,7 @@ import 'team_profile.dart';
 
 import 'catalog_tags.dart';
 import 'downloads.dart';
+import 'album_frame.dart';
 import 'quiz_theme.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';

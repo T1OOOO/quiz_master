@@ -3,6 +3,14 @@
 library;
 
 const studyTitlesEn = <String, String>{
+  'fun-mix': 'Who Did the Professor Mix Up?',
+  'fun-zoom': 'Emoji Under the Microscope',
+  'fun-diary': 'Diary of a House Cat',
+  'fun-excuses': 'Excuse of the Year',
+  'fun-history': 'History in Voice Notes',
+  'fun-manual': 'Manual With No Pictures',
+  'fun-fest': 'A Festival of What?!',
+  'fun-patents': 'Seriously Patented',
   'fun-prompt': 'Guess the Prompt',
   'fun-doodle': 'Doodles the AI could not guess',
   'fun-human': 'Human or Machine?',

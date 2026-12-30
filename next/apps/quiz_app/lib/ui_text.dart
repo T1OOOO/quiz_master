@@ -71,6 +71,22 @@ String uiText(String template, List<Object?> values) =>
     );
 
 const turkishText = <String, String>{
+  'Who Did the Professor Mix Up?': 'Profesör Kimi Karıştırdı?',
+  'What just walked out of the lab?': 'Laboratuvardan kim çıktı?',
+  'Emoji Under the Microscope': 'Mikroskop Altında Emoji',
+  'What has the professor spotted?': 'Profesör büyüteçte ne gördü?',
+  'Diary of a House Cat': 'Ev Kedisinin Günlüğü',
+  'What is His Fluffiness writing about?': 'Tüylü Hazretleri neyi yazıyor?',
+  'Excuse of the Year': 'Yılın Bahanesi',
+  'Who is making excuses?': 'Bu bahaneyi kim uyduruyor?',
+  'History in Voice Notes': 'Sesli Mesajlarla Tarih',
+  'What on earth is going on?': 'Burada neler oluyor?',
+  'Manual With No Pictures': 'Resimsiz Kullanım Kılavuzu',
+  'What does this manual make us do?': 'Bu kılavuz bize ne yaptırıyor?',
+  'A Festival of What?!': 'Neyin Festivali?!',
+  'What exactly are they celebrating?': 'Tam olarak neyi kutluyorlar?',
+  'Seriously Patented': 'Ciddi Ciddi Patentli',
+  'Who invented this, and why?': 'Bunu kim, neden icat etti?',
   'Guess the Prompt': 'İsteği Tahmin Et',
   'What was Grisha asked to draw?': 'Grişa\'dan ne çizmesi istendi?',
   'Doodles the AI could not guess': 'Yapay zekânın tanıyamadığı karalamalar',

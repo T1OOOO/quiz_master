@@ -203,6 +203,7 @@ class _SuperheroDirectoryState extends State<SuperheroDirectory> {
                           itemCount: found.length,
                           itemBuilder: (context, i) {
                             final p = found[i];
+                            final number = _profiles.indexOf(p);
                             return Card(
                               margin: const EdgeInsets.only(bottom: 12),
                               child: Padding(
@@ -234,6 +235,8 @@ class _SuperheroDirectoryState extends State<SuperheroDirectory> {
                                                 .onSurfaceVariant,
                                           ),
                                     ),
+                                    const SizedBox(height: 12),
+                                    _HeroPhoto(number, ru),
                                     const SizedBox(height: 12),
                                     Text(
                                       local(p.talent),
@@ -786,3 +789,132 @@ const _profiles = <_Profile>[
     ),
   ),
 ];
+
+class _HeroPhoto extends StatelessWidget {
+  const _HeroPhoto(this.number, this.ru);
+  final int number;
+  final bool ru;
+  @override
+  Widget build(BuildContext context) {
+    final credit = photoCredits[number];
+    final generated = credit[2].isEmpty;
+    final (align, zoom) = switch (number) {
+      39 => (const Alignment(.85, -.32), 1.5),
+      44 => (const Alignment(.41, -.26), 1.9),
+      45 => (const Alignment(.04, .64), 2.25),
+      46 => (const Alignment(-.47, -.1), 1.45),
+      48 => (const Alignment(.52, -.16), 1.35),
+      50 => (const Alignment(-.8, -.16), 1.75),
+      51 => (const Alignment(.96, -.53), 2.3),
+      27 => (const Alignment(-.6, -.54), 1.15),
+      _ => (const Alignment(0, -.57), 1.0),
+    };
+    final caption = generated
+        ? (number == 40
+              ? (ru
+                    ? 'ИИ-иллюстрация · Зал Бэнга'
+                    : 'AI illustration · Bang’s dojo')
+              : (ru
+                    ? 'ИИ-иллюстрация · Велосипед Ездока'
+                    : 'AI illustration · Rider’s bicycle'))
+        : '${ru ? "Косплей" : "Cosplay"} · ${credit[0]} · ${credit[1]}';
+    final name = ru ? _profiles[number].name.$1 : _profiles[number].name.$2;
+    void showFull() => showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog.fullscreen(
+        child: Scaffold(
+          appBar: AppBar(title: Text(name), leading: const CloseButton()),
+          body: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: InteractiveViewer(
+                    maxScale: 5,
+                    child: Center(
+                      child: FutureBuilder(
+                        future: AlbumFrame.source(number),
+                        builder: (context, s) => s.hasData
+                            ? Image(image: s.requireData, fit: BoxFit.contain)
+                            : const CircularProgressIndicator(),
+                      ),
+                    ),
+                  ),
+                ),
+                Text(caption, textAlign: TextAlign.center),
+                if (!generated) ...[
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () => launchUrl(Uri.parse(credit[2])),
+                        child: const Text('Wikimedia Commons'),
+                      ),
+                      TextButton(
+                        onPressed: credit[3].isEmpty
+                            ? null
+                            : () => launchUrl(Uri.parse(credit[3])),
+                        child: Text(credit[1]),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    ru
+                        ? 'На карточке показан фрагмент. Здесь фото целиком.'
+                        : 'Card preview cropped. Full photo shown here.',
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+                const SizedBox(height: 16),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    return Column(
+      children: [
+        Center(
+          child: Semantics(
+            label: name,
+            button: true,
+            child: InkWell(
+              onTap: showFull,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: SizedBox.square(
+                  dimension: 280,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      AlbumFrame(number, focus: align, zoom: zoom),
+                      Positioned(
+                        right: 6,
+                        bottom: 6,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: .7),
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: const Padding(
+                            padding: EdgeInsets.all(6),
+                            child: Icon(Icons.zoom_in, color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          caption,
+          style: Theme.of(context).textTheme.bodySmall,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+}

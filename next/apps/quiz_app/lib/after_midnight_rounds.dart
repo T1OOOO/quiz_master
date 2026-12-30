@@ -1,6 +1,8 @@
 part of 'after_midnight.dart';
 
 const midnightRounds = [
+  memoryRound,
+  costumeRound,
   MidnightRound(
     "Чат подъезда",
     "Block chat",
@@ -3119,3 +3121,619 @@ const midnightRounds = [
     ],
   ),
 ];
+
+const memoryRound = MidnightRound(
+  "Кто стёр фотки?",
+  "Who deleted the photos?",
+  "Запомни снимок и спрячь его, чтобы узнать вопрос",
+  "Memorise the photo, then hide it to see the question",
+  [
+    MidnightPair(
+      MidnightQuestion("Что нарисовано на кружке его величества?", [
+        "Снежинка",
+        "Рыбка",
+        "Корона",
+        "Ёлка",
+      ], "Кружка зимняя. Молоко по-прежнему комнатной температуры."),
+      MidnightQuestion("What was on His Majesty’s mug?", [
+        "Snowflake",
+        "Fish",
+        "Crown",
+        "Fir tree",
+      ], "Winter mug. Room-temperature milk."),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion("Чем пингвин собирался отбивать куранты?", [
+        "Боксёрскими перчатками",
+        "Варежками",
+        "Ластами",
+        "Ложками",
+      ], "После двенадцатого удара часы попросили тайм-аут."),
+      MidnightQuestion("What did the penguin wear to box the clock?", [
+        "Boxing gloves",
+        "Mittens",
+        "Flippers",
+        "Spoons",
+      ], "The clock called time after twelve hits."),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что горело на голове у медведя?", [
+        "Свечи на торте",
+        "Бенгальские огни",
+        "Фонарь",
+        "Гирлянда",
+      ], "Задул одним чихом. Желание загадал весь первый ряд."),
+      MidnightQuestion("What was lit on the bear’s head?", [
+        "Cake candles",
+        "Sparklers",
+        "Lantern",
+        "Fairy lights",
+      ], "One sneeze. The whole front row made a wish."),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какого цвета был аккордеон енота?", [
+        "Красного",
+        "Синего",
+        "Зелёного",
+        "Белого",
+      ], "Енот взял первый аккорд. Соседи взяли такси."),
+      MidnightQuestion("What colour was the raccoon’s accordion?", [
+        "Red",
+        "Blue",
+        "Green",
+        "White",
+      ], "The raccoon struck a chord. The neighbours called a cab."),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какого цвета оправа у корги?", [
+        "Жёлтая",
+        "Фиолетовая",
+        "Чёрная",
+        "Красная",
+      ], "Заплыв на сто пузырей вольным стилем."),
+      MidnightQuestion("What colour was the frame of the corgi’s goggles?", [
+        "Yellow",
+        "Purple",
+        "Black",
+        "Red",
+      ], "One hundred bubbles freestyle."),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что свисало с морковного телефона?", [
+        "Витой провод",
+        "Кисточка",
+        "Колокольчик",
+        "Лента с бантом",
+      ], "Звонок оборвался. Абонент проголодался."),
+      MidnightQuestion("What hung from the carrot phone?", [
+        "Coiled cord",
+        "Tassel",
+        "Bell",
+        "Ribbon bow",
+      ], "Call disconnected. The caller got hungry."),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion("В каком пиджаке лис играл на саксофоне?", [
+        "Зелёном",
+        "Бордовом",
+        "Синем",
+        "Белом",
+      ], "Взял ноту так высоко, что пришлось доставать со шкафа."),
+      MidnightQuestion("What colour was the sax player’s jacket?", [
+        "Green",
+        "Burgundy",
+        "Blue",
+        "White",
+      ], "That high note is still on the wardrobe."),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что панда прижимала к животу?", [
+        "Будильник",
+        "Барабан",
+        "Глобус",
+        "Чайник",
+      ], "Поставила на полночь и легла ещё на пять минут."),
+      MidnightQuestion("What did the panda hold against its tummy?", [
+        "Alarm clock",
+        "Drum",
+        "Globe",
+        "Teapot",
+      ], "Set it for midnight. Snoozed for five more minutes."),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какого цвета был вязаный шарф совы?", [
+        "Розового",
+        "Синего",
+        "Жёлтого",
+        "Зелёного",
+      ], "Связала за ночь. Всё равно не спалось."),
+      MidnightQuestion("What colour was the owl’s knitted scarf?", [
+        "Pink",
+        "Blue",
+        "Yellow",
+        "Green",
+      ], "Finished it overnight. She was up anyway."),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion("Кто ехал на голове капибары?", [
+        "Жёлтая уточка",
+        "Зелёная лягушка",
+        "Рыжий котёнок",
+        "Синий кит",
+      ], "Стоимость поездки — один огурец."),
+      MidnightQuestion("Who rode on the capybara’s head?", [
+        "Yellow duck",
+        "Green frog",
+        "Ginger kitten",
+        "Blue whale",
+      ], "Fare paid in cucumbers."),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какой формы были очки ламы?", [
+        "Сердечки",
+        "Звёзды",
+        "Круги",
+        "Квадраты",
+      ], "В этих очках симпатичен даже понедельник."),
+      MidnightQuestion("What shape were the llama’s glasses?", [
+        "Hearts",
+        "Stars",
+        "Circles",
+        "Squares",
+      ], "Even Monday looks cute through those."),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какого цвета был шар в лапах белки?", [
+        "Синего",
+        "Золотого",
+        "Красного",
+        "Серебристого",
+      ], "Орешек пока не поддался."),
+      MidnightQuestion("What colour was the squirrel’s bauble?", [
+        "Blue",
+        "Gold",
+        "Red",
+        "Silver",
+      ], "Tough nut to crack."),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что торчало из кастрюли волка?", [
+        "Деревянная ложка",
+        "Венчик",
+        "Морковка",
+        "Рыбий хвост",
+      ], "Суп пробовали все. Рецепт помнит только ложка."),
+      MidnightQuestion("What stuck out of the wolf’s pot?", [
+        "Wooden spoon",
+        "Whisk",
+        "Carrot",
+        "Fish tail",
+      ], "Everyone tried the soup. Only the spoon remembers the recipe."),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какая птица заняла шляпу коровы?", [
+        "Попугай",
+        "Голубь",
+        "Сова",
+        "Снегирь",
+      ], "Теперь каждое «му» звучит на бис."),
+      MidnightQuestion("Which bird claimed the cow’s hat?", [
+        "Parrot",
+        "Pigeon",
+        "Owl",
+        "Bullfinch",
+      ], "Every moo gets an encore."),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion("Во что угодил ёжик?", [
+        "В пончик",
+        "В корзину с яблоками",
+        "В чашку какао",
+        "В торт",
+      ], "Первый в мире пончик с защитой от укусов."),
+      MidnightQuestion("What did the hedgehog land in?", [
+        "A doughnut",
+        "An apple basket",
+        "A mug of cocoa",
+        "A cake",
+      ], "The world’s first bite-proof doughnut."),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что коза держала в зубах?", [
+        "Красную розу",
+        "Белую ромашку",
+        "Еловую ветку",
+        "Зелёный лук",
+      ], "От букета осталась самая колючая часть."),
+      MidnightQuestion("What did the goat hold in her teeth?", [
+        "Red rose",
+        "White daisy",
+        "Spruce twig",
+        "Spring onion",
+      ], "Only the prickliest part of the bouquet survived."),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что лежало прямо перед лягушкой на верхнем блинчике?", [
+        "Кусочек масла",
+        "Клубника",
+        "Лист мяты",
+        "Половинка лимона",
+      ], "Заняла тёплое место и медленно сползает."),
+      MidnightQuestion("What sat in front of the frog on the top pancake?", [
+        "Pat of butter",
+        "Strawberry",
+        "Mint leaf",
+        "Half a lemon",
+      ], "Great warm seat. Slightly slippery."),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какого цвета был зонт слона?", [
+        "Синего",
+        "Жёлтого",
+        "Красного",
+        "Зелёного",
+      ], "Зонт одноместный. Уши едут снаружи."),
+      MidnightQuestion("What colour was the elephant’s umbrella?", [
+        "Blue",
+        "Yellow",
+        "Red",
+        "Green",
+      ], "Seats one. Ears travel outside."),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что было на ушах у лошади?", [
+        "Красные наушники",
+        "Синие банты",
+        "Золотые кольца",
+        "Белые помпоны",
+      ], "Слушает топ лучших треков. Топ-топ."),
+      MidnightQuestion("What was on the horse’s ears?", [
+        "Red headphones",
+        "Blue bows",
+        "Gold hoops",
+        "White pompoms",
+      ], "Listening to the greatest hoof hits."),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что надел белый пианист на шею?", [
+        "Чёрную бабочку",
+        "Красный шарф",
+        "Золотую цепь",
+        "Синий галстук",
+      ], "Публика просила сыграть на бис. Он лёг на клавиши."),
+      MidnightQuestion("What did the white pianist wear around his neck?", [
+        "Black bow tie",
+        "Red scarf",
+        "Gold chain",
+        "Blue tie",
+      ], "The audience wanted an encore. He lay on the keys."),
+      tile: 19,
+    ),
+  ],
+);
+
+const costumeRound = MidnightRound(
+  "Лига из подручных средств",
+  "The DIY League",
+  "Узнай супергероя по нелепому костюму",
+  "Guess the hero from their homemade costume",
+  [
+    MidnightPair(
+      MidnightQuestion("Кто одним взмахом плеча осыплет весь ковёр?", [
+        "Леди Хвоя",
+        "Князь Сугроб",
+        "Агент Пух",
+        "Доктор Соль",
+      ], "К июню найдёте последнюю иголку. Наверное."),
+      MidnightQuestion("Who can cover the carpet with one shrug?", [
+        "Lady Pine",
+        "Prince Snowdrift",
+        "Agent Fluff",
+        "Doctor Salt",
+      ], "You might find the last needle by June."),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion("На какой рейс продаёт билеты этот герой?", [
+        "К Луне",
+        "В соседний подъезд",
+        "Под воду",
+        "В Средневековье",
+      ], "Обратный билет в коробку не поместился."),
+      MidnightQuestion("Where does this hero sell tickets to?", [
+        "The Moon",
+        "Next door",
+        "Under the sea",
+        "The Middle Ages",
+      ], "There was no room in the box for return tickets."),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какой подвиг ему доверят на кухне?", [
+        "Вытащить горячий противень",
+        "Нарезать укроп",
+        "Вдеть нитку в иголку",
+        "Разделить две салфетки",
+      ], "Прихватки уже на месте. Пальцев не завезли."),
+      MidnightQuestion("Which kitchen job suits this hero?", [
+        "Grab a hot baking tray",
+        "Chop dill",
+        "Thread a needle",
+        "Separate two napkins",
+      ], "Built-in oven mitts. Fingers sold separately."),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion("Чьё супероружие оставляет на полу скользкую ловушку?", [
+        "Капитан Банан",
+        "Барон Апельсин",
+        "Мистер Ананас",
+        "Доктор Лайм",
+      ], "Упал сам. Тест прошёл успешно."),
+      MidnightQuestion("Who leaves a slippery trap on the floor?", [
+        "Captain Banana",
+        "Baron Orange",
+        "Mr Pineapple",
+        "Doctor Lime",
+      ], "Slipped on it himself. Test passed."),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какое заклинание знает этот герой?", [
+        "Отжим на тысяче оборотов",
+        "Разморозка за минуту",
+        "Гриль с конвекцией",
+        "Чистка ковров",
+      ], "Один носок исчез ещё на репетиции."),
+      MidnightQuestion("What spell does this hero cast?", [
+        "Spin at a thousand RPM",
+        "Defrost in a minute",
+        "Fan grill",
+        "Carpet cleaning",
+      ], "One sock vanished during rehearsal."),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion("Кого срочно зовут к тосту с авокадо?", [
+        "Мадам Глазунью",
+        "Графиню Кашу",
+        "Леди Вафлю",
+        "Мисс Сосиску",
+      ], "Впервые тост произнесли на завтрак."),
+      MidnightQuestion("Who’s needed on avocado toast?", [
+        "Lady Fried Egg",
+        "Countess Porridge",
+        "Captain Waffle",
+        "Miss Sausage",
+      ], "Finally, a toast we can eat."),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion("Кто спасёт танцпол, если направить на него фонарик?", [
+        "Человек-дискошар",
+        "Человек-бархат",
+        "Человек-дым",
+        "Человек-бас",
+      ], "Танцевать не умеет, зато блестит за всех."),
+      MidnightQuestion(
+        "Shine a light on him and he saves the dance floor. Who is he?",
+        ["Disco Ball Man", "Velvet Man", "Smoke Man", "Bass Man"],
+        "Can’t dance. Shines for the whole room.",
+      ),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Какой пункт точно вычеркнут из программы этого героя?",
+        [
+          "Бесплатные объятия",
+          "Конкурс тишины",
+          "Караоке",
+          "Гадание на печенье",
+        ],
+        "Один обнялся. Теперь ходит за пинцетом.",
+      ),
+      MidnightQuestion("Which activity is off this hero’s schedule?", [
+        "Free hugs",
+        "Silent contest",
+        "Karaoke",
+        "Fortune cookies",
+      ], "One guest tried. Now looking for tweezers."),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какой позывной у спасателя из коробки с доставкой?", [
+        "Агент Пепперони",
+        "Капитан Ролл",
+        "Майор Бургер",
+        "Доктор Тако",
+      ], "Ехал тридцать минут. Приехал один кусок."),
+      MidnightQuestion("What’s this delivery hero’s call sign?", [
+        "Agent Pepperoni",
+        "Captain Sushi Roll",
+        "Major Burger",
+        "Doctor Taco",
+      ], "Thirty minutes on the road. Only one slice made it."),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что открывают при появлении этой гостьи?", [
+        "Зонт",
+        "Сейф",
+        "Консервы",
+        "Шахматную партию",
+      ], "Прогноз обещал локальные осадки над диваном."),
+      MidnightQuestion("What should you open when she arrives?", [
+        "An umbrella",
+        "A safe",
+        "A tin of beans",
+        "A chess match",
+      ], "The forecast said showers over the sofa."),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion("Кого не хватало оливье до прихода этой команды?", [
+        "Зелёного горошка",
+        "Картошки",
+        "Морковки",
+        "Огурцов",
+      ], "Три штуки на целый таз. Расход экономный."),
+      MidnightQuestion(
+        "What was missing from the potato salad before this team arrived?",
+        ["Green peas", "Potatoes", "Carrots", "Pickles"],
+        "Three peas for a whole bowl. Budget cuts.",
+      ),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что герой возьмёт с собой на штурм собственного дома?",
+        ["Осадную лестницу", "Сачок", "Удочку", "Самокат"],
+        "Ключи остались в другой башне.",
+      ),
+      MidnightQuestion("What would he use to storm his own home?", [
+        "Siege ladder",
+        "Butterfly net",
+        "Fishing rod",
+        "Scooter",
+      ], "Left his keys in the other tower."),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "У какого героя причёска исчезает за первые десять минут фильма?",
+        ["Леди Попкорн", "Мисс Лимонад", "Мадам Начос", "Баронесса Ириска"],
+        "К трейлерам уже виден пробор.",
+      ),
+      MidnightQuestion("Whose hairdo disappears ten minutes into a film?", [
+        "Lady Popcorn",
+        "Miss Lemonade",
+        "Madame Nachos",
+        "Baroness Toffee",
+      ], "The parting was visible by the trailers."),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion("Какую должность ему предложит снеговик?", [
+        "Запасной нос",
+        "Правое ведро",
+        "Левая рука",
+        "Верхняя пуговица",
+      ], "Согласился до первой оттепели."),
+      MidnightQuestion("What job would a snowman offer him?", [
+        "Spare nose",
+        "Spare bucket",
+        "Left arm",
+        "Top button",
+      ], "Contract ends at the first thaw."),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion("У кого суперсила — всегда быть дома, даже в гостях?", [
+        "Леди Улитка",
+        "Мисс Бабочка",
+        "Мадам Пчела",
+        "Графиня Стрекоза",
+      ], "Переезд занял ровно один шаг."),
+      MidnightQuestion("Who can stay home even while visiting friends?", [
+        "Lady Snail",
+        "Miss Butterfly",
+        "Madame Bee",
+        "Countess Dragonfly",
+      ], "Moving house took exactly one step."),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion("За что потянуть, чтобы рассекретить этого агента?", [
+        "За золотой бант",
+        "За молнию",
+        "За шнурок ботинка",
+        "За галстук",
+      ], "Чек внутри. Можно обменять до конца каникул."),
+      MidnightQuestion("What do you pull to unmask this agent?", [
+        "Gold bow",
+        "Zipper",
+        "Shoelace",
+        "Necktie",
+      ], "Receipt inside. Exchanges welcome."),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Чего эта героиня боится больше всего, если верить её панели управления?",
+        ["Короткого замыкания", "Сквозняка", "Щекотки", "Плохого гороскопа"],
+        "Для перезагрузки нужен новый дуршлаг.",
+      ),
+      MidnightQuestion(
+        "Judging by the control panel, what does she fear most?",
+        ["Short circuit", "A draught", "Tickling", "A bad horoscope"],
+        "Reboot requires a new colander.",
+      ),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion("Что похитили из середины этого костюма?", [
+        "Кружок теста",
+        "Молнию",
+        "Горсть изюма",
+        "Свечу",
+      ], "Дело раскрыто. Пекарь съел улику."),
+      MidnightQuestion("What was stolen from the middle of this costume?", [
+        "A circle of dough",
+        "A zipper",
+        "Some raisins",
+        "A candle",
+      ], "Case closed. The baker ate the evidence."),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion("Кто пришёл в красной шляпе в белый горошек?", [
+        "Мисс Мухомор",
+        "Леди Лисичка",
+        "Мадам Вешенка",
+        "Графиня Сыроежка",
+      ], "По шляпке в зал прошли ещё три гостя."),
+      MidnightQuestion("Who arrived in a red cap with white spots?", [
+        "Miss Fly Agaric",
+        "Lady Chanterelle",
+        "Madame Oyster Mushroom",
+        "Countess Morel",
+      ], "Three more guests slipped in under the hat."),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion("Куда делись все носки из стиральной машины?", [
+        "На щупальца осьминога",
+        "На крылья чайки",
+        "На плавники акулы",
+        "На хвост кита",
+      ], "Хоть кто-то в этом доме нашёл им пары."),
+      MidnightQuestion("Where did all the missing socks go?", [
+        "Onto octopus arms",
+        "Onto gull wings",
+        "Onto shark fins",
+        "Onto a whale’s tail",
+      ], "At last someone found a use for every odd sock."),
+      tile: 19,
+    ),
+  ],
+);
