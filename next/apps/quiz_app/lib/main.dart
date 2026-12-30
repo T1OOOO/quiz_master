@@ -39,6 +39,7 @@ import 'runtime_feedback_stub.dart'
     as runtime;
 import 'quizipedia.dart';
 import 'web_update.dart';
+import 'atlas_media.dart';
 import 'fact_practice.dart';
 import 'fact_practice_models.dart';
 import 'quiz_chapters.dart';
@@ -508,7 +509,10 @@ GoRouter createRouter({String initialLocation = '/'}) {
                   context.canPop() ? context.pop() : context.go('/library'),
             ),
           ),
-          GoRoute(path: '/after-midnight', builder: (_, _) => const MidnightParty()),
+          GoRoute(
+            path: '/after-midnight',
+            builder: (_, _) => const MidnightParty(),
+          ),
           GoRoute(path: '/', redirect: (_, _) => '/quizipedia'),
           GoRoute(path: '/session', builder: (_, _) => const CatalogPage()),
           GoRoute(

@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'atlas_media.dart';
+import 'main.dart' show StudyArtPicture;
 import 'family_explorer.dart';
 import 'fact_practice_models.dart';
 
@@ -621,6 +622,13 @@ class _FactPracticePageState extends State<FactPracticePage> {
                                 ),
                               ),
                             ),
+                            if (f.scope == 'countries')
+                              Padding(
+                                padding: const EdgeInsets.only(top: 10),
+                                child: StudyArtPicture(
+                                  'capital-${f.entityId.split(':').first.toUpperCase()}',
+                                ),
+                              ),
                             for (final q in ordered) _theoryCard(q, visible),
                           ],
                         ),

@@ -919,6 +919,20 @@ class _QuestionArticlesState extends State<_QuestionArticles> {
               ],
             ),
           ),
+          if (article.reading?['country'] case final String code)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              child: StudyArtPicture('capital-${code.toUpperCase()}'),
+            ),
+          if (article.reading?['media'] case final String media)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              child: AtlasMedia(
+                scope: media.split(':').first,
+                entityId: media.split(':').last,
+                hideWhenMissing: true,
+              ),
+            ),
           _RoundAnswer(article, lead: lead),
         ],
       ),
