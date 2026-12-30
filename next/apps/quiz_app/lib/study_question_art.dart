@@ -3,8 +3,8 @@ part of 'main.dart';
 /// Theory only. The bank also contains visual answers, so practice must
 /// never consult this index while a round is in progress.
 class _StudyArtIndex {
-  _StudyArtIndex(this.rows, this.icons);
-  final Map<String, dynamic> rows, icons;
+  _StudyArtIndex(this.rows);
+  final Map<String, dynamic> rows;
   static final instance = _load();
   // Read only the volume containing the selected articles. Copy each
   // WebP so the Flutter image cache cannot pin entire volumes in memory.
@@ -39,24 +39,7 @@ class _StudyArtIndex {
     final json = jsonDecode(
       await rootBundle.loadString('assets/study/question-art.json'),
     ) as Map<String, dynamic>;
-    return _StudyArtIndex(json['questions'], json['icons']);
-  }
-
-  late final _pack = rootBundle.load('assets/quizipedia/question-symbols.bin');
-  final _bytes = <String, Uint8List>{};
-  Future<List<Uint8List>> symbols(List<String> codes) async {
-    final pack = await _pack;
-    return [
-      for (final code in codes)
-        _bytes.putIfAbsent(code, () {
-          final offset = icons[code][0] as int;
-          return Uint8List.sublistView(
-            pack,
-            offset,
-            offset + (icons[code][1] as int),
-          );
-        }),
-    ];
+    return _StudyArtIndex(json['questions']);
   }
 }
 
@@ -195,8 +178,6 @@ class _QuestionArt extends StatelessWidget {
           ),
         );
       }
-      final focus = item.first == 'focus';
-      final scene = item.first == 'scene' || focus;
       Widget diagram() => ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: ColoredBox(
@@ -208,129 +189,35 @@ class _QuestionArt extends StatelessWidget {
               child: SizedBox(
                 width: 330,
                 height: 200,
-                child: scene
-                    ? FutureBuilder<List<Uint8List>>(
-                        future: index.symbols(item.sublist(focus ? 2 : 1)),
-                        builder: (_, images) {
-                          final data = images.data;
-                          if (data == null) return const SizedBox.shrink();
-                          return Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              if (focus)
-                                Positioned(
-                                  left: 6,
-                                  top: 6,
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(14),
-                                    child: Image.asset(
-                                      item[1],
-                                      width: 194,
-                                      height: 188,
-                                      fit: BoxFit.contain,
-                                    ),
-                                  ),
-                                ),
-                              for (final (i, bytes) in data.indexed.map(
-                                (e) => (e.$1 + (focus ? 1 : 0), e.$2),
-                              ))
-                                Positioned(
-                                  left: focus
-                                      ? 216
-                                      : i == 0
-                                      ? 25
-                                      : i == 1
-                                      ? 193
-                                      : 218,
-                                  top: i == 0
-                                      ? 20
-                                      : i == 1
-                                      ? 3
-                                      : 97,
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: i == 0
-                                          ? const Color(0xffa5d8f3)
-                                          : const Color(0xffd8ecf3),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(7),
-                                      child: Image.memory(
-                                        bytes,
-                                        width: i == 0 ? 146 : 82,
-                                        height: i == 0 ? 146 : 82,
-                                        excludeFromSemantics: true,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          );
-                        },
-                      )
-                    : Stack(
-                        children: [
-                          Positioned.fill(
-                            child: CustomPaint(painter: _QuestionDiagram(item)),
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: CustomPaint(painter: _QuestionDiagram(item)),
+                    ),
+                    if (item.first == 'element' && item[4].isNotEmpty)
+                      Positioned(
+                        right: 12,
+                        top: 34,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.asset(
+                            item[4],
+                            width: 136,
+                            height: 132,
+                            fit: BoxFit.contain,
                           ),
-                          if (item.first == 'element' && item[4].isNotEmpty)
-                            Positioned(
-                              right: 12,
-                              top: 34,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(14),
-                                child: Image.asset(
-                                  item[4],
-                                  width: 136,
-                                  height: 132,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            ),
-                        ],
+                        ),
                       ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       );
-      // The credit stays readable but takes one quiet line, not two bold ones.
-      final credit = TextButton.styleFrom(
-        foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
-        textStyle: Theme.of(context).textTheme.bodySmall,
-        visualDensity: VisualDensity.compact,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        minimumSize: const Size(0, 32),
-      );
       Widget expanded() => Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          frameForDetail(diagram()),
-          if (scene)
-            Wrap(
-              alignment: WrapAlignment.center,
-              children: [
-                TextButton(
-                  style: credit,
-                  onPressed: () =>
-                      launchUrl(Uri.parse('https://openmoji.org/')),
-                  child: Text(
-                    ru ? 'Ассоциации · OpenMoji' : 'Visual cues · OpenMoji'.tr,
-                  ),
-                ),
-                TextButton(
-                  style: credit,
-                  onPressed: () => launchUrl(
-                    Uri.parse(
-                      'https://creativecommons.org/licenses/by-sa/4.0/',
-                    ),
-                  ),
-                  child: const Text('CC BY-SA 4.0'),
-                ),
-              ],
-            ),
-        ],
+        children: [frameForDetail(diagram())],
       );
       return expanded();
     },

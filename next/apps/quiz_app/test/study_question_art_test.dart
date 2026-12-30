@@ -9,15 +9,8 @@ void main() {
         jsonDecode(File('assets/study/$name.json').readAsStringSync());
     final art = read('question-art');
     final images = art['questions'] as Map;
-    final symbols = art['icons'] as Map;
-    final bytes = File('assets/quizipedia/question-symbols.bin')
-        .readAsBytesSync();
-    for (final range in symbols.values) {
-      final offset = range[0] as int;
-      final end = offset + (range[1] as int);
-      expect(end, lessThanOrEqualTo(bytes.length));
-      expect(bytes.sublist(offset, offset + 4), [137, 80, 78, 71]);
-    }
+    // Placeholder symbols are gone: every question has a real picture.
+    expect(art.containsKey('icons'), isFalse);
     final modules = [
       ...read('catalog')['modules'],
       for (final file in ['chess-practice', 'guinea-pigs', 'logic-practice'])
@@ -51,7 +44,6 @@ void main() {
             'picture',
             'pair',
             'coat',
-            'scene',
             'dna',
             'freq',
             'force',
@@ -82,12 +74,6 @@ void main() {
           expect(visual[3], isNotEmpty, reason: id);
           expect(Uri.parse(visual[4]).scheme, 'https', reason: id);
           expect(Uri.parse(visual[5]).scheme, 'https', reason: id);
-        }
-        if (kind == 'scene') {
-          expect(visual.length, greaterThanOrEqualTo(3), reason: id);
-          for (final code in visual.skip(1)) {
-            expect(symbols.containsKey(code), isTrue, reason: id);
-          }
         }
         if (kind == 'pair' || kind == 'coat') {
           expect(File(visual[1]).existsSync(), isTrue);

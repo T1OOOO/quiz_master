@@ -2734,7 +2734,6 @@ const turkishText = <String, String>{
   'Visible countries': 'Görünen ülkeler',
   'Visual atlas': 'Görsel atlas',
   'Visual collections': 'Görsel koleksiyonlar',
-  'Visual cues · OpenMoji': 'Görsel ipuçları · OpenMoji',
   'Vodka': 'Votka',
   'Wallis and Futuna': 'Wallis ve Futuna',
   'War': 'Savaş',
