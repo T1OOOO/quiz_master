@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/after_midnight.dart';
 
@@ -31,8 +32,10 @@ void main() {
       );
     }
   });
-  for (final teams in [false, true]) {
-    testWidgets('play to results and restart, teams=$teams', (tester) async {
+  for (final (teams, ru) in [(false, false), (true, false), (false, true)]) {
+    testWidgets('play to results and restart, teams=$teams, ru=$ru', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(340, 690);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -50,7 +53,14 @@ void main() {
           return null;
         },
       );
-      await tester.pumpWidget(const MaterialApp(home: MidnightParty()));
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: Locale(ru ? 'ru' : 'en'),
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: const [Locale('ru'), Locale('en')],
+          home: const MidnightParty(),
+        ),
+      );
       await tester.pumpAndSettle();
       Future<void> tap(Finder f) async {
         await tester.ensureVisible(f);
@@ -60,18 +70,27 @@ void main() {
       }
 
       if (teams) await tap(find.text('Two teams'));
-      await tap(find.text('Block chat'));
+      final round = midnightRounds.singleWhere((r) => r.en == 'Block chat');
+      await tap(find.text(ru ? round.ru : round.en));
       for (int i = 0; i < 20; i++) {
+        final card = round.cards
+            .map((p) => ru ? p.ru : p.en)
+            .singleWhere((q) => find.text(q.prompt).evaluate().isNotEmpty);
+        expect(find.text(card.joke), findsNothing);
         final key = i.isEven ? 0 : 2;
         await tap(find.byKey(ValueKey('answer-$key')));
         expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+        expect(find.text(card.joke), findsOneWidget);
         await tap(find.byType(FilledButton));
       }
       expect(find.text(teams ? 'Tangerines win!' : '10 / 20'), findsOneWidget);
-      await tap(find.text('Play again'));
+      await tap(find.text(ru ? 'Сыграть ещё раз' : 'Play again'));
       expect(find.text('1 / 20'), findsOneWidget);
       await tap(find.byType(BackButton));
-      expect(find.text('Sofa Olympics'), findsOneWidget);
+      expect(
+        find.text(ru ? 'Диванная олимпиада' : 'Sofa Olympics'),
+        findsOneWidget,
+      );
     });
   }
 }

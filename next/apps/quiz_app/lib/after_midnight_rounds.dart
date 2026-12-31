@@ -13,7 +13,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Меня уже три раза просили моргнуть, пока папа держит провод под странным углом.",
           ["Гирлянда", "Домофон", "Холодильник", "Телевизор"],
-          "Папа отошёл. Я снова в режиме полной темноты.",
+          "Пап, мы тут посовещались. В таком положении ты до января простоишь?",
         ),
         MidnightQuestion(
           "I have been asked three times to blink while Dad holds the wire at a strange angle.",
@@ -25,7 +25,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Меня раздели, пока шли от кухни до дивана. А теперь весь вечер находят мои вещи в карманах халата.",
           ["Мандарин", "Подарок", "Бутылка", "Конфета"],
-          "Опознать меня можно по запаху на пальцах.",
+          "Папа: «Никто без меня мандарины не ел?» Весь диван в один голос перестал жевать.",
         ),
         MidnightQuestion(
           "They undressed me on the way from the kitchen to the sofa. Now all evening people keep finding my things in their robe pockets.",
@@ -37,7 +37,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Утром я был в лесу. Вечером стою в ведре, на голове звезда, а снизу меня пробует на вкус кот.",
           ["Ёлка", "Снеговик", "Дед Мороз", "Омела"],
-          "Кот просил передать, что нижние ветки он уже нарядил по-своему.",
+          "Сказали «в доме с тобой никто топор в руки не возьмёт». А про то, что тут живёт бобр с усами, промолчали.",
         ),
         MidnightQuestion(
           "I was in the forest this morning. By evening I am standing in a bucket with a star on my head, while a cat tastes me from below.",
@@ -49,7 +49,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Люди с соседнего балкона, верните меня, пожалуйста. Я просто очень обрадовалась полуночи. Я ещё пахну виноградом.",
           ["Пробка", "Хлопушка", "Ракета", "Снежинка"],
-          "Остальная часть бутылки всё ещё на вашем столе.",
+          "Соседи пишут: «Забирайте. Только пусть к нам ещё салат так же прилетит».",
         ),
         MidnightQuestion(
           "People on the next balcony, please return me. I was simply very excited that midnight had arrived. I still smell of grapes.",
@@ -61,7 +61,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто взял мою левую половину? У подъезда уже двадцать минут мёрзнет одна рука.",
           ["Варежки", "Наушники", "Санки", "Коньки"],
-          "Половинка нашлась в рукаве. Там, где смотрели три раза.",
+          "Мама нашла за секунду. И опять начала с обидного «А если я найду?».",
         ),
         MidnightQuestion(
           "Who took my left half? One hand has been freezing outside the entrance for twenty minutes.",
@@ -73,7 +73,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Всем спасибо за компанию. Из-за вас я теперь знаю наизусть весь праздничный выпуск. Особенно ту часть, на которой уснули и сели на паузу.",
           ["Пульт", "Диван", "Сосед", "Микрофон"],
-          "Пожалуйста, проверьте между подушками. Там ещё батарейка от меня.",
+          "Папа третий час ищет меня, чтобы выключить телевизор. Я под ним. Кто-нибудь, выключите сначала папу.",
         ),
         MidnightQuestion(
           "Thanks for the company, everyone. Because of you I now know the entire holiday special by heart. Especially the part where you fell asleep and pressed pause.",
@@ -85,7 +85,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Срочно ищу человека с крепкой рукой. Кто-то снова закрутил мне крышку так, словно внутри секрет государства.",
           ["Банка горошка", "Кастрюля", "Чайник", "Салатник"],
-          "Это последний рубеж между вами и оливье.",
+          "Папа открыл с первой попытки. Четверо до него просто ослабили резьбу.",
         ),
         MidnightQuestion(
           "I urgently need someone with a strong hand. Someone has tightened my lid again as if I contained a state secret.",
@@ -97,7 +97,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Я здесь вообще-то, чтобы вы присели и зашнуровали ботинки. Почему на мне уже сидят два дяди, лежит шуба и кто-то режет хлеб?",
           ["Пуф в прихожей", "Гладильная доска", "Батарея", "Подоконник"],
-          "В квартире с гостями любой горизонтальный предмет рано или поздно становится стулом.",
+          "— Может, в комнату пройдёте? — А там тоже всё так удобно?",
         ),
         MidnightQuestion(
           "I am meant for shoes. Why are two uncles sitting on me, a fur coat is lying there, and someone is slicing bread?",
@@ -114,7 +114,7 @@ const midnightRounds = [
             "Бабушка с шестого",
             "Кот из окна",
           ],
-          "Он отправляет сообщения по одному пальцу и считает это живым общением.",
+          "Теперь пишет «спасибо». Сразу договорились, что отвечать ему больше не будем.",
         ),
         MidnightQuestion(
           "Who in the building chat congratulated everyone first, then typed now for three hours?",
@@ -131,7 +131,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Лифт застрял. Внуки, несите вилки, я с целым тазом оливье!» Кто пишет?",
           ["Дедушка с тазом оливье", "Курьер", "Пылесос", "Сосед с дрелью"],
-          "У него единственный маршрут без остановок — от кухни до дивана.",
+          "Диспетчер спросила, сколько вас в лифте. Дед прикинул на глаз и сказал «порций на сорок».",
         ),
         MidnightQuestion(
           "“Lift’s stuck! Grandkids, bring forks, I’ve got a whole tub of potato salad!” Who’s texting?",
@@ -148,7 +148,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Сверху у меня абажур, снизу одна нога. Кто повесил на меня звезду?» Кто жалуется?",
           ["Торшер", "Ёлочный шар", "Чайник", "Снежинка"],
-          "Наконец-то предмет интерьера признал, что это была праздничная каторга.",
+          "Василий из 42-й пишет «Мужики, а ёлку-то мы в такси оставили!»",
         ),
         MidnightQuestion(
           "“A shade on top, one leg below. Who put a star on me?” Who’s complaining?",
@@ -160,7 +160,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Кто поставил меня на батарею? Я ещё утром был брикетом, а теперь ванильная лужа!» Кто пишет?",
           ["Пломбир", "Пельмень", "Хлеб", "Салатник"],
-          "Гости перешли на десерт через трубочку.",
+          "Мама просила заранее достать, чтобы чуть-чуть отошёл. Он уже у соседей снизу.",
         ),
         MidnightQuestion(
           "“Who put me on the radiator? This morning I was a frozen block, now I’m a vanilla puddle!” Who’s texting?",
@@ -177,7 +177,7 @@ const midnightRounds = [
             "Подарочная коробка",
             "Окно",
           ],
-          "Звёздный статус быстро сменился на складской.",
+          "Первые два бокала достались люстре. Теперь понятно, чего её так качает.",
         ),
         MidnightQuestion(
           "“I fired a cork and sprayed everyone with foam. Who got my last glass?” Who’s texting?",
@@ -189,7 +189,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто в чате утверждает, что умеет считать до двенадцати, но каждый раз сбивается на мандаринах?",
           ["Куранты", "Детский калькулятор", "Дед Мороз", "Телевизор"],
-          "После третьего мандарина даже точные часы переходят на глазомер.",
+          "— Девять, десять… — Ты косточки не считай, ты дольки считай!",
         ),
         MidnightQuestion(
           "Who claims to count to twelve but keeps losing track among the tangerines?",
@@ -201,7 +201,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто просит не садиться на него, потому что он вообще-то сервирует праздник?",
           ["Поднос", "Пуф", "Скатерть", "Подоконник"],
-          "В гостях любую ровную поверхность сначала считают стулом, потом столом.",
+          "Прежде чем сесть, всё-таки уточните, кому несли чай.",
         ),
         MidnightQuestion(
           "Who asks people not to sit on them because they are actually serving the party?",
@@ -213,7 +213,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто жалуется, что его весь вечер включают, но никто не слушает?",
           ["Новогодний плейлист", "Телефон", "Микрофон", "Радиатор"],
-          "Зато он знает, кто громче всех поёт припев.",
+          "Поставили музыку для фона. Через минуту перекрикивали. Ещё через две попросили сделать погромче.",
         ),
         MidnightQuestion(
           "Who complains that everyone switches them on but nobody listens?",
@@ -225,7 +225,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«За ручки весь день таскали, из меня достали подарок, а теперь складывают в меня таких же, как я». Кто пишет?",
           ["Подарочный пакет", "Плюшевый мишка", "Пальто", "Подушка"],
-          "Он подозревает, что в семье перепутали подарок и мебель.",
+          "Через год вернулся в ту же семью. Всё ещё с надписью «Любимой Валечке» и уже с дрелью.",
         ),
         MidnightQuestion(
           "“Carried by my handles all day. They took out a present and stuffed me with more of my kind.” Who’s texting?",
@@ -237,7 +237,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Ещё вчера на моих перилах сушили носки. Сегодня мигаю на весь двор». Кто пишет?",
           ["Соседский балкон", "Ёлка", "Телевизор", "Лампочка в холодильнике"],
-          "Сосед хотел просто сушить носки, а получил световое шоу.",
+          "Если кто знает азбуку Морзе, скажите, у них всё хорошо?",
         ),
         MidnightQuestion(
           "“Yesterday I had socks drying on my railing. Now I light up the courtyard.” Who’s texting?",
@@ -249,7 +249,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто отправил голосовое длиной в сорок минут и в конце сказал, что это «коротко»?",
           ["Тётя из родительского чата", "Диктофон", "Кот", "Кухонный таймер"],
-          "У записи есть вступление, кульминация и рецепт салата на бис.",
+          "На скорости ×2 успел вырасти ребёнок, про которого спрашивали, почему его сегодня нет.",
         ),
         MidnightQuestion(
           "Who sent a forty-minute voice message and ended by saying it was brief?",
@@ -261,7 +261,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто ищет пропавшую крышку, хотя весь вечер сидит прямо на ней?",
           ["Контейнер", "Унитаз", "Кастрюля", "Почтовый ящик"],
-          "Расследование завершилось, когда контейнер попросили встать.",
+          "— Встань, пожалуйста. — Зачем? — У меня есть версия, которая тебе не понравится.",
         ),
         MidnightQuestion(
           "Who is looking for a missing lid while sitting on it all evening?",
@@ -281,7 +281,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Четыре человека орут на камень. Двое ещё и трут перед ним пол. Я с дивана впервые вижу, чтобы уборку так хорошо показывали по телевизору.",
           ["Кёрлинг", "Хоккей", "Боулинг", "Бобслей"],
-          "Показал хозяевам, как надо. Веник теперь стоит у телевизора.",
+          "Мама посмотрела финал и на следующей уборке выдала папе щётку, а себе взяла свисток.",
         ),
         MidnightQuestion(
           "Four people yell at a stone. Two even scrub the floor in front of it. I’ve never seen housework get such good TV coverage.",
@@ -298,7 +298,7 @@ const midnightRounds = [
             "Прыжки в воду",
             "Прыжки на батуте",
           ],
-          "Рекорд квартиры устоял. Ваза — нет.",
+          "Вазу я задел на два сантиметра. Папа с кухни объявил, на сколько рублей.",
         ),
         MidnightQuestion(
           "I run at the shelf, arch backwards over the bar and land on cushions. The judge says I clipped the vase.",
@@ -310,7 +310,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Сначала я плыву в ванне. Потом пытаюсь удержаться на велосипеде. Последнюю часть дистанции бегу от человека с полотенцем. Что за старт?",
           ["Триатлон", "Биатлон", "Пятиборье", "Марафон"],
-          "Три этапа, четыре лапы, ни одной сухой.",
+          "На финише выдали медаль. Пока вешали, всё-таки вытерли.",
         ),
         MidnightQuestion(
           "First a swim in the bath, then a bike ride. I run the last leg pursued by a human with a towel. What did I enter?",
@@ -322,7 +322,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Два человека в белом колют друг друга тонкими штуками. После укола загорается лампочка. Лица закрыты сеткой. Мне бы такую маску на приём к ветеринару.",
           ["Фехтование", "Карате", "Бокс", "Дзюдо"],
-          "Если оружие с перьями на конце, выпускайте меня.",
+          "Дайте и мне шпагу. Посмотрим, кто из нас двоих первым получит прививку.",
         ),
         MidnightQuestion(
           "Two humans in white poke each other with thin metal blades. Their faces are behind mesh. I could use that mask at the vet’s.",
@@ -334,7 +334,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Бегу с палочкой в зубах. На повороте отдаю Мурзику. Мурзик отдаёт Барсику. Барсик прячет её под диван. Какая дисциплина сорвана?",
           ["Эстафета", "Прыжки с шестом", "Метание копья", "Спортивная ходьба"],
-          "Палочка найдена. Под диваном уже лежат две сборные и запасной состав.",
+          "У Барсика своя тактика. Он ждёт, пока противник ляжет на пол и начнёт шарить рукой.",
         ),
         MidnightQuestion(
           "I run with a stick in my teeth and pass it to Mittens. Mittens passes it to Socks. Socks hides it under the sofa. Which race did we ruin?",
@@ -346,7 +346,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Гоняю по столу маленький белый шарик. Он ударяется о мою половину, перепрыгивает сетку и стукается о чужую. Лапа считается ракеткой?",
           ["Настольный теннис", "Бильярд", "Бадминтон", "Сквош"],
-          "Судья долго искал шарик. Я на нём сидел.",
+          "Счёт 11:0. Соперник до сих пор думает, что я должен отдавать шарик.",
         ),
         MidnightQuestion(
           "I chase a tiny white ball across a table. It bounces on my side, hops the net and lands on theirs. Does a paw count as a paddle?",
@@ -358,7 +358,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Пять человек в лодке. Четверо сидят спиной вперёд и гребут, пятый командует и почти ничего не делает. Я нашёл свою должность. Какую?",
           ["Рулевой", "Вратарь", "Либеро", "Запасной"],
-          "Мой первый приказ — развернуть лодку к рыбному рынку.",
+          "А если лодку перевернуть, я ещё и сверху посплю.",
         ),
         MidnightQuestion(
           "Five in a boat. Four sit facing backwards and row. One calls the shots and gets a free ride. I’ve found my job. What is it?",
@@ -370,7 +370,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На льду я дважды обернулся вокруг себя, приземлился на одну лапу и сделал вид, что так и задумано. Откуда оценки за артистизм?",
           ["Фигурное катание", "Шорт-трек", "Скелетон", "Хоккей с мячом"],
-          "Техническая оценка невысокая. Зато хвост работал на все десять.",
+          "Судья поставил шесть. Ветеринар — два укола и неделю без прыжков.",
         ),
         MidnightQuestion(
           "On the ice I spun twice, landed on one paw and pretended it was intentional. Which sport gave me marks for presentation?",
@@ -382,7 +382,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто выиграл забег от холодильника до ёлки, оставив на финише следы четырёх лап и громкое «мяу»?",
           ["Кот", "Дед Мороз", "Пылесос", "Сосед"],
-          "Кот прошёл трассу без формы, но с призовым пакетом колбасы.",
+          "Я бы и обратно выиграл, если бы кто-нибудь догадался снова открыть холодильник.",
         ),
         MidnightQuestion(
           "Who won the fridge-to-tree sprint with four paw prints and a loud meow?",
@@ -394,7 +394,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Какая дисциплина начинается с прыжка на диван и заканчивается точным приземлением в коробку?",
           ["Прыжки в длину", "Прыжки в воду", "Метание диска", "Гребля"],
-          "Судья засчитал попытку, но коробка попросила повторную проверку.",
+          "Тренер обещал мне новую коробку за рекорд. А в ней зачем-то ещё телевизор.",
         ),
         MidnightQuestion(
           "Which event begins with a jump onto the sofa and ends with a precise landing in a box?",
@@ -406,7 +406,7 @@ const midnightRounds = [
         MidnightQuestion(
           "С тарелками в руках гость зигзагом огибает ряд табуреток, как лыжник на трассе. Что за спорт?",
           ["Слалом", "Фехтование", "Гандбол", "Плавание"],
-          "Главный соперник появляется из-за угла и не признаёт правил.",
+          "Трассу усложнили на ходу. Бабушка вдруг решила, что вот этот табурет ей как раз и нужен.",
         ),
         MidnightQuestion(
           "A guest with five plates zigzags between stools like a skier weaving past gates. What sport?",
@@ -418,7 +418,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Какая эстафета проходит, когда гости передают друг другу последний кусок пирога?",
           ["Эстафета десерта", "Марафон", "Кёрлинг", "Прыжки с шестом"],
-          "Палочка не нужна: каждый передаёт тарелку и делает вид, что не хотел.",
+          "Кусок вернулся к хозяйке. Пока шёл по кругу, его восемь раз «просто подровняли».",
         ),
         MidnightQuestion(
           "What relay happens when guests pass the last slice of pie to one another?",
@@ -430,7 +430,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Как называется соревнование, в котором нужно дольше всех не открыть подарок?",
           ["Выдержка", "Спринт", "Биатлон", "Бокс"],
-          "Побеждает тот, кто не слышит, как коробка шуршит сама по себе.",
+          "Три часа держался, потом сдался. А ребёнок, которому я это купил, до сих пор спит.",
         ),
         MidnightQuestion(
           "What contest requires staying the longest without opening a present?",
@@ -442,7 +442,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На паркете два гостя со швабрами гоняют крышку от банки в ворота. Во что играют?",
           ["Хоккей", "Горные лыжи", "Регби", "Стрельба"],
-          "Артистизм высокий, торможение пока в разработке.",
+          "Вратарь пропустил две шайбы и одну фразу, когда думал, что дети уже ушли.",
         ),
         MidnightQuestion(
           "Two guests with mops knock a jar lid into a goal on the floor. Which sport?",
@@ -454,7 +454,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Что за дисциплина, если участник метает снежок, а попадает неизменно в собственную шапку?",
           ["Метание снежка", "Гольф", "Боулинг", "Парусный спорт"],
-          "Точность идеальная: мишень всегда рядом и очень тёплая.",
+          "Тренер просил не показывать сопернику, куда целишься. Перестарался.",
         ),
         MidnightQuestion(
           "What event has a competitor throwing a snowball and always hitting their own hat?",
@@ -466,7 +466,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Как называется зимняя гонка, где санки едут быстрее хозяина по лестнице?",
           ["Санный спуск", "Конный спорт", "Волейбол", "Плавание"],
-          "Финишный протокол составил сосед снизу, пока ловил шапку.",
+          "Санки внизу. Спортсмен наверху. По сумме двух заездов встретились на третьем этаже.",
         ),
         MidnightQuestion(
           "What winter race has the sled moving faster than its owner down the stairs?",
@@ -478,7 +478,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Двое тянут длинный шарф за разные концы, каждый на свою сторону. Что за соревнование?",
           ["Перетягивание каната", "Шахматы", "Крикет", "Водное поло"],
-          "Судья объявил ничью и съел апелляцию.",
+          "Самое время спросить человека посередине, хочет ли он уже снять шарф.",
         ),
         MidnightQuestion(
           "Two guests pull opposite ends of a scarf towards their own side. Which contest?",
@@ -490,7 +490,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Кто стал вратарём у двери, если мама крикнула «Брат, пропусти детей к столу!»?",
           ["Дядя у двери", "Кот", "Стул", "Снеговик"],
-          "Он отбил три попытки пройти и одну просьбу передать салфетку.",
+          "Дядя пропустил двоих. Третьего записали на тётю, от неё был рикошет.",
         ),
         MidnightQuestion(
           "Who’s guarding the door if Mum shouts “Brother, let my kids through to the table!”?",
@@ -502,7 +502,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Гость с подносом спешит к столу. Одна нога всегда касается пола, переходить на бег нельзя. Что напоминает эта гонка?",
           ["Спортивная ходьба", "Сёрфинг", "Бейсбол", "Хоккей"],
-          "Главное правило — не ускоряться на повороте у ковра.",
+          "Новый рекорд установили после фразы «Кто последний, тот моет посуду».",
         ),
         MidnightQuestion(
           "A guest rushes along with a tray. One foot must always touch the ground. No running. Which race?",
@@ -514,7 +514,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Какое качество тренирует гость, бросая бумажные снежки точно в корзину с другого конца комнаты?",
           ["Меткость", "Гибкость", "Выносливость", "Силу"],
-          "Олимпийский рекорд испортила подушка, но повтор засчитали.",
+          "Из двадцати попал двадцать. А носки в корзину с полуметра — ни разу.",
         ),
         MidnightQuestion(
           "Which skill are we practising by landing paper snowballs in a bin across the room?",
@@ -539,7 +539,7 @@ const midnightRounds = [
             "Шайбу!",
             "Прокатимся ещё разок?",
           ],
-          "Одна нога всё ещё едет, другая уже дома.",
+          "Обратно от кассы папу повезли на тех же детях, которых он учил тормозить.",
         ),
         MidnightQuestion(
           "“My transport budget is exhausted. Both supporting columns have failed.” What did Dad say at the rink?",
@@ -561,7 +561,7 @@ const midnightRounds = [
             "Открыть окно",
             "Завести будильник",
           ],
-          "Через семь минут будет плановая повторная проверка.",
+          "На седьмой проверке в холодильнике появилась записка «Я тоже смотрела. Нет».",
         ),
         MidnightQuestion(
           "“Visual inspection of the cooling unit complete. Inventory unchanged.” Why get off the sofa?",
@@ -583,7 +583,7 @@ const midnightRounds = [
             "Где мои перчатки?",
             "Раз, два, взяли!",
           ],
-          "Специалист также умеет подержать дверь, когда всё уже пронесли.",
+          "Фраза «А теперь давайте попробуем, как стояло» лишила его должности и двух друзей.",
         ),
         MidnightQuestion(
           "“I can assist with moving furniture in an advisory capacity only.” What did the guest say?",
@@ -605,7 +605,7 @@ const midnightRounds = [
             "Где мои очки?",
             "Потанцуем?",
           ],
-          "Через минуту культурная программа обрела мощную басовую партию.",
+          "Дед, а можно ты следующую песню послушаешь носом потише?",
         ),
         MidnightQuestion(
           "“I shall temporarily lower my eyelids without leaving the audience.” What did Grandpa say?",
@@ -627,7 +627,7 @@ const midnightRounds = [
             "Положить под ёлку",
             "Написать получателя",
           ],
-          "Независимая экспертиза уже потрясла коробку у каждого уха.",
+          "Эксперт уже лизнул скотч и установил, что вскрыть без следов не получится.",
         ),
         MidnightQuestion(
           "“The red parcel requires inspection before the agreed delivery date.” What does the kid want to do?",
@@ -649,7 +649,7 @@ const midnightRounds = [
             "У кого зарядка?",
             "Где штатив?",
           ],
-          "На следующем снимке моргнул уже другой человек. Это надолго.",
+          "На двадцатом снимке все получились с открытыми глазами. И с одинаковой ненавистью в них.",
         ),
         MidnightQuestion(
           "“Uncoordinated eyelid activity warrants a final retake.” What does the photographer shout?",
@@ -671,7 +671,7 @@ const midnightRounds = [
             "Донеси сумку",
             "Забирай тапочки",
           ],
-          "Вернуть контейнер пустым всё равно не получится.",
+          "— У меня дома есть еда. — Ничего, подвинешь.",
         ),
         MidnightQuestion(
           "“Our delivery service accepts cargo in reusable packaging.” What did Grandma say at the door?",
@@ -693,7 +693,7 @@ const midnightRounds = [
             "Встречайте у лифта",
             "Не ждите меня",
           ],
-          "А ещё через пять минут он напишет то же самое. Стабильность.",
+          "За пять минут он успел в душ, погладить рубашку и всё ещё быть через пять минут.",
         ),
         MidnightQuestion(
           "“Estimated arrival time remains constant regardless of current location.” Your friend just got out of the shower. What’s the text?",
@@ -710,7 +710,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Прошу временно прекратить подачу напитков: сосуд уже не выполняет функцию вертикального хранения». Что сказал гость, уронив бокал?",
           ["Я пролил", "Пульт", "Я устал", "Я опоздал"],
-          "Бокал получил досрочный отпуск.",
+          "На вопрос «Куда?» следствие просит не вставать с дивана.",
         ),
         MidnightQuestion(
           "“Please suspend beverage service: the vessel no longer performs vertical storage.” What did the guest say after dropping a glass?",
@@ -722,7 +722,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Объект извлечён из фантика и уничтожен путём жевания». Что сделал дядя?",
           ["Съел конфету", "Завернул её", "Подарил её", "Уронил её"],
-          "Конфета ушла по программе защиты свидетелей.",
+          "Фантик нашли в вазочке. Тело обнаружить не удалось. Дядя требует адвоката и ещё одну.",
         ),
         MidnightQuestion(
           "“Object removed from wrapper and destroyed by chewing.” What did Uncle do?",
@@ -734,7 +734,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Прошу отметить, что моя тарелка нуждается в повторном наполнении». Как это переводится за новогодним столом?",
           ["Ещё салата", "Я наелся", "Уберите всё", "Где салфетки"],
-          "Тарелка подала заявление на добавку.",
+          "Бабушка впервые за вечер переспросила. Хотела ещё раз это услышать.",
         ),
         MidnightQuestion(
           "“Please note that my plate requires replenishment.” What does that mean at New Year’s dinner?",
@@ -751,7 +751,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Субъект в красной шапке осуществляет ежегодный доступ к жилому помещению». Кто пришёл?",
           ["Дед Мороз", "Курьер", "Сосед", "Сантехник"],
-          "У двери годовая подписка на бородача.",
+          "Личность установили по тапочкам. Дети молчат в интересах следствия.",
         ),
         MidnightQuestion(
           "“A subject in a red hat is making the annual entry to the home.” Who arrived?",
@@ -763,7 +763,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Произвожу громкое одобрение после получения носков». Что делает папа?",
           ["Хлопает", "Спит", "Поёт", "Танцует"],
-          "Носки сорвали овации, не выходя из пакета.",
+          "До этого он месяц ходил в одном носке и говорил, что ему ничего не надо.",
         ),
         MidnightQuestion(
           "“I am producing loud approval after receiving socks.” What is Dad doing?",
@@ -780,7 +780,7 @@ const midnightRounds = [
             "Пропал галстук",
             "Стало жарко",
           ],
-          "Майонез открыл дом моды.",
+          "Пятно за столом никто не заметил. А вот как он целиком окунул галстук в стакан — все.",
         ),
         MidnightQuestion(
           "“Please record: festive clothing became unavailable because of sauce.” What happened?",
@@ -802,7 +802,7 @@ const midnightRounds = [
             "Спрятал вилку",
             "Принёс торт",
           ],
-          "Раскопки дошли до второго слоя майонеза.",
+          "Вторая миска была подписана «На завтра». Пришлось дождаться 00:01.",
         ),
         MidnightQuestion(
           "“A participant reports suddenly discovering a second Olivier salad.” What did he do?",
@@ -819,7 +819,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Наблюдаю снизу за коленками гостей. Над головой свисает скатерть». Где кот?",
           ["Под столом", "На шкафу", "В ванной", "На балконе"],
-          "Кот выясняет, сколько ног накормят одну морду.",
+          "Сектор два, место шесть. Ребёнок, который не любит мясо. Билет достался по знакомству.",
         ),
         MidnightQuestion(
           "“Observing knees from below. Tablecloth overhead.” Where’s the cat?",
@@ -841,7 +841,7 @@ const midnightRounds = [
             "Коробки намокли",
             "Пропала лента",
           ],
-          "Бирки ушли на каникулы раньше нас.",
+          "Папе досталась удочка, которую он купил себе сам. Папа удивился лучше всех.",
         ),
         MidnightQuestion(
           "“Those gathered have temporarily lost the ability to distinguish bought and gifted boxes.” What happened?",
@@ -858,7 +858,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Охлаждаю содержимое кружки направленным выдохом». Что делает бабушка?",
           ["Дует на чай", "Мешает салат", "Считает бокалы", "Ищет очки"],
-          "Чай прошёл проверку на ветер.",
+          "До сих пор так делает с моим молоком. Я однажды обжёгся. В мае. Семь лет назад.",
         ),
         MidnightQuestion(
           "“Cooling the contents of my mug with a directed exhalation.” What’s Grandma doing?",
@@ -880,7 +880,7 @@ const midnightRounds = [
             "Дарит его",
             "Выбрасывает кожуру",
           ],
-          "Научный отдел пахнет цитрусами.",
+          "Проверка карманов выявила ещё три объекта на разных стадиях изучения.",
         ),
         MidnightQuestion(
           "“I am transferring one tangerine to my pocket for further study.” Why did the guest take the fruit?",
@@ -897,7 +897,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Веду переговоры с дверью о возможности покинуть праздник». Что делает гость?",
           ["Ищет выход", "Звонит соседу", "Моет руки", "Ищет подарок"],
-          "В первом раунде победила дверь в кладовку.",
+          "Дверь согласна. Хозяйка требует ещё чаю и письменный отказ от торта.",
         ),
         MidnightQuestion(
           "“I am negotiating with the door about leaving the party.” What is the guest doing?",
@@ -927,7 +927,7 @@ const midnightRounds = [
             "Фен на максимуме",
             "Дрель у соседей",
           ],
-          "В следующем сезоне она собирается выступать в парном разряде с сушилкой.",
+          "На отжиме она уже у двери. Если ещё раз нажать «Пуск», сама развесит бельё во дворе.",
         ),
         MidnightQuestion(
           "“Whirr… thud-thud-thud… WHIRRR!” Act out a heavy bathroom appliance trying to escape with a wet duvet cover.",
@@ -949,7 +949,7 @@ const midnightRounds = [
             "Посылку с кормом",
             "Письмо из налоговой",
           ],
-          "Утром все делали вид, что подарочную бумагу надорвал мороз.",
+          "Теперь главное — вспомнить, у какого угла до этого был скотч, а у какого зубы.",
         ),
         MidnightQuestion(
           "“Rustle rustle… RRRIP!” Now whisper “Just one corner.” What got opened early despite someone else’s name on the festive box?",
@@ -966,7 +966,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Пи… пи… пи… пи-пи-пи-ПИИИИ!» Покажите, как папа сдаёт назад, а мама через окно командует «Ещё метр!» Что так паникует?",
           ["Парктроник", "Навигатор", "Кассовый аппарат", "Будильник"],
-          "Самый точный датчик всё равно дедушка. Он уже вышел из машины и машет обеими руками.",
+          "— Ещё, ещё… Всё! — В смысле хватит? — В смысле выходи, смотри.",
         ),
         MidnightQuestion(
           "“Beep… beep… beep-beep-beep-BEEEEEP!” Dad is reversing. Mum shouts “Another metre!” What’s panicking?",
@@ -983,7 +983,7 @@ const midnightRounds = [
             "Обновился календарь",
             "Сработал таймер",
           ],
-          "Осталось выяснить, кто первым отправит эту открытку тому, от кого её получил.",
+          "В 00:03 тётя Галя прислала ёлку без блёсток. Ей сразу позвонили, всё ли в порядке.",
         ),
         MidnightQuestion(
           "“Ding… ding… ding-ding-ding!” Imitate a phone at midnight. Why are there 86 identical glittery trees on the screen?",
@@ -1005,7 +1005,7 @@ const midnightRounds = [
             "Игра в снежки",
             "Кормление уток",
           ],
-          "Руки сами исполнили короткий танец. Ноги решили пропустить репетицию.",
+          "Полёт длился секунду. За это время я успел и шпагат, и мостик, и передумать идти в магазин.",
         ),
         MidnightQuestion(
           "“Crunch… crunch… crunch.” Long pause, then “WHOA!” What happened just beyond the last patch of grit on the pavement?",
@@ -1022,7 +1022,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«У-у-у-у… ТЫНЬ!» Повторите звук и застывайте на месте. Кто сообщил, что вчерашняя пицца по краям уже лава, а в центре всё ещё декабрь?",
           ["Микроволновка", "Тостер", "Электрочайник", "Морозилка"],
-          "Тарелка тем временем нагрелась до температуры поверхности Солнца.",
+          "Берёшь за ледяную серединку, дуешь на края. Очень удобно, если знать секрет.",
         ),
         MidnightQuestion(
           "“Hummmmmm… DING!” Freeze on the ding. What heated yesterday’s pizza to lava at the edges while the middle stayed in December?",
@@ -1039,7 +1039,7 @@ const midnightRounds = [
             "Сломал домофон",
             "Потерял перчатки",
           ],
-          "Дверь открылась. Чужая бабушка поинтересовалась, надолго ли к ней это дерево.",
+          "Как же обидно, когда из твоей квартиры чужим голосом кричат твоё «Кого там ещё принесло?».",
         ),
         MidnightQuestion(
           "“Click. Click. Click-click-click!” Jingle an imaginary key. Someone inside asks why you’re trying to open their door. What happened?",
@@ -1056,7 +1056,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Кхм-кхм… Дорогие мои…» Звенит ложка о бокал. Все поставили вилки на стол и приготовились слушать. Что началось?",
           ["Тост", "Проверка микрофона", "Бой курантов", "Урок сольфеджио"],
-          "Если читаете вслух, поздравляем. Теперь вам и произносить тост!",
+          "Услышав «начну издалека», дедушка осторожно вернул вилку в рабочее положение.",
         ),
         MidnightQuestion(
           "“Ahem… Dear friends…” Tap a spoon against a glass. Everyone puts down their forks. What’s starting?",
@@ -1073,7 +1073,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Дззз! Алло, мы с третьего, мы ключ забыли! Би-и-ип, клац». Что озвучиваем?",
           ["Домофон", "Микроволновку", "Телевизор", "Лифт"],
-          "Впустил весь третий этаж. Ещё бы знать, кто из них у нас живёт.",
+          "— Вы из какой квартиры? — Смотря кто спрашивает. Если опять про шум, то мы курьеры.",
         ),
         MidnightQuestion(
           "“Bzzz! It’s us from upstairs, we forgot the key! Beeeep, click.” What is it?",
@@ -1085,7 +1085,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Ш-ш-ш… ПОК! Буль-буль-буль… полотенце, быстро!» Что открыли?",
           ["Бутылку игристого", "Форточку", "Коробку конфет", "Зонт"],
-          "Потолок первым попробовал урожай этого года.",
+          "— Бокалы подставляй! — Я не могу, я двумя руками обои держу!",
         ),
         MidnightQuestion(
           "“Hiss… POP! Glug glug… quick, a towel!” What did we open?",
@@ -1102,7 +1102,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Шур-шур… хрум… шур-шур… Это последняя, честно!» Чем завален диван?",
           ["Фантиками", "Батарейками", "Тапками", "Бокалами"],
-          "Последняя в этой руке. Вторая рука пока молчит.",
+          "Конфет было ровно по три на каждого. Судя по дивану, к нам ещё автобус приезжал.",
         ),
         MidnightQuestion(
           "“Rustle… crunch… rustle… last one, I promise!” What’s all over the sofa?",
@@ -1114,7 +1114,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Вж-ж-ж! Дзынь-дзынь! Бульк! Выключи, пока сливки на стене!» Что в руке?",
           ["Миксер", "Фен", "Дрель", "Вентилятор"],
-          "Потолок взбился до устойчивых пиков.",
+          "— До каких пор взбивать? — Пока не увидишь пики. — Вижу. На шторах.",
         ),
         MidnightQuestion(
           "“Whirrr! Clink clink! Splut! Turn it off, there’s cream on the wall!” What am I holding?",
@@ -1126,7 +1126,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Скрёб-скрёб, дзинь… скрёб… А ещё оливье есть?» Что нашли на дне миски?",
           ["Ложку", "Гитару", "Хлопушку", "Фонарик"],
-          "Археологи дошли до первого слоя горошка.",
+          "По звуку ложки о стекло бабушка с кухни определяет, сколько ещё варить картошки.",
         ),
         MidnightQuestion(
           "“Scrape scrape, clink… any more potato salad?” What turned up at the bottom of the bowl?",
@@ -1143,7 +1143,7 @@ const midnightRounds = [
             "На коньках",
             "В ластах для пальцев",
           ],
-          "Пока дошёл, дорос.",
+          "Один тапок уже в кухне. Второй ждёт, пока из него выйдет кот.",
         ),
         MidnightQuestion(
           "“Flap flop… oops! Flap flop.” What’s the kid wearing with a foot of spare space at the heel?",
@@ -1155,7 +1155,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Кхм-кхм… Дорогие… шур-шур… где очки? Дорогие…» Что держит дедушка?",
           ["Открытку с мелким почерком", "Гантель", "Снежок", "Ложку"],
-          "Сказал от себя. Получилось на сорок минут короче.",
+          "Под конец дед расчувствовался и пожелал всем счастья, здоровья и отпечатано в Твери.",
         ),
         MidnightQuestion(
           "“Ahem… Dear… rustle… where are my glasses? Dear…” What’s Grandpa holding?",
@@ -1167,7 +1167,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Тррр-тррр! Тррр-тррр! Бух». Что уползло со стола, пока родня слала поздравления?",
           ["Телефон на вибрации", "Сахарница", "Фоторамка", "Холодец"],
-          "Первый самостоятельный шаг. Сразу в салат.",
+          "Мама написала «Ты там не упал?». Спросите, откуда она всегда знает.",
         ),
         MidnightQuestion(
           "“Bzzz bzzz! Bzzz bzzz! Thud.” What crawled off the table as the family sent greetings?",
@@ -1179,7 +1179,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Пшшш… буль-буль… ик! Ой, пузырьки в носу!» Что налили?",
           ["Газировку", "Молоко", "Кисель", "Бульон"],
-          "Нос тоже поднял бокал.",
+          "Самый страшный момент — когда понимаешь, что сейчас чихнёшь, а рот занят.",
         ),
         MidnightQuestion(
           "“Pssst… glug glug… hic! Bubbles up my nose!” What’s in the glass?",
@@ -1191,7 +1191,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Бом… бом… бом…» Ещё девять раз, и все обнимаются. Что слышно?",
           ["Бой курантов", "Стук в дверь", "Отжим белья", "Град"],
-          "На седьмом ударе уже обнял торшер.",
+          "Обнял всех, кого достал. С табуреткой вышло дольше всего, я зацепился свитером.",
         ),
         MidnightQuestion(
           "“Bong… bong… bong…” Nine more and everybody hugs. What do we hear?",
@@ -1203,7 +1203,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Мр-р-р… прыг! Дзинь-дзинь… МЯУ!» Кто проверил, крепко ли висит звезда?",
           ["Кот", "Дедушка", "Папа", "Снеговик"],
-          "Звезда держится. Кот висит ниже.",
+          "Я проверял крепление. Звезда прошла проверку. Ёлка — нет.",
         ),
         MidnightQuestion(
           "“Purr… boing! Jingle jingle… MEOW!” Who tested the star’s fastening?",
@@ -1215,7 +1215,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Скрип-скрип… хрусть! Плюх! Ха-ха-ха!» Что под ногами, если на спине остался отпечаток сугроба?",
           ["Снег с настом", "Паркет", "Ковёр", "Линолеум"],
-          "Оставил автограф всем телом.",
+          "Решил полежать ещё немножко. Очень хочется увидеть, как они добегут меня спасать.",
         ),
         MidnightQuestion(
           "“Squeak squeak… crack! Flump! Ha ha ha!” What gave way underfoot and left snow down my back?",
@@ -1240,7 +1240,7 @@ const midnightRounds = [
             "Дырокол соседа",
             "Сломанный веер",
           ],
-          "Пять секунд радости, и вы будете находить эти кружочки до следующего декабря!",
+          "На свадьбе дочери папа достанет пиджак, а оттуда ещё немножко с Новым годом.",
         ),
         MidnightQuestion(
           "On January 1st, shiny circles are on the chandelier, in slippers, and in a flowerpot, while an empty cardboard tube with a pulled string lies in the hall. Who left these tracks?",
@@ -1262,7 +1262,7 @@ const midnightRounds = [
             "Пластиковый кактус",
             "Коврик из прихожей",
           ],
-          "Единственное дерево в мире, которое собирают по инструкции и всё равно остаются лишние детали.",
+          "В магазине обещали «как настоящая». Не соврали, в носке уже колется.",
         ),
         MidnightQuestion(
           "Green plastic needles turned up on the rug, the couch, and even in the bathroom, plus a tag reading \"Branch B4\" sits in the corner. Who is the culprit?",
@@ -1279,7 +1279,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На полу две полоски муки, между ними тонкий след. К ручкам деревянного цилиндра прилипло тесто. Чем ночью прокатились по кухне?",
           ["Скалкой", "Лыжами", "Роликами", "Самокатом"],
-          "Пельмени к утру были плоскими, но счастливыми.",
+          "Наша бабушка так тонко раскатывает тесто, что через пельмень видно, кто сколько фарша пожалел.",
         ),
         MidnightQuestion(
           "Two flour trails and a thin sheet of dough. A wooden cylinder has dough on both handles. What rolled through the kitchen?",
@@ -1296,7 +1296,7 @@ const midnightRounds = [
             "Любитель селфи",
             "Сосед-электрик",
           ],
-          "Зато у вас теперь есть сорок почти одинаковых снимков, где все моргнули по очереди.",
+          "Плохо получился только он. В зеркале, на корточках, в майке и с открытым ртом.",
         ),
         MidnightQuestion(
           "The hallway mirror has lens-wipe smudges, a spare battery sits on the dresser, and every chair is crammed into one corner for \"better lighting.\" Who was in charge?",
@@ -1318,7 +1318,7 @@ const midnightRounds = [
             "Карнавальная маска",
             "Блестящий плед",
           ],
-          "Стоит один раз обняться в полночь, и ты официально сияешь до конца каникул.",
+          "— Я никого не обнимал! — Миш, выключи свет. У тебя на животе написано «С Новым годом» задом наперёд.",
         ),
         MidnightQuestion(
           "Tiny silver scales sparkle on the couch armrest, a dining chair, and the host's shoulder, even though no decorations were dropped. Who left this trail?",
@@ -1340,7 +1340,7 @@ const midnightRounds = [
             "Отпариватель штор",
             "Комнатный фонтан",
           ],
-          "Он всю ночь создавал в квартире тропики, пока все мечтали о снеге.",
+          "Мама просила поставить на ночь в детскую. Утром папа вышел из тумана с чужим ребёнком.",
         ),
         MidnightQuestion(
           "A faint white film covers the nightstand, the nearby mirror is beaded with droplets, and an empty filtered pitcher sits by the outlet. Who created this mist?",
@@ -1362,7 +1362,7 @@ const midnightRounds = [
             "Ценник из магазина",
             "Защитная плёнка",
           ],
-          "Самый коварный предмет декабря: его край исчезает ровно в ту секунду, когда ты отворачиваешься.",
+          "Пока искал край, нащупал у себя на затылке кусочек, который потерял час назад.",
         ),
         MidnightQuestion(
           "Three clear sticky strips dangle off the table edge, the scissors barely open, and a corner of glossy paper is glued to the rug. Who is to blame?",
@@ -1384,7 +1384,7 @@ const midnightRounds = [
             "Подсчёт бюджета",
             "Школьная викторина",
           ],
-          "Судя по тому, как далеко улетели кубики, кто-то проигрывал очень эмоционально.",
+          "— Мы же договорились без обид! — Мы и играем без обид. Валера просто едет домой.",
         ),
         MidnightQuestion(
           "Two dice, a red pawn, a card saying \"Skip a turn,\" and a pencil next to a scribbled notepad were found under the sofa. What happened here?",
@@ -1406,7 +1406,7 @@ const midnightRounds = [
             "Умная колонка",
             "Детский синтезатор",
           ],
-          "Соседи не подавали жалоб только потому, что к часу ночи сами начали подпевать.",
+          "На записи отлично слышен второй голос. Это сосед подсказывает, куда идти с первым.",
         ),
         MidnightQuestion(
           "Spare AA batteries sit on the coffee table, a track list is frozen on the TV screen, and the sofa cushions are stacked like a stage. What was the star here?",
@@ -1428,7 +1428,7 @@ const midnightRounds = [
             "Косметичка подруги",
             "Краски для окон",
           ],
-          "Кто-то очень хотел стать снежинкой, но в итоге раскрасил половину квартиры.",
+          "Ребёнку нарисовали усы, он пошёл спать. Утром усы были и у папы. На спине.",
         ),
         MidnightQuestion(
           "Blue smudges mark the doorknob, a green streak crosses the bath towel, and a wet brush with a glitter pencil sits by the mirror. What caused this?",
@@ -1450,7 +1450,7 @@ const midnightRounds = [
             "Домашние угги",
             "Спортивные кроссовки",
           ],
-          "Красота продержалась ровно до боя курантов, а дальше победил здравый смысл.",
+          "В магазин в них шла как королева. Из гостей папа нёс на руках. Тоже, в общем, как королеву.",
         ),
         MidnightQuestion(
           "Two fancy heeled shoes sit neatly in the entry beside two peeled-off bandages, while warm sock prints lead into the living room. What lost the battle?",
@@ -1472,7 +1472,7 @@ const midnightRounds = [
             "Умная лампочка",
             "Светящийся ободок",
           ],
-          "Восемь режимов мигания, и всё равно все спорили, какой из них меньше всего раздражает.",
+          "Кнопка «Выкл» у неё восьмая. Промахнулся — ещё семь раз дискотека.",
         ),
         MidnightQuestion(
           "Tiny plastic hooks cling to the curtains, a bit of clear wire lies on the rug, and a little box with an eight-mode button sits on the shelf. Who was glowing?",
@@ -1494,7 +1494,7 @@ const midnightRounds = [
             "Дежурный по музыке",
             "Опоздавший сосед",
           ],
-          "Он обещал «просто прикрыть глаза на пять минут» и проснулся уже в новом году.",
+          "— Чей это муж? — Подождите, сейчас захрапит, узнаю.",
         ),
         MidnightQuestion(
           "A deep dent marks the throw blanket, glasses and a charging phone rest on the side table, and a pair of socks is folded neatly on the floor. Who hid here?",
@@ -1516,7 +1516,7 @@ const midnightRounds = [
             "Карнавальный парик",
             "Упакованный букет",
           ],
-          "Подарки давно раздали, а улики всё ещё указывают на тайник в спальне.",
+          "Бежать с подарком было бессмысленно. След вёл под кровать и ещё немножко в тапок.",
         ),
         MidnightQuestion(
           "A thin trail of purple strands leads from the front door to the bedroom, and a blank \"Happy New Year!\" tag hangs from the closet handle. Who passed by?",
@@ -1538,7 +1538,7 @@ const midnightRounds = [
             "Лента от подарка",
             "Декоративный флажок",
           ],
-          "К утру гравитация всё-таки победила, но он держался до последнего.",
+          "На потолке он прожил три дня. Я уже начал думать, как туда поставить миску.",
         ),
         MidnightQuestion(
           "A long white ribbon dangles near the ceiling, its tail tangled in the chandelier, while a deflated shiny circle rests atop the wardrobe. Who was flying?",
@@ -1555,7 +1555,7 @@ const midnightRounds = [
             "Починка часов",
             "Настройка колонки",
           ],
-          "Собрать этот подарок оказалось сложнее, чем разгадать детектив.",
+          "На коробке написано «от трёх лет». Взрослые пока справились за два с половиной часа.",
         ),
         MidnightQuestion(
           "Three tiny screws, an empty AAA battery pack, and a ten-language manual with a \"do not discard\" icon lie on the rug. What was happening here?",
@@ -1577,7 +1577,7 @@ const midnightRounds = [
             "Поход за ёлкой",
             "Вынос мусора",
           ],
-          "Вышли «буквально на минутку подышать» и вернулись с половиной сугроба.",
+          "— Вы же обещали не целиться в лицо! — А ты чего обернулся, когда мы крикнули «берегись»?",
         ),
         MidnightQuestion(
           "Two small puddles sit on the doormat, wet mittens are drying on the radiator, and a single outdoor pine needle is stuck to the mirror. What just happened?",
@@ -1599,7 +1599,7 @@ const midnightRounds = [
             "Список дел на год",
             "Рамка с фото",
           ],
-          "Единственный предмет в доме, который честно отработал ровно двенадцать месяцев.",
+          "На обороте декабря обнаружилось «Купить календарь». Почерк прошлогодний.",
         ),
         MidnightQuestion(
           "A crumpled December page lies under a wall nail next to a fresh clip, while a slightly brighter rectangle of wallpaper shows above. Who just retired?",
@@ -1621,7 +1621,7 @@ const midnightRounds = [
             "Напоминание о звонке",
             "Рабочий чат",
           ],
-          "Самый оптимистичный человек на свете — тот, кто 31 декабря не выключил будильник.",
+          "Поставил на семь, чтобы не проспать поезд. В семь вспомнил, что никуда не еду. Какое счастье.",
         ),
         MidnightQuestion(
           "A phone lies face-down on the nightstand under a shifted pillow, with five snoozed alerts in a row on the screen. Who lost this morning's battle?",
@@ -1643,7 +1643,7 @@ const midnightRounds = [
             "Зимние стельки",
             "Спортивные шлёпанцы",
           ],
-          "Судя по маршруту, их владелец пытался успеть и за подарком, и за добавкой.",
+          "В одних ушёл курьер. Очень спешил. Теперь в прихожей стоят чьи-то берцы сорок шестого.",
         ),
         MidnightQuestion(
           "One pair of felt slippers is missing from the door, yet the left one turned up by the fridge and the right one under the tree pointing out. Who got split up?",
@@ -1668,7 +1668,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Обещал встретить полночь на Красной площади. Пока стою на красном. Где я?",
           ["Москва", "Пекин", "Нью-Йорк", "Лондон"],
-          "Зато радио уже трижды поздравило.",
+          "— Мам, я на Красной площади! — Вижу. Застегнись.",
         ),
         MidnightQuestion(
           "I promised to meet you in Red Square. Still at a red light. Where am I?",
@@ -1680,7 +1680,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Купил под ёлку маленькую Эйфелеву башню. Из окна вижу большую. Откуда пишу?",
           ["Париж", "Стамбул", "Пекин", "Венеция"],
-          "Большая в ручную кладь не прошла.",
+          "— Привези мне что-нибудь из Парижа. — Тебе какую башню, чтоб на ключи или чтоб открывала?",
         ),
         MidnightQuestion(
           "Got a tiny Eiffel Tower for the tree. I see the big one out the window. Where am I?",
@@ -1692,7 +1692,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Тут вместо курантов слушаю Биг-Бен у Темзы. Куда я улетел?",
           ["Лондон", "Рио-де-Жанейро", "Стамбул", "Барселона"],
-          "Хороший будильник. Слышно даже через реку.",
+          "Биг-Бен пробил двенадцать. В семейном чате из Москвы спросили, где меня три часа носило.",
         ),
         MidnightQuestion(
           "Listening to Big Ben by the Thames at midnight. Where did I fly to?",
@@ -1704,7 +1704,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Закинул монетку в фонтан Треви. Теперь хочу вернуться за ней. Где искать?",
           ["Рим", "Сан-Франциско", "Пекин", "Барселона"],
-          "Это был весь бюджет на мороженое.",
+          "Бросил монетку, чтобы вернуться. Вернулся через минуту. Кошелёк положил на бортик.",
         ),
         MidnightQuestion(
           "Tossed a coin in the Trevi Fountain. Now I want it back. Which city?",
@@ -1716,7 +1716,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На Таймс-сквер все ждут, пока опустится шар. В каком городе встречаем Новый год?",
           ["Нью-Йорк", "Лондон", "Барселона", "Москва"],
-          "У нас дома кот делает то же самое за секунду.",
+          "У них ради этого целую площадь перекрывают. А я с ёлки сразу три скинул — и в коридор.",
         ),
         MidnightQuestion(
           "Everyone in Times Square is waiting for the ball to drop. Which city?",
@@ -1728,7 +1728,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На фото из Австралии фейерверк над оперным театром с белыми парусами. Где я?",
           ["Сидней", "Париж", "Рио-де-Жанейро", "Афины"],
-          "Искал кассу, чуть не встал в очередь на паром.",
+          "— В Сиднее уже Новый год! — Тихо, не рассказывай, чем кончится.",
         ),
         MidnightQuestion(
           "My Australian fireworks photo shows an opera house with white sails. Where am I?",
@@ -1740,7 +1740,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На Неве ветер унёс мою шапку к Эрмитажу. В какой город слать новую?",
           ["Санкт-Петербург", "Дубай", "Рио-де-Жанейро", "Пекин"],
-          "Старая теперь экспонат.",
+          "Шапку прошу слать сразу в Москву. Судя по ветру, я скоро тоже там буду.",
         ),
         MidnightQuestion(
           "The wind off the Neva blew my hat towards the Hermitage. Where should you send a new one?",
@@ -1752,7 +1752,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Вместо такси взял гондолу, вместо пробки попал в затор на Гранд-канале. Где я?",
           ["Венеция", "Пиза", "Афины", "Пекин"],
-          "Попросил высадить у подъезда. Попал на причал.",
+          "— У вас тут по каналу что идёт? — Сосед на работу.",
         ),
         MidnightQuestion(
           "Took a gondola instead of a cab. Now stuck in traffic on the Grand Canal. Where am I?",
@@ -1764,7 +1764,7 @@ const midnightRounds = [
         MidnightQuestion(
           "За спиной храм Святого Семейства, впереди парк Гуэль. Где гуляю перед ужином?",
           ["Барселона", "Дубай", "Санкт-Петербург", "Париж"],
-          "Шагомер первым выполнил планы на год.",
+          "В Барселоне просил комнату с видом на собор. Видно отлично, особенно со стремянки хозяина.",
         ),
         MidnightQuestion(
           "The Sagrada Família behind me, Park Güell ahead. Where am I walking before dinner?",
@@ -1776,7 +1776,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Жду салют у Бурдж-Халифы. Чтобы снять верхушку, лёг на спину. Где я?",
           ["Дубай", "Сан-Франциско", "Прага", "Пиза"],
-          "Влезла башня, выпали родственники.",
+          "В кадр влезла вся башня и два моих подбородка. Оставил фото, где видно только вход.",
         ),
         MidnightQuestion(
           "Waiting for fireworks by the Burj Khalifa. Had to lie down to fit the top in my photo. Where am I?",
@@ -1788,7 +1788,7 @@ const midnightRounds = [
         MidnightQuestion(
           "В полночь на Копакабане песок в сандалиях и салют над океаном. Что за город?",
           ["Рио-де-Жанейро", "Рим", "Лас-Вегас", "Венеция"],
-          "Снежки тут лепить больно.",
+          "Прислал маме фото с Копакабаны. Ответила «С песка встань, хоть газету подстели».",
         ),
         MidnightQuestion(
           "Sand in my sandals at midnight on Copacabana Beach. Fireworks over the ocean. Which city?",
@@ -1800,7 +1800,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Ужинал на европейском берегу Босфора, за десертом плыву на азиатский. В каком я городе?",
           ["Стамбул", "Санкт-Петербург", "Нью-Йорк", "Сан-Франциско"],
-          "Межконтинентальная доставка пахлавы.",
+          "Переплыл на другой континент за пахлавой. А дома мне лень встать за ложкой.",
         ),
         MidnightQuestion(
           "Dinner on the European bank of the Bosphorus, dessert on the Asian side. Which city?",
@@ -1812,7 +1812,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На селфи за салатницей торчит Парфенон на Акрополе. Где накрыли стол?",
           ["Афины", "Нью-Йорк", "Париж", "Венеция"],
-          "Колонны держат крышу, я держу диету. Пока ничья.",
+          "— Как вам вид на Парфенон? — Отлично. С нашего балкона как раз видно, где мы оставили машину.",
         ),
         MidnightQuestion(
           "A selfie with the Parthenon on the Acropolis peeking over my salad bowl. Which city?",
@@ -1824,7 +1824,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На каждом втором снимке я ладонью подпираю знаменитую падающую башню Италии. Где я?",
           ["Пиза", "Рим", "Берлин", "Афины"],
-          "Отошёл на минутку. Всё стоит.",
+          "Три часа подпирал башню. Фотограф наконец сказал, что меня надо было чуть правее.",
         ),
         MidnightQuestion(
           "In half my photos I’m holding up Italy’s famous leaning tower. Which city?",
@@ -1836,7 +1836,7 @@ const midnightRounds = [
         MidnightQuestion(
           "На Стрипе в Неваде вижу и пирамиду, и копию Эйфелевой башни. Где отмечаем?",
           ["Лас-Вегас", "Лондон", "Барселона", "Рио-де-Жанейро"],
-          "Обошёл полмира за один вечер.",
+          "В Вегасе за вечер увидел Париж, Египет и куда делась тринадцатая зарплата.",
         ),
         MidnightQuestion(
           "On the Strip in Nevada I can see a pyramid and a replica Eiffel Tower. Where are we?",
@@ -1848,7 +1848,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Мост Золотые Ворота вынырнул из тумана ровно на одно фото. Какой город в Калифорнии?",
           ["Сан-Франциско", "Афины", "Пиза", "Барселона"],
-          "Фотограф в это время моргнул.",
+          "На фото мост в тумане. Раз в год меняю подпись на «Лондон» и выкладываю ещё раз.",
         ),
         MidnightQuestion(
           "The Golden Gate Bridge came out of the fog for one photo. Which California city?",
@@ -1860,7 +1860,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Назначили встречу у Бранденбургских ворот. В каком городе Германии искать друзей?",
           ["Берлин", "Рио-де-Жанейро", "Барселона", "Сидней"],
-          "Ворота нашёл, друзья ещё ищут меня.",
+          "— Я у ворот, в чёрной куртке, машу рукой! — Отлично. Вас осталось человек сорок.",
         ),
         MidnightQuestion(
           "Meeting friends at the Brandenburg Gate. Which German city?",
@@ -1872,7 +1872,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Из столицы Армении шлю открытку с Каскадом и видом на Арарат. Откуда она?",
           ["Ереван", "Сидней", "Париж", "Пиза"],
-          "Поднялся по ступенькам и заслужил вторую порцию.",
+          "По дороге наверх я успел трижды познакомиться с одним дедушкой. Он спускался за забытыми вещами.",
         ),
         MidnightQuestion(
           "A card from Armenia’s capital with the Cascade and Mount Ararat. Which city?",
@@ -1884,7 +1884,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Ищу друзей на Карловом мосту через Влтаву. Куда я приехал?",
           ["Прага", "Дубай", "Афины", "Берлин"],
-          "Сказали ждать у статуи. Очень смешно.",
+          "«Встань у статуи и жди». На третий час мне начали кидать мелочь.",
         ),
         MidnightQuestion(
           "Looking for my friends on Charles Bridge over the Vltava. Where am I?",
@@ -1896,7 +1896,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Потерял варежку у Запретного города в столице Китая. Где расклеивать объявления?",
           ["Пекин", "Нью-Йорк", "Сан-Франциско", "Стамбул"],
-          "Приметы второй варежки засекречены.",
+          "— Мам, я варежку в Пекине забыл. — Ну так вернись. Мы с отцом пока постоим.",
         ),
         MidnightQuestion(
           "Lost a mitten by the Forbidden City in China’s capital. Where should I put up posters?",
@@ -1916,7 +1916,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Костя обещал никому не рассказывать, где спрятаны подарки. Через пять минут об этом знал даже лифтёр. Что у Кости без костей?",
           ["Язык", "Нос", "Хвост", "Ухо"],
-          "А лифтёр, кстати, поднимался только до третьего.",
+          "Костя никому и не рассказал. Он просто спросил у всех, кто ещё знает про шкаф.",
         ),
         MidnightQuestion(
           "Ben promised to keep the gifts a secret. Now even the lift attendant knows. What did Ben spill?",
@@ -1928,7 +1928,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Все чистили овощи, а Юра наблюдал с дивана, сложив кое-что. Что именно?",
           ["Руки", "Полномочия", "Салфетки", "Пазл"],
-          "Зато к ужину Юра разложил диван.",
+          "Юра устал первым. Ему с дивана было видно, что все режут неправильно.",
         ),
         MidnightQuestion(
           "Everyone peeled vegetables. Joe sat on the sofa without lifting a single what?",
@@ -1940,7 +1940,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Маша пришла в платье с пайетками, а на ёлке всего два шарика. Кого Маша заткнула за пояс?",
           ["Ёлку", "Собственный шарф", "Рукав пальто", "Сумочку"],
-          "Теперь на верхушку просят встать Машу.",
+          "Машу попросили постоять у окна. Минут через пять к ней из комнаты принесли подарки и положили под ноги.",
         ),
         MidnightQuestion(
           "Mia came in sequins. The tree had two baubles. What did Mia steal from the tree?",
@@ -1952,7 +1952,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Пока гости пели, я делал вид, что знаю слова. Чем я водил в такт, как настоящая рыба?",
           ["Губами", "Бровями", "Плечами", "Ушами"],
-          "Единственный участник хора, которому не предложили петь потише.",
+          "Сложнее всего было, когда музыка закончилась, а я ещё допевал.",
         ),
         MidnightQuestion(
           "I pretended to know the words. Which part of my face was doing all the syncing?",
@@ -1969,7 +1969,7 @@ const midnightRounds = [
             "Сквозь пробки",
             "Сквозь январь",
           ],
-          "Начальник ответил, что шапку Игорь всё-таки должен надеть.",
+          "Начальник ответил «И я тебя, сынок». Теперь весь отдел ждёт, кому достанется фирма.",
         ),
         MidnightQuestion(
           "Ian ended a call with his boss with “Love you, Mum.” What did he want the ground to do?",
@@ -1981,7 +1981,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Я собирался поиграть один раунд и вдруг услышал утреннюю сводку погоды. Что пролетело незаметно?",
           ["Время", "Такси", "Пальто", "Терпение соседей"],
-          "Прогноз на завтра пришлось дослушивать уже сегодня.",
+          "Утренний ведущий сказал «Для тех, кто только к нам присоединился». Даже обидно стало.",
         ),
         MidnightQuestion(
           "I sat down for one round and heard the morning weather report. What flew by?",
@@ -1993,7 +1993,7 @@ const midnightRounds = [
         MidnightQuestion(
           "В коробке с ёлочными игрушками всё перепутано. На какой части тела, по известному выражению, там стоит всё содержимое?",
           ["На ушах", "На локтях", "На пятках", "На коленках"],
-          "Единственное, что там лежит спокойно, — инструкция по хранению.",
+          "Особенно интересно, как за год перепутались два шарика, которые лежали в разных коробках.",
         ),
         MidnightQuestion(
           "The decorations box is chaos. Everything in it is upside… what?",
@@ -2005,7 +2005,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Громче всех в караоке пел Федя. Кто, по мнению соседей, в детстве наступил Феде на ухо?",
           ["Медведь", "Почтальон", "Конферансье", "Снегурочка"],
-          "Теперь просят найти второго медведя. Для соседей.",
+          "Медведь пришёл лично извиниться. Позвонил в дверь и попал в ноту. В отличие от Феди.",
         ),
         MidnightQuestion(
           "Fred hit every note except the right one. He can’t carry a tune in a… what?",
@@ -2017,7 +2017,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Вера уговорила всех выйти на улицу в три ночи и слепить снежную крепость. На что она оказалась лёгкой?",
           ["На подъём", "На сдачу", "На весах", "На поворотах"],
-          "На обратном пути тяжёлой оказалась только мокрая одежда.",
+          "Вера так же легко уговорила всех идти домой, когда сказала, что сейчас начнём строить второй этаж.",
         ),
         MidnightQuestion(
           "Vera got everyone building a snow fort at 3 am. She was game for… what?",
@@ -2029,7 +2029,7 @@ const midnightRounds = [
         MidnightQuestion(
           "После шестой попытки сделать общее фото все наконец смотрят в камеру. Кто-то из гостей снова строит… что?",
           ["Рожи", "Планы на лето", "Дачу", "Снежную стену"],
-          "На фото из паспорта он, между прочим, совершенно серьёзен.",
+          "Семья проголосовала за пятый снимок. Там он только издалека похож на себя.",
         ),
         MidnightQuestion(
           "Everyone finally looked at the camera. One guest was still pulling… what?",
@@ -2041,7 +2041,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Тётя Лида рассказала за столом такую историю, что мы все под него сползли. От чего мы покатывались?",
           ["От смеха", "От ветра", "От холода", "От голода"],
-          "Заодно нашли под столом майскую квитанцию.",
+          "Под столом тётя Лида договорила то, что при детях пришлось пропустить.",
         ),
         MidnightQuestion(
           "Auntie told a story so funny we were rolling in the… what?",
@@ -2053,7 +2053,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Андрей заметил большую коробку со своим именем. Что у него разгорелось, хотя спичек рядом не было?",
           ["Любопытство", "Насморк", "Освещение", "Расписание"],
-          "Даже линейку принёс. Измеряет интригу.",
+          "Андрей приложил ухо к коробке. Изнутри спросили, долго ли ещё до полуночи.",
         ),
         MidnightQuestion(
           "Andrew spotted a big box with his name on it. What got the better of him?",
@@ -2065,7 +2065,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Гости бросились разглядывать стол с двадцатью десертами. Что у всех разбежалось, хотя ноги остались на месте?",
           ["Глаза", "Локти", "Плечи", "Щёки"],
-          "Хорошо, что тарелка круглая. Можно зайти с любой стороны.",
+          "Левый уже у эклеров, правый у торта. Руки решили никого не обижать.",
         ),
         MidnightQuestion(
           "Twenty desserts arrived. Everyone’s eyes were bigger than their… what?",
@@ -2077,7 +2077,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Дедушка заснул за минуту до полуночи. Куда он отправился по выражению «отправиться в объятия…»?",
           ["Морфея", "Дирижёра", "Курьера", "Соседа"],
-          "Морфей в этом году пришёл первым.",
+          "Морфей, забери его с кресла целиком. Переложишь — проснётся.",
         ),
         MidnightQuestion(
           "Grandad fell asleep just before midnight. Which land did he drift off to?",
@@ -2094,7 +2094,7 @@ const midnightRounds = [
             "С доставкой",
             "С графиком уборки",
           ],
-          "Один слился настолько, что ему положили на колени пульт.",
+          "Одного раскрыли, когда попросили торшер подвинуться и он подвинулся.",
         ),
         MidnightQuestion(
           "When the dancing started, the shy guests tried to blend into the… what?",
@@ -2106,7 +2106,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Петя обещал уйти ровно в час. Уже полпятого, а он всё рассказывает, как уходил в прошлом году. Что он тянет за хвост?",
           ["Кота", "Дракона", "Павлина", "Белку"],
-          "Я подал жалобу от имени хвоста.",
+          "Петя, я тебя очень прошу. Давай теперь за что-нибудь своё.",
         ),
         MidnightQuestion(
           "Pete has been saying goodbye for three hours. He’s really dragging his…",
@@ -2118,7 +2118,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Вася сам предложил всем спеть по очереди. Ему первому дали микрофон. Во что он сам себя загнал?",
           ["В угол", "В автобус", "В подъезд", "В сугроб"],
-          "На помощь из угла уже идёт эхо.",
+          "— А можно я без музыки? — Василий, давай уж тогда и без слов.",
         ),
         MidnightQuestion(
           "Vince suggested everyone sing a solo. He got the mic first. He’d painted himself into a… what?",
@@ -2130,7 +2130,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Музыка выключена, ведущий уже в пижаме. Гости пропустили намёк мимо чего?",
           ["Ушей", "Коленей", "Пяток", "Локтей"],
-          "Пижаму приняли за начало конкурса костюмов.",
+          "Один только понял намёк. Съездил домой за своей пижамой.",
         ),
         MidnightQuestion(
           "The host is in pyjamas. The hint went in one ear and out the…",
@@ -2142,7 +2142,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Младший брат уже неделю знает, что в коробке, но не выдаёт секрет. За чем он держит язык?",
           ["За зубами", "За воротником", "За спиной", "За пазухой"],
-          "На всякий случай подпёр его пряником.",
+          "Правда, из-за выпавшего переднего зуба пару раз чуть не проскочило «велосипед».",
         ),
         MidnightQuestion(
           "My brother knows what’s in the box but won’t say. His lips are… what?",
@@ -2154,7 +2154,7 @@ const midnightRounds = [
         MidnightQuestion(
           "До полуночи десять минут. Все одновременно ищут бокалы, бенгальские огни и хорошее освещение. Что у всех идёт кругом?",
           ["Голова", "Воротник", "Чемодан", "Январь"],
-          "А вот по кругу уже третий раз идёт блюдо с канапе.",
+          "А я просто сел у дверей. Через меня за минуту три раза перешагнули с одним и тем же штопором.",
         ),
         MidnightQuestion(
           "Ten minutes to midnight. Everyone’s looking for glasses and sparklers. What’s spinning?",
@@ -2174,7 +2174,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Уберите столики, пристегнитесь. За бортом минус пятьдесят, справа по курсу сани». Кто у микрофона?",
           ["Пилот", "Метеоролог", "Пожарный", "Стоматолог"],
-          "Впервые уступил дорогу оленю на высоте десять тысяч метров.",
+          "Просьба не махать дедушке из иллюминатора. Он уже второй круг делает, думает, что вы его вызываете.",
         ),
         MidnightQuestion(
           "“Tray tables up, seat belts on. Sleigh approaching on the right.” Who’s speaking?",
@@ -2186,7 +2186,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Виски покороче? Чёлку оставляем? Мишуру вычесать или заплести?» Кто это?",
           ["Парикмахер", "Таксист", "Метеоролог", "Фотограф"],
-          "Попросил снять сантиметр. Сняли весь дождик.",
+          "— Сзади покажете? — Конечно. Только вы сначала пообещайте, что без слёз.",
         ),
         MidnightQuestion(
           "“Short sides? Keep the bangs? Comb the tinsel out or braid it in?” Who’s asking?",
@@ -2198,7 +2198,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Откройте рот. Шире. Давайте посмотрим, куда делась пломба после ирисок». Кто это?",
           ["Стоматолог", "Библиотекарь", "Таксист", "Электрик"],
-          "Пломбу нашли в фантике.",
+          "— Где болит? — Вот тут. — Это мой палец. — А вы уберите, я покажу.",
         ),
         MidnightQuestion(
           "“Open wide. Let’s see where that filling went after the toffee.” Who’s looking?",
@@ -2210,7 +2210,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Пациент мурчит, вес шесть кило. Кто записал его на приём как снежного барса?» Кто ведёт приём?",
           ["Ветеринар", "Бариста", "Метеоролог", "Электрик"],
-          "Хозяин хотел приём без очереди.",
+          "В карточке написали «домашний». Доктор попросил дописать, что у себя дома.",
         ),
         MidnightQuestion(
           "“Patient purrs, weighs six kilos. Who booked him in as a snow leopard?” Who’s examining him?",
@@ -2222,7 +2222,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Машина красная, лестница до девятого этажа. Кто заказывал спасение кота с ёлки?» Кто приехал?",
           ["Пожарный", "Стоматолог", "Электрик", "Пилот"],
-          "Ёлка настольная. Кот просто любит внимание.",
+          "На вопрос «Как он туда залез?» пришлось показать ещё раз. Ждём вторую машину.",
         ),
         MidnightQuestion(
           "“Red truck, nine-storey ladder. Who called about a cat up a tree?” Who arrived?",
@@ -2234,7 +2234,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«В сумке сто открыток, на каждой марка. Только у вас вместо ящика сугроб». Кто пришёл?",
           ["Почтальон", "Парикмахер", "Библиотекарь", "Кассир"],
-          "Сугроб расписался за весь дом.",
+          "В новогоднюю ночь даже сугроб в состоянии получить посылку, а мне без паспорта нельзя.",
         ),
         MidnightQuestion(
           "“A hundred stamped cards in my bag. Your mailbox is a snowdrift.” Who’s here?",
@@ -2246,7 +2246,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«На горячее отдаём утку! Две порции на пятый стол, шефа с кухни не дёргать!» Чья смена?",
           ["Повар", "Сантехник", "Библиотекарь", "Метеоролог"],
-          "Пятый стол попросил ещё и рецепт.",
+          "Пятый стол просил передать, что утка им понравилась. Особенно как она уходила от погони.",
         ),
         MidnightQuestion(
           "“Duck’s up! Two portions for table five. Stay out of my kitchen!” Who’s working?",
@@ -2258,7 +2258,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Смотрите в объектив. Выдержка длинная, кто моргнёт, тот призрак!» Кто командует?",
           ["Фотограф", "Флорист", "Кассир", "Метеоролог"],
-          "Кот получился сразу в четырёх местах.",
+          "— Сделайте лицо попроще. — Это и есть попроще. — Тогда давайте всех издалека.",
         ),
         MidnightQuestion(
           "“Look into the lens. Long exposure. Blink and you’re a ghost!” Who’s directing us?",
@@ -2270,7 +2270,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Это кто подключил триста метров гирлянды к одной розетке? Где щиток?» Кого вызвали?",
           ["Электрик", "Сантехник", "Повар", "Парикмахер"],
-          "С улицы нас уже видно в соседнем городе.",
+          "Когда он выключил рубильник, в соседнем доме закричали «Верните нам оленя!».",
         ),
         MidnightQuestion(
           "“Who plugged a thousand feet of fairy lights into one outlet? Where’s the fuse box?” Who came over?",
@@ -2282,7 +2282,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Кран капает в такт курантам. Где перекрыть воду? У меня новый смеситель». Кто у раковины?",
           ["Сантехник", "Бариста", "Режиссёр", "Флорист"],
-          "У раковины отменили сольный концерт.",
+          "— Как давно капает? — Сейчас скажу. Когда у нас последний раз был год Дракона?",
         ),
         MidnightQuestion(
           "“The tap drips in time with the chimes. Where’s the water shutoff? I’ve got a new faucet.” Who’s at the sink?",
@@ -2294,7 +2294,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Читательский билет покажите. Сборник сказок продлим до конца каникул». Кто это?",
           ["Библиотекарь", "Ветеринар", "Кондитер", "Фотограф"],
-          "Главную интригу сохранили закладкой.",
+          "— Книжку продлить? — Да, пожалуйста. Ребёнок уснул, а я хочу узнать, чем там всё кончилось.",
         ),
         MidnightQuestion(
           "“Library card, please. We can renew the fairy tales until January.” Who’s speaking?",
@@ -2306,7 +2306,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Ваш заказ, белый седан. Жду у подъезда. В приложении почему-то точка на ёлке». Кто звонит?",
           ["Таксист", "Повар", "Пожарный", "Бариста"],
-          "Пять минут бесплатного ожидания, пока слезу.",
+          "— Я вас не вижу. — Я вам аварийкой мигаю. — У нас тут весь двор аварийкой мигает!",
         ),
         MidnightQuestion(
           "“Your ride is here. White sedan. The pin in the app is on top of a tree.” Who’s calling?",
@@ -2318,7 +2318,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Пакет нужен? Карту магазина приложите. У вас тут один горошек без штрихкода». Кто это?",
           ["Кассир", "Пожарный", "Парикмахер", "Фотограф"],
-          "Остальные горошины уже пробили оптом.",
+          "— Пакет брать будете? — Нет, спасибо. — А горошек как? — Да я его здесь съем.",
         ),
         MidnightQuestion(
           "“Need a bag? Scan your loyalty card. This single pea has no barcode.” Who’s asking?",
@@ -2330,7 +2330,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Розы подрежу, еловую ветку добавлю, букет перевяжу лентой». Кто собирает подарок?",
           ["Флорист", "Ветеринар", "Учитель", "Кассир"],
-          "Получилась ёлка, которую ставят в вазу.",
+          "— Вам для жены или для мамы? — А разница? — Маме я ценник вдвое меньше напишу.",
         ),
         MidnightQuestion(
           "“I’ll trim the roses, add a fir sprig and tie the bouquet.” Who’s making the gift?",
@@ -2342,7 +2342,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Коржи пропитались. Сейчас выдавлю кремом на торте ваше поздравление. А можно короче?» Кто пишет?",
           ["Кондитер", "Стоматолог", "Электрик", "Библиотекарь"],
-          "После слова «дорогие» кончился верхний ярус.",
+          "Вывел кремом «С днём рождения, Констан…» и тихонько спросил, не зовут ли его дома Костя.",
         ),
         MidnightQuestion(
           "“The cake is ready for icing. Could you shorten that message?” Who’s writing?",
@@ -2354,7 +2354,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Двойной эспрессо с собой? На пенке могу нарисовать оленя». Кто за стойкой?",
           ["Бариста", "Кассир", "Флорист", "Электрик"],
-          "Заказал латте. Олень вышел похожим на картошку.",
+          "— Какой красивый олень! А где второй рог? — Вы его только что отпили.",
         ),
         MidnightQuestion(
           "“Double espresso to go? I can draw a reindeer in milk foam.” Who’s behind the counter?",
@@ -2366,7 +2366,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Открыли тетради. Тема урока — почему каникулы короче домашнего задания». Кто у доски?",
           ["Учитель", "Библиотекарь", "Электрик", "Почтальон"],
-          "Задача со звёздочкой. Со снежинкой тоже.",
+          "— Запишите задание на каникулы. — А можно вы просто скажете, в какой день они будут?",
         ),
         MidnightQuestion(
           "“Open your notebooks. Today’s lesson is why homework lasts longer than the holidays.” Who’s at the board?",
@@ -2378,7 +2378,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Загоняйте на подъёмник, посмотрим подвеску. У вас в глушителе бубенцы». Кого позвали?",
           ["Автомеханик", "Почтальон", "Парикмахер", "Флорист"],
-          "Владелец попросил оставить фирменный звук.",
+          "— И давно у вас так звенит? — С тех пор как я перестал делать радио погромче.",
         ),
         MidnightQuestion(
           "“Drive onto the lift. I’ll check the suspension. Your exhaust is full of sleigh bells.” Who’s on the job?",
@@ -2390,7 +2390,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Камера! Мотор! Дубль семнадцать. А теперь сыграй, что носки тебе правда понравились». Кто командует?",
           ["Режиссёр", "Сантехник", "Кассир", "Учитель"],
-          "На восемнадцатом дубле подарили деньги.",
+          "На восемнадцатом дубле ему принесли носки с деньгами внутри. Сцену сняли с первого раза.",
         ),
         MidnightQuestion(
           "“Action! Take seventeen. This time pretend you actually like the socks.” Who’s calling the shots?",
@@ -2402,7 +2402,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«По данным со спутника к ночи подойдёт циклон. Вероятность снега девяносто процентов». Кто в эфире?",
           ["Метеоролог", "Пожарный", "Бариста", "Таксист"],
-          "Оставшиеся десять процентов улетели вместе с зонтом.",
+          "— А остальные десять процентов? — Это папа уже вышел с лопатой. При нём обычно перестаёт.",
         ),
         MidnightQuestion(
           "“Satellite images show a cyclone approaching. Ninety percent chance of snow.” Who’s on air?",
@@ -2427,7 +2427,7 @@ const midnightRounds = [
             "Камера перепутала его с домашним котом",
             "Так работает праздничная тема экрана",
           ],
-          "Дедушка так и не понял, почему внуки просили его помяукать.",
+          "Маску сняли. Очки, как выяснилось, тоже были дедушкины.",
         ),
         MidnightQuestion(
           "Grandpa called on video to say Happy New Year, but everyone sees a talking cat in sunglasses instead of his face. What happened?",
@@ -2449,7 +2449,7 @@ const midnightRounds = [
             "Начался выпуск для чтения по губам",
             "Соседи перерезали кабель к празднику",
           ],
-          "Самое обидное, что полчаса все кивали и делали вид, что понимают.",
+          "Бабушка встала, телевизор заговорил. Села — замолчал. Теперь у неё лучшее место в доме.",
         ),
         MidnightQuestion(
           "Guests gathered around the TV, the host is waving and mouthing words, yet the room is completely silent. What is wrong?",
@@ -2471,7 +2471,7 @@ const midnightRounds = [
             "Телефон снимает только вверх ногами",
             "Сломался датчик наклона экрана",
           ],
-          "Зато вся семья наконец узнала, какую люстру она купила.",
+          "— Лен, а это что за салат? — Где? — У тебя, между вторым и третьим плафоном.",
         ),
         MidnightQuestion(
           "Aunt Lena tries to show her festive table on a video call, but relatives stare at her ceiling and chin for five minutes. Why?",
@@ -2493,7 +2493,7 @@ const midnightRounds = [
             "Телефон экономит свет для гирлянды",
             "Батарея разрядилась только для картинки",
           ],
-          "Дядя Петя уже успел попрощаться со смартфоном и налить ему за упокой.",
+          "Всем подъездом накрылись пледом, чтобы разглядеть, куда нажать. Отличное семейное фото.",
         ),
         MidnightQuestion(
           "Uncle Pete panics because his new phone went pitch black right before midnight, even though it still buzzes with texts. What happened?",
@@ -2515,7 +2515,7 @@ const midnightRounds = [
             "Телевизор ждёт ровно полуночи",
             "Пульт размагнитился от мандаринов",
           ],
-          "Главное правило праздника: сначала нажать пять кнопок, потом звать племянника.",
+          "За три секунды племянник вернул всем картинку и лишился права уезжать на каникулы.",
         ),
         MidnightQuestion(
           "Everyone sits with champagne facing the TV, the cable box is glowing green, yet the screen proudly says \"No Signal.\" Why?",
@@ -2537,7 +2537,7 @@ const midnightRounds = [
             "Динамик забился серпантином",
             "Смартфон перешёл в спячку до весны",
           ],
-          "Зато Саша провёл самый спокойный Новый год в своей жизни.",
+          "Когда Саша наконец отключил этот режим, оказалось, что его уже едут проверять.",
         ),
         MidnightQuestion(
           "Nobody can reach Sam with holiday wishes, while he sits right there wondering why his phone is so peaceful tonight. What is wrong?",
@@ -2559,7 +2559,7 @@ const midnightRounds = [
             "Вспышка растопила линзу от жары",
             "Телефон стесняется снимать гостей",
           ],
-          "Майонез от оливье — лучший бесплатный фильтр для мягкого фокуса.",
+          "У фотографа фильтр «Нежность» стоит денег. У нас получился с одного бутерброда.",
         ),
         MidnightQuestion(
           "Every photo from the holiday dinner looks like it was shot in thick fog, even though the living room is crystal clear. Why?",
@@ -2581,7 +2581,7 @@ const midnightRounds = [
             "Пульт забыл марку телевизора",
             "Сенсор ослеп от ёлочной гирлянды",
           ],
-          "Папа ещё пять минут тряс пульт, чтобы батарейки «притёрлись».",
+          "Сначала папа стукнул по пульту. Потом увидел плюс и минус и тихонько погладил.",
         ),
         MidnightQuestion(
           "Dad proudly put fresh batteries in the TV remote before guests arrived, and now the TV ignores every button press. Why?",
@@ -2603,7 +2603,7 @@ const midnightRounds = [
             "Телефон сам усилил эмоции текста",
             "Кнопки залипли от сладкого шампанского",
           ],
-          "Все на всякий случай сразу пообещали хорошо себя вести.",
+          "«Я НЕ КРИЧУ. Я ВАМ ШЁПОТОМ ПИШУ, ПАПА УЖЕ СПИТ».",
         ),
         MidnightQuestion(
           "Mom sent a sweet New Year greeting in the family chat, but it looks like she is furiously screaming at everyone. What happened?",
@@ -2625,7 +2625,7 @@ const midnightRounds = [
             "Экран светится сквозь плотную ткань",
             "Зарядка перегрелась до свечения",
           ],
-          "Зато теперь все знают, кто главный лучик света на этой вечеринке.",
+          "Выключить попросили, когда на стене появился заяц. А бабушка уже показывала волка.",
         ),
         MidnightQuestion(
           "During the big toast, guests noticed a mysterious spotlight shining straight out of a friend's trouser pocket. What caused it?",
@@ -2647,7 +2647,7 @@ const midnightRounds = [
             "Она решила сменить тему разговора",
             "Внутри застряла кнопка вызова",
           ],
-          "Колонка просто намекнула, куда уехать от новогодней суеты.",
+          "Хозяин обиделся. Особенно на то, что во время прогноза все наконец замолчали.",
         ),
         MidnightQuestion(
           "Right as the host started a heartfelt speech, the smart speaker rudely interrupted with the weather forecast for Alaska. Why?",
@@ -2669,7 +2669,7 @@ const midnightRounds = [
             "Ёлка слишком высокая для экрана",
             "Планшет не любит горизонтальный вид",
           ],
-          "Отличная новогодняя зарядка для шеи прямо за столом.",
+          "Через минуту вся семья лежала на боку. Бабушка обрадовалась, что хоть раз все вовремя легли.",
         ),
         MidnightQuestion(
           "Grandma turned her tablet sideways to fit the whole tree, and now the entire family is tilting their heads ninety degrees. Why?",
@@ -2691,7 +2691,7 @@ const midnightRounds = [
             "Батарея запретила съёмку на холоде",
             "Экран перегрелся от вспышки",
           ],
-          "Зато триста одинаковых фото ёлки в галерее надёжно сохранены.",
+          "Пришлось удалить одно из 86 видео, где я сплю. Мама до сих пор решает какое.",
         ),
         MidnightQuestion(
           "Right as the champagne cork flew toward the ceiling, the phone refused to record a single second and popped up an alert. Why?",
@@ -2713,7 +2713,7 @@ const midnightRounds = [
             "Будильник не работает по праздникам",
             "Звук задержался из-за тихого режима",
           ],
-          "Зато никто не проспал доедать вчерашние салаты.",
+          "В полдень сигнал сработал. Отдельное спасибо тем, кто спросонья второй раз загадал ипотеку закрыть.",
         ),
         MidnightQuestion(
           "Guests set the smart clock to chime at midnight, yet it stayed silent at twelve and blasted an alarm at noon next day. Why?",
@@ -2735,7 +2735,7 @@ const midnightRounds = [
             "Телефон отказался есть чужой ток",
             "Батарея уснула на время праздника",
           ],
-          "Самый надёжный способ провести вечер без телефона — не включить розетку.",
+          "Зато за три часа на двух процентах он успел пять раз напомнить, что жить ему осталось минуту.",
         ),
         MidnightQuestion(
           "The phone sat on the charger for three hours before the party, yet it still showed two percent battery for group photos. Why?",
@@ -2757,7 +2757,7 @@ const midnightRounds = [
             "Сработала защита от громких тостов",
             "Закончился пробный режим экрана",
           ],
-          "Телевизор решил, что пора спать, и не стал спорить с гостями.",
+          "Досчитали вместе с ним, чокнулись, обнялись. А до Нового года ещё пятьдесят секунд.",
         ),
         MidnightQuestion(
           "One minute before midnight, the TV politely counted down ten seconds on screen and shut itself off completely. What happened?",
@@ -2779,7 +2779,7 @@ const midnightRounds = [
             "Ноутбук перевёл их в режим мимов",
             "Камера съела всю громкость звонка",
           ],
-          "Пять минут все угадывали поздравление как в игре «Крокодил».",
+          "Хуже, когда все машут, прощаются и уже обсуждают гостей. А микрофон как раз включён.",
         ),
         MidnightQuestion(
           "Cousins on the video call are waving wildly and mouthing passionate greetings, yet not a single sound comes through. What is wrong?",
@@ -2801,7 +2801,7 @@ const midnightRounds = [
             "Камера устала к концу вечера",
             "Микрофон охрип от холодного воздуха",
           ],
-          "Обычный свитер от тёти ещё никогда не разворачивали так эпично.",
+          "На обычной скорости никто не заметил. А тут видно, как целых восемь секунд он придумывает, куда это носить.",
         ),
         MidnightQuestion(
           "A ten-second clip of unwrapping gifts turned into a dramatic two-minute epic with deep, booming voices. How did that happen?",
@@ -2823,7 +2823,7 @@ const midnightRounds = [
             "Телефон перешёл в режим для гигантов",
             "Стекло экрана выгнулось от тепла",
           ],
-          "Зато теперь дедушка точно не промахнётся мимо кнопки вызова.",
+          "Дед попросил оставить как есть. На четвёртой иконке у него как раз был рабочий чат.",
         ),
         MidnightQuestion(
           "Grandpa's phone suddenly fits only three giant icons on the whole screen, and he thinks the display grew overnight. What happened?",
@@ -2840,7 +2840,7 @@ const midnightRounds = [
         MidnightQuestion(
           "После вечеринки на групповом фото целых четыре папы. Пока камера плавно поворачивалась, он перебегал с места на место. Какой режим включили?",
           ["Панораму", "Портрет", "Ночной", "Макросъёмку"],
-          "Наконец-то папа успел везде.",
+          "Мама выбрала того папу, который ближе к раковине, и отправила мыть посуду.",
         ),
         MidnightQuestion(
           "Dad appears four times in one long group photo. He kept moving as the camera swept across the room. Which mode was on?",
@@ -2862,7 +2862,7 @@ const midnightRounds = [
           "Шкаф",
           "Стол",
           "Диван",
-        ], "Просил снять обувь. Теперь вся прихожая в валенках."),
+        ], "В дверь просунул хобот он. Остальное — на балкон."),
         MidnightQuestion(
           "There’s a rumble in the street. Here comes Dad on dancing…",
           ["Feet", "Skates", "Boots", "Stilts"],
@@ -2870,12 +2870,11 @@ const midnightRounds = [
         ),
       ),
       MidnightPair(
-        MidnightQuestion("Кто шуршит у нас в пакете? Кот сидит там на…", [
-          "Диете",
-          "Диване",
-          "Работе",
-          "Чеку",
-        ], "Уже съел две диеты. Одной не наелся."),
+        MidnightQuestion(
+          "Кто шуршит у нас в пакете? Кот сидит там на…",
+          ["Диете", "Диване", "Работе", "Чеку"],
+          "В пакете надпись «Корм для похудения». Я уже третий доедаю, пока без толку.",
+        ),
         MidnightQuestion(
           "Who’s that rustling in the sack? Just the cat in search of a…",
           ["Snack", "Nap", "Toy", "Friend"],
@@ -2883,12 +2882,11 @@ const midnightRounds = [
         ),
       ),
       MidnightPair(
-        MidnightQuestion("Дед Мороз привёз сюрприз. Открываем — там…", [
-          "Сервиз",
-          "Лифте",
-          "Мешке",
-          "Санях",
-        ], "На шесть персон. Нас семеро, я из блюдца."),
+        MidnightQuestion(
+          "Дед Мороз привёз сюрприз. Открываем — там…",
+          ["Сервиз", "Лифте", "Мешке", "Санях"],
+          "— Мам, давай из новых чашек! — Ты что! Они для гостей. — Мам, они уже здесь.",
+        ),
         MidnightQuestion(
           "Santa’s stuck up on the roof. Down the chimney comes a…",
           ["Hoof", "Hat", "Gift", "Bell"],
@@ -2901,7 +2899,7 @@ const midnightRounds = [
           "Конверты",
           "Фонарики",
           "Носки",
-        ], "Серпантин был прямой, пока кот не сделал ему укладку."),
+        ], "В марте вынул из подушки. В мае вычесал из ушка."),
         MidnightQuestion("Uncle Pete arrived at three with a sack of…", [
           "Confetti",
           "Potatoes",
@@ -2915,7 +2913,7 @@ const midnightRounds = [
           "Половина",
           "Две",
           "Хватило",
-        ], "Кот ведёт расследование. Усы в панировке."),
+        ], "Я пришёл сюда не есть. Я пришёл следы подъесть."),
         MidnightQuestion(
           "There’s a note beside the cake. “Just a slice for me to…”",
           ["Take", "Eat", "Keep", "Enjoy"],
@@ -2928,7 +2926,7 @@ const midnightRounds = [
           "Банан",
           "Грушу",
           "Яблоко",
-        ], "Теперь чистить на один слой дольше."),
+        ], "Дед, пока его крутил, восемь штук освободил."),
         MidnightQuestion(
           "We wrapped a pear with extra care and tied a ribbon in its…",
           ["Hair", "Stalk", "Peel", "Box"],
@@ -2941,7 +2939,7 @@ const midnightRounds = [
           "Печенье",
           "Пирожки",
           "Какао",
-        ], "Моет яблоки прямо в стакане."),
+        ], "А пока хозяйка шла, он прополоскал в нём два носка."),
         MidnightQuestion(
           "Our guest tonight’s a big raccoon. He wants his soup with a silver…",
           ["Spoon", "Fork", "Straw", "Knife"],
@@ -2954,7 +2952,7 @@ const midnightRounds = [
           "Собак",
           "Подушек",
           "Одеял",
-        ], "Снизу греют, сверху мурчат."),
+        ], "Утром он их насчитал шесть. А дверь всю ночь была закрыта."),
         MidnightQuestion(
           "Who fell asleep at the stroke of eight under cats of quite some…",
           ["Weight", "Size", "Fluff", "Age"],
@@ -2962,12 +2960,11 @@ const midnightRounds = [
         ),
       ),
       MidnightPair(
-        MidnightQuestion("Кто ведёт наш хоровод? Полосатый рыжий…", [
-          "Кот",
-          "Пёс",
-          "Хомяк",
-          "Индюк",
-        ], "Третий круг идём за колбасой."),
+        MidnightQuestion(
+          "Кто ведёт наш хоровод? Полосатый рыжий…",
+          ["Кот", "Пёс", "Хомяк", "Индюк"],
+          "Вёл по кругу, вёл по кругу. Вывел к холодильнику. Ну а как ещё вам намекнуть?",
+        ),
         MidnightQuestion(
           "We meant to dance around the tree but ended up in front of the…",
           ["TV", "Fridge", "Mirror", "Fire"],
@@ -2980,7 +2977,7 @@ const midnightRounds = [
           "Перчатку",
           "Галстук",
           "Шляпу",
-        ], "Правый уже на мне. Левый ест щенок."),
+        ], "Вышел в тапках. Под столом в башмаке уже жил гном. С усами. Я."),
         MidnightQuestion("I put on my suit of blue. Now to find my other…", [
           "Shoe",
           "Sock",
@@ -2994,7 +2991,7 @@ const midnightRounds = [
           "Поздно",
           "Пора",
           "Хотелось",
-        ], "До дома доехали без пересадок."),
+        ], "С горки дружно мы скатились. С остальными подружились."),
         MidnightQuestion(
           "We took a sled down Maple Hill and can’t remember how to stand…",
           ["Still", "Up", "Straight", "Tall"],
@@ -3007,7 +3004,7 @@ const midnightRounds = [
           "Щенок",
           "Хомяк",
           "Попугай",
-        ], "Смена до последней крошки."),
+        ], "Интересно, кто кого пересидит? У ириски срок до мая."),
         MidnightQuestion(
           "There’s a sweet upon the mat. Who’s on guard? The family…",
           ["Cat", "Dog", "Bird", "Fish"],
@@ -3020,7 +3017,7 @@ const midnightRounds = [
           "Соседями",
           "Родителями",
           "Курьерами",
-        ], "К концу караоке у нас уже был гастрольный тур по подъезду."),
+        ], "Шёл спектакль четвёртый час. Думал конь, ходить сейчас?"),
         MidnightQuestion(
           "We asked for someone who could sing. The doorbell gave a mighty…",
           ["Ring", "Buzz", "Beep", "Click"],
@@ -3033,7 +3030,7 @@ const midnightRounds = [
           "Одеяле",
           "Пледе",
           "Простыне",
-        ], "А мне досталась коробка."),
+        ], "Папа спит, обняв сапог. Тоже, в общем, кто как смог."),
         MidnightQuestion(
           "There’s glitter on the kitchen floor. Now it’s coming through the…",
           ["Door", "Window", "Sink", "Wall"],
@@ -3046,7 +3043,7 @@ const midnightRounds = [
           "Снеговик",
           "Компот",
           "Десерт",
-        ], "Замёрз настолько, что им можно вешать картины."),
+        ], "Меня в этой истории больше интересует, кто из нас вынес диван."),
         MidnightQuestion(
           "We played outside in falling snow. Where did my other mitten…",
           ["Go", "Vanish", "Hide", "Run"],
@@ -3059,7 +3056,7 @@ const midnightRounds = [
           "Банты",
           "Сосульки",
           "Шишки",
-        ], "Опять он в костюме оленя забыл снять ободок."),
+        ], "— Дядь Коль, а сани где? — Вон они! ЛОВИ!"),
         MidnightQuestion(
           "Who’s skiing down the icy ridge? A witch who lives behind the…",
           ["Bridge", "Castle", "Forest", "Barn"],
@@ -3067,12 +3064,11 @@ const midnightRounds = [
         ),
       ),
       MidnightPair(
-        MidnightQuestion("Дед Мороз забыл пароль. Ввёл четыре раза…", [
-          "Ноль",
-          "Три",
-          "Пять",
-          "Семь",
-        ], "Сейф открылся от стыда."),
+        MidnightQuestion(
+          "Дед Мороз забыл пароль. Ввёл четыре раза…",
+          ["Ноль", "Три", "Пять", "Семь"],
+          "Дед, давай договоримся. Ты мне велик, я маме не скажу, что у вас с ней один пароль.",
+        ),
         MidnightQuestion(
           "Santa tried his code once more. Four times he pressed the number…",
           ["Four", "One", "Six", "Nine"],
@@ -3085,7 +3081,7 @@ const midnightRounds = [
           "Самокат",
           "Пылесос",
           "Кактус",
-        ], "Катится и звенит. Очень удобно."),
+        ], "До весны бы простоял, если б сын не укатал."),
         MidnightQuestion(
           "What did Mike put lights on? Mike put lights upon his…",
           ["Bike", "Scooter", "Vacuum", "Cactus"],
@@ -3098,7 +3094,7 @@ const midnightRounds = [
           "Молоко",
           "Ряженку",
           "Сметану",
-        ], "Судя по чеку, курьер тоже на диете."),
+        ], "Я бы выдал вам злодея, но с набитым ртом не смею."),
         MidnightQuestion(
           "Someone came and ate the cake. All they left was half a…",
           ["Shake", "Yogurt", "Cookie", "Pie"],
@@ -3111,7 +3107,7 @@ const midnightRounds = [
           "Растаял",
           "Лежит",
           "Скрипит",
-        ], "Судя по сугробу, он шёл всю ночь."),
+        ], "Мы решили, пусть идёт. Кто вставал, тот и метёт."),
         MidnightQuestion(
           "We stayed awake to watch the show and woke to find a foot of…",
           ["Snow", "Ice", "Slush", "Rain"],
@@ -3129,12 +3125,11 @@ const memoryRound = MidnightRound(
   "Memorise the photo, then hide it to see the question",
   [
     MidnightPair(
-      MidnightQuestion("Что нарисовано на кружке его величества?", [
-        "Снежинка",
-        "Рыбка",
-        "Корона",
-        "Ёлка",
-      ], "Кружка зимняя. Молоко по-прежнему комнатной температуры."),
+      MidnightQuestion(
+        "Что нарисовано на кружке его величества?",
+        ["Снежинка", "Рыбка", "Корона", "Ёлка"],
+        "— Ваше величество, молоко остыло. — Подогреть. — А потом? — Я понюхаю и уйду.",
+      ),
       MidnightQuestion("What was on His Majesty’s mug?", [
         "Snowflake",
         "Fish",
@@ -3149,7 +3144,7 @@ const memoryRound = MidnightRound(
         "Варежками",
         "Ластами",
         "Ложками",
-      ], "После двенадцатого удара часы попросили тайм-аут."),
+      ], "Куранты упали на восьмом ударе. Дальше судья досчитал сам."),
       MidnightQuestion("What did the penguin wear to box the clock?", [
         "Boxing gloves",
         "Mittens",
@@ -3164,7 +3159,7 @@ const memoryRound = MidnightRound(
         "Бенгальские огни",
         "Фонарь",
         "Гирлянда",
-      ], "Задул одним чихом. Желание загадал весь первый ряд."),
+      ], "Все кричали «Дуй!». Медведь дунул. Не сразу догнали."),
       MidnightQuestion("What was lit on the bear’s head?", [
         "Cake candles",
         "Sparklers",
@@ -3174,12 +3169,11 @@ const memoryRound = MidnightRound(
       tile: 2,
     ),
     MidnightPair(
-      MidnightQuestion("Какого цвета был аккордеон енота?", [
-        "Красного",
-        "Синего",
-        "Зелёного",
-        "Белого",
-      ], "Енот взял первый аккорд. Соседи взяли такси."),
+      MidnightQuestion(
+        "Какого цвета был аккордеон енота?",
+        ["Красного", "Синего", "Зелёного", "Белого"],
+        "Сосед за стеной тоже подбирает на слух. Уже второй раз попал тапком в розетку.",
+      ),
       MidnightQuestion("What colour was the raccoon’s accordion?", [
         "Red",
         "Blue",
@@ -3189,12 +3183,11 @@ const memoryRound = MidnightRound(
       tile: 3,
     ),
     MidnightPair(
-      MidnightQuestion("Какого цвета оправа у корги?", [
-        "Жёлтая",
-        "Фиолетовая",
-        "Чёрная",
-        "Красная",
-      ], "Заплыв на сто пузырей вольным стилем."),
+      MidnightQuestion(
+        "Какого цвета оправа у корги?",
+        ["Жёлтая", "Фиолетовая", "Чёрная", "Красная"],
+        "В бассейне просили плавать по-собачьи. А у него, между прочим, второй взрослый кролем.",
+      ),
       MidnightQuestion("What colour was the frame of the corgi’s goggles?", [
         "Yellow",
         "Purple",
@@ -3209,7 +3202,7 @@ const memoryRound = MidnightRound(
         "Кисточка",
         "Колокольчик",
         "Лента с бантом",
-      ], "Звонок оборвался. Абонент проголодался."),
+      ], "— Алло, заяц у телефона? — Пока у телефона. Уже до кнопок доел."),
       MidnightQuestion("What hung from the carrot phone?", [
         "Coiled cord",
         "Tassel",
@@ -3219,12 +3212,11 @@ const memoryRound = MidnightRound(
       tile: 5,
     ),
     MidnightPair(
-      MidnightQuestion("В каком пиджаке лис играл на саксофоне?", [
-        "Зелёном",
-        "Бордовом",
-        "Синем",
-        "Белом",
-      ], "Взял ноту так высоко, что пришлось доставать со шкафа."),
+      MidnightQuestion(
+        "В каком пиджаке лис играл на саксофоне?",
+        ["Зелёном", "Бордовом", "Синем", "Белом"],
+        "— Сыграйте что-нибудь для души. — А конкретнее? — Чтобы она обратно в тело вернулась.",
+      ),
       MidnightQuestion("What colour was the sax player’s jacket?", [
         "Green",
         "Burgundy",
@@ -3234,12 +3226,11 @@ const memoryRound = MidnightRound(
       tile: 6,
     ),
     MidnightPair(
-      MidnightQuestion("Что панда прижимала к животу?", [
-        "Будильник",
-        "Барабан",
-        "Глобус",
-        "Чайник",
-      ], "Поставила на полночь и легла ещё на пять минут."),
+      MidnightQuestion(
+        "Что панда прижимала к животу?",
+        ["Будильник", "Барабан", "Глобус", "Чайник"],
+        "Если очень крепко обнять будильник, можно почувствовать, как он хрипнет и сдаётся.",
+      ),
       MidnightQuestion("What did the panda hold against its tummy?", [
         "Alarm clock",
         "Drum",
@@ -3249,12 +3240,11 @@ const memoryRound = MidnightRound(
       tile: 7,
     ),
     MidnightPair(
-      MidnightQuestion("Какого цвета был вязаный шарф совы?", [
-        "Розового",
-        "Синего",
-        "Жёлтого",
-        "Зелёного",
-      ], "Связала за ночь. Всё равно не спалось."),
+      MidnightQuestion(
+        "Какого цвета был вязаный шарф совы?",
+        ["Розового", "Синего", "Жёлтого", "Зелёного"],
+        "Шарф связала бабушка. Сова повернула голову посмотреть, как сзади, и завязала второй узел.",
+      ),
       MidnightQuestion("What colour was the owl’s knitted scarf?", [
         "Pink",
         "Blue",
@@ -3269,7 +3259,7 @@ const memoryRound = MidnightRound(
         "Зелёная лягушка",
         "Рыжий котёнок",
         "Синий кит",
-      ], "Стоимость поездки — один огурец."),
+      ], "— За проезд передаём! — Кря. — А помельче? — Кря-кря."),
       MidnightQuestion("Who rode on the capybara’s head?", [
         "Yellow duck",
         "Green frog",
@@ -3279,12 +3269,11 @@ const memoryRound = MidnightRound(
       tile: 9,
     ),
     MidnightPair(
-      MidnightQuestion("Какой формы были очки ламы?", [
-        "Сердечки",
-        "Звёзды",
-        "Круги",
-        "Квадраты",
-      ], "В этих очках симпатичен даже понедельник."),
+      MidnightQuestion(
+        "Какой формы были очки ламы?",
+        ["Сердечки", "Звёзды", "Круги", "Квадраты"],
+        "Лама сказала, что это для дали. А вблизи и так все целоваться лезут.",
+      ),
       MidnightQuestion("What shape were the llama’s glasses?", [
         "Hearts",
         "Stars",
@@ -3294,12 +3283,11 @@ const memoryRound = MidnightRound(
       tile: 10,
     ),
     MidnightPair(
-      MidnightQuestion("Какого цвета был шар в лапах белки?", [
-        "Синего",
-        "Золотого",
-        "Красного",
-        "Серебристого",
-      ], "Орешек пока не поддался."),
+      MidnightQuestion(
+        "Какого цвета был шар в лапах белки?",
+        ["Синего", "Золотого", "Красного", "Серебристого"],
+        "Третий час крутит в лапах. Наконец поняла, с какой стороны вешать, но забыла куда.",
+      ),
       MidnightQuestion("What colour was the squirrel’s bauble?", [
         "Blue",
         "Gold",
@@ -3309,12 +3297,11 @@ const memoryRound = MidnightRound(
       tile: 11,
     ),
     MidnightPair(
-      MidnightQuestion("Что торчало из кастрюли волка?", [
-        "Деревянная ложка",
-        "Венчик",
-        "Морковка",
-        "Рыбий хвост",
-      ], "Суп пробовали все. Рецепт помнит только ложка."),
+      MidnightQuestion(
+        "Что торчало из кастрюли волка?",
+        ["Деревянная ложка", "Венчик", "Морковка", "Рыбий хвост"],
+        "— Бабушка, а почему у тебя такая большая ложка? — Да сколько ж можно по чайной тебе наливать!",
+      ),
       MidnightQuestion("What stuck out of the wolf’s pot?", [
         "Wooden spoon",
         "Whisk",
@@ -3324,12 +3311,11 @@ const memoryRound = MidnightRound(
       tile: 12,
     ),
     MidnightPair(
-      MidnightQuestion("Какая птица заняла шляпу коровы?", [
-        "Попугай",
-        "Голубь",
-        "Сова",
-        "Снегирь",
-      ], "Теперь каждое «му» звучит на бис."),
+      MidnightQuestion(
+        "Какая птица заняла шляпу коровы?",
+        ["Попугай", "Голубь", "Сова", "Снегирь"],
+        "До его приезда никто не знал, чем корова провожает доярку в пять утра.",
+      ),
       MidnightQuestion("Which bird claimed the cow’s hat?", [
         "Parrot",
         "Pigeon",
@@ -3339,12 +3325,11 @@ const memoryRound = MidnightRound(
       tile: 13,
     ),
     MidnightPair(
-      MidnightQuestion("Во что угодил ёжик?", [
-        "В пончик",
-        "В корзину с яблоками",
-        "В чашку какао",
-        "В торт",
-      ], "Первый в мире пончик с защитой от укусов."),
+      MidnightQuestion(
+        "Во что угодил ёжик?",
+        ["В пончик", "В корзину с яблоками", "В чашку какао", "В торт"],
+        "Пончик взяли к чаю. Принесли домой, а он по тарелке бродит, себе тоже выбирает.",
+      ),
       MidnightQuestion("What did the hedgehog land in?", [
         "A doughnut",
         "An apple basket",
@@ -3359,7 +3344,7 @@ const memoryRound = MidnightRound(
         "Белую ромашку",
         "Еловую ветку",
         "Зелёный лук",
-      ], "От букета осталась самая колючая часть."),
+      ], "Свидание шло отлично, пока не спросили, где остальные десять."),
       MidnightQuestion("What did the goat hold in her teeth?", [
         "Red rose",
         "White daisy",
@@ -3369,12 +3354,11 @@ const memoryRound = MidnightRound(
       tile: 15,
     ),
     MidnightPair(
-      MidnightQuestion("Что лежало прямо перед лягушкой на верхнем блинчике?", [
-        "Кусочек масла",
-        "Клубника",
-        "Лист мяты",
-        "Половинка лимона",
-      ], "Заняла тёплое место и медленно сползает."),
+      MidnightQuestion(
+        "Что лежало прямо перед лягушкой на верхнем блинчике?",
+        ["Кусочек масла", "Клубника", "Лист мяты", "Половинка лимона"],
+        "Царевна пока отложила поцелуй. Сначала надо слизать всё, пока не впиталось.",
+      ),
       MidnightQuestion("What sat in front of the frog on the top pancake?", [
         "Pat of butter",
         "Strawberry",
@@ -3384,12 +3368,11 @@ const memoryRound = MidnightRound(
       tile: 16,
     ),
     MidnightPair(
-      MidnightQuestion("Какого цвета был зонт слона?", [
-        "Синего",
-        "Жёлтого",
-        "Красного",
-        "Зелёного",
-      ], "Зонт одноместный. Уши едут снаружи."),
+      MidnightQuestion(
+        "Какого цвета был зонт слона?",
+        ["Синего", "Жёлтого", "Красного", "Зелёного"],
+        "— Вам на двоих? — Нет, второй я возьму на случай, если ветер подует с левого уха.",
+      ),
       MidnightQuestion("What colour was the elephant’s umbrella?", [
         "Blue",
         "Yellow",
@@ -3404,7 +3387,7 @@ const memoryRound = MidnightRound(
         "Синие банты",
         "Золотые кольца",
         "Белые помпоны",
-      ], "Слушает топ лучших треков. Топ-топ."),
+      ], "Музыку давно выключила. Просто так никто не просит покатать."),
       MidnightQuestion("What was on the horse’s ears?", [
         "Red headphones",
         "Blue bows",
@@ -3414,12 +3397,11 @@ const memoryRound = MidnightRound(
       tile: 18,
     ),
     MidnightPair(
-      MidnightQuestion("Что надел белый пианист на шею?", [
-        "Чёрную бабочку",
-        "Красный шарф",
-        "Золотую цепь",
-        "Синий галстук",
-      ], "Публика просила сыграть на бис. Он лёг на клавиши."),
+      MidnightQuestion(
+        "Что надел белый пианист на шею?",
+        ["Чёрную бабочку", "Красный шарф", "Золотую цепь", "Синий галстук"],
+        "В первом ряду плакали. Пианист всё-таки дотянулся лапой до их тарелок.",
+      ),
       MidnightQuestion("What did the white pianist wear around his neck?", [
         "Black bow tie",
         "Red scarf",
@@ -3438,12 +3420,11 @@ const costumeRound = MidnightRound(
   "Guess the hero from their homemade costume",
   [
     MidnightPair(
-      MidnightQuestion("Кто одним взмахом плеча осыплет весь ковёр?", [
-        "Леди Хвоя",
-        "Князь Сугроб",
-        "Агент Пух",
-        "Доктор Соль",
-      ], "К июню найдёте последнюю иголку. Наверное."),
+      MidnightQuestion(
+        "Кто одним взмахом плеча осыплет весь ковёр?",
+        ["Леди Хвоя", "Князь Сугроб", "Агент Пух", "Доктор Соль"],
+        "У неё на платье написано «Только сухая чистка». На пылесосе — «Только не она».",
+      ),
       MidnightQuestion("Who can cover the carpet with one shrug?", [
         "Lady Pine",
         "Prince Snowdrift",
@@ -3453,12 +3434,11 @@ const costumeRound = MidnightRound(
       tile: 0,
     ),
     MidnightPair(
-      MidnightQuestion("На какой рейс продаёт билеты этот герой?", [
-        "К Луне",
-        "В соседний подъезд",
-        "Под воду",
-        "В Средневековье",
-      ], "Обратный билет в коробку не поместился."),
+      MidnightQuestion(
+        "На какой рейс продаёт билеты этот герой?",
+        ["К Луне", "В соседний подъезд", "Под воду", "В Средневековье"],
+        "— Взлетаем через десять, девять… — Подождите, у вас из коробки кота забрали?",
+      ),
       MidnightQuestion("Where does this hero sell tickets to?", [
         "The Moon",
         "Next door",
@@ -3473,7 +3453,7 @@ const costumeRound = MidnightRound(
         "Нарезать укроп",
         "Вдеть нитку в иголку",
         "Разделить две салфетки",
-      ], "Прихватки уже на месте. Пальцев не завезли."),
+      ], "Главное сейчас не поправлять очки. Особенно пока в руках гусь."),
       MidnightQuestion("Which kitchen job suits this hero?", [
         "Grab a hot baking tray",
         "Chop dill",
@@ -3483,12 +3463,11 @@ const costumeRound = MidnightRound(
       tile: 2,
     ),
     MidnightPair(
-      MidnightQuestion("Чьё супероружие оставляет на полу скользкую ловушку?", [
-        "Капитан Банан",
-        "Барон Апельсин",
-        "Мистер Ананас",
-        "Доктор Лайм",
-      ], "Упал сам. Тест прошёл успешно."),
+      MidnightQuestion(
+        "Чьё супероружие оставляет на полу скользкую ловушку?",
+        ["Капитан Банан", "Барон Апельсин", "Мистер Ананас", "Доктор Лайм"],
+        "Первый злодей поскользнулся. Остальные попадали, пока показывали, как именно.",
+      ),
       MidnightQuestion("Who leaves a slippery trap on the floor?", [
         "Captain Banana",
         "Baron Orange",
@@ -3498,12 +3477,16 @@ const costumeRound = MidnightRound(
       tile: 3,
     ),
     MidnightPair(
-      MidnightQuestion("Какое заклинание знает этот герой?", [
-        "Отжим на тысяче оборотов",
-        "Разморозка за минуту",
-        "Гриль с конвекцией",
-        "Чистка ковров",
-      ], "Один носок исчез ещё на репетиции."),
+      MidnightQuestion(
+        "Какое заклинание знает этот герой?",
+        [
+          "Отжим на тысяче оборотов",
+          "Разморозка за минуту",
+          "Гриль с конвекцией",
+          "Чистка ковров",
+        ],
+        "Из шляпы у него вышел кролик. На три размера меньше и в одном носке.",
+      ),
       MidnightQuestion("What spell does this hero cast?", [
         "Spin at a thousand RPM",
         "Defrost in a minute",
@@ -3513,12 +3496,11 @@ const costumeRound = MidnightRound(
       tile: 4,
     ),
     MidnightPair(
-      MidnightQuestion("Кого срочно зовут к тосту с авокадо?", [
-        "Мадам Глазунью",
-        "Графиню Кашу",
-        "Леди Вафлю",
-        "Мисс Сосиску",
-      ], "Впервые тост произнесли на завтрак."),
+      MidnightQuestion(
+        "Кого срочно зовут к тосту с авокадо?",
+        ["Мадам Глазунью", "Графиню Кашу", "Леди Вафлю", "Мисс Сосиску"],
+        "— Вы к кому? — К авокадо. Мы вчера на сайте завтраков познакомились.",
+      ),
       MidnightQuestion("Who’s needed on avocado toast?", [
         "Lady Fried Egg",
         "Countess Porridge",
@@ -3528,12 +3510,11 @@ const costumeRound = MidnightRound(
       tile: 5,
     ),
     MidnightPair(
-      MidnightQuestion("Кто спасёт танцпол, если направить на него фонарик?", [
-        "Человек-дискошар",
-        "Человек-бархат",
-        "Человек-дым",
-        "Человек-бас",
-      ], "Танцевать не умеет, зато блестит за всех."),
+      MidnightQuestion(
+        "Кто спасёт танцпол, если направить на него фонарик?",
+        ["Человек-дискошар", "Человек-бархат", "Человек-дым", "Человек-бас"],
+        "В школе его вызывали к доске, когда надо было сорвать последний урок.",
+      ),
       MidnightQuestion(
         "Shine a light on him and he saves the dance floor. Who is he?",
         ["Disco Ball Man", "Velvet Man", "Smoke Man", "Bass Man"],
@@ -3550,7 +3531,7 @@ const costumeRound = MidnightRound(
           "Караоке",
           "Гадание на печенье",
         ],
-        "Один обнялся. Теперь ходит за пинцетом.",
+        "У него на футболке «Обними меня». Мелким шрифтом — адрес травмпункта.",
       ),
       MidnightQuestion("Which activity is off this hero’s schedule?", [
         "Free hugs",
@@ -3561,12 +3542,11 @@ const costumeRound = MidnightRound(
       tile: 7,
     ),
     MidnightPair(
-      MidnightQuestion("Какой позывной у спасателя из коробки с доставкой?", [
-        "Агент Пепперони",
-        "Капитан Ролл",
-        "Майор Бургер",
-        "Доктор Тако",
-      ], "Ехал тридцать минут. Приехал один кусок."),
+      MidnightQuestion(
+        "Какой позывной у спасателя из коробки с доставкой?",
+        ["Агент Пепперони", "Капитан Ролл", "Майор Бургер", "Доктор Тако"],
+        "— Агент, за вами хвост! — Знаю. Он со мной в лифте ехал и всё нюхал коробку.",
+      ),
       MidnightQuestion("What’s this delivery hero’s call sign?", [
         "Agent Pepperoni",
         "Captain Sushi Roll",
@@ -3576,12 +3556,11 @@ const costumeRound = MidnightRound(
       tile: 8,
     ),
     MidnightPair(
-      MidnightQuestion("Что открывают при появлении этой гостьи?", [
-        "Зонт",
-        "Сейф",
-        "Консервы",
-        "Шахматную партию",
-      ], "Прогноз обещал локальные осадки над диваном."),
+      MidnightQuestion(
+        "Что открывают при появлении этой гостьи?",
+        ["Зонт", "Сейф", "Консервы", "Шахматную партию"],
+        "За весь вечер только один мужчина предложил проводить её до дома. В резиновых сапогах.",
+      ),
       MidnightQuestion("What should you open when she arrives?", [
         "An umbrella",
         "A safe",
@@ -3591,12 +3570,11 @@ const costumeRound = MidnightRound(
       tile: 9,
     ),
     MidnightPair(
-      MidnightQuestion("Кого не хватало оливье до прихода этой команды?", [
-        "Зелёного горошка",
-        "Картошки",
-        "Морковки",
-        "Огурцов",
-      ], "Три штуки на целый таз. Расход экономный."),
+      MidnightQuestion(
+        "Кого не хватало оливье до прихода этой команды?",
+        ["Зелёного горошка", "Картошки", "Морковки", "Огурцов"],
+        "Теперь попробуйте их пересчитать. Двое уже укатились под холодильник начинать новую жизнь.",
+      ),
       MidnightQuestion(
         "What was missing from the potato salad before this team arrived?",
         ["Green peas", "Potatoes", "Carrots", "Pickles"],
@@ -3608,7 +3586,7 @@ const costumeRound = MidnightRound(
       MidnightQuestion(
         "Что герой возьмёт с собой на штурм собственного дома?",
         ["Осадную лестницу", "Сачок", "Удочку", "Самокат"],
-        "Ключи остались в другой башне.",
+        "— Открывай, это я! — Скажи пароль! — Я забыл! — Голос верный, пароль тоже.",
       ),
       MidnightQuestion("What would he use to storm his own home?", [
         "Siege ladder",
@@ -3622,7 +3600,7 @@ const costumeRound = MidnightRound(
       MidnightQuestion(
         "У какого героя причёска исчезает за первые десять минут фильма?",
         ["Леди Попкорн", "Мисс Лимонад", "Мадам Начос", "Баронесса Ириска"],
-        "К трейлерам уже виден пробор.",
+        "В тишине зала раздалось детское «Мам, а можно ещё у той тёти с затылка?».",
       ),
       MidnightQuestion("Whose hairdo disappears ten minutes into a film?", [
         "Lady Popcorn",
@@ -3638,7 +3616,7 @@ const costumeRound = MidnightRound(
         "Правое ведро",
         "Левая рука",
         "Верхняя пуговица",
-      ], "Согласился до первой оттепели."),
+      ], "— Сколько платят? — Два уголька. — Не вижу. — И я теперь тоже."),
       MidnightQuestion("What job would a snowman offer him?", [
         "Spare nose",
         "Spare bucket",
@@ -3648,12 +3626,11 @@ const costumeRound = MidnightRound(
       tile: 13,
     ),
     MidnightPair(
-      MidnightQuestion("У кого суперсила — всегда быть дома, даже в гостях?", [
-        "Леди Улитка",
-        "Мисс Бабочка",
-        "Мадам Пчела",
-        "Графиня Стрекоза",
-      ], "Переезд занял ровно один шаг."),
+      MidnightQuestion(
+        "У кого суперсила — всегда быть дома, даже в гостях?",
+        ["Леди Улитка", "Мисс Бабочка", "Мадам Пчела", "Графиня Стрекоза"],
+        "— Ты доехала? — Да, я дома. — А почему ты всё ещё у меня в прихожей?",
+      ),
       MidnightQuestion("Who can stay home even while visiting friends?", [
         "Lady Snail",
         "Miss Butterfly",
@@ -3663,12 +3640,11 @@ const costumeRound = MidnightRound(
       tile: 14,
     ),
     MidnightPair(
-      MidnightQuestion("За что потянуть, чтобы рассекретить этого агента?", [
-        "За золотой бант",
-        "За молнию",
-        "За шнурок ботинка",
-        "За галстук",
-      ], "Чек внутри. Можно обменять до конца каникул."),
+      MidnightQuestion(
+        "За что потянуть, чтобы рассекретить этого агента?",
+        ["За золотой бант", "За молнию", "За шнурок ботинка", "За галстук"],
+        "— Стойте! Сначала меня в банте сфотографируйте. Я три часа с видеоуроком сидел.",
+      ),
       MidnightQuestion("What do you pull to unmask this agent?", [
         "Gold bow",
         "Zipper",
@@ -3681,7 +3657,7 @@ const costumeRound = MidnightRound(
       MidnightQuestion(
         "Чего эта героиня боится больше всего, если верить её панели управления?",
         ["Короткого замыкания", "Сквозняка", "Щекотки", "Плохого гороскопа"],
-        "Для перезагрузки нужен новый дуршлаг.",
+        "Как только она вошла на кухню, чайник сам выключился и уступил ей розетку.",
       ),
       MidnightQuestion(
         "Judging by the control panel, what does she fear most?",
@@ -3696,7 +3672,7 @@ const costumeRound = MidnightRound(
         "Молнию",
         "Горсть изюма",
         "Свечу",
-      ], "Дело раскрыто. Пекарь съел улику."),
+      ], "Попросил у бублика кусочек. Тот сказал, что середину можно всю."),
       MidnightQuestion("What was stolen from the middle of this costume?", [
         "A circle of dough",
         "A zipper",
@@ -3706,12 +3682,11 @@ const costumeRound = MidnightRound(
       tile: 17,
     ),
     MidnightPair(
-      MidnightQuestion("Кто пришёл в красной шляпе в белый горошек?", [
-        "Мисс Мухомор",
-        "Леди Лисичка",
-        "Мадам Вешенка",
-        "Графиня Сыроежка",
-      ], "По шляпке в зал прошли ещё три гостя."),
+      MidnightQuestion(
+        "Кто пришёл в красной шляпе в белый горошек?",
+        ["Мисс Мухомор", "Леди Лисичка", "Мадам Вешенка", "Графиня Сыроежка"],
+        "На вечеринке её ни с кем не спутаешь. Даже в темноте вокруг неё ходят с корзинками.",
+      ),
       MidnightQuestion("Who arrived in a red cap with white spots?", [
         "Miss Fly Agaric",
         "Lady Chanterelle",
@@ -3721,12 +3696,16 @@ const costumeRound = MidnightRound(
       tile: 18,
     ),
     MidnightPair(
-      MidnightQuestion("Куда делись все носки из стиральной машины?", [
-        "На щупальца осьминога",
-        "На крылья чайки",
-        "На плавники акулы",
-        "На хвост кита",
-      ], "Хоть кто-то в этом доме нашёл им пары."),
+      MidnightQuestion(
+        "Куда делись все носки из стиральной машины?",
+        [
+          "На щупальца осьминога",
+          "На крылья чайки",
+          "На плавники акулы",
+          "На хвост кита",
+        ],
+        "— Вы же говорили, что у вас нет второй пары! — Это я вам про руки говорил.",
+      ),
       MidnightQuestion("Where did all the missing socks go?", [
         "Onto octopus arms",
         "Onto gull wings",
