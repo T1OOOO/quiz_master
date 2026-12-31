@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/after_midnight.dart';
 
@@ -56,8 +56,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: Locale(ru ? 'ru' : 'en'),
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          supportedLocales: const [Locale('ru'), Locale('en')],
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: const MidnightParty(),
         ),
       );
