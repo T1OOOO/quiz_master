@@ -7,8 +7,9 @@ import 'package:quiz_app/after_midnight.dart';
 import 'package:quiz_app/album_frame.dart';
 
 void main() {
-  test('Each language has 340 distinct questions with four choices', () {
-    expect(midnightRounds.length, 17);
+  test('Each language has 380 distinct questions and 60 contest tasks', () {
+    expect(midnightRounds.length, 22);
+    expect(midnightRounds.where((r) => r.contest).length, 3);
     for (final ru in [true, false]) {
       final prompts = <String>{};
       for (final round in midnightRounds) {
@@ -16,7 +17,7 @@ void main() {
         for (final pair in round.cards) {
           final q = ru ? pair.ru : pair.en;
           expect(prompts.add(q.prompt), isTrue);
-          expect(q.options.toSet().length, 4);
+          expect(q.options.toSet().length, round.contest ? 0 : 4);
           expect(q.joke, isNotEmpty);
           expect(q.options, everyElement(isNotEmpty));
           expect(q.prompt, isNotEmpty);
@@ -26,7 +27,20 @@ void main() {
   });
   test('Photo rounds cover their entire contact sheet once', () {
     final games = midnightRounds.where((r) => r.album != null).toList();
-    expect(games.map((r) => r.album).toSet(), {52, 53, 54, 55, 56, 57, 59});
+    expect(games.map((r) => r.album).toSet(), {
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      59,
+      60,
+      62,
+      63,
+      64,
+      65,
+    });
     for (final game in games) {
       expect(
         game.cards.map((q) => q.tile),
@@ -51,6 +65,50 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await tester.pump();
     }
+  });
+  testWidgets('A contest runs a minute and scores by hand', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: MidnightParty()));
+    Future<void> tap(Finder f) async {
+      await tester.ensureVisible(f);
+      await tester.pump();
+      await tester.tap(f);
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    await tap(find.text('AI charades'));
+    for (int i = 0; i < 10; i++) {
+      expect(find.byType(AlbumFrame), findsNothing);
+      await tap(find.text('I am the actor, show me'));
+      expect(find.byType(AlbumFrame), findsOneWidget);
+      if (i == 0) {
+        await tap(find.text('Start the minute'));
+        await tester.pump(const Duration(seconds: 30));
+        expect(find.text('Time!'), findsNothing);
+        for (int s = 0; s < 31; s++) {
+          await tester.pump(const Duration(seconds: 1));
+        }
+        expect(find.text('Time!'), findsOneWidget);
+      }
+      await tap(
+        find.byKey(
+          ValueKey(
+            'point-${i < 5
+                ? 1
+                : i - 5 > 2
+                ? 2
+                : 0}',
+          ),
+        ),
+      );
+      await tap(find.byType(FilledButton));
+    }
+    expect(find.text('Poppers win!'), findsOneWidget);
+    expect(find.text('Tangerines  3  :  5  Poppers'), findsOneWidget);
+    await tap(find.text('Next · Copy the AI'));
+    await tap(find.text('Start the minute'));
+    await tap(find.byType(BackButton));
+    await tester.pump(const Duration(seconds: 2));
+    expect(tester.takeException(), isNull);
   });
   for (final teams in [false, true]) {
     testWidgets('play to results and restart, teams=$teams', (tester) async {

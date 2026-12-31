@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'album_frame.dart';
 
 import 'package:flutter/material.dart';
@@ -27,6 +29,7 @@ class MidnightRound {
     this.album,
     this.albumEn,
     this.reveal = false,
+    this.contest = false,
   });
 
   /// Contact sheet in frame.bin that the cards' tiles point to.
@@ -37,6 +40,9 @@ class MidnightRound {
 
   /// Show the picture only after the answer, when it would give it away.
   final bool reveal;
+
+  /// A live contest: the players, not the app, decide who gets the point.
+  final bool contest;
   final String ru, en, hintRu, hintEn;
   final List<MidnightPair> cards;
 }
@@ -54,6 +60,8 @@ class MidnightBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final ru = _ru(context);
     final label = ru ? 'После курантов' : 'After midnight';
+    final contests = midnightRounds.where((r) => r.contest).length;
+    final quizzes = midnightRounds.length - contests;
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 6),
       child: Material(
@@ -98,8 +106,8 @@ class MidnightBanner extends StatelessWidget {
                       ),
                       Text(
                         ru
-                            ? '${midnightRounds.length} квизов по 20 вопросов'
-                            : '${midnightRounds.length} quizzes · 20 questions each',
+                            ? '$quizzes квизов и $contests конкурса'
+                            : '$quizzes quizzes · $contests contests',
                         style: const TextStyle(
                           color: Color(0xffc1daef),
                           fontSize: 14,
@@ -136,17 +144,34 @@ class _PartyState extends State<MidnightParty> {
   int? selected, choice;
   bool hidden = false;
   int turn = 0;
+  Timer? clock;
+  int? left;
   List<MidnightPair> deck = [];
   List<int> order = [];
   String t(String ru, String en) => _ru(context) ? ru : en;
   @override
   void dispose() {
+    clock?.cancel();
     scroll.dispose();
     super.dispose();
   }
 
   void top() {
+    clock?.cancel();
+    left = null;
     if (scroll.hasClients) scroll.jumpTo(0);
+  }
+
+  bool get contest => selected != null && midnightRounds[selected!].contest;
+  bool get versus => teams || contest;
+
+  void countdown() {
+    clock?.cancel();
+    setState(() => left = 60);
+    clock = Timer.periodic(const Duration(seconds: 1), (timer) {
+      setState(() => left = left! - 1);
+      if (left == 0) timer.cancel();
+    });
   }
 
   void start(int index) {
@@ -158,6 +183,7 @@ class _PartyState extends State<MidnightParty> {
       hidden = false;
       score[0] = score[1] = 0;
       deck = [...midnightRounds[index].cards]..shuffle();
+      if (contest) deck = deck.take(10).toList();
       order = [0, 1, 2, 3]..shuffle();
     });
   }
@@ -169,9 +195,14 @@ class _PartyState extends State<MidnightParty> {
 
   void answer(int value) {
     if (choice != null) return;
+    clock?.cancel();
     setState(() {
       choice = value;
-      if (value == 0) score[teams ? turn % 2 : 0]++;
+      if (contest) {
+        if (value < 2) score[value]++;
+      } else if (value == 0) {
+        score[teams ? turn % 2 : 0]++;
+      }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && scroll.hasClients)
@@ -287,7 +318,23 @@ class _PartyState extends State<MidnightParty> {
                                     ),
                             ),
                           ),
-                          for (final (i, r) in midnightRounds.indexed)
+                          for (final (i, r) in midnightRounds.indexed) ...[
+                            if (i == 0 ||
+                                r.contest != midnightRounds[i - 1].contest)
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 6,
+                                  bottom: 10,
+                                ),
+                                child: title(
+                                  r.contest
+                                      ? t(
+                                          'Конкурсы для компании',
+                                          'Party contests',
+                                        )
+                                      : t('Квизы', 'Quizzes'),
+                                ),
+                              ),
                             Padding(
                               padding: const EdgeInsets.only(bottom: 10),
                               child: Material(
@@ -301,6 +348,11 @@ class _PartyState extends State<MidnightParty> {
                                   ),
                                   leading: Icon(
                                     [
+                                      Icons.accessibility_new_rounded,
+                                      Icons.edit_note_rounded,
+                                      Icons.sign_language_outlined,
+                                      Icons.movie_outlined,
+                                      Icons.bug_report_outlined,
                                       Icons.celebration_outlined,
                                       Icons.smart_toy_outlined,
                                       Icons.menu_book_outlined,
@@ -337,6 +389,7 @@ class _PartyState extends State<MidnightParty> {
                                 ),
                               ),
                             ),
+                          ],
                         ]
                       : turn == deck.length
                       ? results()
@@ -357,13 +410,18 @@ class _PartyState extends State<MidnightParty> {
     final memory = round == memoryRound;
     final tile = deck[turn].tile;
     final preview = memory && !hidden;
+    final secret = round == mimeRound && !hidden;
     final photo = tile == null
         ? null
         : Center(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: SizedBox.square(
-                dimension: preview ? 260 : 190,
+                dimension: round.contest
+                    ? 300
+                    : preview
+                    ? 260
+                    : 190,
                 child: AlbumFrame(
                   _ru(context) ? round.album! : round.albumEn ?? round.album!,
                   tile: tile,
@@ -386,14 +444,14 @@ class _PartyState extends State<MidnightParty> {
         children: [
           Text('${turn + 1} / ${deck.length}'),
           Text(
-            teams
+            versus
                 ? '${team(0)} ${score[0]}  ·  ${team(1)} ${score[1]}'
                 : t('Очки · ${score[0]}', 'Score · ${score[0]}'),
             style: const TextStyle(color: _gold, fontWeight: FontWeight.bold),
           ),
         ],
       ),
-      if (teams)
+      if (teams && !contest)
         Padding(
           padding: const EdgeInsets.only(top: 15),
           child: Text(
@@ -402,7 +460,22 @@ class _PartyState extends State<MidnightParty> {
           ),
         ),
       const SizedBox(height: 16),
-      if (preview) ...[
+      if (contest) ...[
+        Text(_ru(context) ? round.hintRu : round.hintEn),
+        const SizedBox(height: 14),
+      ],
+      if (secret) ...[
+        title(
+          t(
+            'Ведущего выбирают «${team(turn % 2)}»',
+            '${team(turn % 2)} choose an actor',
+          ),
+        ),
+        const SizedBox(height: 20),
+        action(t('Я ведущий, показать', 'I am the actor, show me'), () {
+          setState(() => hidden = true);
+        }),
+      ] else if (preview) ...[
         title(t('Запомните детали снимка', 'Remember the details')),
         const SizedBox(height: 12),
         photo!,
@@ -418,7 +491,32 @@ class _PartyState extends State<MidnightParty> {
         ],
         title(q.prompt),
         const SizedBox(height: 20),
-        for (final i in order)
+        if (contest && !done) ...[
+          if (left == null)
+            action(t('Запустить минуту', 'Start the minute'), countdown)
+          else
+            Center(
+              child: title(
+                left == 0 ? t('Время!', 'Time!') : t('$left с', '$left s'),
+              ),
+            ),
+          const SizedBox(height: 18),
+          Text(t('Кому очко?', 'Who gets the point?')),
+          const SizedBox(height: 8),
+          for (final i in [0, 1, 2])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton(
+                key: ValueKey('point-$i'),
+                onPressed: () => answer(i),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                child: Text(i < 2 ? team(i) : t('Никому', 'Nobody')),
+              ),
+            ),
+        ],
+        for (final i in contest ? const <int>[] : order)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Material(
@@ -457,7 +555,14 @@ class _PartyState extends State<MidnightParty> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      choice == 0
+                      contest
+                          ? choice == 2
+                                ? t('Очко забирает кот', 'The cat takes it')
+                                : t(
+                                    'Очко: «${team(choice!)}»',
+                                    'Point to ${team(choice!)}',
+                                  )
+                          : choice == 0
                           ? t('В точку!', 'Spot on!')
                           : t(
                               'Ответ — ${q.options.first}',
@@ -478,7 +583,7 @@ class _PartyState extends State<MidnightParty> {
           action(
             turn + 1 == deck.length
                 ? t('Итоги', 'Results')
-                : teams
+                : teams && !contest
                 ? t(
                     'Передать ход · ${team((turn + 1) % 2)}',
                     'Pass to ${team((turn + 1) % 2)}',
@@ -493,10 +598,11 @@ class _PartyState extends State<MidnightParty> {
 
   List<Widget> results() {
     final n = score.first;
-    final remaining = List.generate(
-      midnightRounds.length,
-      (i) => i,
-    ).where((i) => !played.contains(i)).firstOrNull;
+    final remaining = List.generate(midnightRounds.length, (i) => i)
+        .where(
+          (i) => !played.contains(i) && midnightRounds[i].contest == contest,
+        )
+        .firstOrNull;
     return [
       const SizedBox(height: 24),
       const Center(
@@ -505,7 +611,7 @@ class _PartyState extends State<MidnightParty> {
       const SizedBox(height: 24),
       Center(
         child: title(
-          teams
+          versus
               ? n == score.last
                     ? t('Ничья!', 'Draw!')
                     : t(
@@ -525,7 +631,7 @@ class _PartyState extends State<MidnightParty> {
       const SizedBox(height: 12),
       Center(
         child: Text(
-          teams
+          versus
               ? '${team(0)}  $n  :  ${score.last}  ${team(1)}'
               : '$n / ${deck.length}',
           style: const TextStyle(

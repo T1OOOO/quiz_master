@@ -1918,3 +1918,1480 @@ const heroesRound = MidnightRound(
   ],
   album: 59,
 );
+
+const poseRound = MidnightRound(
+  "Повтори за ИИ",
+  "Copy the AI",
+  "Обе команды разом строят живую картину из того, что под рукой. Очко за самую похожую",
+  "Both teams build the scene at once from whatever is at hand. The closest copy scores",
+  [
+    MidnightPair(
+      MidnightQuestion(
+        "Оленья упряжка: два рогатых и один важный",
+        [],
+        "Кот проверил тягу. До Лапландии не доедут, до кухни запросто.",
+      ),
+      MidnightQuestion(
+        "A reindeer team: two with antlers and one VIP",
+        [],
+        "The cat checked the engine. Lapland is out, the kitchen is within reach.",
+      ),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Снеговик и его гордый скульптор",
+        [],
+        "Морковку после конкурса верните в салат.",
+      ),
+      MidnightQuestion(
+        "A snowman and the proud sculptor",
+        [],
+        "Please return the carrot to the salad afterwards.",
+      ),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Живая ёлка, которую как раз наряжают",
+        [],
+        "Лучшая ёлка в доме: сама себя вынесет.",
+      ),
+      MidnightQuestion(
+        "A living Christmas tree being decorated",
+        [],
+        "The best tree in the house: it takes itself out in January.",
+      ),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Античная скульптура «Битва с мишурой»",
+        [],
+        "Мишура ведёт в счёте с первого дня праздников.",
+      ),
+      MidnightQuestion(
+        "An ancient sculpture: The Battle with Tinsel",
+        [],
+        "Tinsel has been winning since the holidays began.",
+      ),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Старинное полотно «Последний мандарин»",
+        [],
+        "Художник плакал. Мандарин тоже.",
+      ),
+      MidnightQuestion(
+        "An old master painting: The Last Tangerine",
+        [],
+        "The painter wept. So did the tangerine.",
+      ),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Рыцарь со шваброй против пледа-дракона",
+        [],
+        "Дракон сдался, потому что под пледом жарко.",
+      ),
+      MidnightQuestion(
+        "A mop knight against the blanket dragon",
+        [],
+        "The dragon gave up. It gets hot under that blanket.",
+      ),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Ракета на старте. Дым обязателен",
+        [],
+        "Топлива хватило до холодильника.",
+      ),
+      MidnightQuestion(
+        "A rocket at lift-off. Smoke is compulsory",
+        [],
+        "It had enough fuel to reach the fridge.",
+      ),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Романтика на носу корабля. Корабль — диван",
+        [],
+        "Айсберг в этот раз был в ведёрке.",
+      ),
+      MidnightQuestion(
+        "Romance at the bow of a ship. The ship is a sofa",
+        [],
+        "This time the iceberg stayed in the bucket.",
+      ),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Синхронное плавание на ковре",
+        [],
+        "Судьи сняли полбалла за храп.",
+      ),
+      MidnightQuestion(
+        "Synchronised swimming on a carpet",
+        [],
+        "Half a point off for snoring.",
+      ),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Показ мод «Всё из кухни»",
+        [],
+        "Дуршлаг в этом сезоне носят набок.",
+      ),
+      MidnightQuestion(
+        "A fashion show: Straight from the Kitchen",
+        [],
+        "This season the colander is worn at an angle.",
+      ),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Музейная статуя «Мыслитель с колбасой»",
+        [],
+        "О чём думает? О горчице.",
+      ),
+      MidnightQuestion(
+        "A museum statue: The Thinker with a Sausage",
+        [],
+        "What is on his mind? Mustard.",
+      ),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Гигантская гусеница под одним одеялом",
+        [],
+        "Бабочка из неё выйдет к Старому Новому году.",
+      ),
+      MidnightQuestion(
+        "A giant caterpillar under one blanket",
+        [],
+        "The butterfly is expected by mid-January.",
+      ),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Оркестр кухонной утвари",
+        [],
+        "Соседи просили на бис. Точнее, просто просили.",
+      ),
+      MidnightQuestion(
+        "The kitchenware orchestra",
+        [],
+        "The neighbours asked for an encore. Well, they asked.",
+      ),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Гребля ложками на первенство ковра",
+        [],
+        "До финиша оставалась одна тапка.",
+      ),
+      MidnightQuestion(
+        "Spoon rowing: the carpet championship",
+        [],
+        "The finish line was one slipper away.",
+      ),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Детективы на месте пропажи салата",
+        [],
+        "Главный подозреваемый облизывается и ведёт этот конкурс.",
+      ),
+      MidnightQuestion(
+        "Detectives at the scene of the missing salad",
+        [],
+        "The main suspect is licking his whiskers and hosting this contest.",
+      ),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Парадный портрет короля и придворных",
+        [],
+        "Корона из фольги, зато власть настоящая: он держит пульт.",
+      ),
+      MidnightQuestion(
+        "A royal portrait with courtiers",
+        [],
+        "The crown is foil, but the power is real: he holds the remote.",
+      ),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Дискотека, которую поставили на паузу",
+        [],
+        "Спина разблокируется второго января.",
+      ),
+      MidnightQuestion(
+        "A disco someone has paused",
+        [],
+        "Backs will unlock on the second of January.",
+      ),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Кошачья семья у блюдца",
+        [],
+        "Непрофессионально. Но блюдце я зачту.",
+      ),
+      MidnightQuestion(
+        "A cat family around the saucer",
+        [],
+        "Amateurs. I will accept the saucer, though.",
+      ),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Высадка на Луну в костюмах из фольги",
+        [],
+        "Маленький шаг для человека, большой расход фольги.",
+      ),
+      MidnightQuestion(
+        "A Moon landing in kitchen foil",
+        [],
+        "One small step for man, one giant roll of foil.",
+      ),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Опера: дива с половником и рыдающий зал",
+        [],
+        "Зал рыдал бы и без оперы: кончился холодец.",
+      ),
+      MidnightQuestion(
+        "An opera: a diva with a ladle and a sobbing crowd",
+        [],
+        "The crowd would be crying anyway. We ran out of cake.",
+      ),
+      tile: 19,
+    ),
+  ],
+  album: 63,
+  contest: true,
+);
+
+const captionRound = MidnightRound(
+  "Подпиши картинку",
+  "Caption this",
+  "Минута на смешную подпись. Очко тем, над чьей громче смеялись",
+  "One minute for a funny caption. The louder laugh takes the point",
+  [
+    MidnightPair(
+      MidnightQuestion(
+        "Что кот скажет хозяевам?",
+        [],
+        "Кот подписал бы так: «Она первая начала».",
+      ),
+      MidnightQuestion(
+        "What will the cat tell its owners?",
+        [],
+        "The cat’s version: “It started it.”",
+      ),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "О чём гусь спорит с контролёром?",
+        [],
+        "Кот подписал бы так: «Мне до яблок, одну остановку».",
+      ),
+      MidnightQuestion(
+        "What is the goose arguing about?",
+        [],
+        "The cat’s version: “I am hand luggage.”",
+      ),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что Дед Мороз ответил на собеседовании?",
+        [],
+        "Кот подписал бы так: «График? Одна ночь в году».",
+      ),
+      MidnightQuestion(
+        "What did Santa say at the interview?",
+        [],
+        "The cat’s version: “Availability? One night a year.”",
+      ),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что таксист рассказывает хомяку?",
+        [],
+        "Кот подписал бы так: «А раньше я за этими машинами бегал».",
+      ),
+      MidnightQuestion(
+        "What is the taxi driver telling the hamster?",
+        [],
+        "The cat’s version: “I used to chase these for free.”",
+      ),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "На что жалуется снеговик?",
+        [],
+        "Кот подписал бы так: «Как только ко мне теплеют, я таю».",
+      ),
+      MidnightQuestion(
+        "What is the snowman’s problem?",
+        [],
+        "The cat’s version: “People warm to me and I fall apart.”",
+      ),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что бабушка говорит роботу?",
+        [],
+        "Кот подписал бы так: «Кашу надо было есть, а не батарейки».",
+      ),
+      MidnightQuestion(
+        "What is Grandma telling the robot?",
+        [],
+        "The cat’s version: “Should have eaten your porridge, not batteries.”",
+      ),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что в лифте говорит лось?",
+        [],
+        "Кот подписал бы так: «Нажмите седьмой. Мне рога мешают».",
+      ),
+      MidnightQuestion(
+        "What does the moose say in the lift?",
+        [],
+        "The cat’s version: “Top floor, please. Mind the antlers.”",
+      ),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Чем оправдается ночной гость холодильника?",
+        [],
+        "Кот подписал бы так: «Я проверял, выключается ли лампочка».",
+      ),
+      MidnightQuestion(
+        "What is the midnight snacker’s excuse?",
+        [],
+        "The cat’s version: “I was checking whether the light goes off.”",
+      ),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что пингвин спросил у продавца?",
+        [],
+        "Кот подписал бы так: «А минус тридцать у вас бывает? Нет, не скидка».",
+      ),
+      MidnightQuestion(
+        "What did the penguin ask the shopkeeper?",
+        [],
+        "The cat’s version: “Do you have this in factor minus thirty?”",
+      ),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что конь говорит по телефону?",
+        [],
+        "Кот подписал бы так: «Я не ржу, я согласовываю».",
+      ),
+      MidnightQuestion(
+        "What is the horse saying on the phone?",
+        [],
+        "The cat’s version: “I am not laughing, I am in a meeting.”",
+      ),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Какой вопрос на повестке у совета директоров?",
+        [],
+        "Кот подписал бы так: «Кто за тихий час? Единогласно».",
+      ),
+      MidnightQuestion(
+        "What is on the board’s agenda?",
+        [],
+        "The cat’s version: “All in favour of nap time? Carried.”",
+      ),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Как енот представит это блюдо?",
+        [],
+        "Кот подписал бы так: «Носок томлёный, выдержка три зимы».",
+      ),
+      MidnightQuestion(
+        "How does the raccoon present the dish?",
+        [],
+        "The cat’s version: “Slow-aged sock, three winters old.”",
+      ),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что один снеговик шепчет другому?",
+        [],
+        "Кот подписал бы так: «Не смотри, это фильм ужасов».",
+      ),
+      MidnightQuestion(
+        "What is one snowman whispering to the other?",
+        [],
+        "The cat’s version: “Don’t look. It’s a horror film.”",
+      ),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что осьминог скажет очереди?",
+        [],
+        "Кот подписал бы так: «У меня всего восемь рук!»",
+      ),
+      MidnightQuestion(
+        "What does the octopus tell the queue?",
+        [],
+        "The cat’s version: “I only have eight hands!”",
+      ),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что медведь ответил певцам?",
+        [],
+        "Кот подписал бы так: «Концерт понравился. Весной повторите».",
+      ),
+      MidnightQuestion(
+        "What did the bear say to the carol singers?",
+        [],
+        "The cat’s version: “Lovely. Come back in April.”",
+      ),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "О чём ворона разговаривает с хозяином пробки?",
+        [],
+        "Кот подписал бы так: «Поймала! Теперь ты водишь».",
+      ),
+      MidnightQuestion(
+        "What is the crow telling the man with the bottle?",
+        [],
+        "The cat’s version: “Caught it! Your turn.”",
+      ),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что дворник сказал пришельцу?",
+        [],
+        "Кот подписал бы так: «Контакт потом. Сначала до подъезда».",
+      ),
+      MidnightQuestion(
+        "What did the street cleaner say to the alien?",
+        [],
+        "The cat’s version: “First contact later. Driveway first.”",
+      ),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "За что пьёт золотая рыбка?",
+        [],
+        "Кот подписал бы так: «За память! О чём это я?»",
+      ),
+      MidnightQuestion(
+        "What is the goldfish toasting?",
+        [],
+        "The cat’s version: “To memory! What was I saying?”",
+      ),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Что преподаватель сказал корове?",
+        [],
+        "Кот подписал бы так: «Прекрасно! Только пуанты не жуйте».",
+      ),
+      MidnightQuestion(
+        "What did the ballet teacher tell the cow?",
+        [],
+        "The cat’s version: “Beautiful! Now stop chewing the shoes.”",
+      ),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Конь сдаёт дела козе. Что он ей сказал?",
+        [],
+        "Кот подписал бы так: «Ключи тут, календарь не ешь».",
+      ),
+      MidnightQuestion(
+        "The Horse hands the year to the Goat. What does he say?",
+        [],
+        "The cat’s version: “Keys, coffee, good luck. Don’t eat the calendar.”",
+      ),
+      tile: 19,
+    ),
+  ],
+  album: 64,
+  contest: true,
+);
+
+const mimeRound = MidnightRound(
+  "Крокодил от ИИ",
+  "AI charades",
+  "Картинку видит только ведущий и показывает без слов. Очко команде, что угадала первой",
+  "Only the actor sees the picture and mimes it. The first team to guess scores",
+  [
+    MidnightPair(
+      MidnightQuestion(
+        "Пингвин гладит галстук",
+        [],
+        "Опаздывать на льдину без галстука неприлично.",
+      ),
+      MidnightQuestion(
+        "A penguin ironing a tie",
+        [],
+        "One does not turn up to an ice floe without a tie.",
+      ),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Дед Мороз застрял в трубе",
+        [],
+        "Салат был лишним. Все три таза.",
+      ),
+      MidnightQuestion(
+        "Santa stuck in a chimney",
+        [],
+        "The mince pies were a mistake. All forty.",
+      ),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Кот пылесосит и сам боится пылесоса",
+        [],
+        "Это не страх. Это уважение.",
+      ),
+      MidnightQuestion(
+        "A cat vacuuming, scared of the vacuum",
+        [],
+        "That is not fear. It is respect.",
+      ),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Снеговик загорает в шезлонге",
+        [],
+        "Вошёл сам, вынесли в ведёрке.",
+      ),
+      MidnightQuestion(
+        "A snowman sunbathing",
+        [],
+        "He walked in. He left in a bucket.",
+      ),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Робот ест салат и теряет винтик",
+        [],
+        "Обновление «Майонез 2.0» установлено.",
+      ),
+      MidnightQuestion(
+        "A robot eats salad and loses a screw",
+        [],
+        "Mayonnaise 2.0 has been installed.",
+      ),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Медведь-фигурист крутит пируэт",
+        [],
+        "За артистизм десять, за лёд выставят счёт.",
+      ),
+      MidnightQuestion(
+        "A figure-skating bear doing a pirouette",
+        [],
+        "Ten for artistry. The ice rink will send a bill.",
+      ),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Бабушка с сумками на скейте",
+        [],
+        "Успела на скидки раньше автобуса.",
+      ),
+      MidnightQuestion(
+        "Grandma on a skateboard with shopping",
+        [],
+        "She beat the bus to the sale.",
+      ),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion("Курица прыгает с парашютом", [], "Всё-таки птица."),
+      MidnightQuestion(
+        "A hen making a parachute jump",
+        [],
+        "A bird after all.",
+      ),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Лошадь в парикмахерской на бигудях",
+        [],
+        "Просила просто подровнять чёлку.",
+      ),
+      MidnightQuestion(
+        "A horse at the hairdresser in curlers",
+        [],
+        "She only asked for a fringe trim.",
+      ),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Осьминог играет на барабанах",
+        [],
+        "Соседи снизу — крабы. Уже стучат клешнёй.",
+      ),
+      MidnightQuestion(
+        "An octopus on the drums",
+        [],
+        "The crabs downstairs are banging on the ceiling.",
+      ),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Космонавт поливает кактус на Луне",
+        [],
+        "Кактус просил не беспокоиться.",
+      ),
+      MidnightQuestion(
+        "An astronaut watering a cactus on the Moon",
+        [],
+        "The cactus said not to bother.",
+      ),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Волк вяжет шарф",
+        [],
+        "Из собственной шерсти, бюджетно.",
+      ),
+      MidnightQuestion(
+        "A wolf knitting a scarf",
+        [],
+        "His own wool. Very economical.",
+      ),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Коза занимается йогой",
+        [],
+        "Сначала освоила коврик, потом съела.",
+      ),
+      MidnightQuestion(
+        "A goat doing yoga",
+        [],
+        "She finished the class, then she finished the mat.",
+      ),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Слон прячется за тоненьким деревом",
+        [],
+        "Тише. Он верит, что его не видно.",
+      ),
+      MidnightQuestion(
+        "An elephant hiding behind a thin tree",
+        [],
+        "Quiet. He thinks it is working.",
+      ),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Пират ищет очки, а они на лбу",
+        [],
+        "Клад он тоже так искал.",
+      ),
+      MidnightQuestion(
+        "A pirate looking for the glasses on his forehead",
+        [],
+        "He looked for the treasure the same way.",
+      ),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Вампир на приёме у стоматолога",
+        [],
+        "Кариеса нет. Есть вопросы.",
+      ),
+      MidnightQuestion(
+        "A vampire at the dentist",
+        [],
+        "No cavities. Several questions.",
+      ),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Ёжик лопает шарики на вечеринке",
+        [],
+        "Обнимашки перенесли на улицу.",
+      ),
+      MidnightQuestion(
+        "A hedgehog popping balloons at a party",
+        [],
+        "Group hugs have been cancelled.",
+      ),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Паук запутался в гирлянде",
+        [],
+        "Профессионал, а перед праздниками как все.",
+      ),
+      MidnightQuestion(
+        "A spider tangled in fairy lights",
+        [],
+        "A professional, and still no match for December.",
+      ),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Лягушка дирижирует оркестром",
+        [],
+        "Сегодня в программе «Ква-ртет».",
+      ),
+      MidnightQuestion(
+        "A frog conducting an orchestra",
+        [],
+        "Tonight: the Croak Quartet.",
+      ),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "Динозавр пытается сделать селфи",
+        [],
+        "Вымерли, так и не дотянувшись до кнопки.",
+      ),
+      MidnightQuestion(
+        "A dinosaur trying to take a selfie",
+        [],
+        "They died out still reaching for the button.",
+      ),
+      tile: 19,
+    ),
+  ],
+  album: 65,
+  contest: true,
+);
+
+const filmsRound = MidnightRound(
+  "ИИ снял новогоднее кино",
+  "AI remakes holiday films",
+  "Нейросеть переснимает классику. Угадай, что это было",
+  "The robot reshot the classics. Name the film",
+  [
+    MidnightPair(
+      MidnightQuestion(
+        "«Герой едет на багажной ленте в обнимку с веником». Что за фильм?",
+        [
+          "Ирония судьбы, или С лёгким паром!",
+          "Экипаж",
+          "Мимино",
+          "Служебный роман",
+        ],
+        "Веник прошёл досмотр, Женя нет.",
+      ),
+      MidnightQuestion(
+        "“Child handles security himself. Paint included.” Which film?",
+        ["Home Alone", "Matilda", "Richie Rich", "The Parent Trap"],
+        "Two guests, zero stars, would not burgle again.",
+      ),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Ребёнок затеял ремонт. Гости падают от восторга». Что за фильм?",
+        ["Один дома", "Ёлки", "Приключения Электроника", "Трудный ребёнок"],
+        "Отзыв посетителей: одна звезда, вторая из глаз.",
+      ),
+      MidnightQuestion(
+        "“He came to the office party and used the air vents.” Which film?",
+        ["Die Hard", "Speed", "Mission: Impossible", "Lethal Weapon"],
+        "Dress code: shoes optional.",
+      ),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Гость корпоратива пришёл босиком и ушёл в вентиляцию». Что за фильм?",
+        ["Крепкий орешек", "Терминатор", "Скала", "Смертельное оружие"],
+        "А ведь просили просто прийти нарядным.",
+      ),
+      MidnightQuestion(
+        "“Neighbour collects unwanted decorations. They were wanted.” Which film?",
+        [
+          "How the Grinch Stole Christmas",
+          "Shrek",
+          "Monsters, Inc.",
+          "The Croods",
+        ],
+        "His heart grew. The sack had to be returned.",
+      ),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Начальник проверяет, достаточно ли серьёзны клоуны». Что за фильм?",
+        ["Карнавальная ночь", "Волга-Волга", "Цирк", "Весёлые ребята"],
+        "Клоунов утвердили при условии, что шутить они не будут.",
+      ),
+      MidnightQuestion(
+        "“Night train stops in the street. No ticket machine.” Which film?",
+        [
+          "The Polar Express",
+          "Murder on the Orient Express",
+          "Snowpiercer",
+          "The Railway Children",
+        ],
+        "Next stop: past bedtime.",
+      ),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Сотрудник не вписался в стену. Коллеги колдуют». Что за фильм?",
+        ["Чародеи", "Ночной дозор", "Обыкновенное чудо", "Старик Хоттабыч"],
+        "Надо видеть цель и не замечать обеденный перерыв.",
+      ),
+      MidnightQuestion("“Halloween manager tries a new holiday.” Which film?", [
+        "The Nightmare Before Christmas",
+        "Coco",
+        "Corpse Bride",
+        "Beetlejuice",
+      ], "Great suit. The presents bite."),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Трое взрослых впервые едят кашу вовремя». Что за фильм?",
+        [
+          "Джентльмены удачи",
+          "Кавказская пленница",
+          "Операция «Ы»",
+          "Берегись автомобиля",
+        ],
+        "После каши и космос не страшен.",
+      ),
+      MidnightQuestion(
+        "“Pet instructions: ignored. Guests: multiplied.” Which film?",
+        ["Gremlins", "Critters", "Ghostbusters", "Jumanji"],
+        "Read the label before midnight. Especially before midnight.",
+      ),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Невеста прибыла на свиньях. Дедушка с посохом не оценил». Что за фильм?",
+        ["Морозко", "Садко", "Варвара-краса, длинная коса", "Илья Муромец"],
+        "Зато с парковкой никаких проблем.",
+      ),
+      MidnightQuestion(
+        "“Worst employee of December. Came with a beard.” Which film?",
+        ["Bad Santa", "The Santa Clause", "Fred Claus", "Arthur Christmas"],
+        "He knows when you are sleeping. He is, too.",
+      ),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Девочка пришла за цветами, а тут совещание на весь год». Что за фильм?",
+        [
+          "Двенадцать месяцев",
+          "Снегурочка",
+          "Аленький цветочек",
+          "Тайна третьей планеты",
+        ],
+        "Февраль, как всегда, ушёл пораньше.",
+      ),
+      MidnightQuestion(
+        "“Gardener with sharp hands takes festive orders.” Which film?",
+        [
+          "Edward Scissorhands",
+          "Sweeney Todd",
+          "The Secret Garden",
+          "Frankenstein",
+        ],
+        "High fives were discontinued.",
+      ),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Мальчик собирает пазл изо льда. Отопление не включают». Что за фильм?",
+        ["Снежная королева", "Холодное сердце", "Морозко", "Хроники Нарнии"],
+        "Не хватало одной детали: Герды.",
+      ),
+      MidnightQuestion(
+        "“Man at the door has slides, but no projector.” Which film?",
+        [
+          "Love Actually",
+          "Notting Hill",
+          "Sleepless in Seattle",
+          "Serendipity",
+        ],
+        "Silent, romantic and slightly awkward for the husband.",
+      ),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Деревянный военный против грызуна в короне». Что за фильм?",
+        ["Щелкунчик", "Приключения Буратино", "Рататуй", "История игрушек"],
+        "Орехи не пострадали. Почти.",
+      ),
+      MidnightQuestion(
+        "“New classmate is very tall and very festive.” Which film?",
+        ["Elf", "Big", "Hook", "School of Rock"],
+        "Breakfast is syrup. Lunch is also syrup.",
+      ),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Кузнец оформил ночной рейс. Пилот с рогами и недоволен». Что за фильм?",
+        [
+          "Вечера на хуторе близ Диканьки",
+          "Вий",
+          "Свадьба в Малиновке",
+          "Сорочинская ярмарка",
+        ],
+        "За черевичками в столицу и обратно без пересадок.",
+      ),
+      MidnightQuestion("“Angel trainee arrives by river.” Which film?", [
+        "It’s a Wonderful Life",
+        "City of Angels",
+        "Ghost",
+        "Heaven Can Wait",
+      ], "A bell rang. Probably the insurance company."),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Сосед собрал все ёлки в мешок. Собаку назначил оленем». Что за фильм?",
+        [
+          "Гринч — похититель Рождества",
+          "Шрек",
+          "Монстры на каникулах",
+          "Корпорация монстров",
+        ],
+        "Сердце выросло, пришлось всё нести обратно.",
+      ),
+      MidnightQuestion("“The post office saves the accused.” Which film?", [
+        "Miracle on 34th Street",
+        "12 Angry Men",
+        "Legally Blonde",
+        "The Terminal",
+      ], "Objection! He knows if you have been naughty."),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Поезд подали прямо к кровати». Что за фильм?", [
+        "Полярный экспресс",
+        "Убийство в «Восточном экспрессе»",
+        "Сквозь снег",
+        "Поезд на Юму",
+      ], "Какао разносят, а тапки берите свои."),
+      MidnightQuestion(
+        "“Boss visited at night by an unpaid adviser.” Which film?",
+        [
+          "A Christmas Carol",
+          "Casper",
+          "The Sixth Sense",
+          "The Canterville Ghost",
+        ],
+        "Three more consultants follow. Full rebrand by morning.",
+      ),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Скелет украшает ёлку. Тыквы вместо шаров». Что за фильм?",
+        [
+          "Кошмар перед Рождеством",
+          "Труп невесты",
+          "Тайна Коко",
+          "Семейка Аддамс",
+        ],
+        "Худший Дед Мороз, зато самый стройный.",
+      ),
+      MidnightQuestion("“Kitchen tool goes to war with a mouse.” Which film?", [
+        "The Nutcracker",
+        "Ratatouille",
+        "Stuart Little",
+        "Pinocchio",
+      ], "The nuts declined to comment."),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Питомца просили не мочить. Его намочили». Что за фильм?",
+        ["Гремлины", "Зубастики", "Бетховен", "Джуманджи"],
+        "Инструкцию прочли утром. Поздно.",
+      ),
+      MidnightQuestion("“Two travellers swap weather.” Which film?", [
+        "The Holiday",
+        "Eat Pray Love",
+        "Mamma Mia!",
+        "Under the Tuscan Sun",
+      ], "One got palm trees. The other got one tiny radiator."),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Дед Мороз устал, а сейф рядом». Что за фильм?", [
+        "Плохой Санта",
+        "Санта-Клаус",
+        "Дед Мороз. Битва Магов",
+        "Фред Клаус, брат Санты",
+      ], "Борода отклеилась, совесть пока держится."),
+      MidnightQuestion(
+        "“Shopping list: one robot. Opponents: every dad in town.” Which film?",
+        ["Jingle All the Way", "Transformers", "Toy Story", "Small Soldiers"],
+        "Should have ordered in October.",
+      ),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Садовник вырезал ангела. Инструмент всегда при нём». Что за фильм?",
+        [
+          "Эдвард Руки-ножницы",
+          "Суини Тодд",
+          "Франкенштейн",
+          "Бэтмен возвращается",
+        ],
+        "Обнимался осторожно, стриг бесплатно.",
+      ),
+      MidnightQuestion("“Boy takes flight with frozen friend.” Which film?", [
+        "The Snowman",
+        "Frozen",
+        "Jack Frost",
+        "Peter Pan",
+      ], "No tickets, no luggage, carrot only."),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Кот и пёс не разговаривают. Почтальон в шоке». Что за мультфильм?",
+        [
+          "Зима в Простоквашино",
+          "Котёнок по имени Гав",
+          "Бременские музыканты",
+          "Жил-был пёс",
+        ],
+        "Помирились, как только пришлось толкать машину.",
+      ),
+      MidnightQuestion("“Postman meets very quiet toymaker.” Which film?", [
+        "Klaus",
+        "Rise of the Guardians",
+        "Kiki’s Delivery Service",
+        "The Postman",
+      ], "Six thousand letters. No signal."),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion(
+        "«Мужчина принёс к двери презентацию без проектора». Что за фильм?",
+        [
+          "Реальная любовь",
+          "Дневник Бриджит Джонс",
+          "Ноттинг-Хилл",
+          "Интуиция",
+        ],
+        "Слайдов много, вопросов у мужа ещё больше.",
+      ),
+      MidnightQuestion(
+        "“He tried on the jacket. The jacket kept him.” Which film?",
+        ["The Santa Clause", "Elf", "The Mask", "Freaky Friday"],
+        "Always read the fine print on a coat.",
+      ),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Царь жарит котлеты в чужой квартире». Что за фильм?", [
+        "Иван Васильевич меняет профессию",
+        "Гостья из будущего",
+        "Кин-дза-дза!",
+        "Назад в будущее",
+      ], "Котлеты одобрены. Царю добавки."),
+      MidnightQuestion(
+        "“He crosses the city at midnight and forgets taxis exist.” Which film?",
+        [
+          "When Harry Met Sally…",
+          "Sleepless in Seattle",
+          "Notting Hill",
+          "Forrest Gump",
+        ],
+        "Twelve years of friendship and one very good sprint.",
+      ),
+      tile: 19,
+    ),
+  ],
+  album: 60,
+  albumEn: 61,
+);
+
+const goofsRound = MidnightRound(
+  "Найди ляп нейросети",
+  "Spot the AI blunder",
+  "Почти нормальные праздничные фото. Почти",
+  "Almost normal holiday snaps. Almost",
+  [
+    MidnightPair(
+      MidnightQuestion("«Дед Мороз машет всем». Чего у него многовато?", [
+        "Рук",
+        "Носов",
+        "Ушей",
+        "Шапок",
+      ], "Зато одновременно вручает, машет и ест мандарин."),
+      MidnightQuestion("“Santa waves hello.” What does he have too many of?", [
+        "Arms",
+        "Noses",
+        "Ears",
+        "Hats",
+      ], "One to wave, one to give, one for the biscuits."),
+      tile: 0,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Кот отдыхает на диване». Что лишнее?", [
+        "Второй хвост",
+        "Третье ухо",
+        "Пятая лапа",
+        "Вторая голова",
+      ], "Один для настроения, второй запасной."),
+      MidnightQuestion("“A cat relaxing on the sofa.” What is extra?", [
+        "A second tail",
+        "A third ear",
+        "A fifth leg",
+        "A second head",
+      ], "One for moods, one for backup."),
+      tile: 1,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Обычный снеговик во дворе». Что с ним не так?", [
+        "У него человеческие ноги",
+        "У него крылья",
+        "Он сделан из сыра",
+        "У него рыбий хвост",
+      ], "Наконец-то дойдёт до магазина сам."),
+      MidnightQuestion("“A normal snowman.” What went wrong?", [
+        "It has human legs",
+        "It has wings",
+        "It is made of cheese",
+        "It has a fish tail",
+      ], "He can finally walk to the shop himself."),
+      tile: 2,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Разливаем шампанское». Что льётся из бутылки?", [
+        "Мандарины",
+        "Сосиски",
+        "Снежки",
+        "Пуговицы",
+      ], "Самый новогодний напиток: чистится перед употреблением."),
+      MidnightQuestion("“Pouring champagne.” What comes out of the bottle?", [
+        "Tangerines",
+        "Sausages",
+        "Snowballs",
+        "Buttons",
+      ], "The most festive drink of all. Peel before use."),
+      tile: 3,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Северный олень зимой». Что ИИ перепутал?", [
+        "Копыта с колёсами",
+        "Рога с вилками",
+        "Уши с рукавицами",
+        "Хвост с веником",
+      ], "Зимняя резина, техосмотр до декабря."),
+      MidnightQuestion("“A reindeer in winter.” What got mixed up?", [
+        "Hooves and wheels",
+        "Antlers and forks",
+        "Ears and mittens",
+        "Tail and broom",
+      ], "Winter tyres fitted, road tax paid."),
+      tile: 4,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Нарядили ёлку». Где ляп?", [
+        "Ёлка растёт с потолка",
+        "Ёлка сделана из рыбы",
+        "Ёлка прозрачная",
+        "Ёлка за окном",
+      ], "Зато кот не достанет. Хотя я подумаю."),
+      MidnightQuestion("“We put up the tree.” Where is the blunder?", [
+        "It hangs from the ceiling",
+        "It is made of fish",
+        "It is see-through",
+        "It is outside the window",
+      ], "The cat cannot reach it. Give me a minute."),
+      tile: 5,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Бабушка вяжет свитер». Из чего?", [
+        "Из спагетти",
+        "Из сосулек",
+        "Из колючей проволоки",
+        "Из сена",
+      ], "Размер M, соус отдельно."),
+      MidnightQuestion("“Grandma is knitting a sweater.” What with?", [
+        "Spaghetti",
+        "Icicles",
+        "Barbed wire",
+        "Hay",
+      ], "Size medium, sauce on the side."),
+      tile: 6,
+    ),
+    MidnightPair(
+      MidnightQuestion("«До полуночи пара минут». Что не так с часами?", [
+        "Слишком много стрелок",
+        "Они квадратные",
+        "Они растаяли",
+        "Они из пиццы",
+      ], "Новый год наступит шесть раз. Готовьте тосты."),
+      MidnightQuestion("“Almost midnight.” What is wrong with the clock?", [
+        "Too many hands",
+        "It is square",
+        "It has melted",
+        "It is a pizza",
+      ], "New Year will arrive six times. Pace yourself."),
+      tile: 7,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Лыжник на склоне». Что он перепутал?", [
+        "Надел лыжи на руки",
+        "Надел ласты",
+        "Едет на диване",
+        "Едет на рыбе",
+      ], "Зато ноги сухие."),
+      MidnightQuestion("“A skier on the slope.” What did he get wrong?", [
+        "Skis are on his hands",
+        "He is wearing flippers",
+        "He is riding a sofa",
+        "He is riding a fish",
+      ], "His feet stayed dry, though."),
+      tile: 8,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Катание на санях». Кто не на своём месте?", [
+        "Конь едет, человек везёт",
+        "Санями правит кот",
+        "Сани везёт медведь",
+        "В санях сидит снеговик",
+      ], "Конь доволен: овёс включён."),
+      MidnightQuestion("“A sleigh ride.” Who is in the wrong place?", [
+        "The horse rides, the man pulls",
+        "A cat is driving",
+        "A bear is pulling",
+        "A snowman is the passenger",
+      ], "Five stars from the horse."),
+      tile: 9,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Пингвины на льдине». Что ИИ им добавил?", [
+        "Заячьи уши",
+        "Оленьи рога",
+        "Верблюжьи горбы",
+        "Слоновьи хоботы",
+      ], "Морковку теперь прячут от всех."),
+      MidnightQuestion("“Penguins on the ice.” What did the AI add?", [
+        "Rabbit ears",
+        "Antlers",
+        "Camel humps",
+        "Elephant trunks",
+      ], "Hide the carrots."),
+      tile: 10,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Душевная песня под гитару». Что вместо струн?", [
+        "Борода певца",
+        "Макароны",
+        "Гирлянда",
+        "Колбаса",
+      ], "Медленные песни больно. Быстрые ещё больнее."),
+      MidnightQuestion(
+        "“A heartfelt song on the guitar.” What are the strings?",
+        ["The singer’s beard", "Noodles", "Fairy lights", "Sausages"],
+        "Slow songs hurt. Fast ones hurt more.",
+      ),
+      tile: 11,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Селфи с друзьями». Что странного в компании?", [
+        "У всех одно лицо",
+        "Все без ушей",
+        "Все вверх ногами",
+        "Все в скафандрах",
+      ], "Зато все получились одинаково хорошо."),
+      MidnightQuestion("“A selfie with friends.” What is odd about them?", [
+        "They share one face",
+        "They have no ears",
+        "They are upside down",
+        "They wear spacesuits",
+      ], "At least everyone looks equally good."),
+      tile: 12,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Уютный аквариум». Что физика не одобряет?", [
+        "Свечи горят под водой",
+        "Рыбы летают над водой",
+        "Вода стоит без стекла",
+        "Рыбы сидят в кресле",
+      ], "Рыбы заказали романтический ужин."),
+      MidnightQuestion("“A cosy aquarium.” What would physics object to?", [
+        "Candles burn underwater",
+        "Fish fly above the water",
+        "Water stands with no glass",
+        "Fish sit in an armchair",
+      ], "The fish booked a romantic dinner."),
+      tile: 13,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Фигуристка на льду». Что у неё вместо лезвий?", [
+        "Бананы",
+        "Огурцы",
+        "Утюги",
+        "Книги",
+      ], "Скользит отлично. Даже слишком."),
+      MidnightQuestion("“A figure skater.” What replaced the blades?", [
+        "Bananas",
+        "Cucumbers",
+        "Irons",
+        "Books",
+      ], "Glides beautifully. Too beautifully."),
+      tile: 14,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Пёс радуется снегу». Сколько ему нарисовали лап?", [
+        "Восемь",
+        "Две",
+        "Три",
+        "Пять",
+      ], "Гулять теперь вдвое дольше."),
+      MidnightQuestion("“A dog enjoying the snow.” How many legs did it get?", [
+        "Eight",
+        "Two",
+        "Three",
+        "Five",
+      ], "Walks now take twice as long."),
+      tile: 15,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Девушка у зеркала». Что не так с отражением?", [
+        "Там Дед Мороз",
+        "Там никого нет",
+        "Там кошка",
+        "Там снеговик",
+      ], "Крем с эффектом «плюс триста лет»."),
+      MidnightQuestion(
+        "“A woman at the mirror.” What is wrong with the reflection?",
+        ["It is Santa", "It is empty", "It is a cat", "It is a snowman"],
+        "That cream adds three hundred years.",
+      ),
+      tile: 16,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Праздничный салют». Из чего он?", [
+        "Из брокколи",
+        "Из клубники",
+        "Из пельменей",
+        "Из кактусов",
+      ], "Единственный салют, который одобрил диетолог."),
+      MidnightQuestion("“New Year fireworks.” What are they made of?", [
+        "Broccoli",
+        "Strawberries",
+        "Dumplings",
+        "Cacti",
+      ], "The only fireworks a dietitian approves of."),
+      tile: 17,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Уютная гостиная с видом из окна». Что наоборот?", [
+        "Снег в комнате, лето на улице",
+        "Мебель на потолке",
+        "Деревья в шкафу",
+        "Море в комнате, пустыня на улице",
+      ], "Кондиционер поняли слишком буквально."),
+      MidnightQuestion(
+        "“A cosy room with a view.” What is the wrong way round?",
+        [
+          "Snow inside, summer outside",
+          "Furniture on the ceiling",
+          "Trees inside the wardrobe",
+          "Sea inside, desert outside",
+        ],
+        "Someone took the air conditioning literally.",
+      ),
+      tile: 18,
+    ),
+    MidnightPair(
+      MidnightQuestion("«Подарок под ёлкой». Что нейросеть упаковала?", [
+        "Дедушку",
+        "Холодильник",
+        "Лошадь",
+        "Автомобиль",
+      ], "Обмену и возврату не подлежит. Да и не хочется."),
+      MidnightQuestion("“A present under the tree.” What did the AI wrap?", [
+        "Grandpa",
+        "A fridge",
+        "A horse",
+        "A car",
+      ], "No returns. Nobody would want to anyway."),
+      tile: 19,
+    ),
+  ],
+  album: 62,
+);

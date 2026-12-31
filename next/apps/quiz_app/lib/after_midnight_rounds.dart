@@ -1,6 +1,11 @@
 part of 'after_midnight.dart';
 
 const midnightRounds = [
+  poseRound,
+  captionRound,
+  mimeRound,
+  filmsRound,
+  goofsRound,
   weirdRound,
   literalRound,
   proverbsRound,
