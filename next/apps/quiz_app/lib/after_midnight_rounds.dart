@@ -751,7 +751,7 @@ const midnightRounds = [
         MidnightQuestion(
           "«Субъект в красной шапке осуществляет ежегодный доступ к жилому помещению». Кто пришёл?",
           ["Дед Мороз", "Курьер", "Сосед", "Сантехник"],
-          "Личность установили по тапочкам. Дети молчат в интересах следствия.",
+          "Гражданин вошёл с мешком, вышел без мешка. Прошу впредь впускать его почаще.",
         ),
         MidnightQuestion(
           "“A subject in a red hat is making the annual entry to the home.” Who arrived?",
@@ -1318,7 +1318,7 @@ const midnightRounds = [
             "Карнавальная маска",
             "Блестящий плед",
           ],
-          "— Я никого не обнимал! — Миш, выключи свет. У тебя на животе написано «С Новым годом» задом наперёд.",
+          "По блёсткам мама точно установила, кого обняла тётя Лена. И кто потом вытерся об меня.",
         ),
         MidnightQuestion(
           "Tiny silver scales sparkle on the couch armrest, a dining chair, and the host's shoulder, even though no decorations were dropped. Who left this trail?",
@@ -1406,7 +1406,7 @@ const midnightRounds = [
             "Умная колонка",
             "Детский синтезатор",
           ],
-          "На записи отлично слышен второй голос. Это сосед подсказывает, куда идти с первым.",
+          "На записи отчётливо слышен второй голос. На слове «навсегда» сосед очень тихо спросил «Правда?»",
         ),
         MidnightQuestion(
           "Spare AA batteries sit on the coffee table, a track list is frozen on the TV screen, and the sofa cushions are stacked like a stage. What was the star here?",
@@ -2106,7 +2106,7 @@ const midnightRounds = [
         MidnightQuestion(
           "Петя обещал уйти ровно в час. Уже полпятого, а он всё рассказывает, как уходил в прошлом году. Что он тянет за хвост?",
           ["Кота", "Дракона", "Павлина", "Белку"],
-          "Петя, я тебя очень прошу. Давай теперь за что-нибудь своё.",
+          "Петя, я уже два раза сходил в лоток, перекусил и вернулся. Ты всё ещё завязываешь первый ботинок.",
         ),
         MidnightQuestion(
           "Pete has been saying goodbye for three hours. He’s really dragging his…",
@@ -2939,7 +2939,7 @@ const midnightRounds = [
           "Печенье",
           "Пирожки",
           "Какао",
-        ], "А пока хозяйка шла, он прополоскал в нём два носка."),
+        ], "Дали гостю две кружки. Он в одной помыл другую."),
         MidnightQuestion(
           "Our guest tonight’s a big raccoon. He wants his soup with a silver…",
           ["Spoon", "Fork", "Straw", "Knife"],
@@ -2977,7 +2977,7 @@ const midnightRounds = [
           "Перчатку",
           "Галстук",
           "Шляпу",
-        ], "Вышел в тапках. Под столом в башмаке уже жил гном. С усами. Я."),
+        ], "Левый я нашёл к обеду. В правом кот уехал к деду."),
         MidnightQuestion("I put on my suit of blue. Now to find my other…", [
           "Shoe",
           "Sock",
@@ -3159,7 +3159,7 @@ const memoryRound = MidnightRound(
         "Бенгальские огни",
         "Фонарь",
         "Гирлянда",
-      ], "Все кричали «Дуй!». Медведь дунул. Не сразу догнали."),
+      ], "— Миш, загадывай желание! — Я уже. Теперь снимите с меня торт."),
       MidnightQuestion("What was lit on the bear’s head?", [
         "Cake candles",
         "Sparklers",
@@ -3685,7 +3685,7 @@ const costumeRound = MidnightRound(
       MidnightQuestion(
         "Кто пришёл в красной шляпе в белый горошек?",
         ["Мисс Мухомор", "Леди Лисичка", "Мадам Вешенка", "Графиня Сыроежка"],
-        "На вечеринке её ни с кем не спутаешь. Даже в темноте вокруг неё ходят с корзинками.",
+        "На конкурс шляпок её отправили от всей поляны. Остальные грибы к тому времени уже собрали.",
       ),
       MidnightQuestion("Who arrived in a red cap with white spots?", [
         "Miss Fly Agaric",
