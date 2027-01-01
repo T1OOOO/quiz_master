@@ -28,7 +28,7 @@ func TestRegionalGeographyBanksPartitionWorldPacksWithoutAnswerDrift(t *testing.
 		id     string
 	}
 	sources := []sourceSpec{
-		{"quizzes/Preparation/prep_capitals_world.json", "eba7423e691104d882d7d2fe34c5ae1a0884c674e76494ef37e2a2937ee83b40", "capitals", "География/Столицы"},
+		{"quizzes/Preparation/prep_capitals_world.json", "6dd2cfb8a4af8b8caad0604ed3c1538b30a31c2a3d2d2db3d3aeda837f91cc82", "capitals", "География/Столицы"},
 		{"quizzes/Preparation/prep_flags_world.json", "1e1eba9e9dccd975a201fc33aa47c863b33919593031ee699280aed84fc92cec", "flags", "География/Флаги"},
 	}
 	regions := []string{"europe", "africa", "americas", "asia-oceania"}

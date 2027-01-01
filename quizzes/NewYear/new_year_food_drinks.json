@@ -9,11 +9,11 @@
       "type": "choice",
       "text": "В какой стране принято прятать в праздничном миндальном пудинге целый орешек, нашедший который получает марципановую свинку?",
       "options": [
-        "Швеция",
+        "Греция",
         "Нидерланды",
         "Австрия",
         "Дания",
-        "Норвегия",
+        "Италия",
         "Германия"
       ],
       "correct_answer": 3,
@@ -30,7 +30,7 @@
         "Зеленый театр в Земфире",
         "Последняя сказка Риты",
         "Северный ветер",
-        "Богиня: '\"как я полюбила'\"",
+        "Богиня: как я полюбила",
         "Небо. Самолёт. Девушка."
       ],
       "correct_answer": 3,
@@ -145,12 +145,12 @@
       "type": "choice",
       "text": "Что за предмет традиционно прячут в рождественском пудинге в Великобритании (нашедшего ждет удача)?",
       "options": [
-        "Наперсток",
-        "Пуговица",
+        "Леденец",
+        "Ракушка",
         "Скрепка",
         "Монета",
         "Ключ",
-        "Кольцо"
+        "Записка"
       ],
       "correct_answer": 3,
       "explanation": "Чаще всего это серебряная шестипенсовая монета.",
@@ -296,17 +296,17 @@
     {
       "id": "q_new_year_food_drinks_17_new_year_food_drinks_18",
       "type": "choice",
-      "text": "How do emperor penguins keep their eggs warm during the harsh Antarctic winter?",
+      "text": "Как императорские пингвины согревают яйца во время суровой антарктической зимы?",
       "options": [
-        "Huddling together in large groups",
-        "Sitting on them individually",
-        "Burying them in the snow",
-        "Storing them in caves",
-        "Building nests of stone",
-        "Wrapping them in seaweeds"
+        "Сбиваются в большие тесные группы",
+        "Высиживают их, сидя поодиночке",
+        "Закапывают их в снег",
+        "Прячут их в пещерах",
+        "Строят гнёзда из камней",
+        "Оборачивают их водорослями"
       ],
       "correct_answer": 0,
-      "explanation": "Huddling helps conserve body heat, keeping the eggs safe from freezing temperatures.",
+      "explanation": "Тесные группы помогают сохранять тепло тела и не дают яйцам замёрзнуть.",
       "correct_multi": null,
       "difficulty": 4
     },
@@ -608,7 +608,7 @@
         "Банан",
         "Лимон",
         "Апельсин",
-        "Картофель (хотя это овощ)",
+        "Картофель",
         "Груша"
       ],
       "correct_answer": 4,

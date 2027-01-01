@@ -691,7 +691,7 @@
       "options": [
         "Святки",
         "Масленица",
-        "Щедрование",
+        "Крещение",
         "Коляда",
         "Пасха",
         "Ивана Купала"
@@ -976,14 +976,14 @@
     {
       "id": "q_new_year_traditions_2_57_new_year_traditions_2_58",
       "type": "choice",
-      "text": "What is a 'polar night'?",
+      "text": "Что такое полярная ночь?",
       "options": [
-        "The longest night of the century",
-        "A night where it snows more than 10 inches",
-        "A night with a total solar eclipse",
-        "A period where the sun doesn't rise for over 24 hours",
-        "A night where the aurora is visible",
-        "A night where the temperature drops below -50C"
+        "Самая длинная ночь столетия",
+        "Ночь, когда выпадает более 25 см снега",
+        "Ночь с полным солнечным затмением",
+        "Период, когда Солнце не восходит более 24 часов",
+        "Ночь, когда видно полярное сияние",
+        "Ночь, когда температура опускается ниже −50 °C"
       ],
       "correct_answer": 3,
       "explanation": "Полярной ночью называют период продолжительностью более 24 часов, в течение которого Солнце вообще не поднимается над горизонтом. Это астрономическое явление возникает в приполярных областях за Северным и Южным полярными кругами из-за наклона земной оси примерно на 23,4 градуса к плоскости орбиты, когда зимнее полушарие отклонено от светила.",
@@ -993,31 +993,31 @@
     {
       "id": "q_new_year_traditions_2_58_new_year_traditions_2_59",
       "type": "choice",
-      "text": "What color is a polar bear's skin underneath its fur?",
+      "text": "Какого цвета кожа у белого медведя под шерстью?",
       "options": [
-        "Transparent",
-        "White",
-        "Blue",
-        "Gray",
-        "Pink",
-        "Black"
+        "Прозрачная",
+        "Белая",
+        "Синяя",
+        "Серая",
+        "Розовая",
+        "Чёрная"
       ],
       "correct_answer": 5,
-      "explanation": "Their black skin absorbs heat from the sun to keep them warm.",
+      "explanation": "Чёрная кожа поглощает солнечное тепло и помогает медведю согреваться.",
       "correct_multi": null,
       "difficulty": 6
     },
     {
       "id": "q_new_year_traditions_2_59_new_year_traditions_2_60",
       "type": "choice",
-      "text": "What is the common botanical term for trees that keep their foliage year-round, including in winter?",
+      "text": "Как в ботанике называют деревья, которые сохраняют листву круглый год, в том числе зимой?",
       "options": [
-        "Succulent",
-        "Coniferous",
-        "Xerophytic",
-        "Perennial",
-        "Deciduous",
-        "Evergreen"
+        "Суккуленты",
+        "Хвойные",
+        "Ксерофиты",
+        "Многолетние",
+        "Листопадные",
+        "Вечнозелёные"
       ],
       "correct_answer": 5,
       "explanation": "Деревья, которые не сбрасывают листву или хвою на зиму и сохраняют зелёную крону круглый год, называют вечнозелёными (evergreen). В отличие от листопадных пород, они обновляют листья постепенно в течение нескольких лет. Такая адаптация позволяет растениям экономить питательные вещества и запускать фотосинтез сразу после весеннего потепления, не тратя силы на новую крону.",
@@ -1027,31 +1027,31 @@
     {
       "id": "q_new_year_traditions_2_60_new_year_traditions_2_61",
       "type": "choice",
-      "text": "What ancient monument is specifically aligned with the sunset on the winter solstice?",
+      "text": "Какой древний памятник сориентирован на закат в день зимнего солнцестояния?",
       "options": [
-        "Pyramids of Giza",
-        "Stonehenge",
-        "Colosseum",
-        "Machu Picchu",
-        "Parthenon",
-        "Chichen Itza"
+        "Пирамиды Гизы",
+        "Стоунхендж",
+        "Колизей",
+        "Мачу-Пикчу",
+        "Парфенон",
+        "Чичен-Ица"
       ],
       "correct_answer": 1,
-      "explanation": "Stonehenge is specifically aligned with the sunset at the winter solstice and with the sunrise at the summer solstice. The monument’s main axis frames these solar directions, making the seasonal events central to its modern interpretation. Its prehistoric builders left no written explanation, so the exact ritual use remains uncertain, but the astronomical alignment is a documented feature of the site.",
+      "explanation": "Стоунхендж сориентирован на закат в день зимнего солнцестояния и на восход в день летнего солнцестояния. Эти солнечные направления задаёт главная ось памятника, поэтому смена сезонов занимает центральное место в его современном толковании. Доисторические строители не оставили письменных объяснений, так что точное ритуальное назначение остаётся неизвестным, но астрономическая ориентация является задокументированной особенностью памятника.",
       "correct_multi": null,
       "difficulty": 6
     },
     {
       "id": "q_new_year_traditions_2_61_new_year_traditions_2_62",
       "type": "choice",
-      "text": "What is the meteorological definition of a blizzard?",
+      "text": "Что в метеорологии США называют термином «blizzard» (сильная снежная буря)?",
       "options": [
-        "Any heavy snowfall",
-        "A storm with hail",
-        "A storm with thunder and snow",
-        "Freezing rain",
-        "Snow falling at 2 inches per hour",
-        "Storm with 35mph+ winds and low visibility for 3+ hours"
+        "Любой сильный снегопад",
+        "Бурю с градом",
+        "Грозу со снегом",
+        "Ледяной дождь",
+        "Снегопад со скоростью 5 см в час",
+        "Бурю с ветром от 56 км/ч и плохой видимостью от 3 часов"
       ],
       "correct_answer": 5,
       "explanation": "В метеорологии термином «blizzard» (сильная снежная буря) называют шторм со строго определёнными параметрами, а не просто обильный снегопад. По стандарту Национальной метеорологической службы США это буря с устойчивым ветром не менее 35 миль в час (около 56 км/ч) и видимостью менее четверти мили из-за снега, сохраняющаяся минимум три часа подряд.",
@@ -1061,17 +1061,17 @@
     {
       "id": "q_new_year_traditions_2_62_new_year_traditions_2_63",
       "type": "choice",
-      "text": "How many words do the Inuit approximately have for snow?",
+      "text": "Что означает слово «иглу» в языке инуитов?",
       "options": [
-        "Only 2",
-        "Over 500",
-        "None",
-        "Exactly 5",
-        "Around 50",
-        "Around 10"
+        "Снег",
+        "Лёд",
+        "Метель",
+        "Костёр",
+        "Дом",
+        "Зима"
       ],
       "correct_answer": 4,
-      "explanation": "По оценкам современных лингвистов, в инуитских языках насчитывается около пятидесяти самостоятельных корней для обозначения разных видов снега, льда и их состояний. Эти языки относятся к полисинтетическим: к одному корню в них присоединяется множество суффиксов, образуя длинные слова, которые в русском или английском передаются целыми словосочетаниями. Именно из-за этой грамматической особенности в популярной культуре возникло преувеличение о сотнях отдельных слов для снега.",
+      "explanation": "Инуиты называют так любое жилище, а не только хижину из снежных блоков.",
       "correct_multi": null,
       "difficulty": 6
     },
@@ -1095,24 +1095,24 @@
     {
       "id": "q_new_year_traditions_2_64_new_year_traditions_2_65",
       "type": "choice",
-      "text": "Which element is the most abundant in the entire universe?",
+      "text": "Какой элемент самый распространённый во Вселенной?",
       "options": [
-        "Helium",
-        "Hydrogen",
-        "Carbon",
-        "Iron",
-        "Nitrogen",
-        "Oxygen"
+        "Гелий",
+        "Водород",
+        "Углерод",
+        "Железо",
+        "Азот",
+        "Кислород"
       ],
       "correct_answer": 1,
-      "explanation": "Hydrogen makes up about 75% of the elemental mass of the universe.",
+      "explanation": "На водород приходится около 75% массы химических элементов во Вселенной.",
       "correct_multi": null,
       "difficulty": 6
     },
     {
       "id": "q_new_year_traditions_2_65_new_year_traditions_2_66",
       "type": "choice",
-      "text": "What percentage of Earth's surface is covered by water?",
+      "text": "Какую часть поверхности Земли покрывает вода?",
       "options": [
         "30%",
         "65%",
@@ -1129,68 +1129,68 @@
     {
       "id": "q_new_year_traditions_2_66_new_year_traditions_2_67",
       "type": "choice",
-      "text": "What color is a polar bear's skin?",
+      "text": "Какого цвета кожа у белого медведя?",
       "options": [
-        "Pink",
-        "White",
-        "Black",
-        "Gray",
-        "Transparent",
-        "Blue"
+        "Розовая",
+        "Белая",
+        "Чёрная",
+        "Серая",
+        "Прозрачная",
+        "Синяя"
       ],
       "correct_answer": 2,
-      "explanation": "Their fur is transparent/hollow, but their skin is black to absorb the sun's heat.",
+      "explanation": "Шерсть белого медведя прозрачная и полая, а кожа чёрная, чтобы поглощать солнечное тепло.",
       "correct_multi": null,
       "difficulty": 6
     },
     {
       "id": "q_new_year_traditions_2_67_new_year_traditions_2_68",
       "type": "choice",
-      "text": "What is the scientific name for the shortest day of the year?",
+      "text": "Как по-научному называется самый короткий день в году?",
       "options": [
-        "Winter Solstice",
-        "Polar Night",
-        "Perihelion",
-        "Vernal Equinox",
-        "Summer Solstice",
-        "Autumnal Equinox"
+        "Зимнее солнцестояние",
+        "Полярная ночь",
+        "Перигелий",
+        "Весеннее равноденствие",
+        "Летнее солнцестояние",
+        "Осеннее равноденствие"
       ],
       "correct_answer": 0,
-      "explanation": "The winter solstice occurs when one of Earth's poles has its maximum tilt away from the Sun.",
+      "explanation": "Зимнее солнцестояние наступает, когда один из полюсов Земли максимально отклонён от Солнца.",
       "correct_multi": null,
       "difficulty": 6
     },
     {
       "id": "q_new_year_traditions_2_68_new_year_traditions_2_69",
       "type": "choice",
-      "text": "Which dog breeds are genetically closest to wolves, often associated with winter?",
+      "text": "Какие породы собак, которые часто ассоциируются с зимой, генетически наиболее близки к волкам?",
       "options": [
-        "Greyhound & Whippet",
-        "Husky & Malamute",
-        "Chihuahua & Pug",
-        "Poodle & Bulldog",
-        "Labrador & Golden Retriever",
-        "Terrier & Spaniel"
+        "Грейхаунд и уиппет",
+        "Хаски и маламут",
+        "Чихуахуа и мопс",
+        "Пудель и бульдог",
+        "Лабрадор и золотистый ретривер",
+        "Терьер и спаниель"
       ],
       "correct_answer": 1,
-      "explanation": "Siberian Huskies and Alaskan Malamutes share a high percentage of DNA with grey wolves.",
+      "explanation": "У сибирских хаски и аляскинских маламутов большая доля ДНК, общей с серыми волками.",
       "correct_multi": null,
       "difficulty": 6
     },
     {
       "id": "q_new_year_traditions_2_69_new_year_traditions_2_70",
       "type": "choice",
-      "text": "What is the term for water vapor turning directly into ice (frost)?",
+      "text": "Как называется превращение водяного пара сразу в лёд (иней)?",
       "options": [
-        "Sublimation",
-        "Deposition",
-        "Condensation",
-        "Evaporation",
-        "Freezing",
-        "Melting"
+        "Сублимация",
+        "Десублимация",
+        "Конденсация",
+        "Испарение",
+        "Замерзание",
+        "Плавление"
       ],
       "correct_answer": 1,
-      "explanation": "Deposition is the phase transition from gas directly to solid.",
+      "explanation": "Десублимация — это фазовый переход из газа сразу в твёрдое состояние.",
       "correct_multi": null,
       "difficulty": 6
     },
@@ -1214,17 +1214,17 @@
     {
       "id": "q_new_year_traditions_2_71_new_year_traditions_2_72",
       "type": "choice",
-      "text": "What is the most abundant element in the universe?",
+      "text": "Какой элемент самый распространённый во Вселенной?",
       "options": [
-        "Iron",
-        "Oxygen",
-        "Carbon",
-        "Nitrogen",
-        "Hydrogen",
-        "Helium"
+        "Железо",
+        "Кислород",
+        "Углерод",
+        "Азот",
+        "Водород",
+        "Гелий"
       ],
       "correct_answer": 4,
-      "explanation": "Hydrogen makes up about 75% of all baryonic mass in the universe.",
+      "explanation": "На водород приходится около 75% всей барионной массы Вселенной.",
       "correct_multi": null,
       "difficulty": 6
     },

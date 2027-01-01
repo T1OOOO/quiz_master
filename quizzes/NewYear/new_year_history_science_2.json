@@ -908,14 +908,14 @@
     {
       "id": "q_new_year_history_science_2_53_new_year_history_science_2_54",
       "type": "choice",
-      "text": "Какая международная организация проверяет и фиксирует мировые рекорды?",
+      "text": "Какая книга фиксирует мировые рекорды?",
       "options": [
-        "Рекорд ЮНЕСКО",
-        "Рекорд НАТО",
-        "Рекорд Гринписа",
-        "Рекорд Европы",
-        "Рекорд ООН",
-        "Рекорд Гиннесса"
+        "Красная книга",
+        "Велесова книга",
+        "Книга перемен",
+        "Книга джунглей",
+        "Книга мёртвых",
+        "Книга рекордов Гиннесса"
       ],
       "correct_answer": 5,
       "explanation": "Guinness World Records — международная организация, которая рассматривает заявки на рекордные достижения, устанавливает правила доказательств и привлекает официальных судей для проверки результатов. Статус Guinness World Records относится не к виду достижения, а к регистрации и подтверждению рекорда по правилам организации. Рекорды могут касаться спорта, массовых мероприятий, предметов, природных явлений и множества других категорий, если для них можно задать измеримые критерии.",
@@ -1180,14 +1180,14 @@
     {
       "id": "q_new_year_history_science_2_69_new_year_history_science_2_70",
       "type": "choice",
-      "text": "What is the average speed at which a snowflake falls?",
+      "text": "С какой средней скоростью падает снежинка?",
       "options": [
-        "0.5 mph",
-        "10 mph",
-        "3 mph",
-        "20 mph",
-        "15 mph",
-        "1 mph"
+        "0,5 мили/ч",
+        "10 миль/ч",
+        "3 мили/ч",
+        "20 миль/ч",
+        "15 миль/ч",
+        "1 миля/ч"
       ],
       "correct_answer": 2,
       "explanation": "Снежинки падают к земле довольно медленно — в среднем со скоростью около 3 миль в час, то есть примерно 1–1,5 метра в секунду. Столь неспешный спуск объясняется малой массой ледяных кристаллов и их разветвлённой формой, создающей сильное сопротивление воздуха. Воздушные потоки легко замедляют их и уносят в сторону.",
@@ -1197,48 +1197,48 @@
     {
       "id": "q_new_year_history_science_2_70_new_year_history_science_2_71",
       "type": "choice",
-      "text": "What is the scientific term for the Northern Lights?",
+      "text": "Как по-научному называется северное сияние?",
       "options": [
-        "Halley's Comet",
-        "Aurora Australis",
-        "Zodiacal Light",
-        "Polaris",
-        "Southern Cross",
-        "Aurora Borealis"
+        "Комета Галлея",
+        "Аврора аустралис",
+        "Зодиакальный свет",
+        "Полярная звезда",
+        "Южный Крест",
+        "Аврора бореалис"
       ],
       "correct_answer": 5,
-      "explanation": "Visible in the Northern Hemisphere, it's caused by solar particles interacting with Earth's atmosphere.",
+      "explanation": "Это явление видно в Северном полушарии и возникает при взаимодействии солнечных частиц с атмосферой Земли.",
       "correct_multi": null,
       "difficulty": 7
     },
     {
       "id": "q_new_year_history_science_2_71_new_year_history_science_2_72",
       "type": "choice",
-      "text": "How many sides does a snowflake typically have?",
+      "text": "Сколько сторон обычно бывает у снежинки?",
       "options": [
-        "Ten",
-        "Eight",
-        "Twelve",
-        "Five",
-        "Six",
-        "Four"
+        "Десять",
+        "Восемь",
+        "Двенадцать",
+        "Пять",
+        "Шесть",
+        "Четыре"
       ],
       "correct_answer": 4,
-      "explanation": "Due to the molecular structure of water, ice crystals always grow in a hexagonal pattern.",
+      "explanation": "Из-за строения молекул воды ледяные кристаллы растут в форме шестиугольников.",
       "correct_multi": null,
       "difficulty": 7
     },
     {
       "id": "q_new_year_history_science_2_72_new_year_history_science_2_73",
       "type": "choice",
-      "text": "At what temperature does pure water freeze on the Fahrenheit scale at standard atmospheric pressure?",
+      "text": "При какой температуре по шкале Фаренгейта замерзает чистая вода при нормальном атмосферном давлении?",
       "options": [
-        "32 degrees",
-        "212 degrees",
-        "-40 degrees",
-        "0 degrees",
-        "10 degrees",
-        "100 degrees"
+        "32 градуса",
+        "212 градусов",
+        "−40 градусов",
+        "0 градусов",
+        "10 градусов",
+        "100 градусов"
       ],
       "correct_answer": 0,
       "explanation": "При нормальном атмосферном давлении чистая вода замерзает при 32 градусах по шкале Фаренгейта, что соответствует 0 °C. Немецкий физик Даниель Габриэль Фаренгейт разработал эту шкалу в начале XVIII века, приняв за ноль температуру замерзания солевого раствора. Такой выбор позволил избежать отрицательных значений в большинстве повседневных измерений.",
@@ -1248,24 +1248,24 @@
     {
       "id": "q_new_year_history_science_2_73_new_year_history_science_2_74",
       "type": "choice",
-      "text": "How cold was the lowest temperature ever recorded on Earth (at Vostok Station)?",
+      "text": "Какой была самая низкая температура, когда-либо зарегистрированная на Земле (на станции «Восток»)?",
       "options": [
-        "-89.2 °C",
-        "-70.2 °C",
-        "-100.5 °C",
-        "-50.0 °C",
-        "-45.0 °C",
-        "-120.0 °C"
+        "−89,2 °C",
+        "−70,2 °C",
+        "−100,5 °C",
+        "−50,0 °C",
+        "−45,0 °C",
+        "−120,0 °C"
       ],
       "correct_answer": 0,
-      "explanation": "Recorded in Antarctica in 1983, it remains the lowest natural ground temperature on Earth.",
+      "explanation": "Этот показатель зафиксирован в Антарктиде в 1983 году и остаётся самой низкой естественной температурой, измеренной у поверхности Земли.",
       "correct_multi": null,
       "difficulty": 7
     },
     {
       "id": "q_new_year_history_science_2_74_new_year_history_science_2_75",
       "type": "choice",
-      "text": "Roughly what percent of a snowflake's volume is actually air?",
+      "text": "Какую примерно долю объёма снежинки на самом деле составляет воздух?",
       "options": [
         "99%",
         "90%",
@@ -1282,14 +1282,14 @@
     {
       "id": "q_new_year_history_science_2_75_new_year_history_science_2_76",
       "type": "choice",
-      "text": "What is the average falling speed of a typical snowflake?",
+      "text": "Какова средняя скорость падения обычной снежинки?",
       "options": [
-        "20 mph",
-        "10 mph",
-        "15 mph",
-        "0.5 mph",
-        "1 mph",
-        "3 mph"
+        "20 миль/ч",
+        "10 миль/ч",
+        "15 миль/ч",
+        "0,5 мили/ч",
+        "1 миля/ч",
+        "3 мили/ч"
       ],
       "correct_answer": 5,
       "explanation": "Средняя скорость падения обычной снежинки составляет около трёх миль в час, что соответствует примерно 1–1,5 метра в секунду или 3–5 километрам в час. Из-за крайне малой массы и сложной разветвлённой формы ледяных кристаллов сопротивление воздуха быстро уравновешивает силу тяжести, не позволяя снежинке разогнаться во время полёта к земле.",
@@ -1299,31 +1299,31 @@
     {
       "id": "q_new_year_history_science_2_76_new_year_history_science_2_77",
       "type": "choice",
-      "text": "Which planet is the hottest in our solar system, despite Mercury being closer to the sun?",
+      "text": "Какая планета самая горячая в Солнечной системе, хотя Меркурий находится ближе к Солнцу?",
       "options": [
-        "Jupiter",
-        "Mercury",
-        "Neptune",
-        "Venus",
-        "Saturn",
-        "Mars"
+        "Юпитер",
+        "Меркурий",
+        "Нептун",
+        "Венера",
+        "Сатурн",
+        "Марс"
       ],
       "correct_answer": 3,
-      "explanation": "Venus has a thick atmosphere that traps heat via a runaway greenhouse effect.",
+      "explanation": "Плотная атмосфера Венеры удерживает тепло из-за неуправляемого парникового эффекта.",
       "correct_multi": null,
       "difficulty": 7
     },
     {
       "id": "q_new_year_history_science_2_77_new_year_history_science_2_78",
       "type": "choice",
-      "text": "What is the name of the galaxy that contains our Solar System?",
+      "text": "Как называется галактика, в которой находится наша Солнечная система?",
       "options": [
-        "Messier 87",
-        "Whirlpool",
-        "Magellanic Cloud",
-        "Andromeda",
-        "Milky Way",
-        "Sombrero"
+        "Мессье 87",
+        "Водоворот",
+        "Магелланово Облако",
+        "Андромеда",
+        "Млечный Путь",
+        "Сомбреро"
       ],
       "correct_answer": 4,
       "explanation": "Солнечная система находится в галактике Млечный Путь (Milky Way) — крупной спиральной галактике с перемычкой. Солнце и окружающие его планеты располагаются в одном из её спиральных рукавов, известном как рукав Ориона, на расстоянии около 26 тысяч световых лет от галактического центра, где находится сверхмассивная чёрная дыра.",
@@ -1333,14 +1333,14 @@
     {
       "id": "q_new_year_history_science_2_78_new_year_history_science_2_79",
       "type": "choice",
-      "text": "In 'Gremlins', what is the name of the cute Mogwai given to Billy?",
+      "text": "Как зовут милого могвая, которого дарят Билли в фильме «Гремлины»?",
       "options": [
-        "Mogu",
-        "Stripe",
-        "Yoda",
-        "Gizmo",
-        "Spike",
-        "Furby"
+        "Могу",
+        "Страйп",
+        "Йода",
+        "Гизмо",
+        "Спайк",
+        "Ферби"
       ],
       "correct_answer": 3,
       "explanation": "Дружелюбного и пушистого могвая, которого отец подарил Билли Пельтцеру в фильме «Гремлины» (1984), зовут Гизмо. Вокруг ухода за этим необычным существом строится весь сюжет картины: его нельзя подвергать яркому свету, мочить водой и кормить после полуночи. Нарушение этих строгих правил приводит к появлению агрессивных гремлинов, устроивших хаос в городке.",
@@ -1350,34 +1350,34 @@
     {
       "id": "q_new_year_history_science_2_79_new_year_history_science_2_80",
       "type": "choice",
-      "text": "Which animal causes a disaster in the Griswold house during 'Christmas Vacation'?",
+      "text": "Какое животное устраивает переполох в доме Гризвольдов в фильме «Рождественские каникулы»?",
       "options": [
-        "Mouse",
-        "Raccoon",
-        "Squirrel",
-        "Bird",
-        "Cat",
-        "Dog"
+        "Мышь",
+        "Енот",
+        "Белка",
+        "Птица",
+        "Кошка",
+        "Собака"
       ],
       "correct_answer": 2,
-      "explanation": "A squirrel hidden in the tree leads to a chaotic chase through the house.",
+      "explanation": "Белка, спрятавшаяся в ёлке, становится причиной суматошной погони по дому.",
       "correct_multi": null,
       "difficulty": 7
     },
     {
       "id": "q_new_year_history_science_2_80_new_year_history_science_2_81",
       "type": "choice",
-      "text": "Which animal is said to predict the length of winter in Punxsutawney, Pennsylvania, on 2 February?",
+      "text": "Какое животное, по поверью, предсказывает 2 февраля длительность зимы в городе Панксатони (Пенсильвания)?",
       "options": [
-        "Deer",
-        "Turkey",
-        "Opossum",
-        "Groundhog",
-        "Beaver",
-        "Squirrel"
+        "Олень",
+        "Индейка",
+        "Опоссум",
+        "Сурок",
+        "Бобр",
+        "Белка"
       ],
       "correct_answer": 3,
-      "explanation": "Groundhog Day is observed in Pennsylvania on 2 February, not on New Year’s Day. The best-known celebration takes place at Gobbler’s Knob in Punxsutawney, where the local Groundhog Club presents Punxsutawney Phil as a traditional weather prognosticator. The custom centres on a groundhog and the folklore about whether it sees its shadow. It is a separate seasonal observance, even though it falls early in the calendar year.",
+      "explanation": "День сурка отмечают в Пенсильвании 2 февраля, а не в Новый год. Самое известное празднование проходит на холме Гобблерс-Ноб в Панксатони, где местный клуб сурка представляет Фила из Панксатони как традиционного предсказателя погоды. В основе обычая лежит поверье о том, увидит ли сурок свою тень. Это отдельный сезонный праздник, хотя он и приходится на начало календарного года.",
       "correct_multi": null,
       "difficulty": 8
     },
