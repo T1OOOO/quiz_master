@@ -43,6 +43,35 @@ class _StudyArtIndex {
   }
 }
 
+/// A packed, credited picture addressed by its index key (for example
+/// `capital-FR`). Renders nothing when the index has no such picture.
+class StudyArtPicture extends StatelessWidget {
+  const StudyArtPicture(this.id, {super.key});
+  final String id;
+  @override
+  Widget build(BuildContext context) => FutureBuilder<_StudyArtIndex>(
+    future: _StudyArtIndex.instance,
+    builder: (context, snapshot) {
+      final item = (snapshot.data?.rows[id] as List?)?.cast<String>();
+      if (item == null || item.first != 'picture') {
+        return const SizedBox.shrink();
+      }
+      return FutureBuilder<Uint8List>(
+        key: ValueKey(id),
+        future: snapshot.data!.picture(item),
+        builder: (_, data) => !data.hasData
+            ? const SizedBox.shrink()
+            : _ReadingImage(
+                path: item[1],
+                bytes: data.data,
+                compact: true,
+                credit: item.sublist(4),
+              ),
+      );
+    },
+  );
+}
+
 class _QuestionArt extends StatelessWidget {
   const _QuestionArt({required this.question});
   final StudyQuestion question;

@@ -107,7 +107,13 @@ void main() {
         }
       }
     }
-    expect(images.keys.toSet(), seen);
+    // capital-XX rows are country photos, not study questions.
+    expect(
+      images.keys
+          .where((key) => !(key as String).startsWith('capital-'))
+          .toSet(),
+      seen,
+    );
   });
 
   test('questions written around a photo show it during practice', () {

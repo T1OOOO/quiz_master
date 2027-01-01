@@ -41,6 +41,7 @@ import 'runtime_feedback_stub.dart'
     as runtime;
 import 'quizipedia.dart';
 import 'web_update.dart';
+import 'atlas_media.dart';
 import 'fact_practice.dart';
 import 'fact_practice_models.dart';
 import 'quiz_chapters.dart';
