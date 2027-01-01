@@ -1886,6 +1886,13 @@ const _varietyItems = <_VarietyItem>[
     icon: Icons.local_florist_outlined,
   ),
   _VarietyItem.guide(
+    id: 'orchids',
+    title: 'Орхидеи',
+    description: 'Ваниль, башмачки, цветы-обезьянки, звезда Дарвина',
+    section: 'Растения',
+    icon: Icons.local_florist_outlined,
+  ),
+  _VarietyItem.guide(
     id: 'cacti',
     title: 'Кактусы и суккуленты',
     description: 'Сагуаро, опунция, алоэ, агава, живые камни',

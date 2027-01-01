@@ -744,6 +744,7 @@ const turkishText = <String, String>{
   'Bahamas': 'Bahamalar',
   'Bahrain': 'Bahreyn',
   'Baking and desserts': 'Hamur işleri ve tatlılar',
+  'Orchids': 'Orkideler',
   'Tsuba, inro and netsuke': 'Tsuba, inro ve netsuke',
   'Scent bottles and snuffboxes': 'Koku şişeleri ve enfiye kutuları',
   'Lamps and candlesticks': 'Lambalar ve şamdanlar',

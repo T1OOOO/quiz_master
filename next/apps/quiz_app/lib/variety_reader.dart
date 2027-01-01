@@ -42,6 +42,7 @@ const _titlesEn = {
   'weather': 'Weather',
   'fruit': 'Fruit',
   'berries': 'Berries',
+  'orchids': 'Orchids',
   'netsuke': 'Tsuba, inro and netsuke',
   'scent': 'Scent bottles and snuffboxes',
   'lamps': 'Lamps and candlesticks',
