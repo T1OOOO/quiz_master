@@ -68,6 +68,10 @@ dev_dependencies:
   freezed: ^3.2.3
   json_serializable: ^6.8.0
   riverpod_generator: ^4.0.0+1
+  # source_helper 1.6.0 adds ExecutableElement.qualifiedName, which clashes with the
+  # extension in go_router_builder 4.5.0 and breaks build_runner. 1.3.13 is the last
+  # version known to work; drop the pin once go_router_builder stops defining its own.
+  source_helper: 1.3.13
 
   # Testing
   mockito: ^5.4.4

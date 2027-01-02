@@ -17,6 +17,12 @@ on:
       - ".github/workflows/image.yml"
   pull_request:
     paths:
+      - "cmd/**"
+      - "internal/**"
+      - "flutter/**"
+      - "quizzes/**"
+      - "go.mod"
+      - "go.sum"
       - "Dockerfile"
       - ".github/workflows/image.yml"
   workflow_dispatch:
