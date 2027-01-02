@@ -29,7 +29,15 @@ class BundleTest(unittest.TestCase):
                      "v1/guests", "assets/%2F", "assets\\x", "assets//x"):
             self.assertFalse(bundle.allowed(name))
         self.assertTrue(bundle.allowed("assets/assets/quizipedia/atlas-home-preview.webp"))
-        self.assertTrue(bundle.allowed("app-libs/maplibre-gl.mjs"))
+        self.assertTrue(bundle.allowed("maplibre/maplibre-gl.js"))
+        self.assertTrue(bundle.allowed("vr.html"))
+
+    def test_rules_match_the_installed_app(self):
+        java = (Path(__file__).parent / "app/src/main/java/org/kotopedia/quiz/shell/BundleManifest.java").read_text("utf-8")
+        for name in bundle.ROOT_FILES | bundle.PREFIXES:
+            self.assertIn(f'"{name}"', java)
+        self.assertIn("MAX_JSON = 8 * 1024 * 1024", java)
+        self.assertLess(bundle.MAX_JSON + 100, 8 * 1024 * 1024)
 
     def test_seed_contains_startup_and_keeps_large_content_lazy(self):
         with tempfile.TemporaryDirectory() as tmp:

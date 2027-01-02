@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../ui_text.dart';
+
 const countryThematicOptions = {
   'none': ('Names only', 'Только названия'),
   'capital': ('Capital', 'Столица'),
@@ -18,7 +20,7 @@ const countryThematicOptions = {
 String countryThematicTitle(String mode, {required bool russian}) {
   final (en, ru) =
       countryThematicOptions[mode] ?? countryThematicOptions['none']!;
-  return russian ? ru : en;
+  return russian ? ru : en.tr;
 }
 
 class ThematicLegend extends StatelessWidget {
@@ -38,10 +40,10 @@ class ThematicLegend extends StatelessWidget {
     final numeric = mode == 'population' || mode == 'area';
     final title = countryThematicTitle(mode, russian: russian);
     final unit = mode == 'population'
-        ? (russian ? 'чел.' : 'people')
+        ? (russian ? 'чел.' : 'people'.tr)
         : mode == 'area'
-        ? (russian ? 'км²' : 'km²')
-        : (russian ? 'подписи на карте' : 'map labels');
+        ? (russian ? 'км²' : 'km²'.tr)
+        : (russian ? 'подписи на карте' : 'map labels'.tr);
     final colors = mode == 'population'
         ? const [
             Color(0xffeef7f5),
@@ -88,7 +90,7 @@ class ThematicLegend extends StatelessWidget {
                             ),
                           _Swatch(
                             color: const Color(0xffb8bec0),
-                            label: russian ? 'нет данных' : 'no data',
+                            label: russian ? 'нет данных' : 'no data'.tr,
                           ),
                         ],
                       ),
@@ -97,7 +99,7 @@ class ThematicLegend extends StatelessWidget {
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: russian ? 'Сбросить' : 'Clear',
+                tooltip: russian ? 'Сбросить' : 'Clear'.tr,
                 onPressed: onClear,
                 icon: const Icon(Icons.close, size: 18),
               ),

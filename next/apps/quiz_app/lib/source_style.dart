@@ -46,7 +46,7 @@ class SourceScaffold extends ConsumerWidget {
                       title: Text(
                         Localizations.localeOf(context).languageCode == 'ru'
                             ? 'Квизипедия'
-                            : 'Quizipedia',
+                            : 'Quizipedia'.tr,
                       ),
                       onTap: () {
                         Navigator.pop(context);
@@ -75,17 +75,10 @@ class SourceScaffold extends ConsumerWidget {
                         context.push('/session');
                       },
                     ),
-                    for (final locale in [
-                      const Locale('ru'),
-                      const Locale('en'),
-                    ])
+                    for (final locale in AppLocalizations.supportedLocales)
                       ListTile(
                         leading: const Icon(Icons.language),
-                        title: Text(
-                          locale.languageCode == 'ru'
-                              ? l10n.russian
-                              : l10n.english,
-                        ),
+                        title: Text(languageName(locale)),
                         onTap: () {
                           ref.read(localeProvider.notifier).select(locale);
                           Navigator.pop(context);
@@ -139,10 +132,7 @@ class SourceScaffold extends ConsumerWidget {
                                   ).toString(),
                                 );
                               },
-                              icon: Icon(
-                                Icons.arrow_back,
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                              icon: const BackGlyph(),
                             ),
                             IconButton(
                               key: const Key('nav-home'),
@@ -151,7 +141,7 @@ class SourceScaffold extends ConsumerWidget {
                                           .languageCode ==
                                       'ru'
                                   ? 'Домой'
-                                  : 'Home',
+                                  : 'Home'.tr,
                               onPressed: () => context.go('/quizipedia'),
                               icon: Icon(
                                 Icons.home_outlined,
@@ -347,7 +337,7 @@ class SourceFolderCard extends StatelessWidget {
       fontWeight: FontWeight.w600,
     );
     final titleText = Text(
-      title,
+      categoryLabel(context, title),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: titleStyle,

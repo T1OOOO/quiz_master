@@ -6,7 +6,6 @@ Checked 2026-09-20. “Best” means the best fit among inspected sources for th
 
 | Server/capability | Decision and roles | Availability / why |
 |---|---|---|
-| Existing **agent-hub** | Core for all roles; read-only reviewers may use lead relay | Actual local CLI verified and used. MCP tools are not loaded in this task; a configuration snippet is supplied. Same implementation handles both. No external account needed. |
 | Official **Dart & Flutter MCP** | Core for Flutter and UI QA; conditional for live-quiz work | Already callable as dart_flutter. Analyzer, runtime and widget-aware inspection are directly useful for Flutter. Official entry point is `dart mcp-server`; check the supported installed Dart SDK. [Flutter documentation](https://docs.flutter.dev/ai/mcp-server) |
 | **Chrome DevTools MCP** | Core for Web QA/debugging and presentation-screen diagnostics | Already callable. Use console/network/screenshots and performance evidence. Avoid a second browser server for the same task. Maintainer supports a slim mode; check its current exposed tools before changing a working setup. [Official repository](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
 | **content_toolkit** | Core helper for content, writer and fact checker | Already callable locally. Select JSON fields/Markdown sections, format and validate links without loading a whole corpus. Its syntax repair does not establish factual correctness or schema validity. Existing Language Learner-specific link rules must be adapted for Quiz. |
@@ -24,31 +23,31 @@ Checked 2026-09-20. “Best” means the best fit among inspected sources for th
 | **GitHub's official MCP** | Lead/release need remote PR, Actions or repository metadata | Not currently callable here. Use the official server and minimal required read-only/tool scopes initially; follow its current authentication documentation. Local Git and existing GitHub CLI are sufficient where available. [Official repository](https://github.com/github/github-mcp-server) |
 | **Playwright MCP or CLI skill** | Browser flow automation when the existing browser/DevTools path cannot satisfy it | Prefer a single browser automation path per task. Its maintainers describe CLI+skills as an option with lower context cost for coding agents. Flutter app internals still need Flutter-aware tools/tests. [Official repository](https://github.com/microsoft/playwright-mcp), [OpenAI Playwright skill](https://github.com/openai/skills/tree/main/skills/.curated/playwright) |
 
-No extra search MCP is required for advisor/writer/fact checker: web search is already available. No new Redis, generic filesystem, generic shell, broad memory, cloud deployment or multiple browser MCP servers are justified by this plan. The team hub and recovery files already carry project coordination state. These decisions can change if a measured task needs a missing capability.
+No extra search MCP is required for advisor/writer/fact checker: web search is already available. No new Redis, generic filesystem, generic shell, broad memory, cloud deployment or multiple browser MCP servers are justified by this plan. Beads and recovery files already carry project coordination state. These decisions can change if a measured task needs a missing capability.
 
 ## Role sets
 
 | Role | Start with | Load conditionally |
 |---|---|---|
-| Lead | Hub, local Git/Beads | OpenAI docs; GitHub remote CI/PR metadata |
-| Content/contracts | Hub, content_toolkit, quizctl | Project MCP after P23; versioned schema docs |
-| Backend | Hub, local Go/test tools | Verified Quiz read-only Postgres; Context7 for a specific package |
-| Flutter | Hub, Dart/Flutter | Chrome DevTools for Web; Android tooling for real device/emulator |
-| Tools | Hub, official MCP docs/SDK | Project MCP inspector/client smoke checks |
-| QA | Hub, relevant native test tools | Dart/Flutter, one browser tool, verified read-only DB |
-| Reviewer | Scoped diffs/contracts/test artifacts | Read-only source/db inspection; lead relay to hub |
-| Release | Hub, local Git/build/container tools | Verified staging DB, GitHub Actions metadata |
-| Mechanical | Hub, local scoped edits/checks | content_toolkit for exact JSON/Markdown work |
-| Advisor | Hub, source/decision packet | Built-in web search, selected primary docs |
-| Quiz writer | Hub, content_toolkit, source search | Project MCP draft/validate; optional image tool only for a specific media task |
-| Fact checker | Hub, independent source search, candidate questions | Project MCP read/validate; no publish capability |
+| Lead | local Git/Beads | OpenAI docs; GitHub remote CI/PR metadata |
+| Content/contracts | content_toolkit, quizctl | Project MCP after P23; versioned schema docs |
+| Backend | local Go/test tools | Verified Quiz read-only Postgres; Context7 for a specific package |
+| Flutter | Dart/Flutter | Chrome DevTools for Web; Android tooling for real device/emulator |
+| Tools | official MCP docs/SDK | Project MCP inspector/client smoke checks |
+| QA | relevant native test tools | Dart/Flutter, one browser tool, verified read-only DB |
+| Reviewer | Scoped diffs/contracts/test artifacts | Read-only source/db inspection; lead relay |
+| Release | local Git/build/container tools | Verified staging DB, GitHub Actions metadata |
+| Mechanical | local scoped edits/checks | content_toolkit for exact JSON/Markdown work |
+| Advisor | source/decision packet | Built-in web search, selected primary docs |
+| Quiz writer | content_toolkit, source search | Project MCP draft/validate; optional image tool only for a specific media task |
+| Fact checker | independent source search, candidate questions | Project MCP read/validate; no publish capability |
 
 The list is an intended capability scope, not an enforced per-role MCP allowlist. Custom agents can inherit parent server settings. Verify the actual tool list and permissions in a fresh session; use supported tool filtering where available. Do not invent a configuration key or assume that an unused tool is inaccessible.
 
 ## Activation and verification
 
 1. Reuse existing working server entries; avoid duplicate server names and duplicate browser sessions.
-2. Merge the supplied hub block only; keep credentials and unrelated configuration intact. The supplied file deliberately does not auto-install optional servers or contain API keys.
+2. Keep credentials and unrelated configuration intact. The supplied file deliberately does not auto-install optional servers or contain API keys.
 3. Start a fresh task and check the actual tools. Call a harmless status/read against the intended project. For Dart, select the Quiz app root; for browser, confirm the exact local test URL; for database, establish host/database/environment identity first.
 4. Record installed version, command and project scope in the P00 environment report. Pin newly introduced executable package versions after smoke testing rather than relying on floating latest in a reproducible build.
 5. If a server is unavailable, use the documented CLI/official-doc fallback and report the missing capability. A planned server is not a connected one.

@@ -139,7 +139,7 @@ class _VisitLine extends ConsumerWidget {
     final time = '${two(d.hour)}:${two(d.minute)}';
     final label = ru
         ? 'Открывали $date в $time · Посещений: ${visit.count}'
-        : 'Opened $date at $time · Visits: ${visit.count}';
+        : uiText('Opened {0} at {1} · Visits: {2}', [date, time, visit.count]);
     return Tooltip(
       message: label,
       child: FittedBox(
@@ -152,7 +152,7 @@ class _VisitLine extends ConsumerWidget {
             const SizedBox(width: 4),
             Text(
               sameDay
-                  ? (ru ? 'Сегодня в $time' : 'Today at $time')
+                  ? (ru ? 'Сегодня в $time' : uiText('Today at {0}', [time]))
                   : '$date · $time',
               style: Theme.of(context).textTheme.labelSmall,
             ),
@@ -183,7 +183,7 @@ class _QuizLoading extends StatelessWidget {
             Text(
               Localizations.localeOf(context).languageCode == 'ru'
                   ? 'Загружаем материалы…'
-                  : 'Loading materials…',
+                  : 'Loading materials…'.tr,
             ),
             const SizedBox(height: 12),
             LinearProgressIndicator(

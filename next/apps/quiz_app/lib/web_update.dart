@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'web_update_platform_stub.dart'
     if (dart.library.js_interop) 'web_update_platform_web.dart'
     as platform;
+import 'ui_text.dart';
 
 /// The native Light shell owns its two channels. Browsers poll the web release.
 class WebUpdateGate extends StatefulWidget {
@@ -22,7 +23,7 @@ class WebUpdateGate extends StatefulWidget {
     final state = context.findAncestorStateOfType<_WebUpdateGateState>();
     if (state == null) return;
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    String t(String r, String en) => ru ? r : en;
+    String t(String r, String en) => ru ? r : en.tr;
     final id = state.widget.buildId.trim();
     await showDialog<void>(
       context: context,
@@ -169,10 +170,10 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
                         _failed
                             ? (ru
                                   ? 'Не удалось обновить. Повторите попытку.'
-                                  : 'Update failed. Try again.')
+                                  : 'Update failed. Try again.'.tr)
                             : (ru
                                   ? 'Доступна новая версия'
-                                  : 'A new version is ready'),
+                                  : 'A new version is ready'.tr),
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: Theme.of(context)
                               .colorScheme
@@ -188,7 +189,7 @@ class _WebUpdateGateState extends State<WebUpdateGate> {
                               dimension: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : Text(ru ? 'Обновить' : 'Update'),
+                          : Text(ru ? 'Обновить' : 'Update'.tr),
                     ),
                   ],
                 ),

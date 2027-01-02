@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'country_number_format.dart';
 import '../country_labels_ru.dart';
 import 'map_state.dart';
+import '../ui_text.dart';
 
 const countryStoryPacks = [
   'country_traditions',
@@ -280,7 +281,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
           content: Text(
             widget.russian
                 ? 'Не удалось открыть источник'
-                : 'Could not open the source',
+                : 'Could not open the source'.tr,
           ),
         ),
       );
@@ -300,7 +301,8 @@ class _CountryFactReaderState extends State<CountryFactReader> {
         children: [
           for (final fact in ordered) ...[
             Text(
-              (ru ? fact.subjectRu : fact.subjectEn) ?? (ru ? 'Факт' : 'Fact'),
+              (ru ? fact.subjectRu : fact.subjectEn) ??
+                  (ru ? 'Факт' : 'Fact'.tr),
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 6),
@@ -310,7 +312,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
               child: TextButton.icon(
                 onPressed: () => openSource(fact),
                 icon: const Icon(Icons.open_in_new, size: 15),
-                label: Text(ru ? 'Источник' : 'Source'),
+                label: Text(ru ? 'Источник' : 'Source'.tr),
               ),
             ),
             const Divider(),
@@ -324,7 +326,7 @@ class _CountryFactReaderState extends State<CountryFactReader> {
           TextButton.icon(
             onPressed: () => setState(() => showAll = false),
             icon: const Icon(Icons.unfold_less),
-            label: Text(ru ? 'Свернуть факты' : 'Collapse facts'),
+            label: Text(ru ? 'Свернуть факты' : 'Collapse facts'.tr),
           ),
           if (widget.expandInPanel)
             list
@@ -393,17 +395,17 @@ class _CountryFactReaderState extends State<CountryFactReader> {
               children: [
                 if (widget.facts.length > 1) ...[
                   IconButton(
-                    tooltip: ru ? 'Предыдущий факт' : 'Previous fact',
+                    tooltip: ru ? 'Предыдущий факт' : 'Previous fact'.tr,
                     onPressed: page > 0 ? () => setState(() => page--) : null,
                     icon: const Icon(Icons.chevron_left),
                   ),
                   Text(
                     ru
                         ? '${page + 1} из ${widget.facts.length}'
-                        : '${page + 1} of ${widget.facts.length}',
+                        : uiText('{0} of {1}', [page + 1, widget.facts.length]),
                   ),
                   IconButton(
-                    tooltip: ru ? 'Следующий факт' : 'Next fact',
+                    tooltip: ru ? 'Следующий факт' : 'Next fact'.tr,
                     onPressed: page + 1 < widget.facts.length
                         ? () => setState(advance)
                         : null,
@@ -413,12 +415,12 @@ class _CountryFactReaderState extends State<CountryFactReader> {
                 if (widget.facts.length > 1)
                   TextButton(
                     onPressed: () => setState(() => showAll = true),
-                    child: Text(ru ? 'Все факты' : 'All facts'),
+                    child: Text(ru ? 'Все факты' : 'All facts'.tr),
                   ),
                 TextButton.icon(
                   onPressed: openSource,
                   icon: const Icon(Icons.open_in_new, size: 15),
-                  label: Text(ru ? 'Источник' : 'Source'),
+                  label: Text(ru ? 'Источник' : 'Source'.tr),
                 ),
               ],
             ),

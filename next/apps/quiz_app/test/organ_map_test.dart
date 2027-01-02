@@ -57,14 +57,25 @@ void main() {
       await tester.ensureVisible(find.byKey(const Key('organ-directory')));
       await tester.tap(find.byKey(const Key('organ-directory')));
       await tester.pumpAndSettle();
-      expect(
-        find.byWidgetPredicate(
+      // Pairs and larger families open from one row, so count what each row
+      // reaches instead of the rows themselves.
+      final page = find.byType(OrganAtlasPage);
+      final families = find.descendant(
+        of: page,
+        matching: find.byWidgetPredicate(
           (widget) =>
-              widget is ListTile &&
-              widget.key.toString().contains('organ-list-'),
+              widget is ExpansionTile &&
+              '${widget.key}'.contains('anatomy-group-'),
         ),
-        findsNWidgets(311),
       );
+      Iterable<String> structureKeys(Iterable<Widget> rows) => rows
+          .map((row) => '${row.key}')
+          .where((key) => key.contains('organ-list-'));
+      expect({
+        ...structureKeys(tester.widgetList(find.byType(ListTile))),
+        for (final family in tester.widgetList<ExpansionTile>(families))
+          ...structureKeys(family.children),
+      }, hasLength(311));
       await tester.ensureVisible(find.byKey(const Key('organ-search')));
       await tester.enterText(find.byKey(const Key('organ-search')), 'thyroid');
       await tester.pump();

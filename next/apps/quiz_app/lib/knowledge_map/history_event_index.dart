@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../quiz_theme.dart';
+import '../ui_text.dart';
 import 'history_event_symbol.dart';
 import 'history_timeline.dart';
 
@@ -45,11 +47,11 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
     super.dispose();
   }
 
-  String t(String ru, String en) => widget.russian ? ru : en;
+  String t(String ru, String en) => widget.russian ? ru : en.tr;
   String get lang => widget.russian ? 'ru' : 'en';
   String kind(Map r) {
     final style = HistoryEventStyle.forKind(r['kind']);
-    return widget.russian ? style.ru : style.en;
+    return widget.russian ? style.ru : style.en.tr;
   }
 
   String place(Map r) => r['place_$lang'] ?? widget.countriesOf(r);
@@ -88,7 +90,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
           );
     final header = Material(
       color: paper,
-      textStyle: const TextStyle(color: ink),
+      textStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ink),
       child: IconTheme(
         data: const IconThemeData(color: ink),
         child: Row(
@@ -98,7 +100,7 @@ class _HistoryEventIndexState extends State<HistoryEventIndex> {
                 color: ink,
                 tooltip: t('К списку событий', 'Back to events'),
                 onPressed: () => widget.onRead(null),
-                icon: const Icon(Icons.arrow_back),
+                icon: const BackGlyph(),
               ),
             const SizedBox(width: 12),
             Expanded(

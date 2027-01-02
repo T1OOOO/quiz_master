@@ -12,12 +12,17 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'food_atlas_models.dart';
+import 'ui_text.dart';
+
+part 'food_photos.g.dart';
 
 const _foodPhotoOverrides = <String, _FoodPhoto>{
+  ..._dishPhotos,
   // The shared atlas-media manifest predates the standalone Wikimedia image.
   // Do not fall back to its decorative atlas cell: it is not a dish photograph.
   'bibimbap': _FoodPhoto(
     asset: 'assets/quizipedia/world-dish-bibimbap.webp',
+    thumbnail: 'assets/quizipedia/world-dish-bibimbap-thumb.webp',
     attribution: 'Sous Chef · Wikimedia Commons',
     license: 'CC BY 2.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg',
@@ -30,13 +35,14 @@ String? foodDishPhotoAsset(String dishId) => _foodPhotoOverrides[dishId]?.asset;
 class _FoodPhoto {
   const _FoodPhoto({
     required this.asset,
+    required this.thumbnail,
     required this.attribution,
     required this.license,
     required this.sourceUrl,
     required this.licenseUrl,
   });
 
-  final String asset, attribution, license, sourceUrl, licenseUrl;
+  final String asset, thumbnail, attribution, license, sourceUrl, licenseUrl;
 }
 
 class FoodDishMedia extends StatelessWidget {
@@ -70,10 +76,10 @@ class FoodDishMedia extends StatelessWidget {
           )
         : const SizedBox.shrink();
     final image = Image.asset(
-      photo.asset,
+      compact ? photo.thumbnail : photo.asset,
       width: compact ? thumbnailSize : double.infinity,
       height: compact ? thumbnailSize : 240,
-      fit: BoxFit.contain,
+      fit: BoxFit.cover,
       errorBuilder: (context, error, stack) => missing(),
     );
     if (compact) {
@@ -85,11 +91,15 @@ class FoodDishMedia extends StatelessWidget {
         ClipRRect(borderRadius: BorderRadius.circular(8), child: image),
         TextButton.icon(
           icon: const Icon(Icons.info_outline, size: 16),
-          label: const Text('Изображение и автор'),
+          label: Text(
+            localText(context, 'Изображение и автор', 'Image and author'),
+          ),
           onPressed: () => showDialog<void>(
             context: context,
             builder: (dialogContext) => AlertDialog(
-              title: const Text('Об изображении'),
+              title: Text(
+                localText(context, 'Об изображении', 'About the image'),
+              ),
               content: Text('${photo.attribution}\n${photo.license}'),
               actions: [
                 TextButton(
@@ -97,18 +107,22 @@ class FoodDishMedia extends StatelessWidget {
                     Uri.parse(photo.sourceUrl),
                     mode: LaunchMode.externalApplication,
                   ),
-                  child: const Text('Источник изображения'),
+                  child: Text(
+                    localText(context, 'Источник изображения', 'Image source'),
+                  ),
                 ),
                 TextButton(
                   onPressed: () => launchUrl(
                     Uri.parse(photo.licenseUrl),
                     mode: LaunchMode.externalApplication,
                   ),
-                  child: const Text('Условия использования'),
+                  child: Text(
+                    localText(context, 'Условия использования', 'Terms of use'),
+                  ),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Закрыть'),
+                  child: Text(localText(context, 'Закрыть', 'Close')),
                 ),
               ],
             ),
@@ -135,6 +149,7 @@ class FoodAtlasPage extends StatefulWidget {
 class _FoodAtlasPageState extends State<FoodAtlasPage> {
   late Future<FoodAtlas> _future = loadFoodAtlas(widget.bundle);
   String _query = '', _category = '';
+  bool _noteOpen = false;
   bool _ascending = true,
       _training = false,
       _checked = false,
@@ -174,11 +189,19 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
   String _name(FoodDish dish) => _ru ? dish.nameRu : dish.nameEn;
   String _categoryName(FoodDish dish) =>
       _ru ? dish.categoryRu : dish.categoryEn;
   String _region(FoodDish dish) => _ru ? dish.regionRu : dish.regionEn;
+
+  /// Country and region, without saying the same name twice.
+  String _place(FoodDish dish) {
+    final country = _claim(dish.countryRu, dish.countryEn);
+    final region = _region(dish);
+    return region.isEmpty || region == country ? country : '$country · $region';
+  }
+
   String _claim(String ru, String en) => _ru ? russianLearningText(ru) : en;
 
   void _retry() => setState(() {
@@ -275,14 +298,14 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
         );
     return Scaffold(
       appBar: AppBar(
-        title: Text(_t('Food atlas', 'Атлас блюд')),
+        title: Text(_t('World cuisines', 'Кухни мира')),
         actions: [
           FactPracticeAction(scope: 'food', bundle: widget.bundle),
-          TextButton.icon(
+          IconButton(
             key: const Key('food-train'),
+            tooltip: _t('Practice', 'Тренировка'),
             onPressed: atlas.dishes.length >= 10 ? () => _start(atlas) : null,
             icon: const Icon(Icons.quiz_outlined),
-            label: Text(_t('Practice', 'Тренировка')),
           ),
         ],
       ),
@@ -292,7 +315,28 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
           controller: _browseScroll,
           padding: const EdgeInsets.all(16),
           children: [
-            Text(_claim(atlas.coverageNoteRu, atlas.coverageNoteEn)),
+            InkWell(
+              key: const Key('food-coverage-note'),
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => setState(() => _noteOpen = !_noteOpen),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      _claim(atlas.coverageNoteRu, atlas.coverageNoteEn),
+                      maxLines: _noteOpen ? null : 1,
+                      overflow: _noteOpen ? null : TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  Icon(
+                    _noteOpen ? Icons.expand_less : Icons.expand_more,
+                    size: 18,
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 12),
             TextField(
               key: const Key('food-search'),
@@ -306,26 +350,30 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
               onChanged: (value) => setState(() => _query = value),
             ),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                ChoiceChip(
-                  label: Text(_t('All', 'Все')),
-                  selected: _category.isEmpty,
-                  onSelected: (_) => setState(() => _category = ''),
-                ),
-                for (final category in categories)
-                  ChoiceChip(
-                    label: Text(category),
-                    selected: _category == category,
-                    onSelected: (_) => setState(() => _category = category),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                spacing: 8,
+                children: [
+                  ActionChip(
+                    label: Text(
+                      _ascending ? _t('A–Z', 'А–Я') : _t('Z–A', 'Я–А'),
+                    ),
+                    onPressed: () => setState(() => _ascending = !_ascending),
                   ),
-                ActionChip(
-                  label: Text(_ascending ? _t('A–Z', 'А–Я') : _t('Z–A', 'Я–А')),
-                  onPressed: () => setState(() => _ascending = !_ascending),
-                ),
-              ],
+                  ChoiceChip(
+                    label: Text(_t('All', 'Все')),
+                    selected: _category.isEmpty,
+                    onSelected: (_) => setState(() => _category = ''),
+                  ),
+                  for (final category in categories)
+                    ChoiceChip(
+                      label: Text(category),
+                      selected: _category == category,
+                      onSelected: (_) => setState(() => _category = category),
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: 12),
             if (_selected != null) _detail(atlas, _selected!),
@@ -341,7 +389,7 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
                   leading: FoodDishMedia(dishId: dish.id, compact: true),
                   title: Text(_name(dish)),
                   subtitle: Text(
-                    '${_claim(dish.countryRu, dish.countryEn)} · ${_region(dish)}\n${_claim(dish.summaryRu, dish.summaryEn)}',
+                    '${_place(dish)}\n${_claim(dish.summaryRu, dish.summaryEn)}',
                   ),
                   isThreeLine: true,
                   onTap: () => _select(dish),
@@ -371,13 +419,16 @@ class _FoodAtlasPageState extends State<FoodAtlasPage> {
                 ),
               ),
               IconButton(
-                tooltip: _t('Close detail', 'Закрыть'),
+                tooltip: _t(
+                  'Close detail',
+                  localText(context, 'Закрыть', 'Close'),
+                ),
                 onPressed: () => setState(() => _selected = null),
                 icon: const Icon(Icons.close),
               ),
             ],
           ),
-          Text('${_claim(dish.countryRu, dish.countryEn)} · ${_region(dish)}'),
+          Text('${_place(dish)}'),
           const SizedBox(height: 8),
           Text(_claim(dish.classicNoteRu, dish.classicNoteEn)),
           _heading(_t('Classic ingredients', 'Классические ингредиенты')),

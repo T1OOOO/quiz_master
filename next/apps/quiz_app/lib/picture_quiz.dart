@@ -23,6 +23,7 @@ import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
 import 'playable_counts.dart';
 import 'glass.dart';
+import 'ui_text.dart';
 
 part 'landmark_reader.dart';
 
@@ -472,7 +473,7 @@ Future<List<PictureEntry>> _originalEntries(
               width: 220,
               child: ChildhoodPortrait(
                 name: local(row, 'name'),
-                title: ru ? 'Во взрослом возрасте' : 'Adulthood',
+                title: ru ? 'Во взрослом возрасте' : 'Adulthood'.tr,
                 photo: (row['adult'] as Map).cast<String, String>(),
                 ru: ru,
               ),
@@ -523,7 +524,7 @@ Future<List<PictureEntry>> _originalEntries(
                     .cast<String>(),
             credit: ru
                 ? "${value(row, 'credit')} · ${value(row, 'license')} · Сокращено до ${row['seconds']} с"
-                : "${value(row, 'credit')} · ${value(row, 'license')} · Trimmed to ${row['seconds']} s",
+                : "${value(row, 'credit')} · ${value(row, 'license')} · ${uiText('Trimmed to {0} s', [row['seconds']])}",
           ),
     ];
   }
@@ -749,7 +750,8 @@ Future<List<PictureEntry>> _originalEntries(
   if (topic == _PictureTopic.flags || topic == _PictureTopic.landmarks) {
     final catalog = await read('catalog') as Map;
     if (topic == _PictureTopic.flags) {
-      final stories = ru ? await read('flag_stories') as Map : const {};
+      final stories = await read('flag_stories') as Map;
+      final suffix = ru ? '' : '_en';
       final flags = (await read('country_flag_images') as Map)['flags'] as Map;
       final countries =
           (await read('country_facts') as Map)['countries'] as List;
@@ -760,11 +762,11 @@ Future<List<PictureEntry>> _originalEntries(
         for (final row in catalog['countries'] as List)
           if (flags[row['id']] case final String flag)
             PictureEntry(
-              name: local(row, 'name'),
+              name: ru ? local(row, 'name') : local(row, 'name').trName,
               flag: flag,
               fact: stories[row['id']] == null
                   ? ''
-                  : "${stories[row['id']]['date']}\n${stories[row['id']]['meaning']}",
+                  : "${stories[row['id']]['date$suffix']}\n${stories[row['id']]['meaning$suffix']}",
               factSource:
                   stories[row['id']]?['sources']?.first as String? ?? '',
               region: factsById[row['id']]?['region'] as String? ?? '',
@@ -778,10 +780,14 @@ Future<List<PictureEntry>> _originalEntries(
     final credits = {
       for (final row in catalog['credits'] as List) row['id']: row,
     };
+    final extra = await extraPhotos();
+    // A few places have a second photograph of their own; show each place once.
+    final repeated = {for (final entry in extra) entry.name};
     final landmarkRows = (catalog['landmarks'] as List).cast<Map>();
     return [
       for (final row in landmarkRows)
-        if (credits[row['credit_id']] is Map)
+        if (credits[row['credit_id']] is Map &&
+            !repeated.contains(local(row, 'name')))
           PictureEntry(
             name: local(row, 'name'),
             tagId:
@@ -807,7 +813,7 @@ Future<List<PictureEntry>> _originalEntries(
             credit:
                 '${value(credits[row['credit_id']], 'attribution')} · ${value(credits[row['credit_id']], 'license')}',
           ),
-      ...await extraPhotos(),
+      ...extra,
     ];
   }
 
@@ -879,7 +885,7 @@ Future<List<PictureEntry>> _originalEntries(
         if (media[animal.id] case final Map photo)
           fromMedia(
             photo,
-            ru ? animal.nameRu : animal.wikiTitle,
+            ru ? animal.nameRu : animal.nameEn,
             ru ? animal.factRu : '',
             group: topic == _PictureTopic.rareAnimals ? animal.groupRu : '',
           ),
@@ -944,7 +950,7 @@ class PictureQuizPage extends StatelessWidget {
         _PictureTopic.classicalTest ||
         _PictureTopic.operaTest => 'Музыка',
       };
-      yield (id: game.name, title: ru ? game.ru : game.en, topic: topic);
+      yield (id: game.name, title: ru ? game.ru : game.en.tr, topic: topic);
     }
   }
 
@@ -968,7 +974,7 @@ class PictureQuizPage extends StatelessWidget {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return _PictureRound(
       topic: _PictureTopic.artTest,
-      title: ru ? 'Квиз по тегам' : 'Quiz by tags',
+      title: ru ? 'Квиз по тегам' : 'Quiz by tags'.tr,
       ru: ru,
       fullRound: true,
       entries: [
@@ -1146,8 +1152,10 @@ class PictureQuizPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           textTests
-              ? (ru ? 'Тесты по искусству и музыке' : 'Art and music quizzes')
-              : (ru ? 'Картинки и музыка' : 'Pictures and music'),
+              ? (ru
+                    ? 'Тесты по искусству и музыке'
+                    : 'Art and music quizzes'.tr)
+              : (ru ? 'Картинки и музыка' : 'Pictures and music'.tr),
         ),
       ),
       body: ListView(
@@ -1157,7 +1165,7 @@ class PictureQuizPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
               child: Text(
-                ru ? 'По картинкам' : 'Picture rounds',
+                ru ? 'По картинкам' : 'Picture rounds'.tr,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
@@ -1169,18 +1177,20 @@ class PictureQuizPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
                 child: Text(
-                  ru ? 'По фрагментам' : 'Listening rounds',
+                  ru ? 'По фрагментам' : 'Listening rounds'.tr,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
             Card(
               child: ListTile(
-                title: Text(ru ? topic.ru : topic.en),
+                title: Text(ru ? topic.ru : topic.en.tr),
                 subtitle: textTests
                     ? Text(
                         ru
                             ? 'Вопросов: ${playableQuestionCount(topic.name)}'
-                            : '${playableQuestionCount(topic.name)} questions',
+                            : uiText('{0} questions', [
+                                playableQuestionCount(topic.name),
+                              ]),
                       )
                     : null,
                 trailing: const Icon(Icons.chevron_right),
@@ -1221,7 +1231,7 @@ class _PictureTopicPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LearningTopicPage(
-    title: ru ? topic.ru : topic.en,
+    title: ru ? topic.ru : topic.en.tr,
     startInPractice: startInPractice,
     theory: (_) => _PictureTheory(
       topic: topic,
@@ -1328,7 +1338,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
           child: Text(
             widget.ru
                 ? 'Не удалось открыть подборку'
-                : 'Could not open this topic',
+                : 'Could not open this topic'.tr,
           ),
         );
       }
@@ -1341,9 +1351,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
         if (e.parentKey case final key?)
           details.putIfAbsent(key, () => []).add(e);
       }
-      if (widget.ru &&
-          widget.topic == _PictureTopic.landmarks &&
-          entries.isNotEmpty) {
+      if (widget.topic == _PictureTopic.landmarks && entries.isNotEmpty) {
         return _LandmarkReader(entries: entries);
       }
       if (widget.topic == _PictureTopic.flags) {
@@ -1392,7 +1400,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                     if (e.factSource.isNotEmpty)
                       TextButton(
                         onPressed: () => launchUrl(Uri.parse(e.factSource)),
-                        child: Text(widget.ru ? 'Источник' : 'Source'),
+                        child: Text(widget.ru ? 'Источник' : 'Source'.tr),
                       ),
                     TextButton(
                       onPressed: () => launchUrl(Uri.parse(e.source)),
@@ -1421,7 +1429,9 @@ class _PictureTheoryState extends State<_PictureTheory> {
                       ),
                       decoration: InputDecoration(
                         prefixIcon: const Icon(Icons.search),
-                        hintText: widget.ru ? 'Найти страну' : 'Find a country',
+                        hintText: widget.ru
+                            ? 'Найти страну'
+                            : 'Find a country'.tr,
                         filled: true,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
@@ -1435,7 +1445,9 @@ class _PictureTheoryState extends State<_PictureTheory> {
                   SliverToBoxAdapter(
                     child: Center(
                       child: Text(
-                        widget.ru ? 'Страна не найдена' : 'No countries found',
+                        widget.ru
+                            ? 'Страна не найдена'
+                            : 'No countries found'.tr,
                       ),
                     ),
                   ),
@@ -1605,7 +1617,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                             label: Text(
                               widget.ru
                                   ? 'Об авторе и его работах'
-                                  : 'About the artist and their works',
+                                  : 'About the artist and their works'.tr,
                             ),
                           ),
                         ],
@@ -1613,7 +1625,7 @@ class _PictureTheoryState extends State<_PictureTheory> {
                             when lyrics.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           Text(
-                            widget.ru ? 'ТЕКСТ ФРАГМЕНТА' : 'EXCERPT LYRICS',
+                            widget.ru ? 'ТЕКСТ ФРАГМЕНТА' : 'EXCERPT LYRICS'.tr,
                             style: Theme.of(context).textTheme.labelLarge
                                 ?.copyWith(
                                   color: Theme.of(context).colorScheme.primary,
@@ -1634,7 +1646,9 @@ class _PictureTheoryState extends State<_PictureTheory> {
                             label: Text(
                               widget.ru
                                   ? 'Найти исполнение: ${entry.name}'
-                                  : 'Find a performance: ${entry.name}',
+                                  : uiText('Find a performance: {0}', [
+                                      entry.name,
+                                    ]),
                             ),
                           ),
                         ],
@@ -1654,18 +1668,20 @@ class _PictureTheoryState extends State<_PictureTheory> {
                                     ? entry.source
                                     : recordingPage(entry.source),
                                 entry.audio == null
-                                    ? (widget.ru ? 'Источник' : 'Source')
+                                    ? (widget.ru ? 'Источник' : 'Source'.tr)
                                     : (widget.ru
                                           ? 'Полная запись'
-                                          : 'Full recording'),
+                                          : 'Full recording'.tr),
                               ),
                               (
                                 entry.licenseUrl,
-                                widget.ru ? 'Лицензия' : 'License',
+                                widget.ru ? 'Лицензия' : 'License'.tr,
                               ),
                               (
                                 entry.lyricsSource,
-                                widget.ru ? 'Источник текста' : 'Lyrics source',
+                                widget.ru
+                                    ? 'Источник текста'
+                                    : 'Lyrics source'.tr,
                               ),
                               for (final url in {
                                 entry.factSource,
@@ -1675,13 +1691,18 @@ class _PictureTheoryState extends State<_PictureTheory> {
                                   extra.factSource,
                               })
                                 if (url.isNotEmpty && url != entry.source)
-                                  (url, widget.ru ? 'Подробнее' : 'Read more'),
+                                  (
+                                    url,
+                                    widget.ru ? 'Подробнее' : 'Read more'.tr,
+                                  ),
                               if (entry.portraitCredit.isNotEmpty)
                                 (
                                   entry.portraitSource,
                                   widget.ru
                                       ? 'Портрет: ${entry.portraitCredit}'
-                                      : 'Portrait: ${entry.portraitCredit}',
+                                      : uiText('Portrait: {0}', [
+                                          entry.portraitCredit,
+                                        ]),
                                 ),
                             ])
                               if (Uri.tryParse(url) case final Uri uri
@@ -1767,7 +1788,7 @@ class _ArtistDossier extends StatelessWidget {
             child: Text(
               russian
                   ? 'Не удалось открыть сведения об авторе'
-                  : 'Artist details could not be opened',
+                  : 'Artist details could not be opened'.tr,
             ),
           );
         }
@@ -1786,7 +1807,7 @@ class _ArtistDossier extends StatelessWidget {
             : (profile['source'] as String? ?? artistSource);
         final sourceLabel =
             profile?['source_label'] as String? ??
-            (russian ? 'Страница картины' : 'Artwork record');
+            (russian ? 'Страница картины' : 'Artwork record'.tr);
         final portrait = profile?['portrait_url'] as String? ?? '';
         final works = (profile?['works'] as List? ?? const <Object>[])
             .cast<Map>()
@@ -1813,7 +1834,7 @@ class _ArtistDossier extends StatelessWidget {
                 button: source.isNotEmpty,
                 label: russian
                     ? 'Изображение автора $name'
-                    : 'Artist image: $name',
+                    : uiText('Artist image: {0}', [name]),
                 child: InkWell(
                   onTap: source.isEmpty ? null : () => _open(source),
                   child: SizedBox(
@@ -1838,13 +1859,16 @@ class _ArtistDossier extends StatelessWidget {
               Text(
                 russian
                     ? 'Проверенный биографический профиль пока не добавлен. Ниже — работы из учебной подборки.'
-                    : 'A verified biographical profile is not available yet. The learning collection works are listed below.',
+                    : 'A verified biographical profile is not available yet. The learning collection works are listed below.'
+                          .tr,
               ),
             ],
             if (collection.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                russian ? 'Коллекция: $collection' : 'Collection: $collection',
+                russian
+                    ? 'Коллекция: $collection'
+                    : uiText('Collection: {0}', [collection]),
                 style: theme.textTheme.bodySmall,
               ),
             ],
@@ -1855,12 +1879,14 @@ class _ArtistDossier extends StatelessWidget {
                 label: Text(
                   sourceLabel.isNotEmpty
                       ? sourceLabel
-                      : (russian ? 'Источник биографии' : 'Biography source'),
+                      : (russian
+                            ? 'Источник биографии'
+                            : 'Biography source'.tr),
                 ),
               ),
             const SizedBox(height: 12),
             Text(
-              russian ? 'Работы в подборке' : 'Works in this collection',
+              russian ? 'Работы в подборке' : 'Works in this collection'.tr,
               style: theme.textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -1919,7 +1945,7 @@ Widget? _entryVisual(PictureEntry entry, bool ru) => switch ((
     excludeFromSemantics: true,
     webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
     errorBuilder: (_, _, _) => Center(
-      child: Text(ru ? 'Изображение недоступно' : 'Image unavailable'),
+      child: Text(ru ? 'Изображение недоступно' : 'Image unavailable'.tr),
     ),
   ),
   (_, _, final String asset, _) when asset.isNotEmpty => Image.asset(
@@ -1988,7 +2014,9 @@ Widget _pictureMedia(
     excludeFromSemantics: true,
     webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
     errorBuilder: (_, _, _) => Center(
-      child: Text(ru ? 'Репродукция недоступна' : 'Artwork image unavailable'),
+      child: Text(
+        ru ? 'Репродукция недоступна' : 'Artwork image unavailable'.tr,
+      ),
     ),
   ),
   _ => Image.asset(
@@ -2082,6 +2110,7 @@ class _PictureRoundState extends State<_PictureRound> {
         answer.parentKey == null &&
         answer.audio == null &&
         answer.flag == null &&
+        answer.reveal == null &&
         !widget.topic.isTest) {
       final activeRound = _round;
       final activeIndex = _index;
@@ -2165,7 +2194,7 @@ class _PictureRoundState extends State<_PictureRound> {
           ? null
           : AppBar(
               title: Text(
-                widget.title ?? (ru ? widget.topic.ru : widget.topic.en),
+                widget.title ?? (ru ? widget.topic.ru : widget.topic.en.tr),
               ),
               actions: [
                 if (switch (widget.topic) {
@@ -2187,7 +2216,7 @@ class _PictureRoundState extends State<_PictureRound> {
                     case final collection?)
                   IconButton(
                     icon: const Icon(Icons.tune_rounded),
-                    tooltip: ru ? 'Квиз по тегам' : 'Quiz by tags',
+                    tooltip: ru ? 'Квиз по тегам' : 'Quiz by tags'.tr,
                     onPressed: () => context.push(catalogTagsRoute(collection)),
                   ),
               ],
@@ -2201,7 +2230,7 @@ class _PictureRoundState extends State<_PictureRound> {
               child: Text(
                 ru
                     ? 'Не удалось открыть подборку'
-                    : 'Could not open this topic',
+                    : 'Could not open this topic'.tr,
               ),
             );
           }
@@ -2230,7 +2259,7 @@ class _PictureRoundState extends State<_PictureRound> {
               child: Text(
                 ru
                     ? 'Мало изображений для раунда'
-                    : 'Not enough pictures for a round',
+                    : 'Not enough pictures for a round'.tr,
               ),
             );
           }
@@ -2254,7 +2283,7 @@ class _PictureRoundState extends State<_PictureRound> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          ru ? 'Верных ответов' : 'Correct answers',
+                          ru ? 'Верных ответов' : 'Correct answers'.tr,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         Text(
@@ -2268,7 +2297,7 @@ class _PictureRoundState extends State<_PictureRound> {
                             _index = _score = 0;
                             _selected = null;
                           }),
-                          child: Text(ru ? 'Ещё раунд' : 'Play again'),
+                          child: Text(ru ? 'Ещё раунд' : 'Play again'.tr),
                         ),
                       ],
                     ),
@@ -2340,13 +2369,13 @@ class _PictureRoundState extends State<_PictureRound> {
                                   ButtonSegment(
                                     value: false,
                                     icon: const Icon(Icons.text_fields_rounded),
-                                    label: Text(ru ? 'Назвать' : 'Name it'),
+                                    label: Text(ru ? 'Назвать' : 'Name it'.tr),
                                   ),
                                   ButtonSegment(
                                     value: true,
                                     icon: const Icon(Icons.grid_view_rounded),
                                     label: Text(
-                                      ru ? 'Выбрать фото' : 'Pick an image',
+                                      ru ? 'Выбрать фото' : 'Pick an image'.tr,
                                     ),
                                   ),
                                 ],
@@ -2385,7 +2414,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                   '$_score',
                                   semanticsLabel: ru
                                       ? 'Верно: $_score'
-                                      : 'Correct: $_score',
+                                      : uiText('Correct: {0}', [_score]),
                                   style: Theme.of(context).textTheme.labelLarge,
                                 ),
                               ],
@@ -2451,7 +2480,9 @@ class _PictureRoundState extends State<_PictureRound> {
                                                 ? option
                                                 : (ru
                                                       ? 'Изображение ${i + 1}'
-                                                      : 'Image ${i + 1}'),
+                                                      : uiText('Image {0}', [
+                                                          i + 1,
+                                                        ])),
                                             child: Stack(
                                               fit: StackFit.expand,
                                               children: [
@@ -2518,7 +2549,7 @@ class _PictureRoundState extends State<_PictureRound> {
                               Text(
                                 ru
                                     ? 'Какое изображение подходит?'
-                                    : 'Which image matches?',
+                                    : 'Which image matches?'.tr,
                                 style: Theme.of(context).textTheme.labelLarge,
                               ),
                               Text(
@@ -2711,7 +2742,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                                         color: success,
                                                         semanticLabel: ru
                                                             ? 'Правильно'
-                                                            : 'Correct',
+                                                            : 'Correct'.tr,
                                                       )
                                                     else if (answered &&
                                                         option == _selected)
@@ -2720,7 +2751,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                                         color: colors.error,
                                                         semanticLabel: ru
                                                             ? 'Ошибка'
-                                                            : 'Incorrect',
+                                                            : 'Incorrect'.tr,
                                                       ),
                                                   ],
                                                 ),
@@ -2739,21 +2770,24 @@ class _PictureRoundState extends State<_PictureRound> {
                                     answer.imageUrl != null))
                               TextButton(
                                 onPressed: () => _selectAnswer(answer, ''),
-                                child: Text(ru ? 'Не знаю' : 'Reveal answer'),
+                                child: Text(
+                                  ru ? 'Не знаю' : 'Reveal answer'.tr,
+                                ),
                               ),
                             if (answered &&
                                 (!correct ||
                                     answer.audio != null ||
                                     answer.flag != null ||
                                     answer.parentKey != null ||
+                                    answer.reveal != null ||
                                     widget.topic.isTest)) ...[
                               Text(
                                 key: answer.flag != null && reveal == null
                                     ? _revealKey
                                     : null,
                                 correct
-                                    ? (ru ? 'Верно!' : 'Correct!')
-                                    : '${ru ? 'Ответ' : 'Answer'}: ${answer.name}',
+                                    ? (ru ? 'Верно!' : 'Correct!'.tr)
+                                    : '${ru ? 'Ответ' : 'Answer'.tr}: ${answer.name}',
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                               if (reveal != null) ...[
@@ -2770,7 +2804,9 @@ class _PictureRoundState extends State<_PictureRound> {
                                 TextButton(
                                   onPressed: () =>
                                       launchUrl(Uri.parse(answer.factSource)),
-                                  child: Text(ru ? 'О флаге' : 'Flag history'),
+                                  child: Text(
+                                    ru ? 'О флаге' : 'Flag history'.tr,
+                                  ),
                                 ),
                               if (answer.tagId?.startsWith('sport-team-') ==
                                   true)
@@ -2781,7 +2817,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                   when lyrics.isNotEmpty) ...[
                                 const SizedBox(height: 8),
                                 Text(
-                                  ru ? 'Текст фрагмента' : 'Excerpt lyrics',
+                                  ru ? 'Текст фрагмента' : 'Excerpt lyrics'.tr,
                                   style: Theme.of(context).textTheme.labelLarge,
                                 ),
                                 Text(lyrics),
@@ -2795,7 +2831,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                     mode: LaunchMode.externalApplication,
                                   ),
                                   child: Text(
-                                    ru ? 'Источник факта' : 'Fact reference',
+                                    ru ? 'Источник факта' : 'Fact reference'.tr,
                                   ),
                                 ),
                               if (Uri.tryParse(answer.source) case final Uri uri
@@ -2807,10 +2843,10 @@ class _PictureRoundState extends State<_PictureRound> {
                                   ),
                                   child: Text(
                                     widget.topic.isTest && answer.asset == null
-                                        ? (ru ? 'Источник' : 'Source')
+                                        ? (ru ? 'Источник' : 'Source'.tr)
                                         : (ru
                                               ? 'Источник и лицензия'
-                                              : 'Source and licence'),
+                                              : 'Source and licence'.tr),
                                   ),
                                 ),
                               if (Uri.tryParse(answer.licenseUrl)
@@ -2821,7 +2857,9 @@ class _PictureRoundState extends State<_PictureRound> {
                                     mode: LaunchMode.externalApplication,
                                   ),
                                   child: Text(
-                                    ru ? 'Условия лицензии' : 'Licence terms',
+                                    ru
+                                        ? 'Условия лицензии'
+                                        : 'Licence terms'.tr,
                                   ),
                                 ),
                               if (_choosePicture &&
@@ -2834,7 +2872,7 @@ class _PictureRoundState extends State<_PictureRound> {
                                   title: Text(
                                     ru
                                         ? 'Источники остальных фото'
-                                        : 'Other image credits',
+                                        : 'Other image credits'.tr,
                                   ),
                                   children: [
                                     for (final name in question.options)
@@ -2884,7 +2922,7 @@ class _PictureRoundState extends State<_PictureRound> {
                             _index++;
                             _selected = null;
                           }),
-                          child: Text(ru ? 'Далее' : 'Next'),
+                          child: Text(ru ? 'Далее' : 'Next'.tr),
                         ),
                       ),
                     ),
@@ -2977,7 +3015,7 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
             content: Text(
               widget.ru
                   ? 'Не удалось включить запись'
-                  : 'Could not play this recording',
+                  : 'Could not play this recording'.tr,
             ),
           ),
         );
@@ -3014,7 +3052,7 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
           .clamp(0, duration.inMilliseconds)
           .toDouble();
       return Semantics(
-        label: widget.ru ? 'Проигрыватель фрагмента' : 'Excerpt player',
+        label: widget.ru ? 'Проигрыватель фрагмента' : 'Excerpt player'.tr,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -3030,13 +3068,13 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
                   ),
                   label: Text(
                     playing
-                        ? (widget.ru ? 'Пауза' : 'Pause')
-                        : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'),
+                        ? (widget.ru ? 'Пауза' : 'Pause'.tr)
+                        : (widget.ru ? 'Слушать фрагмент' : 'Play excerpt'.tr),
                   ),
                 ),
                 if (widget.onAutoplay != null)
                   FilterChip(
-                    label: Text(widget.ru ? 'Автозапуск' : 'Autoplay'),
+                    label: Text(widget.ru ? 'Автозапуск' : 'Autoplay'.tr),
                     selected: widget.autoplay,
                     onSelected: widget.onAutoplay,
                   ),
@@ -3053,7 +3091,9 @@ class _AudioExcerptPlayerState extends State<AudioExcerptPlayer> {
                       );
                     },
                     icon: const Icon(Icons.open_in_new_rounded),
-                    label: Text(widget.ru ? 'Полная запись' : 'Full recording'),
+                    label: Text(
+                      widget.ru ? 'Полная запись' : 'Full recording'.tr,
+                    ),
                   ),
               ],
             ),
@@ -3283,7 +3323,9 @@ Future<List<QuizChapter>> pictureChapters(
     for (final country in catalog['countries']) {
       final row = byCode[country['id']];
       if (row == null) continue;
-      final name = country[ru ? 'name_ru' : 'name_en'] as String;
+      final name = ru
+          ? country['name_ru'] as String
+          : (country['name_en'] as String).trName;
       sections[name] = switch ((row['region'], row['subregion'])) {
         ('Europe', 'Northern Europe' || 'Western Europe' || 'Eastern Europe') =>
           (
@@ -3331,25 +3373,25 @@ Future<List<QuizChapter>> pictureChapters(
           ? e.name
           : e.comparisonGroup];
   String subject(PictureEntry e) {
-    if (section(e) case final group?) return ru ? group.$1 : group.$2;
+    if (section(e) case final group?) return ru ? group.$1 : group.$2.tr;
     if (e.region.isNotEmpty)
       return e.region == 'ru'
-          ? (ru ? 'Россия' : 'Russia')
-          : (ru ? 'Мировая музыка' : 'World music');
+          ? (ru ? 'Россия' : 'Russia'.tr)
+          : (ru ? 'Мировая музыка' : 'World music'.tr);
     if (id == 'painters' || id == 'paintings') return '';
     return switch (e.comparisonGroup) {
-      'aria' => ru ? 'Арии' : 'Arias',
-      'work' => ru ? 'Произведения' : 'Works',
-      'gin' => ru ? 'Джин' : 'Gin',
-      'rum' => ru ? 'Ром' : 'Rum',
-      'vodka' => ru ? 'Водка' : 'Vodka',
-      'whiskey' => ru ? 'Виски' : 'Whiskey',
-      'cocktail' => ru ? 'Коктейли' : 'Cocktails',
-      'flower' => ru ? 'Цветы' : 'Flowers',
-      'culture' => ru ? 'Культура' : 'Culture',
-      'science' => ru ? 'Наука' : 'Science',
-      'public' => ru ? 'Общество' : 'Society',
-      'tv' => ru ? 'Телевидение' : 'TV',
+      'aria' => ru ? 'Арии' : 'Arias'.tr,
+      'work' => ru ? 'Произведения' : 'Works'.tr,
+      'gin' => ru ? 'Джин' : 'Gin'.tr,
+      'rum' => ru ? 'Ром' : 'Rum'.tr,
+      'vodka' => ru ? 'Водка' : 'Vodka'.tr,
+      'whiskey' => ru ? 'Виски' : 'Whiskey'.tr,
+      'cocktail' => ru ? 'Коктейли' : 'Cocktails'.tr,
+      'flower' => ru ? 'Цветы' : 'Flowers'.tr,
+      'culture' => ru ? 'Культура' : 'Culture'.tr,
+      'science' => ru ? 'Наука' : 'Science'.tr,
+      'public' => ru ? 'Общество' : 'Society'.tr,
+      'tv' => ru ? 'Телевидение' : 'TV'.tr,
       final g => g,
     };
   }
@@ -3366,7 +3408,7 @@ Future<List<QuizChapter>> pictureChapters(
     final span = years.isEmpty
         ? ''
         : chapterRange('${years.first}', '${years.last}');
-    String t(String a, String b) => ru ? a : b;
+    String t(String a, String b) => ru ? a : b.tr;
     final round = t('Раунд ${index + 1}', 'Round ${index + 1}');
     if (span.isNotEmpty) {
       final prefix = switch (id) {
@@ -3422,7 +3464,7 @@ Future<List<QuizChapter>> pictureChapters(
       'songPerformers' => t('Кто исполняет песню?', 'Name the performer'),
       _ =>
         groups.isEmpty
-            ? (ru ? topic.ru : topic.en)
+            ? (ru ? topic.ru : topic.en.tr)
             : groups.take(2).join(' · '),
     };
     return '$name · $round';

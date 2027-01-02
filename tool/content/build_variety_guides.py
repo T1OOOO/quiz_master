@@ -45,7 +45,7 @@ def build():
                             raise ValueError(f'{slug}: repeated sentence: {sentence}')
                         sentences.add(sentence)
                 source = urlsplit(row['source'])
-                if source.scheme != 'https' or not source.hostname or source.path in ('', '/', '/topic/food') or source.username or '/search' in source.path:
+                if source.scheme != 'https' or not source.hostname or source.path in ('', '/', '/topic/food') or source.username or ('/search' in source.path and not re.fullmatch(r'/art/collection/search/[0-9]+', source.path)):
                     raise ValueError(f"{slug}: use a direct source for {row['en']}")
                 pair = [row['ru'],row['en']]
                 aliases = set(map(norm, pair))

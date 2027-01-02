@@ -6,9 +6,10 @@ import 'map_interaction.dart';
 
 import 'quizipedia.dart';
 import 'waterways_models.dart';
+import 'ui_text.dart';
 
 String _t(BuildContext c, String en, String ru) =>
-    Localizations.localeOf(c).languageCode == 'ru' ? ru : en;
+    Localizations.localeOf(c).languageCode == 'ru' ? ru : en.tr;
 String _name(BuildContext c, WaterShape w) =>
     Localizations.localeOf(c).languageCode == 'ru' ? w.nameRu : w.nameEn;
 

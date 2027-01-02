@@ -1,34 +1,30 @@
 """Prepare an immutable Android web release and the small APK startup bundle."""
 
 import argparse
-import base64
 import hashlib
 import json
 import os
 import re
 import shutil
-import tarfile
 import tempfile
 from pathlib import Path
 
 ROOT_FILES = {
     "index.html", "main.dart.js", "flutter.js", "flutter_bootstrap.js",
     "startup.js", "startup.css", "favicon.png", "manifest.json",
-    "atlas-overview.webp", "version.json",
+    "atlas-overview.webp", "version.json", "vr.html", "vr.js",
 }
-PREFIXES = {"assets", "canvaskit", "icons", "flags", "app-libs"}
+PREFIXES = {"assets", "canvaskit", "icons", "flags", "maplibre"}
 REQUIRED = {
     "index.html", "main.dart.js", "flutter_bootstrap.js",
     "canvaskit/canvaskit.js", "canvaskit/canvaskit.wasm",
     "canvaskit/chromium/canvaskit.js", "canvaskit/chromium/canvaskit.wasm",
     "assets/AssetManifest.bin.json", "assets/FontManifest.json",
+    "maplibre/maplibre-gl.js", "maplibre/maplibre-gl.css", "vr.html", "vr.js",
 }
-MAPLIBRE_CDN = b"https://unpkg.com/maplibre-gl@6.4.1/dist/"
-MAPLIBRE_SHA512 = (
-    "KzxQKtfBu/pSz1C+yW1hNS9eyj2h2lC7ufdAi6/SEt177n3oAfDfmUmslR"
-    "fJdXY7ReAFBcnvwsqmiyoDhtA9GQ=="
-)
 MAX_FILE = 64 * 1024 * 1024
+# The published list gets an extra "object_store" key, so keep well under BundleManifest.MAX_JSON.
+MAX_JSON = 8 * 1024 * 1024 - 1024
 
 
 def allowed(path: str) -> bool:
@@ -44,7 +40,7 @@ def startup(path: str) -> bool:
     return (
         path in ROOT_FILES
         or path.startswith(("assets/AssetManifest.", "assets/FontManifest.", "assets/fonts/",
-                            "assets/packages/", "icons/", "canvaskit/", "app-libs/"))
+                            "assets/packages/", "icons/", "canvaskit/", "maplibre/"))
         or path in {
             "assets/NOTICES",
             "assets/assets/catalog.json",
@@ -78,7 +74,7 @@ def write_pointer(path: Path, value: dict) -> None:
         temp_path.unlink(missing_ok=True)
 
 
-def web_files(web: Path, maplibre: Path) -> dict[str, Path | bytes]:
+def web_files(web: Path) -> dict[str, Path | bytes]:
     files = {}
     for path in sorted(web.rglob("*")):
         rel = path.relative_to(web).as_posix()
@@ -101,22 +97,6 @@ def web_files(web: Path, maplibre: Path) -> dict[str, Path | bytes]:
             raise ValueError("Unexpected Flutter loader in this build")
         replacement = b'_flutter.loader.load({config:{canvasKitBaseUrl:"/canvaskit/"}});'
     files["flutter_bootstrap.js"] = bootstrap.replace(old_loader, replacement, 1)
-    for name in ("main.dart.js", "startup.js"):
-        data = (web / name).read_bytes()
-        if MAPLIBRE_CDN not in data:
-            raise ValueError(f"Pinned MapLibre source changed in {name}")
-        files[name] = data.replace(MAPLIBRE_CDN, b"/app-libs/")
-
-    digest = base64.b64encode(hashlib.sha512(maplibre.read_bytes()).digest()).decode()
-    if digest != MAPLIBRE_SHA512:
-        raise ValueError("MapLibre package checksum does not match")
-    with tarfile.open(maplibre, "r:gz") as archive:
-        for name in ("maplibre-gl.mjs", "maplibre-gl-shared.mjs",
-                     "maplibre-gl-worker.mjs", "maplibre-gl.css"):
-            with archive.extractfile(f"package/dist/{name}") as f:
-                files[f"app-libs/{name}"] = f.read()
-        with archive.extractfile("package/LICENSE.txt") as f:
-            files["app-libs/LICENSE"] = f.read()
     return files
 
 
@@ -153,7 +133,7 @@ def publish(channel: Path, build_id: str, generation: int,
             manifest = {"schema": 1, "build_id": build_id, "generation": generation, "files": files}
             if sum(f["size"] for f in files.values() if f["startup"]) > MAX_FILE:
                 raise ValueError("Startup bundle exceeds the Android download limit")
-            if len(json_bytes(manifest)) > 2 * 1024 * 1024:
+            if len(json_bytes(manifest)) > MAX_JSON:
                 raise ValueError("Manifest exceeds the Android download limit")
             incoming.rename(target)
             write_pointer(pointer, manifest)
@@ -180,7 +160,7 @@ def seed(destination: Path, channel: Path, manifest: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ("web", "maplibre", "channel"):
+    for option in ("web", "channel"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--seed", type=Path)
     parser.add_argument("--build-id", required=True)
@@ -188,7 +168,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.seed and args.seed.exists():
         parser.error("Choose a new output location for --seed")
-    manifest = publish(args.channel, args.build_id, args.generation, web_files(args.web, args.maplibre))
+    manifest = publish(args.channel, args.build_id, args.generation, web_files(args.web))
     if args.seed:
         seed(args.seed, args.channel, manifest)
     print(f"{args.build_id}: {len(manifest['files'])} files")

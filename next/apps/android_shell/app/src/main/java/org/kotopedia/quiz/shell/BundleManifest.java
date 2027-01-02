@@ -11,7 +11,7 @@ import org.json.JSONObject;
 
 final class BundleManifest {
     static final long MAX_FILE = 64L * 1024 * 1024;
-    static final int MAX_JSON = 2 * 1024 * 1024;
+    static final int MAX_JSON = 8 * 1024 * 1024;
     static final List<String> CORE = Collections.unmodifiableList(Arrays.asList(
             "index.html", "main.dart.js", "flutter_bootstrap.js",
             "canvaskit/canvaskit.js", "canvaskit/canvaskit.wasm",
@@ -20,9 +20,9 @@ final class BundleManifest {
     private static final List<String> ROOT_FILES = Arrays.asList(
             "index.html", "main.dart.js", "flutter.js", "flutter_bootstrap.js",
             "startup.js", "startup.css", "favicon.png", "manifest.json",
-            "atlas-overview.webp", "version.json");
+            "atlas-overview.webp", "version.json", "vr.html", "vr.js");
     private static final List<String> PREFIXES = Arrays.asList(
-            "assets", "canvaskit", "icons", "flags", "app-libs");
+            "assets", "canvaskit", "icons", "flags", "maplibre");
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]{0,79}");
     private static final Pattern SEGMENT = Pattern.compile("[A-Za-z0-9_@.-]+");
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{64}");

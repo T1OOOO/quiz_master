@@ -27,6 +27,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
+import 'package:maplibre_gl/maplibre_gl.dart'
+    show MapLibreJsSource, MapLibreMap;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -67,6 +69,9 @@ import 'knowledge_map/knowledge_map_page.dart';
 import 'knowledge_map/history_map.dart';
 import 'knowledge_map/atlas_view.dart';
 import 'cat_theme_art.dart';
+import 'category_labels.dart';
+import 'study_titles.dart';
+import 'ui_text.dart';
 
 part 'api_models.dart';
 part 'appearance.dart';
@@ -114,6 +119,14 @@ part 'feedback_admin.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runtime.reportBuild(const String.fromEnvironment('QM_BUILD_ID'));
+  if (kIsWeb) {
+    // The map engine ships with the app: the atlas must not depend on a
+    // third-party CDN being reachable.
+    MapLibreMap.webLibrarySource = MapLibreJsSource.urls(
+      scriptUrl: Uri.base.resolve('maplibre/maplibre-gl.js').toString(),
+      styleUrl: Uri.base.resolve('maplibre/maplibre-gl.css').toString(),
+    );
+  }
   SharedPreferences? prefs;
   try {
     prefs = await SharedPreferences.getInstance().timeout(
@@ -174,20 +187,23 @@ class _QuizAppState extends ConsumerState<QuizApp> {
       },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: _router,
-      builder: (_, child) => NotificationListener<OverscrollNotification>(
-        onNotification: (event) {
-          if (event.dragDetails != null &&
-              (!_lastBoundary.isRunning ||
-                  _lastBoundary.elapsedMilliseconds > 300)) {
-            _lastBoundary
-              ..reset()
-              ..start();
-            runtime.boundaryTick();
-          }
-          return false;
-        },
-        child: WebUpdateGate(child: child!),
-      ),
+      builder: (context, child) {
+        uiLanguage = Localizations.localeOf(context).languageCode;
+        return NotificationListener<OverscrollNotification>(
+          onNotification: (event) {
+            if (event.dragDetails != null &&
+                (!_lastBoundary.isRunning ||
+                    _lastBoundary.elapsedMilliseconds > 300)) {
+              _lastBoundary
+                ..reset()
+                ..start();
+              runtime.boundaryTick();
+            }
+            return false;
+          },
+          child: WebUpdateGate(child: child!),
+        );
+      },
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         // Answering flows remain scrollable, but their scroll indicators are
         // visual noise on both touch devices and desktop.
@@ -206,6 +222,7 @@ GoRouter createRouter({String initialLocation = '/'}) {
   final contentNavigator = GlobalKey<NavigatorState>();
   return GoRouter(
     initialLocation: initialLocation,
+    errorBuilder: (_, _) => const _MissingPage(),
     routes: [
       ShellRoute(
         builder: (context, state, child) => _MainNavigation(
@@ -362,10 +379,15 @@ GoRouter createRouter({String initialLocation = '/'}) {
           GoRoute(path: '/varieties', builder: (_, _) => const VarietyPage()),
           GoRoute(
             path: '/varieties/:kind/card/:number',
-            redirect: (_, s) =>
-                _varietyItems.any((i) => i.slug == s.pathParameters['kind'])
-                ? null
-                : '/varieties',
+            redirect: (_, s) {
+              final kind = s.pathParameters['kind'];
+              final item = _varietyItems
+                  .where((i) => i.slug == kind)
+                  .firstOrNull;
+              if (item == null) return '/varieties';
+              // These open cards over the gallery and have no page of their own.
+              return item.guideOnly ? '/varieties/$kind' : null;
+            },
             builder: (_, s) => _VarietyReader(
               item: _varietyItems.firstWhere(
                 (i) => i.slug == s.pathParameters['kind'],
@@ -568,6 +590,52 @@ GoRouter createRouter({String initialLocation = '/'}) {
   );
 }
 
+/// Shown for an address the app does not know, such as an outdated link.
+class _MissingPage extends StatelessWidget {
+  const _MissingPage();
+  @override
+  Widget build(BuildContext context) {
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    return Theme(
+      data: quizTheme(Brightness.dark),
+      child: Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.explore_off_outlined, size: 56),
+                  const SizedBox(height: 12),
+                  Text(
+                    ru ? 'Такой страницы нет' : 'There is no such page'.tr,
+                    textAlign: TextAlign.center,
+                    style: quizTheme(Brightness.dark).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    ru
+                        ? 'Возможно, ссылка устарела или в адресе опечатка.'
+                        : 'The link may be old or the address mistyped.'.tr,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    key: const Key('missing-page-home'),
+                    onPressed: () => context.go('/quizipedia'),
+                    child: Text(ru ? 'К темам' : 'To the topics'.tr),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _MainNavigation extends StatelessWidget {
   const _MainNavigation({
     required this.path,
@@ -624,8 +692,16 @@ class _MainNavigation extends StatelessWidget {
     };
     final sections = [
       ('/quizipedia', 'quizipedia/lesson-cat-globe', strings.uiTopics),
-      ('/study', 'quizipedia/lesson-cat-book', ru ? 'Библиотека' : 'Library'),
-      ('/varieties', 'quizipedia/lesson-cat-pasta', ru ? 'Виды' : 'Varieties'),
+      (
+        '/study',
+        'quizipedia/lesson-cat-book',
+        ru ? 'Библиотека' : 'Library'.tr,
+      ),
+      (
+        '/varieties',
+        'quizipedia/lesson-cat-pasta',
+        ru ? 'Виды' : 'Varieties'.tr,
+      ),
     ];
     Widget navigationArt(String art, double size) => ClipRRect(
       borderRadius: BorderRadius.circular(size * .28),
@@ -696,22 +772,22 @@ class _MainNavigation extends StatelessWidget {
                           (
                             '/atlases/anatomy',
                             'categories/cat-atlas/biology',
-                            ru ? 'Анатомия' : 'Anatomy',
+                            ru ? 'Анатомия' : 'Anatomy'.tr,
                           ),
                           (
                             '/play/greek-family',
                             'categories/cat-atlas/mythology',
-                            ru ? 'Боги\nДревней Греции' : 'Greek gods',
+                            ru ? 'Боги\nДревней Греции' : 'Greek gods'.tr,
                           ),
                           (
                             '/varieties/beef?trainer=1',
                             'quizipedia/lesson-cat-pan',
-                            ru ? 'Разделка' : 'Meat cuts',
+                            ru ? 'Разделка' : 'Meat cuts'.tr,
                           ),
                           (
                             '/atlases/elements',
                             'categories/cat-atlas/science',
-                            ru ? 'Элементы' : 'Elements',
+                            ru ? 'Элементы' : 'Elements'.tr,
                           ),
                         ])
                           Padding(
@@ -855,6 +931,12 @@ class AppScaffold extends ConsumerWidget {
           icon: const Icon(Icons.translate),
         ),
         IconButton(
+          tooltip: languageName(const Locale('tr')),
+          onPressed: () =>
+              ref.read(localeProvider.notifier).select(const Locale('tr')),
+          icon: const Icon(Icons.g_translate),
+        ),
+        IconButton(
           tooltip: AppLocalizations.of(context)!.lightTheme,
           onPressed: () =>
               ref.read(themeModeProvider.notifier).select(ThemeMode.light),
@@ -972,6 +1054,11 @@ class _QuestionCardState extends State<QuestionCard> {
   String? single;
   final multiple = <String>{};
   final text = TextEditingController();
+  // The selectable stem must not steal the first Tab stop from the answers.
+  final _stemFocus = FocusNode(
+    debugLabel: 'question stem',
+    skipTraversal: true,
+  );
   @override
   void initState() {
     super.initState();
@@ -990,6 +1077,7 @@ class _QuestionCardState extends State<QuestionCard> {
   @override
   void dispose() {
     text.dispose();
+    _stemFocus.dispose();
     super.dispose();
   }
 
@@ -1110,6 +1198,7 @@ class _QuestionCardState extends State<QuestionCard> {
               border: Border(bottom: BorderSide(color: glass.border)),
             ),
             child: SelectionArea(
+              focusNode: _stemFocus,
               child: MarkdownBody(
                 data: widget.question.stem,
                 imageBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -1206,11 +1295,11 @@ class _QuestionMedia extends StatelessWidget {
     final alt = media.alt?.trim();
     final russian = Localizations.localeOf(context).languageCode == 'ru';
     final label = alt == null || alt.isEmpty
-        ? (russian ? 'Изображение вопроса' : 'Question image')
+        ? (russian ? 'Изображение вопроса' : 'Question image'.tr)
         : alt;
     final unavailable = russian
         ? 'Изображение недоступно'
-        : 'Image unavailable';
+        : 'Image unavailable'.tr;
     return SizedBox(
       key: const Key('question-media'),
       height: 80,

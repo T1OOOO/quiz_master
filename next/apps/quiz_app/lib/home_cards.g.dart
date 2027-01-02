@@ -5,8 +5,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/geography-countries": [
     [
       "Как найти точку на глобусе",
-      "Part 1",
-      26,
+      "How to find a point on the globe",
+      25,
       2,
       "",
       "lesson-cat-coordinates.webp",
@@ -14,8 +14,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай город по координатам",
-      "Part 2",
-      26,
+      "Name the city by its coordinates",
+      25,
       2,
       "",
       "lesson-cat-cities.webp",
@@ -25,8 +25,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/geography-maps": [
     [
       "Читаем рельеф на карте",
-      "Part 1",
-      26,
+      "Reading relief on a map",
+      25,
       2,
       "",
       "tile-book-22.webp",
@@ -34,8 +34,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как измерить путь по карте",
-      "Part 2",
-      26,
+      "How to measure a route on a map",
+      25,
       2,
       "",
       "lesson-cat-map.webp",
@@ -45,8 +45,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/greek-mythology": [
     [
       "Кто есть кто на Олимпе",
-      "Part 1",
-      26,
+      "Who is who on Olympus",
+      25,
       2,
       "",
       "tile-history-1.webp",
@@ -54,8 +54,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как греки представляли начало мира",
-      "Part 2",
-      26,
+      "How the Greeks pictured the beginning",
+      25,
       2,
       "",
       "tile-history-2.webp",
@@ -65,8 +65,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/history": [
     [
       "Что случилось раньше?",
-      "Part 1",
-      26,
+      "Which came first?",
+      25,
       2,
       "",
       "lesson-clock.webp",
@@ -74,8 +74,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как определить век по дате",
-      "Part 2",
-      26,
+      "How to tell the century from a date",
+      25,
       2,
       "",
       "tile-book-43.webp",
@@ -85,8 +85,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/nature": [
     [
       "Что связывает обитателей экосистемы",
-      "Part 1",
-      26,
+      "What ties an ecosystem together",
+      25,
       2,
       "",
       "lesson-reef.webp",
@@ -94,8 +94,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "К какому классу относится животное?",
-      "Part 2",
-      26,
+      "Which class does the animal belong to?",
+      25,
       2,
       "",
       "tile-pet-14.webp",
@@ -105,8 +105,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/nature-evolution": [
     [
       "Как работает естественный отбор",
-      "Part 1",
-      26,
+      "How natural selection works",
+      25,
       2,
       "",
       "tile-lab-46.webp",
@@ -114,7 +114,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как меняется генофонд популяции",
-      "Part 2",
+      "How a gene pool changes",
       25,
       2,
       "",
@@ -125,7 +125,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-biology": [
     [
       "Как устроена двойная спираль ДНК",
-      "Part 1",
+      "How the double helix is built",
       26,
       2,
       "",
@@ -134,7 +134,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как клетка читает генетический код",
-      "Part 2",
+      "How a cell reads the genetic code",
       26,
       2,
       "",
@@ -145,7 +145,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-chemistry": [
     [
       "Из чего состоит атом",
-      "Part 1",
+      "What an atom is made of",
       25,
       2,
       "",
@@ -154,7 +154,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как определить заряд частицы",
-      "Part 2",
+      "How to work out a particle's charge",
       25,
       2,
       "",
@@ -165,7 +165,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-physics": [
     [
       "Как силы меняют движение тела",
-      "Part 1",
+      "How forces change motion",
       25,
       2,
       "",
@@ -174,7 +174,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Рассчитай ускорение",
-      "Part 2",
+      "Work out the acceleration",
       25,
       2,
       "",
@@ -185,8 +185,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-astronomy": [
     [
       "Как Луна обращается вокруг Земли",
-      "Part 1",
-      26,
+      "How the Moon orbits the Earth",
+      25,
       2,
       "",
       "tile-lab-7.webp",
@@ -194,8 +194,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Почему меняются фазы Луны",
-      "Part 2",
-      26,
+      "Why the Moon has phases",
+      25,
       2,
       "",
       "lesson-astronomy.webp",
@@ -205,7 +205,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-geology": [
     [
       "Как образуются горные породы",
-      "Part 1",
+      "How rocks form",
       25,
       2,
       "",
@@ -214,7 +214,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что скрыто под земной корой",
-      "Part 2",
+      "What lies beneath the crust",
       25,
       2,
       "",
@@ -225,7 +225,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/science-ecology": [
     [
       "Кто кого ест в природе",
-      "Part 1",
+      "Who eats whom in nature",
       26,
       2,
       "",
@@ -234,7 +234,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как среда влияет на численность вида",
-      "Part 2",
+      "How surroundings shape a population",
       25,
       2,
       "",
@@ -245,7 +245,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-phoneme": [
     [
       "Когда один звук меняет смысл",
-      "Part 1",
+      "When one sound changes the meaning",
       25,
       2,
       "",
@@ -254,7 +254,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем различаются согласные",
-      "Part 2",
+      "How consonants differ",
       25,
       2,
       "",
@@ -265,7 +265,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-morpheme": [
     [
       "Как устроено слово",
-      "Part 1",
+      "How a word is built",
       25,
       2,
       "",
@@ -274,7 +274,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Найди границы морфем",
-      "Part 2",
+      "Find where the morphemes meet",
       25,
       2,
       "",
@@ -285,7 +285,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-homonyms": [
     [
       "Одно слово с разными значениями",
-      "Part 1",
+      "One word, different meanings",
       25,
       2,
       "",
@@ -294,7 +294,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как различить омонимы в речи",
-      "Part 2",
+      "Telling homonyms apart in speech",
       25,
       2,
       "",
@@ -305,7 +305,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/terms-idiom": [
     [
       "Вспомни выражение по ситуации",
-      "Part 1",
+      "Recall the idiom for the situation",
       25,
       2,
       "",
@@ -314,7 +314,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что на самом деле значит эта фраза?",
-      "Part 2",
+      "What does this phrase really mean?",
       25,
       2,
       "",
@@ -325,7 +325,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/opera-carmen": [
     [
       "Кто поёт в опере «Кармен»?",
-      "Part 1",
+      "Who sings in \"Carmen\"?",
       25,
       2,
       "",
@@ -334,7 +334,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Герои «Кармен» и их выбор",
-      "Part 2",
+      "The characters of \"Carmen\" and their choices",
       25,
       2,
       "",
@@ -345,7 +345,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-apollo11": [
     [
       "Как «Аполлон-11» добрался до Луны",
-      "Part 1",
+      "How Apollo 11 reached the Moon",
       25,
       2,
       "",
@@ -354,7 +354,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Первые шаги человека на Луне",
-      "Part 2",
+      "The first steps on the Moon",
       25,
       2,
       "",
@@ -365,7 +365,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-voyager": [
     [
       "Куда отправились «Вояджеры»?",
-      "Part 1",
+      "Where did the Voyagers go?",
       25,
       2,
       "",
@@ -374,7 +374,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что увидели «Вояджеры» у планет-гигантов",
-      "Part 2",
+      "What the Voyagers saw at the giant planets",
       25,
       2,
       "",
@@ -385,7 +385,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-cassini": [
     [
       "Как «Гюйгенс» сел на Титан",
-      "Part 1",
+      "How Huygens landed on Titan",
       25,
       2,
       "",
@@ -394,7 +394,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что «Кассини» узнал о Сатурне",
-      "Part 2",
+      "What Cassini learned about Saturn",
       25,
       2,
       "",
@@ -405,7 +405,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mission-osiris": [
     [
       "Зачем лететь к астероиду Бенну?",
-      "Part 1",
+      "Why fly to the asteroid Bennu?",
       25,
       2,
       "",
@@ -414,7 +414,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как доставили грунт с астероида",
-      "Part 2",
+      "How the asteroid sample came home",
       25,
       2,
       "",
@@ -425,7 +425,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/cartoons-practice": [
     [
       "Кто создавал любимые мультфильмы?",
-      "Part 1",
+      "Who made our favourite cartoons?",
       25,
       2,
       "",
@@ -434,7 +434,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай мультфильм по его героям",
-      "Part 2",
+      "Name the cartoon by its characters",
       25,
       2,
       "",
@@ -445,7 +445,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/anime-practice": [
     [
       "Кто стоит за японской анимацией?",
-      "Part 1",
+      "Who stands behind Japanese animation?",
       25,
       2,
       "",
@@ -454,7 +454,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай аниме по персонажам",
-      "Part 2",
+      "Name the anime by its characters",
       25,
       2,
       "",
@@ -465,7 +465,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/games-practice": [
     [
       "Кто придумал эти видеоигры?",
-      "Part 1",
+      "Who came up with these video games?",
       25,
       2,
       "",
@@ -474,7 +474,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Из какой игры этот герой?",
-      "Part 2",
+      "Which game is this hero from?",
       25,
       2,
       "",
@@ -485,7 +485,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-cocktails-classics": [
     [
       "Как смешивают классические коктейли",
-      "Part 1",
+      "How classic cocktails are mixed",
       25,
       2,
       "",
@@ -494,7 +494,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Истории знаменитых коктейлей",
-      "Part 2",
+      "Stories of famous cocktails",
       25,
       2,
       "",
@@ -505,7 +505,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-drinks-world": [
     [
       "Что пьют в разных странах?",
-      "Part 1",
+      "What do different countries drink?",
       25,
       2,
       "",
@@ -514,7 +514,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Из чего заваривают напитки",
-      "Part 2",
+      "What drinks are brewed from",
       25,
       2,
       "",
@@ -525,7 +525,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-rare-plants": [
     [
       "Чем удивляют редкие растения",
-      "Part 1",
+      "What makes rare plants surprising",
       25,
       2,
       "",
@@ -534,7 +534,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как растения выживают на островах",
-      "Part 2",
+      "How plants survive on islands",
       25,
       2,
       "",
@@ -545,7 +545,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-sports-portraits": [
     [
       "Чем прославились звёзды спорта?",
-      "Part 1",
+      "What made these sports stars famous?",
       25,
       2,
       "",
@@ -554,7 +554,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Узнай чемпиона по достижению",
-      "Part 2",
+      "Name the champion by the achievement",
       25,
       2,
       "",
@@ -565,7 +565,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-world-dishes": [
     [
       "Из какой страны это блюдо?",
-      "Part 1",
+      "Which country is this dish from?",
       25,
       2,
       "",
@@ -574,7 +574,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как готовят национальные блюда",
-      "Part 2",
+      "How national dishes are cooked",
       25,
       2,
       "",
@@ -585,7 +585,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-acting-craft": [
     [
       "Как актёр готовится к роли",
-      "Part 1",
+      "How an actor prepares for a role",
       25,
       2,
       "",
@@ -594,7 +594,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как актёры работают перед микрофоном",
-      "Part 2",
+      "How actors work at the microphone",
       25,
       2,
       "",
@@ -605,7 +605,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-music-craft": [
     [
       "Как создают звук в студии",
-      "Part 1",
+      "How sound is made in the studio",
       25,
       2,
       "",
@@ -614,7 +614,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Из чего складывается мелодия",
-      "Part 2",
+      "What a melody is made of",
       25,
       2,
       "",
@@ -625,7 +625,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/study-film-craft": [
     [
       "Как монтаж создаёт иллюзию непрерывности",
-      "Part 1",
+      "How editing makes time look seamless",
       25,
       2,
       "",
@@ -634,7 +634,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что происходит на съёмочной площадке",
-      "Part 2",
+      "What happens on a film set",
       25,
       2,
       "",
@@ -642,10 +642,1225 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
       "За кулисами",
     ],
   ],
+  "study/library-etymology": [
+    [
+      "Что прячется в словах «робот» и «магазин»?",
+      "What hides inside \"robot\" and \"magazine\"?",
+      25,
+      2,
+      "",
+      "tile-book-3.webp",
+      "Откуда взялись слова",
+    ],
+    [
+      "Кто оставил имя в календаре и словаре?",
+      "Who left a name in the calendar and dictionary?",
+      25,
+      2,
+      "",
+      "tile-book-45.webp",
+      "Откуда взялись слова",
+    ],
+  ],
+  "study/library-codes": [
+    [
+      "Как прячут и разгадывают послания?",
+      "How are messages hidden and cracked?",
+      25,
+      2,
+      "",
+      "tile-book-18.webp",
+      "Шифры, коды и тайные знаки",
+    ],
+    [
+      "Как говорят флаги, точки и полоски?",
+      "What do flags, dots and dashes say?",
+      25,
+      2,
+      "",
+      "tile-history-13.webp",
+      "Шифры, коды и тайные знаки",
+    ],
+  ],
+  "study/library-ocean": [
+    [
+      "Что заставляет океан двигаться и звучать?",
+      "What makes the ocean move and sound?",
+      25,
+      2,
+      "",
+      "tile-life-21.webp",
+      "Океан: от прибоя до бездны",
+    ],
+    [
+      "Кто и как живёт в толще и на дне?",
+      "Who lives in the deep and how?",
+      25,
+      2,
+      "",
+      "tile-lab-43.webp",
+      "Океан: от прибоя до бездны",
+    ],
+  ],
+  "study/library-weather": [
+    [
+      "Что рисуют на небе вода, лёд и свет?",
+      "What do water, ice and light paint in the sky?",
+      25,
+      2,
+      "",
+      "tile-old-15.webp",
+      "Небо и погода: что над головой",
+    ],
+    [
+      "Что гонит ветер и как предсказать погоду?",
+      "What drives the wind, and how is weather forecast?",
+      25,
+      2,
+      "",
+      "tile-life-35.webp",
+      "Небо и погода: что над головой",
+    ],
+  ],
+  "study/library-money": [
+    [
+      "Что только не служило людям деньгами?",
+      "What have people used as money?",
+      25,
+      2,
+      "",
+      "tile-places-34.webp",
+      "Ракушки, монеты и векселя",
+    ],
+    [
+      "Как деньги стали бумагой и цифрой?",
+      "How did money turn into paper and digits?",
+      25,
+      2,
+      "",
+      "tile-places-11.webp",
+      "Ракушки, монеты и векселя",
+    ],
+  ],
+  "study/library-everyday": [
+    [
+      "Что прячут вещи на столе и в кармане?",
+      "What do things on the desk and in the pocket hide?",
+      25,
+      2,
+      "",
+      "tile-life-28.webp",
+      "Вещи, которые мы не замечаем",
+    ],
+    [
+      "Как устроен дом от мыла до часов?",
+      "How does a home work, from soap to clocks?",
+      25,
+      2,
+      "",
+      "tile-life-36.webp",
+      "Вещи, которые мы не замечаем",
+    ],
+  ],
+  "study/library-fashion": [
+    [
+      "Что диктовало людям силуэт?",
+      "What dictated the silhouette?",
+      25,
+      2,
+      "",
+      "tile-life-38.webp",
+      "От тоги до бикини",
+    ],
+    [
+      "О чём расскажут пуговица и клетка?",
+      "What can a button and a check tell us?",
+      25,
+      2,
+      "",
+      "tile-culture-10.webp",
+      "От тоги до бикини",
+    ],
+  ],
+  "study/library-festivals": [
+    [
+      "Как разные народы встречают обновление?",
+      "How do different peoples greet renewal?",
+      25,
+      2,
+      "",
+      "tile-xmas-29.webp",
+      "Праздники народов мира",
+    ],
+    [
+      "Чем согревают тёмные дни и вечера?",
+      "What warms the dark days and evenings?",
+      25,
+      2,
+      "",
+      "tile-xmas-30.webp",
+      "Праздники народов мира",
+    ],
+  ],
+  "study/library-maths": [
+    [
+      "Почему интуиция ошибается в вероятностях?",
+      "Why does intuition fail at probability?",
+      25,
+      2,
+      "",
+      "tile-book-49.webp",
+      "Числа, фигуры и подвохи",
+    ],
+    [
+      "Можно ли обойти все мосты по разу?",
+      "Can you cross every bridge just once?",
+      25,
+      2,
+      "",
+      "tile-places-14.webp",
+      "Числа, фигуры и подвохи",
+    ],
+  ],
+  "study/library-units": [
+    [
+      "Что прячется за метром и градусом?",
+      "What stands behind the metre and the degree?",
+      25,
+      2,
+      "",
+      "tile-geo-24.webp",
+      "Чем измеряют мир",
+    ],
+    [
+      "Как измерить поле, путь и час?",
+      "How do you measure a field, a road and an hour?",
+      25,
+      2,
+      "",
+      "tile-lab-8.webp",
+      "Чем измеряют мир",
+    ],
+  ],
+  "study/library-effects": [
+    [
+      "Где нас подводит собственная голова?",
+      "Where does our own mind trip us up?",
+      25,
+      2,
+      "",
+      "tile-book-39.webp",
+      "Эффект имени: законы и парадоксы",
+    ],
+    [
+      "Что скрывают кот, бритва и бабочка?",
+      "What do a cat, a razor and a butterfly hide?",
+      25,
+      2,
+      "",
+      "tile-lab-36.webp",
+      "Эффект имени: законы и парадоксы",
+    ],
+  ],
+  "study/library-body": [
+    [
+      "Почему мы зеваем и покрываемся мурашками?",
+      "Why do we yawn and get goosebumps?",
+      25,
+      2,
+      "",
+      "tile-lab-27.webp",
+      "Тело с сюрпризами",
+    ],
+    [
+      "Можно ли верить своим чувствам?",
+      "Can you trust your senses?",
+      25,
+      2,
+      "",
+      "tile-lab-23.webp",
+      "Тело с сюрпризами",
+    ],
+  ],
+  "study/library-theatre": [
+    [
+      "Что скрывается под масками разных стран?",
+      "What hides behind the world's masks?",
+      25,
+      2,
+      "",
+      "tile-culture-13.webp",
+      "Театр, цирк и куклы",
+    ],
+    [
+      "Как делают чудеса за кулисами и на манеже?",
+      "How are wonders made backstage and in the ring?",
+      25,
+      2,
+      "",
+      "tile-sound-4.webp",
+      "Театр, цирк и куклы",
+    ],
+  ],
+  "study/library-architecture": [
+    [
+      "Почему своды и башни не падают?",
+      "Why don't vaults and towers fall?",
+      25,
+      2,
+      "",
+      "tile-lab-48.webp",
+      "Как устроены здания",
+    ],
+    [
+      "Кто строит соборы, мосты и странные дома?",
+      "Who builds cathedrals, bridges and odd houses?",
+      25,
+      2,
+      "",
+      "tile-places-32.webp",
+      "Как устроены здания",
+    ],
+  ],
+  "study/library-photography": [
+    [
+      "Как удалось удержать картинку?",
+      "How did people manage to keep a picture?",
+      25,
+      2,
+      "",
+      "tile-life-30.webp",
+      "Пойманный свет",
+    ],
+    [
+      "Что камера видит лучше глаза?",
+      "What does a camera see better than the eye?",
+      25,
+      2,
+      "",
+      "tile-places-5.webp",
+      "Пойманный свет",
+    ],
+  ],
+  "study/library-colours": [
+    [
+      "Из чего художники добывали цвет?",
+      "Where did painters get their colours?",
+      25,
+      2,
+      "",
+      "tile-culture-40.webp",
+      "Откуда берётся цвет",
+    ],
+    [
+      "Почему мы видим именно так?",
+      "Why do we see the way we do?",
+      25,
+      2,
+      "",
+      "tile-culture-47.webp",
+      "Откуда берётся цвет",
+    ],
+  ],
+  "study/library-flight": [
+    [
+      "Как человек впервые оторвался от земли?",
+      "How did people first leave the ground?",
+      25,
+      2,
+      "",
+      "tile-nature-6.webp",
+      "Как люди научились летать",
+    ],
+    [
+      "Что помогает долететь и благополучно сесть?",
+      "What helps a flight arrive and land safely?",
+      25,
+      2,
+      "",
+      "tile-history-10.webp",
+      "Как люди научились летать",
+    ],
+  ],
+  "study/library-post": [
+    [
+      "Кто и как носил письма?",
+      "Who carried letters, and how?",
+      25,
+      2,
+      "",
+      "tile-book-17.webp",
+      "Письмо в пути",
+    ],
+    [
+      "Как весть обгоняла гонца?",
+      "How did news outrun the messenger?",
+      25,
+      2,
+      "",
+      "tile-lab-9.webp",
+      "Письмо в пути",
+    ],
+  ],
+  "study/library-medicine": [
+    [
+      "Как лечили до лаборатории?",
+      "How did people heal before laboratories?",
+      25,
+      2,
+      "",
+      "tile-lab-28.webp",
+      "Как лечили и чему научились",
+    ],
+    [
+      "Как врачи выследили невидимого врага?",
+      "How did doctors track down an unseen enemy?",
+      25,
+      2,
+      "",
+      "tile-lab-31.webp",
+      "Как лечили и чему научились",
+    ],
+  ],
+  "study/library-forensics": [
+    [
+      "Что расскажут палец, пуля и пятно?",
+      "What do a finger, a bullet and a stain reveal?",
+      25,
+      2,
+      "",
+      "tile-places-3.webp",
+      "Улики и сыщики",
+    ],
+    [
+      "Кто кого перехитрил?",
+      "Who outwitted whom?",
+      25,
+      2,
+      "",
+      "tile-lab-22.webp",
+      "Улики и сыщики",
+    ],
+  ],
+  "study/library-pirates": [
+    [
+      "Как жили под чёрным флагом?",
+      "What was life like under the black flag?",
+      25,
+      2,
+      "",
+      "tile-old-6.webp",
+      "Под чёрным флагом",
+    ],
+    [
+      "Чем спасались и чего боялись в море?",
+      "What saved sailors, and what scared them?",
+      25,
+      2,
+      "",
+      "tile-places-1.webp",
+      "Под чёрным флагом",
+    ],
+  ],
+  "study/library-knights": [
+    [
+      "Как взять замок и как удержать?",
+      "How do you take a castle, and hold it?",
+      25,
+      2,
+      "",
+      "tile-nature-26.webp",
+      "За крепостной стеной",
+    ],
+    [
+      "Как становились рыцарем и мастером?",
+      "How did one become a knight or a master?",
+      25,
+      2,
+      "",
+      "tile-history-9.webp",
+      "За крепостной стеной",
+    ],
+  ],
+  "study/library-egypt": [
+    [
+      "Как жили, ели и играли у Нила?",
+      "How did people live, eat and play by the Nile?",
+      25,
+      2,
+      "",
+      "tile-history-16.webp",
+      "Жизнь на берегах Нила",
+    ],
+    [
+      "Что скрывают пирамиды и гробницы?",
+      "What do pyramids and tombs hide?",
+      25,
+      2,
+      "",
+      "tile-old-8.webp",
+      "Жизнь на берегах Нила",
+    ],
+  ],
+  "study/library-minds": [
+    [
+      "Кто говорит, мастерит и хитрит?",
+      "Who talks, tinkers and tricks?",
+      25,
+      2,
+      "",
+      "tile-lab-41.webp",
+      "О чём думают звери",
+    ],
+    [
+      "Как звери не сбиваются с пути?",
+      "How do animals keep to their way?",
+      25,
+      2,
+      "",
+      "tile-nature-7.webp",
+      "О чём думают звери",
+    ],
+  ],
+  "study/library-dinosaurs": [
+    [
+      "Кто первым читал загадки древних костей?",
+      "Who first read the riddles of old bones?",
+      25,
+      2,
+      "",
+      "tile-culture-48.webp",
+      "Кости, камень и древние чудища",
+    ],
+    [
+      "Что хранят камень, смола и мерзлота?",
+      "What do stone, amber and permafrost keep?",
+      25,
+      2,
+      "",
+      "tile-movies-38.webp",
+      "Кости, камень и древние чудища",
+    ],
+  ],
+  "study/library-volcanoes": [
+    [
+      "Почему одни горы льют лаву, а другие рвутся?",
+      "Why do some mountains pour and others explode?",
+      25,
+      2,
+      "",
+      "tile-history-14.webp",
+      "Когда земля просыпается",
+    ],
+    [
+      "Что происходит, когда дрожит земля?",
+      "What happens when the ground shakes?",
+      25,
+      2,
+      "",
+      "tile-places-17.webp",
+      "Когда земля просыпается",
+    ],
+  ],
+  "study/library-extremes": [
+    [
+      "Кто живёт там, где темно или сухо?",
+      "Who lives where it is dark or dry?",
+      25,
+      2,
+      "",
+      "tile-pet-21.webp",
+      "Пещеры, пустыни и полюса",
+    ],
+    [
+      "Кто первым дошёл туда, где холодно?",
+      "Who first reached the cold places?",
+      25,
+      2,
+      "",
+      "tile-places-7.webp",
+      "Пещеры, пустыни и полюса",
+    ],
+  ],
+  "study/library-insects": [
+    [
+      "Как они растут, поют и летят?",
+      "How do they grow, sing and fly?",
+      25,
+      2,
+      "",
+      "tile-lab-42.webp",
+      "Шесть ног и восемь",
+    ],
+    [
+      "Кто прядёт, прыгает и обманывает?",
+      "Who spins, leaps and deceives?",
+      25,
+      2,
+      "",
+      "tile-pet-49.webp",
+      "Шесть ног и восемь",
+    ],
+  ],
+  "study/library-railways": [
+    [
+      "Как железная дорога училась ездить?",
+      "How did the railway learn to run?",
+      25,
+      2,
+      "",
+      "tile-lab-45.webp",
+      "По рельсам: от пара до магнита",
+    ],
+    [
+      "Что скрывают дальние и подземные пути?",
+      "What do long and underground lines hide?",
+      25,
+      2,
+      "",
+      "tile-places-36.webp",
+      "По рельсам: от пара до магнита",
+    ],
+  ],
+  "study/library-computers": [
+    [
+      "Кто научил колёса считать?",
+      "Who taught wheels to count?",
+      25,
+      2,
+      "",
+      "tile-movies-47.webp",
+      "Шестерни, биты и роботы",
+    ],
+    [
+      "Что умеют сети и роботы?",
+      "What can networks and robots do?",
+      25,
+      2,
+      "",
+      "tile-movies-51.webp",
+      "Шестерни, биты и роботы",
+    ],
+  ],
+  "study/library-illusions": [
+    [
+      "Что творит голова, пока мы спим?",
+      "What does the mind do while we sleep?",
+      25,
+      2,
+      "",
+      "tile-pet-31.webp",
+      "Когда чувства лукавят",
+    ],
+    [
+      "Можно ли верить своим глазам и ушам?",
+      "Can you trust your eyes and ears?",
+      25,
+      2,
+      "",
+      "tile-movies-40.webp",
+      "Когда чувства лукавят",
+    ],
+  ],
+  "study/library-toys": [
+    [
+      "Что скрывают доска, карты и кости?",
+      "What do boards, cards and dice hide?",
+      25,
+      2,
+      "",
+      "tile-pet-53.webp",
+      "Ход конём и прыжок пружинки",
+    ],
+    [
+      "Как устроены любимые игрушки?",
+      "How do favourite toys work?",
+      25,
+      2,
+      "",
+      "tile-book-35.webp",
+      "Ход конём и прыжок пружинки",
+    ],
+  ],
+  "study/library-books": [
+    [
+      "Как книгу копировали, печатали, запрещали?",
+      "How were books copied, printed and banned?",
+      25,
+      2,
+      "",
+      "tile-book-21.webp",
+      "Жизнь книги",
+    ],
+    [
+      "Кто пишет книги и кто их грызёт?",
+      "Who writes books, and who gnaws them?",
+      25,
+      2,
+      "",
+      "tile-book-26.webp",
+      "Жизнь книги",
+    ],
+  ],
+  "study/library-monsters": [
+    [
+      "Правда ли, что чудища где-то рядом?",
+      "Are there monsters somewhere nearby?",
+      25,
+      2,
+      "",
+      "tile-movies-44.webp",
+      "Чудища, приметы и домовые",
+    ],
+    [
+      "Кто живёт за печкой и что сулит беду?",
+      "Who lives behind the stove, and what brings bad luck?",
+      25,
+      2,
+      "",
+      "tile-movies-53.webp",
+      "Чудища, приметы и домовые",
+    ],
+  ],
+  "study/library-rome": [
+    [
+      "Как жил и мылся большой город?",
+      "How did a great city live and bathe?",
+      25,
+      2,
+      "",
+      "tile-places-13.webp",
+      "Один день в Древнем Риме",
+    ],
+    [
+      "Чем заняты солдат, боец и ученик?",
+      "What kept soldier, fighter and pupil busy?",
+      25,
+      2,
+      "",
+      "tile-movies-18.webp",
+      "Один день в Древнем Риме",
+    ],
+  ],
+  "study/library-vikings": [
+    [
+      "Куда и на чём ходили северяне?",
+      "Where did the Northmen sail, and in what?",
+      25,
+      2,
+      "",
+      "tile-nature-32.webp",
+      "Викинги: ладьи, руны и боги",
+    ],
+    [
+      "Во что верили, как судили и играли?",
+      "What did they believe, judge and play?",
+      25,
+      2,
+      "",
+      "tile-old-12.webp",
+      "Викинги: ладьи, руны и боги",
+    ],
+  ],
+  "study/fun-rebus": [
+    [
+      "Какое кино спряталось в смайликах?",
+      "Which movie is hiding in the emoji?",
+      20,
+      2,
+      "",
+      "tile-xmas-26.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-retold": [
+    [
+      "Что за кино пересказывает сосед?",
+      "Which movie is the neighbor describing?",
+      20,
+      2,
+      "",
+      "tile-xmas-22.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-songs": [
+    [
+      "Узнаете хит по протоколу?",
+      "Can you name a hit from the paperwork?",
+      20,
+      2,
+      "",
+      "tile-xmas-3.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-tales": [
+    [
+      "Кто повесил это объявление?",
+      "Who pinned up this notice?",
+      20,
+      2,
+      "",
+      "tile-xmas-27.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-table": [
+    [
+      "Кто тут опять всё доел?",
+      "Who has eaten everything again?",
+      20,
+      2,
+      "",
+      "tile-xmas-32.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-gifts": [
+    [
+      "Спасибо, а что это такое?",
+      "Thank you, but what is it?",
+      20,
+      2,
+      "",
+      "tile-xmas-24.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-santas": [
+    [
+      "Как прошла смена у Деда Мороза?",
+      "How was Santa's shift?",
+      20,
+      2,
+      "",
+      "tile-xmas-1.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-traditions": [
+    [
+      "Неужели кто-то правда так празднует?",
+      "Do people really celebrate like that?",
+      20,
+      2,
+      "",
+      "tile-xmas-28.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-animals": [
+    [
+      "Что у зверей на уме под бой курантов?",
+      "What are the animals up to tonight?",
+      20,
+      2,
+      "",
+      "tile-xmas-21.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-riddles": [
+    [
+      "Кто умнее после салата?",
+      "Who is still sharp after supper?",
+      20,
+      2,
+      "",
+      "tile-xmas-25.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-jobs": [
+    [
+      "Кто это так странно жалуется?",
+      "Who complains like that?",
+      20,
+      2,
+      "",
+      "tile-xmas-2.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-alien": [
+    [
+      "Чем это заняты эти земляне?",
+      "What on Earth are these earthlings doing?",
+      20,
+      2,
+      "",
+      "tile-xmas-4.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-things": [
+    [
+      "Кто из вещей сейчас жалуется?",
+      "Which household object is complaining?",
+      20,
+      2,
+      "",
+      "tile-xmas-5.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-heroes": [
+    [
+      "Кто это шумит в нашем подъезде?",
+      "Who is that in our stairwell?",
+      20,
+      2,
+      "",
+      "tile-xmas-6.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-support": [
+    [
+      "Кто это опять на первой линии?",
+      "Who is on hold this time?",
+      20,
+      2,
+      "",
+      "tile-xmas-8.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-proverbs": [
+    [
+      "Что там написано по-человечески?",
+      "Can you decode the memo?",
+      20,
+      2,
+      "",
+      "tile-xmas-11.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-sport": [
+    [
+      "За кого бабушка переживает сегодня?",
+      "Who is Grandma worrying about today?",
+      20,
+      2,
+      "",
+      "tile-xmas-12.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-reviews": [
+    [
+      "Кому поставили одну звезду?",
+      "Who just got one star?",
+      20,
+      2,
+      "",
+      "tile-xmas-16.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-body": [
+    [
+      "Кто взял слово первого января?",
+      "Who has the floor on New Year's Day?",
+      20,
+      2,
+      "",
+      "tile-xmas-18.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-yard": [
+    [
+      "Что они там делают во дворе?",
+      "What on earth are they doing out there?",
+      20,
+      2,
+      "",
+      "tile-xmas-20.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-memes": [
+    [
+      "Какой мем описывает внук?",
+      "Which meme is the grandkid describing?",
+      20,
+      2,
+      "",
+      "tile-fun-memes.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-pets": [
+    [
+      "Кто прославился в этом году?",
+      "Who became famous this year?",
+      20,
+      2,
+      "",
+      "tile-fun-pets.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-tracks": [
+    [
+      "Узнаете хит по пересказу?",
+      "Can you name a hit from a retelling?",
+      20,
+      2,
+      "",
+      "tile-fun-tracks.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-year": [
+    [
+      "Вы точно ничего не пропустили?",
+      "Sure you did not miss anything?",
+      20,
+      2,
+      "",
+      "tile-fun-year.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-macro": [
+    [
+      "Что это, если посмотреть в упор?",
+      "What is it, seen up close?",
+      20,
+      2,
+      "",
+      "tile-fun-macro.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-picto": [
+    [
+      "Что хотел нарисовать Гриша?",
+      "What did Grisha mean to draw?",
+      20,
+      2,
+      "",
+      "tile-fun-picto.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-ai": [
+    [
+      "Что опять натворил умный компьютер?",
+      "What has the clever computer done now?",
+      20,
+      2,
+      "",
+      "tile-fun-ai.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-ignobel": [
+    [
+      "Что же они там изучали?",
+      "So what were they studying?",
+      20,
+      2,
+      "",
+      "tile-fun-ignobel.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-weird": [
+    [
+      "Неужели такое и правда бывает?",
+      "Can this really be true?",
+      20,
+      2,
+      "",
+      "tile-fun-weird.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-words": [
+    [
+      "Что они хотели этим сказать?",
+      "What on earth do they mean?",
+      20,
+      2,
+      "",
+      "tile-fun-words.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-records": [
+    [
+      "За что в мире дают кубки?",
+      "What do people win trophies for?",
+      20,
+      2,
+      "",
+      "tile-fun-records.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-medic": [
+    [
+      "Что только не находят врачи?",
+      "What will doctors find next?",
+      20,
+      2,
+      "",
+      "tile-fun-medic.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-prompt": [
+    [
+      "Что же попросили нарисовать Гришу?",
+      "What was Grisha asked to draw?",
+      20,
+      2,
+      "",
+      "tile-fun-prompt.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-doodle": [
+    [
+      "Угадаете то, что не смогла нейросеть?",
+      "Can you beat the AI at these doodles?",
+      20,
+      2,
+      "",
+      "tile-fun-doodle.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-human": [
+    [
+      "Кто это придумал, люди или нейросеть?",
+      "Who came up with it, people or AI?",
+      20,
+      2,
+      "",
+      "tile-fun-human.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-robots": [
+    [
+      "Кому медаль, а кому розетку?",
+      "Who gets a medal and who gets a socket?",
+      20,
+      2,
+      "",
+      "tile-fun-robots.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-secret": [
+    [
+      "О чём проболтался сторож?",
+      "What did the guard blurt out?",
+      20,
+      2,
+      "",
+      "tile-fun-secret.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-mix": [
+    [
+      "Кто это вышел из лаборатории?",
+      "What just walked out of the lab?",
+      20,
+      2,
+      "",
+      "tile-fun-mix.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-zoom": [
+    [
+      "Что это профессор увидел в лупу?",
+      "What has the professor spotted?",
+      20,
+      2,
+      "",
+      "tile-fun-zoom.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-diary": [
+    [
+      "О ком это пишет его пушистость?",
+      "What is His Fluffiness writing about?",
+      20,
+      2,
+      "",
+      "tile-fun-diary.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-excuses": [
+    [
+      "Кто это оправдывается?",
+      "Who is making excuses?",
+      20,
+      2,
+      "",
+      "tile-fun-excuses.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-history": [
+    [
+      "Что тут вообще происходит?",
+      "What on earth is going on?",
+      20,
+      2,
+      "",
+      "tile-fun-history.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-manual": [
+    [
+      "Что мы делаем по этому регламенту?",
+      "What does this manual make us do?",
+      20,
+      2,
+      "",
+      "tile-fun-manual.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-fest": [
+    [
+      "Что они там такое празднуют?",
+      "What exactly are they celebrating?",
+      20,
+      2,
+      "",
+      "tile-fun-fest.webp",
+      "Весёлые квизы",
+    ],
+  ],
+  "study/fun-patents": [
+    [
+      "Кто и зачем это изобрёл?",
+      "Who invented this, and why?",
+      20,
+      2,
+      "",
+      "tile-fun-patents.webp",
+      "Весёлые квизы",
+    ],
+  ],
   "study/library-inventions": [
     [
       "Для чего нужен этот старинный прибор?",
-      "Part 1",
+      "What is this old instrument for?",
       25,
       2,
       "",
@@ -654,7 +1869,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как работали первые механизмы?",
-      "Part 2",
+      "How did the first machines work?",
       25,
       2,
       "",
@@ -665,7 +1880,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-art": [
     [
       "Что происходит на полотне?",
-      "Part 1",
+      "What is happening in the picture?",
       25,
       2,
       "",
@@ -674,7 +1889,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кому принадлежит эта картина?",
-      "Part 2",
+      "Who painted this picture?",
       25,
       2,
       "",
@@ -685,7 +1900,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-classics": [
     [
       "Как читать музыку по нотам",
-      "Part 1",
+      "How to read music from the page",
       25,
       2,
       "",
@@ -694,7 +1909,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто написал этот шедевр?",
-      "Part 2",
+      "Who wrote this masterpiece?",
       25,
       2,
       "",
@@ -705,8 +1920,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-songs": [
     [
       "Хиты шестидесятых и семидесятых",
-      "Part 1",
-      30,
+      "Hits of the sixties and seventies",
+      25,
       2,
       "",
       "tile-book-37.webp",
@@ -714,8 +1929,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "От поп-музыки восьмидесятых до стриминга",
-      "Part 2",
-      30,
+      "From eighties pop to streaming",
+      25,
       2,
       "",
       "tile-culture-26.webp",
@@ -725,7 +1940,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-film": [
     [
       "Почерк великих режиссёров",
-      "Part 1",
+      "The signature of great directors",
       25,
       2,
       "",
@@ -734,7 +1949,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Какой фильм вошёл в историю кино?",
-      "Part 2",
+      "Which film made cinema history?",
       25,
       2,
       "",
@@ -745,8 +1960,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-teams": [
     [
       "Кому достался европейский кубок?",
-      "Part 1",
-      28,
+      "Who won the European cup?",
+      25,
       2,
       "",
       "lesson-cat-football.webp",
@@ -754,8 +1969,8 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как устроены спортивные лиги США",
-      "Part 2",
-      27,
+      "How US sports leagues work",
+      25,
       2,
       "",
       "tile-life-2.webp",
@@ -765,7 +1980,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-salads": [
     [
       "Из чего делают знаменитые салаты?",
-      "Part 1",
+      "What goes into famous salads?",
       25,
       2,
       "",
@@ -774,7 +1989,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Откуда родом этот салат?",
-      "Part 2",
+      "Where does this salad come from?",
       25,
       2,
       "",
@@ -785,7 +2000,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-fruit": [
     [
       "Как узнать экзотический плод",
-      "Part 1",
+      "How to recognise an exotic fruit",
       25,
       2,
       "",
@@ -794,7 +2009,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что растёт на тропическом дереве?",
-      "Part 2",
+      "What grows on a tropical tree?",
       25,
       2,
       "",
@@ -805,7 +2020,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-dance": [
     [
       "Как различить стили парного танца",
-      "Part 1",
+      "Telling partner dances apart",
       25,
       2,
       "",
@@ -814,7 +2029,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как различить танцы народов мира?",
-      "Part 2",
+      "Telling folk dances apart",
       25,
       2,
       "",
@@ -825,7 +2040,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-tv": [
     [
       "Как устроены популярные телешоу",
-      "Part 1",
+      "How popular TV shows work",
       25,
       2,
       "",
@@ -834,7 +2049,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Какие передачи мы смотрели в детстве?",
-      "Part 2",
+      "Which programmes did we watch as children?",
       25,
       2,
       "",
@@ -845,7 +2060,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-sayings": [
     [
       "Какая пословица здесь к месту?",
-      "Part 1",
+      "Which proverb fits here?",
       25,
       2,
       "",
@@ -854,7 +2069,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Откуда эта крылатая фраза?",
-      "Part 2",
+      "Where does this famous phrase come from?",
       25,
       2,
       "",
@@ -865,7 +2080,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-poetry": [
     [
       "Узнай поэта по строчке",
-      "Part 1",
+      "Name the poet by the line",
       25,
       2,
       "",
@@ -874,7 +2089,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как поэты писали о природе",
-      "Part 2",
+      "How poets wrote about nature",
       25,
       2,
       "",
@@ -885,7 +2100,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-trials": [
     [
       "За что судили в прошлом?",
-      "Part 1",
+      "What were people tried for in the past?",
       25,
       2,
       "",
@@ -894,7 +2109,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Процессы, изменившие историю",
-      "Part 2",
+      "Trials that changed history",
       25,
       2,
       "",
@@ -905,7 +2120,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-leaders": [
     [
       "Каким правителям обязаны реформами?",
-      "Part 1",
+      "Which rulers brought in these reforms?",
       25,
       2,
       "",
@@ -914,7 +2129,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто добивался независимости?",
-      "Part 2",
+      "Who fought for independence?",
       25,
       2,
       "",
@@ -925,7 +2140,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-astronauts": [
     [
       "Пионеры советской космонавтики",
-      "Part 1",
+      "Pioneers of Soviet spaceflight",
       25,
       2,
       "",
@@ -934,7 +2149,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем прославились астронавты?",
-      "Part 2",
+      "What made these astronauts famous?",
       25,
       2,
       "",
@@ -945,7 +2160,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-serials": [
     [
       "Узнай сериал по главному герою",
-      "Part 1",
+      "Name the series by its hero",
       25,
       2,
       "",
@@ -954,7 +2169,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "В какой вселенной происходит действие?",
-      "Part 2",
+      "Which world is the story set in?",
       25,
       2,
       "",
@@ -965,7 +2180,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-arias": [
     [
       "Из какой оперы звучит ария?",
-      "Part 1",
+      "Which opera is this aria from?",
       25,
       2,
       "",
@@ -974,7 +2189,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Кто написал знаменитые итальянские арии?",
-      "Part 2",
+      "Who wrote the famous Italian arias?",
       25,
       2,
       "",
@@ -985,7 +2200,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-opera": [
     [
       "Что происходит за кулисами оперы",
-      "Part 1",
+      "What happens behind the scenes at the opera",
       25,
       2,
       "",
@@ -994,7 +2209,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как различить оперные голоса",
-      "Part 2",
+      "How to tell opera voices apart",
       25,
       2,
       "",
@@ -1005,7 +2220,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/library-musicals": [
     [
       "Узнай мюзикл по сюжету",
-      "Part 1",
+      "Name the musical by its plot",
       25,
       2,
       "",
@@ -1014,7 +2229,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что принесло славу Бродвею?",
-      "Part 2",
+      "What made Broadway famous?",
       25,
       2,
       "",
@@ -1025,7 +2240,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-world": [
     [
       "Как устроен мир вокруг нас",
-      "Part 1",
+      "How the world around us works",
       25,
       2,
       "",
@@ -1034,7 +2249,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как история оживает в кино и стихах?",
-      "Part 2",
+      "How does history come alive in film and verse?",
       25,
       2,
       "",
@@ -1045,7 +2260,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-lab": [
     [
       "От клетки до экосистемы",
-      "Part 1",
+      "From cell to ecosystem",
       25,
       2,
       "",
@@ -1054,7 +2269,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Почему это работает?",
-      "Part 2",
+      "Why does it work?",
       25,
       2,
       "",
@@ -1065,7 +2280,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-culture": [
     [
       "Что происходит на сцене?",
-      "Part 1",
+      "What is happening on stage?",
       25,
       2,
       "",
@@ -1074,7 +2289,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как рождается запись",
-      "Part 2",
+      "How a recording is born",
       25,
       2,
       "",
@@ -1085,7 +2300,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-travel": [
     [
       "Вокруг света за обеденным столом",
-      "Part 1",
+      "Around the world at the dinner table",
       25,
       2,
       "",
@@ -1094,7 +2309,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Что у нас в чашке?",
-      "Part 2",
+      "What is in our cup?",
       25,
       2,
       "",
@@ -1105,7 +2320,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-people": [
     [
       "Кто открыл неизведанное?",
-      "Part 1",
+      "Who discovered the unknown?",
       25,
       2,
       "",
@@ -1114,7 +2329,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Как решения меняли историю",
-      "Part 2",
+      "How decisions changed history",
       25,
       2,
       "",
@@ -1125,7 +2340,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/mix-words": [
     [
       "Когда слово меняет смысл",
-      "Part 1",
+      "When a word changes its meaning",
       25,
       2,
       "",
@@ -1134,7 +2349,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Путешествие по книжным мирам",
-      "Part 2",
+      "A journey through the worlds of books",
       25,
       2,
       "",
@@ -1145,7 +2360,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/chess-board-and-rules": [
     [
       "Как ходят шахматные фигуры",
-      "Part 1",
+      "How the chess pieces move",
       25,
       2,
       "",
@@ -1154,7 +2369,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Найди тактическую идею",
-      "Part 2",
+      "Find the tactical idea",
       25,
       2,
       "",
@@ -1165,7 +2380,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/logic-and-connections": [
     [
       "Что следует из условия?",
-      "Part 1",
+      "What follows from the condition?",
       26,
       2,
       "",
@@ -1174,7 +2389,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Можно ли доказать вывод?",
-      "Part 2",
+      "Can the conclusion be proved?",
       25,
       2,
       "",
@@ -1185,7 +2400,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "study/guinea-pigs": [
     [
       "Узнай морскую свинку по шерсти",
-      "Part 1",
+      "Name the guinea pig by its coat",
       25,
       2,
       "",
@@ -1194,7 +2409,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "Чем отличаются окрасы морских свинок?",
-      "Part 2",
+      "How do guinea pig colours differ?",
       25,
       2,
       "",
@@ -4029,7 +5244,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто обитает на суше?",
       "Land mammals",
-      24,
+      50,
       2,
       "",
       "media-thumb-animals-tiger.jpg",
@@ -4038,7 +5253,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Морские животные, рептилии и амфибии",
       "Marine animals, reptiles and amphibians",
-      14,
+      28,
       2,
       "",
       "media-thumb-animals-narwhal.jpg",
@@ -4112,9 +5327,18 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   ],
   "play/landmarks": [
     [
+      "Узнай дворец или замок по фото",
+      "Palaces, castles and theatres",
+      53,
+      1,
+      "",
+      "thumb-landmark-bran-castle.webp",
+      "Архитектура мира",
+    ],
+    [
       "Узнай памятник древности по фото",
       "Ancient sites and sacred places",
-      58,
+      81,
       1,
       "",
       "tile-pet-50.webp",
@@ -4122,11 +5346,11 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     ],
     [
       "В каком городе это построили?",
-      "Bridges, towers and palaces",
-      52,
+      "Bridges, towers and monuments",
+      61,
       1,
       "",
-      "preview-eiffel.webp",
+      "preview-landmarks.webp",
       "Архитектура мира",
     ],
   ],
@@ -4407,7 +5631,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем отличаются пельмени разных стран?",
       "Europe and the Middle East",
-      54,
+      55,
       2,
       "",
       "cover-dumplings.webp",
@@ -4418,7 +5642,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Салаты с мясом, рыбой и фруктами",
       "Meat, fish and fruit salads",
-      30,
+      54,
       2,
       "",
       "quiz-salads-lyonnaise.webp",
@@ -4427,7 +5651,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай овощной салат по фото",
       "Vegetables, greens and grains",
-      30,
+      54,
       2,
       "",
       "quiz-salads-pipirrana.webp",
@@ -4603,7 +5827,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Редкие копытные по фотографии",
       "Rare hoofed mammals",
-      22,
+      50,
       3,
       "",
       "rare-animal-black_rhinoceros-thumb.webp",
@@ -4612,7 +5836,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Какие птицы исчезают в дикой природе?",
       "Cranes, seabirds and birds of prey",
-      30,
+      60,
       3,
       "",
       "rare-animal-white_naped_crane-thumb.webp",
@@ -4621,7 +5845,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Попугаи и птицы островов",
       "Parrots and island birds",
-      27,
+      54,
       3,
       "",
       "rare-animal-blue_throated_macaw-thumb.webp",
@@ -4630,7 +5854,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Приматы и животные Австралии",
       "Primates and Australian animals",
-      27,
+      54,
       3,
       "",
       "media-thumb-animals-mountain_gorilla.jpg",
@@ -4639,7 +5863,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Рептилии, амфибии и беспозвоночные",
       "Reptiles, amphibians and invertebrates",
-      31,
+      63,
       3,
       "",
       "rare-animal-bog_turtle-thumb.webp",
@@ -4648,7 +5872,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Хищники и другие редкие звери",
       "Predators and other rare mammals",
-      23,
+      50,
       3,
       "",
       "rare-animal-black_footed_ferret-thumb.webp",
@@ -5147,7 +6371,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/organs": [
     [
       "Найди орган на модели человека",
-      "",
+      "Find the organ on the body model",
       6,
       2,
       "",
@@ -5158,7 +6382,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/bones": [
     [
       "Найди кость на скелете",
-      "",
+      "Find the bone on the skeleton",
       6,
       2,
       "",
@@ -5169,7 +6393,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/find": [
     [
       "Покажи страну на карте",
-      "",
+      "Point to the country on the map",
       10,
       2,
       "",
@@ -5180,7 +6404,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/outline": [
     [
       "Узнай страну по контуру",
-      "",
+      "Name the country by its outline",
       10,
       2,
       "",
@@ -5255,7 +6479,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "С какой страной связан этот человек?",
       "Connections",
-      2236,
+      6340,
       2,
       "links,president",
       "tile-food-13.webp",
@@ -5266,9 +6490,9 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В каком созвездии эта звезда?",
       "Stars",
-      2740,
+      239,
       2,
-      "stars",
+      "star_home",
       "tile-lab-4.webp",
       "Наблюдаем за небом",
     ],
@@ -5284,9 +6508,9 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что можно увидеть на ночном небе?",
       "Stargazing",
-      176,
+      352,
       2,
-      "astronomy_fact,explanation",
+      "astronomy_fact,facts",
       "tile-pet-24.webp",
       "Наблюдаем за небом",
     ],
@@ -5357,12 +6581,21 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
       "media-thumb-animals-snowy_owl.jpg",
       "Зоология",
     ],
+    [
+      "Что необычного в жизни животных?",
+      "Animal facts",
+      932,
+      2,
+      "facts",
+      "media-thumb-animals-red_panda.jpg",
+      "Зоология",
+    ],
   ],
   "play/fact-brands": [
     [
       "Откуда появился этот логотип?",
       "Logos and names",
-      81,
+      134,
       2,
       "former_names,logo_history,historical_project",
       "media-brands-adidas.png",
@@ -5371,28 +6604,37 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто основал компанию?",
       "Founders and owners",
-      232,
+      408,
       2,
       "founders,owner,ownership_note",
       "media-brands-apple.png",
       "История брендов",
     ],
     [
-      "Что выпускает этот бренд?",
+      "В какой стране появился бренд?",
       "Countries and sectors",
-      122,
+      202,
       2,
       "country,sector",
       "media-brands-bmw.png",
       "История брендов",
     ],
     [
-      "В какой стране появился бренд?",
+      "Когда появился этот бренд?",
       "Brand history",
-      184,
+      202,
       2,
-      "date_note,founded_year,facts",
+      "date_note,founded_year",
       "media-brands-lego.png",
+      "История брендов",
+    ],
+    [
+      "Какая история стоит за брендом?",
+      "Brand stories",
+      397,
+      2,
+      "facts",
+      "media-brands-nintendo.png",
       "История брендов",
     ],
   ],
@@ -5400,7 +6642,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Как различать музыкальные жанры?",
       "Music genres",
-      96,
+      215,
       2,
       "category",
       "tile-culture-24.webp",
@@ -5409,10 +6651,19 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай стиль музыки по описанию",
       "Examples",
-      192,
+      430,
       2,
       "description,example",
       "tile-food-3.webp",
+      "Стили музыки",
+    ],
+    [
+      "Что вы знаете о жанрах и инструментах?",
+      "Music facts",
+      357,
+      2,
+      "facts",
+      "tile-culture-24.webp",
       "Стили музыки",
     ],
   ],
@@ -5420,7 +6671,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда это произошло?",
       "Dates",
-      105,
+      199,
       2,
       "date",
       "tile-book-43.webp",
@@ -5429,10 +6680,19 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "К какой эпохе относится событие?",
       "Eras",
-      105,
+      199,
       2,
       "era",
       "tile-book-28.webp",
+      "Историческая хронология",
+    ],
+    [
+      "К чему привело это событие?",
+      "Causes and consequences",
+      304,
+      2,
+      "what,why,consequences",
+      "tile-history-3.webp",
       "Историческая хронология",
     ],
   ],
@@ -5440,7 +6700,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Что входит в рецепт?",
       "Ingredients and recipes",
-      155,
+      1740,
       2,
       "ingredients,steps,servings",
       "tile-food-24.webp",
@@ -5449,7 +6709,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Откуда пришло блюдо?",
       "Traditions",
-      92,
+      843,
       2,
       "category,classic_note,country,facts,origin,region,summary,variants",
       "tile-food-25.webp",
@@ -5460,7 +6720,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда жил этот человек?",
       "Biographies",
-      192,
+      950,
       2,
       "bio,born",
       "tile-life-31.webp",
@@ -5469,10 +6729,39 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Чем прославился этот человек?",
       "Works",
-      214,
+      1023,
       2,
       "credit_work_ids,roles",
       "tile-life-32.webp",
+      "Люди и их творчество",
+    ],
+    [
+      "Чем удивляет биография этого человека?",
+      "Life stories",
+      1425,
+      2,
+      "facts",
+      "tile-life-32.webp",
+      "Люди и их творчество",
+    ],
+  ],
+  "play/fact-notions": [
+    [
+      "Как узнать стиль с первого взгляда?",
+      "Spot the style",
+      190,
+      2,
+      "signs,summary",
+      "tile-culture-46.webp",
+      "Люди и их творчество",
+    ],
+    [
+      "Какое произведение сюда относится?",
+      "Works and stories",
+      451,
+      2,
+      "works,fact,when",
+      "tile-culture-50.webp",
       "Люди и их творчество",
     ],
   ],
@@ -5480,7 +6769,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Кто участвовал в создании произведения?",
       "Creators and cast",
-      116,
+      546,
       2,
       "creators,cast",
       "tile-movies-3.webp",
@@ -5489,9 +6778,18 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Когда появилось произведение?",
       "Types and dates",
-      206,
+      1168,
       2,
       "date,type",
+      "tile-culture-20.webp",
+      "Люди и их творчество",
+    ],
+    [
+      "О чём рассказывает это произведение?",
+      "Plots and facts",
+      1076,
+      2,
+      "summary,fact",
       "tile-culture-20.webp",
       "Люди и их творчество",
     ],
@@ -5500,7 +6798,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "В какой стране находится памятник?",
       "Cities and countries",
-      92,
+      268,
       2,
       "country,city",
       "lesson-cat-geo-landmarks.webp",
@@ -5509,29 +6807,126 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
     [
       "Узнай достопримечательность по фото",
       "Name the landmark",
-      46,
+      134,
       2,
       "explanation",
       "tile-places-27.webp",
+      "Путешествия по миру",
+    ],
+    [
+      "Какая история связана с этим местом?",
+      "Landmark stories",
+      402,
+      2,
+      "facts",
+      "landmark-chillon-castle.webp",
       "Путешествия по миру",
     ],
   ],
   "play/fact-greek": [
     [
       "Кто есть кто в греческих мифах?",
-      "",
-      211,
+      "Who is who in Greek myths?",
+      531,
       2,
       "",
       "tile-history-1.webp",
       "Верования народов мира",
     ],
   ],
+  "play/fact-norse": [
+    [
+      "Кто живёт в Асгарде и Ётунхейме?",
+      "Who lives in Asgard and Jotunheim?",
+      354,
+      2,
+      "",
+      "tile-old-14.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-egypt": [
+    [
+      "Как узнать египетского бога по голове?",
+      "How do you know an Egyptian god by the head?",
+      366,
+      2,
+      "",
+      "tile-history-18.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-mesopotamia": [
+    [
+      "Кто спустился в царство мёртвых?",
+      "Who went down to the land of the dead?",
+      268,
+      2,
+      "",
+      "tile-old-9.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-slavic": [
+    [
+      "Где прячется смерть Кощея?",
+      "Where is Koschei's death hidden?",
+      247,
+      2,
+      "",
+      "tile-places-35.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-celtic": [
+    [
+      "Кого боялись герои ирландских саг?",
+      "Whom did the heroes of Irish sagas fear?",
+      251,
+      2,
+      "",
+      "tile-old-11.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-japan": [
+    [
+      "Как боги выманили солнце из грота?",
+      "How did the gods lure the sun from the cave?",
+      250,
+      2,
+      "",
+      "tile-sound-15.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-india": [
+    [
+      "Кто держал гору в молочном океане?",
+      "Who held the mountain in the ocean of milk?",
+      293,
+      2,
+      "",
+      "tile-sound-13.webp",
+      "Верования народов мира",
+    ],
+  ],
+  "play/fact-mesoamerica": [
+    [
+      "Кто стал пятым солнцем ацтеков?",
+      "Who became the fifth sun of the Aztecs?",
+      283,
+      2,
+      "",
+      "tile-nature-37.webp",
+      "Верования народов мира",
+    ],
+  ],
   "play/fact-religions": [
     [
       "Как различить религиозные традиции?",
-      "",
-      93,
+      "How do religious traditions differ?",
+      295,
       2,
       "",
       "tile-old-2.webp",
@@ -5541,7 +6936,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-vascular": [
     [
       "Как кровь движется по сосудам?",
-      "",
+      "How does blood move through the vessels?",
       60,
       2,
       "",
@@ -5552,7 +6947,7 @@ const Map<String, List<List<Object>>> homeChapterIndex = {
   "play/fact-endocrine": [
     [
       "Какие железы вырабатывают гормоны?",
-      "",
+      "Which glands make hormones?",
       59,
       2,
       "",
@@ -5566,32 +6961,32 @@ const List<List<Object>> _studySummaries = [
     "geography-countries",
     "География и страны: как читать мир, а не зубрить пары",
     "География и страны",
-    52,
+    50,
   ],
   [
     "geography-maps",
     "Карты и навигация: читать рельеф, масштаб и направление",
     "География",
-    52,
+    50,
   ],
   [
     "greek-mythology",
     "Древнегреческая мифология: карта сюжетов, а не список имён",
     "Мифология/Греция",
-    52,
+    50,
   ],
-  ["history", "История: как собирать прошлое из следов", "История", 52],
-  ["nature", "Природа: связи, которые работают незаметно", "Природа", 52],
+  ["history", "История: как собирать прошлое из следов", "История", 50],
+  ["nature", "Природа: связи, которые работают незаметно", "Природа", 50],
   [
     "nature-evolution",
     "Эволюция: как меняются популяции и читается прошлое",
     "Природа",
-    51,
+    50,
   ],
   ["science-biology", "Как ДНК хранит информацию", "Биология", 52],
   ["science-chemistry", "Что определяет химический элемент", "Химия", 50],
   ["science-physics", "Как сила меняет скорость", "Физика", 50],
-  ["science-astronomy", "Почему Луна меняет форму на небе", "Астрономия", 52],
+  ["science-astronomy", "Почему Луна меняет форму на небе", "Астрономия", 50],
   ["science-geology", "Как образуются горные породы", "Геология", 50],
   ["science-ecology", "Как читать пищевую сеть", "Экология", 51],
   ["terms-phoneme", "Фонема и аллофон", "Языковые термины", 50],
@@ -5619,6 +7014,102 @@ const List<List<Object>> _studySummaries = [
   ["study-acting-craft", "Актёр на площадке", "Кино", 50],
   ["study-music-craft", "Музыка изнутри", "Музыка", 50],
   ["study-film-craft", "Как собирают фильм", "Кино", 50],
+  ["library-etymology", "Откуда взялись слова", "Происхождение слов", 50],
+  ["library-codes", "Шифры, коды и тайные знаки", "Шифры и знаки", 50],
+  ["library-ocean", "Океан: от прибоя до бездны", "Океан", 50],
+  ["library-weather", "Небо и погода: что над головой", "Погода", 50],
+  ["library-money", "Ракушки, монеты и векселя", "Деньги и торговля", 50],
+  ["library-everyday", "Вещи, которые мы не замечаем", "История вещей", 50],
+  ["library-fashion", "От тоги до бикини", "Мода", 50],
+  ["library-festivals", "Праздники народов мира", "Праздники", 50],
+  ["library-maths", "Числа, фигуры и подвохи", "Математика", 50],
+  ["library-units", "Чем измеряют мир", "Меры и единицы", 50],
+  [
+    "library-effects",
+    "Эффект имени: законы и парадоксы",
+    "Законы и парадоксы",
+    50,
+  ],
+  ["library-body", "Тело с сюрпризами", "Человек и тело", 50],
+  ["library-theatre", "Театр, цирк и куклы", "Театр и цирк", 50],
+  ["library-architecture", "Как устроены здания", "Архитектура", 50],
+  ["library-photography", "Пойманный свет", "Фотография", 50],
+  ["library-colours", "Откуда берётся цвет", "Цвет и краски", 50],
+  ["library-flight", "Как люди научились летать", "Авиация", 50],
+  ["library-post", "Письмо в пути", "Почта и связь", 50],
+  ["library-medicine", "Как лечили и чему научились", "История медицины", 50],
+  ["library-forensics", "Улики и сыщики", "Криминалистика", 50],
+  ["library-pirates", "Под чёрным флагом", "Пираты и мореплавание", 50],
+  ["library-knights", "За крепостной стеной", "Рыцари и замки", 50],
+  ["library-egypt", "Жизнь на берегах Нила", "Древний Египет", 50],
+  ["library-minds", "О чём думают звери", "Ум животных", 50],
+  [
+    "library-dinosaurs",
+    "Кости, камень и древние чудища",
+    "Динозавры и ископаемые",
+    50,
+  ],
+  [
+    "library-volcanoes",
+    "Когда земля просыпается",
+    "Вулканы и землетрясения",
+    50,
+  ],
+  ["library-extremes", "Пещеры, пустыни и полюса", "Пещеры, горы, полюса", 50],
+  ["library-insects", "Шесть ног и восемь", "Насекомые и пауки", 50],
+  ["library-railways", "По рельсам: от пара до магнита", "Железные дороги", 50],
+  ["library-computers", "Шестерни, биты и роботы", "Компьютеры и роботы", 50],
+  ["library-illusions", "Когда чувства лукавят", "Сны и иллюзии", 50],
+  ["library-toys", "Ход конём и прыжок пружинки", "Игры и игрушки", 50],
+  ["library-books", "Жизнь книги", "Жизнь книги", 50],
+  ["library-monsters", "Чудища, приметы и домовые", "Чудовища и приметы", 50],
+  ["library-rome", "Один день в Древнем Риме", "Древний Рим", 50],
+  ["library-vikings", "Викинги: ладьи, руны и боги", "Викинги", 50],
+  ["fun-rebus", "Кино из смайликов", "Новый Год", 20],
+  ["fun-retold", "Фильмы в пересказе соседа", "Новый Год", 20],
+  ["fun-songs", "Песни глазами зануды", "Новый Год", 20],
+  ["fun-tales", "Сказочные объявления", "Новый Год", 20],
+  ["fun-table", "Битва за последний мандарин", "Новый Год", 20],
+  ["fun-gifts", "Что это мне подарили?", "Новый Год", 20],
+  ["fun-santas", "Дед Мороз и коллеги", "Новый Год", 20],
+  ["fun-traditions", "Правда или кто-то перепраздновал?", "Новый Год", 20],
+  ["fun-animals", "Звери под ёлкой", "Новый Год", 20],
+  ["fun-riddles", "Загадки после курантов", "Новый Год", 20],
+  ["fun-jobs", "Кем он вообще работает?", "Новый Год", 20],
+  ["fun-alien", "Инопланетянин пишет домой", "Новый Год", 20],
+  ["fun-things", "Собрание домашних вещей", "Новый Год", 20],
+  ["fun-heroes", "Супергерои на каникулах", "Новый Год", 20],
+  ["fun-support", "Великие звонят в техподдержку", "Новый Год", 20],
+  ["fun-proverbs", "Поговорки для бухгалтерии", "Новый Год", 20],
+  ["fun-sport", "Спорт глазами бабушки", "Новый Год", 20],
+  ["fun-reviews", "Одна звезда из пяти", "Новый Год", 20],
+  ["fun-body", "Планёрка организма", "Новый Год", 20],
+  ["fun-yard", "Игры нашего двора", "Новый Год", 20],
+  ["fun-memes", "Мем для бабушки", "Новый Год", 20],
+  ["fun-pets", "Звёзды 2026: коты, мемы и звери", "Новый Год", 20],
+  ["fun-tracks", "Угадай трек без музыки", "Новый Год", 20],
+  ["fun-year", "Что это было в 2026-м?", "Новый Год", 20],
+  ["fun-macro", "Уткнулись носом", "Новый Год", 20],
+  ["fun-picto", "Ребусы робота Гриши", "Новый Год", 20],
+  ["fun-ai", "Нейросеть опять отличилась", "Новый Год", 20],
+  ["fun-ignobel", "Учёные, вы серьёзно?", "Новый Год", 20],
+  ["fun-weird", "Звучит как враньё", "Новый Год", 20],
+  ["fun-words", "Слово есть, перевода нет", "Новый Год", 20],
+  ["fun-records", "Мировой рекорд по ерунде", "Новый Год", 20],
+  ["fun-medic", "Доктор, только не смейтесь", "Новый Год", 20],
+  ["fun-prompt", "Угадай запрос", "Новый Год", 20],
+  ["fun-doodle", "Каракули, которые не узнал ИИ", "Новый Год", 20],
+  ["fun-human", "Человек или машина?", "Новый Год", 20],
+  ["fun-robots", "Олимпиада для роботов", "Новый Год", 20],
+  ["fun-secret", "Выведай пароль у робота", "Новый Год", 20],
+  ["fun-mix", "Кого скрестил профессор?", "Новый Год", 20],
+  ["fun-zoom", "Смайлик под микроскопом", "Новый Год", 20],
+  ["fun-diary", "Дневник домашнего кота", "Новый Год", 20],
+  ["fun-excuses", "Отмазка года", "Новый Год", 20],
+  ["fun-history", "История в голосовых", "Новый Год", 20],
+  ["fun-manual", "Инструкция без картинок", "Новый Год", 20],
+  ["fun-fest", "Праздник чего?!", "Новый Год", 20],
+  ["fun-patents", "Запатентовано всерьёз", "Новый Год", 20],
   ["library-inventions", "Музей необычных приборов", "История техники", 50],
   ["library-art", "Картины по деталям", "Живопись", 50],
   [
@@ -5627,9 +7118,9 @@ const List<List<Object>> _studySummaries = [
     "Классическая музыка",
     50,
   ],
-  ["library-songs", "Кто записал эту песню?", "Культовые песни", 60],
+  ["library-songs", "Кто записал эту песню?", "Культовые песни", 50],
   ["library-film", "Кино по сюжету и режиссёру", "Культовые фильмы", 50],
-  ["library-teams", "Клубы и их арены", "Команды и клубы", 55],
+  ["library-teams", "Клубы и их арены", "Команды и клубы", 50],
   ["library-salads", "Салаты мира", "Виды салатов", 50],
   ["library-fruit", "Необычные плоды", "Редкие фрукты", 50],
   ["library-dance", "Танцы от вальса до брейкинга", "Танцы", 50],

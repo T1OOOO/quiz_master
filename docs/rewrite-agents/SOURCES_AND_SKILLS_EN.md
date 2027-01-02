@@ -8,7 +8,7 @@ The kit contains **original focused `qm-*` skills**, not a vendored copy of thes
 
 | Role | Selected external skill/reference | Local Quiz skill and adaptation |
 |---|---|---|
-| Lead | [obra: subagent-driven-development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) | `qm-lead`: bounded briefs, model routing and independent review; adapt to disjoint parallel tracks and the existing hub/Beads |
+| Lead | [obra: subagent-driven-development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) | `qm-lead`: bounded briefs, model routing and independent review; adapt to disjoint parallel tracks and Beads |
 | Content/contracts | [obra: test-driven-development](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) plus Language Learner content contracts | `qm-contracts-content`: executable conversion/contract fixtures; no mechanical requirement for tests on documentation |
 | Backend | [samber: golang-testing](https://github.com/samber/cc-skills-golang/tree/main/skills/golang-testing) and [golang-error-handling](https://github.com/samber/cc-skills-golang/tree/main/skills/golang-error-handling) | `qm-go-backend`: behavior-based tests and error context; no mandatory gotests, oops, testify rewrite or nested audit team |
 | Flutter | [official Flutter architecture skill](https://github.com/flutter/agent-plugins/tree/main/skills/flutter-apply-architecture-best-practices) and [widget tests](https://github.com/flutter/agent-plugins/tree/main/skills/flutter-add-widget-test) | `qm-flutter`: separate UI/data concerns and test real interactions; retain approved Riverpod stack, not a borrowed DI framework |

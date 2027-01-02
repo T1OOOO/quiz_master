@@ -9,6 +9,8 @@ void main() {
         jsonDecode(File('assets/study/$name.json').readAsStringSync());
     final art = read('question-art');
     final images = art['questions'] as Map;
+    // Placeholder symbols are gone: every question has a real picture.
+    expect(art.containsKey('icons'), isFalse);
     final modules = [
       ...read('catalog')['modules'],
       for (final file in ['chess-practice', 'guinea-pigs', 'logic-practice'])
@@ -67,6 +69,12 @@ void main() {
           if (path != '')
             expect(File(path).existsSync(), isTrue, reason: '$id · $path');
         }
+        if (kind == 'photo' && visual.length > 2) {
+          expect(visual, hasLength(6), reason: id);
+          expect(visual[3], isNotEmpty, reason: id);
+          expect(Uri.parse(visual[4]).scheme, 'https', reason: id);
+          expect(Uri.parse(visual[5]).scheme, 'https', reason: id);
+        }
         if (kind == 'pair' || kind == 'coat') {
           expect(File(visual[1]).existsSync(), isTrue);
           if (kind == 'pair') {
@@ -91,7 +99,9 @@ void main() {
           if (visual.length > 4) {
             expect(visual, hasLength(8));
             expect(visual[5], isNotEmpty);
-            expect(Uri.parse(visual[7]).host, 'commons.wikimedia.org');
+            final source = Uri.parse(visual[7]);
+            expect(source.scheme, 'https', reason: id);
+            expect(source.host, isNotEmpty, reason: id);
             if (visual[6] != '') expect(Uri.parse(visual[6]).scheme, 'https');
           }
         }
@@ -104,5 +114,49 @@ void main() {
           .toSet(),
       seen,
     );
+  });
+
+  test('questions written around a photo show it during practice', () {
+    Map<String, dynamic> read(String name) =>
+        jsonDecode(File('assets/study/$name.json').readAsStringSync());
+    final images = read('question-art')['questions'] as Map;
+    final topics = {
+      for (final module in read('catalog')['modules'])
+        module['id'] as String: module['questions'] as List,
+    };
+    const minimum = {
+      'library-art': 44,
+      'library-teams': 42,
+      'library-fruit': 3,
+      'library-salads': 4,
+      'library-classics': 1,
+      'study-drinks-world': 50,
+      'study-rare-plants': 50,
+      'study-sports-portraits': 50,
+      'study-world-dishes': 50,
+    };
+    final pictured = <String, String>{};
+    for (final MapEntry(key: id, value: least) in minimum.entries) {
+      var shown = 0;
+      for (final row in topics[id]!) {
+        final visual = images[row['id']] as List;
+        // Credited atlas photos only illustrate the study guide.
+        if (visual.first != 'photo' || visual.length > 2) continue;
+        expect(row['illustration_asset'], visual[1], reason: row['id']);
+        pictured[row['text']] = visual[1];
+        shown++;
+      }
+      expect(shown, greaterThanOrEqualTo(least), reason: id);
+    }
+    // The mixed topics copy questions, so they must copy the picture too.
+    for (final MapEntry(key: id, value: rows) in topics.entries) {
+      if (!id.startsWith('mix-')) continue;
+      for (final row in rows) {
+        final path = pictured[row['text']];
+        if (path != null) {
+          expect(row['illustration_asset'], path, reason: row['id']);
+        }
+      }
+    }
   });
 }

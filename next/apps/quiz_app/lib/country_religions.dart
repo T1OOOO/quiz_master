@@ -5,12 +5,14 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'ui_text.dart';
+
 const countryReligionsAsset = 'assets/quizipedia/country_religions.json';
 
 class ReligionGroup {
   const ReligionGroup(this.nameEn, this.nameRu, this.searchTerms);
   final String nameEn, nameRu, searchTerms;
-  String name(bool ru) => ru ? nameRu : nameEn;
+  String name(bool ru) => ru ? nameRu : nameEn.tr;
 }
 
 const religionGroups = <String, ReligionGroup>{

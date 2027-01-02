@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'history_event_symbol.dart';
+import '../ui_text.dart';
 
 typedef HistoryPolityLabel = ({
   String name,
@@ -323,12 +324,12 @@ class _HistoryMapPinsState extends State<HistoryMapPins> {
                     : [
                         widget.russian
                             ? 'События рядом · $count'
-                            : 'Nearby events · $count',
+                            : uiText('Nearby events · {0}', [count]),
                         ...g.pins.take(3).map((p) => p.title),
                         if (count > 3)
                           widget.russian
                               ? 'И ещё ${count - 3}'
-                              : 'And ${count - 3} more',
+                              : uiText('And {0} more', [count - 3]),
                       ].join('\n');
                 return Semantics(
                   button: true,

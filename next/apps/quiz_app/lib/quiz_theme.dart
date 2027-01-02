@@ -137,6 +137,9 @@ ThemeData quizTheme(Brightness brightness) {
       indicatorColor: colors.secondaryContainer,
       labelType: NavigationRailLabelType.all,
     ),
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const BackGlyph(),
+    ),
     dividerTheme: DividerThemeData(color: colors.outlineVariant),
     dialogTheme: DialogThemeData(
       backgroundColor: glass.core,
@@ -194,4 +197,32 @@ class _InstantPages extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) => child;
+}
+
+/// The way back, drawn as a rimmed disc so it reads as a button at a glance.
+class BackGlyph extends StatelessWidget {
+  const BackGlyph({super.key, this.icon = Icons.arrow_back});
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SizedBox.square(
+      dimension: 24,
+      child: OverflowBox(
+        maxWidth: 36,
+        maxHeight: 36,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: colors.primary.withValues(alpha: .16),
+            border: Border.all(color: colors.primary, width: 1.6),
+          ),
+          child: SizedBox.square(
+            dimension: 36,
+            child: Icon(icon, size: 21, color: colors.primary),
+          ),
+        ),
+      ),
+    );
+  }
 }

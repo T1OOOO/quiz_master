@@ -19,11 +19,13 @@ class AlbumFrame extends StatelessWidget {
   final double zoom;
 
   static Future<List<MemoryImage>>? _images;
+  // Once loaded, frames are available synchronously, without a spinner.
+  static List<MemoryImage>? _ready;
   static Future<MemoryImage> source(int i) async =>
-      (await (_images ??= _read()))[i];
+      (_ready ?? await (_images ??= _read()))[i];
   static Future<List<MemoryImage>> _read() async {
     final data = await rootBundle.load('assets/quizipedia/frame.bin');
-    return [
+    return _ready = [
       for (final (start, count) in _spans)
         MemoryImage(
           Uint8List.view(data.buffer, data.offsetInBytes + start, count),
@@ -39,6 +41,7 @@ class AlbumFrame extends StatelessWidget {
         : Alignment((cell % 4) * 2 / 3 - 1, (cell ~/ 4) * .5 - 1);
     return FutureBuilder(
       future: _images ??= _read(),
+      initialData: _ready,
       builder: (context, snap) {
         if (snap.hasError) {
           _images = null;

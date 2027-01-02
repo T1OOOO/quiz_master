@@ -18,9 +18,8 @@ flutter build web --release --pwa-strategy none --dart-define=QM_API_BASE_URL=ht
 Pop-Location
 
 New-Item -ItemType Directory -Force .run/quiz-shell | Out-Null
-curl.exe -fS https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.4.1.tgz -o .run/quiz-shell/maplibre.tgz
 python next/apps/android_shell/bundle.py --web next/apps/quiz_app/build/web `
-  --maplibre .run/quiz-shell/maplibre.tgz --channel .run/quiz-shell/site/app-bundle `
+  --channel .run/quiz-shell/site/app-bundle `
   --seed .run/quiz-shell/seed/web --build-id quiz-android-1 --generation 1
 
 $seed = (Resolve-Path .run/quiz-shell/seed).Path

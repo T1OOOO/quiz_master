@@ -11,6 +11,7 @@ import 'atlas_media.dart';
 import 'fact_practice.dart';
 import 'fact_practice_models.dart';
 import 'anatomy_scene.dart';
+import 'ui_text.dart';
 
 const vascularAtlasAsset = 'assets/quizipedia/vascular_atlas.json';
 
@@ -35,9 +36,13 @@ class VascularRecord {
     required this.vascularClass,
     required this.circuits,
     required this.region,
+    required this.nameLa,
     required this.positionRu,
+    required this.positionEn,
     required this.functionRu,
+    required this.functionEn,
     required this.factRu,
+    required this.factEn,
     required this.sourceIds,
   });
   final String id,
@@ -45,9 +50,13 @@ class VascularRecord {
       nameEn,
       vascularClass,
       region,
+      nameLa,
       positionRu,
+      positionEn,
       functionRu,
-      factRu;
+      functionEn,
+      factRu,
+      factEn;
   final List<String> circuits, sourceIds;
   factory VascularRecord.fromJson(Map<String, dynamic> row) {
     final facts = row['facts'];
@@ -69,12 +78,16 @@ class VascularRecord {
       id: _string(row, 'id'),
       nameRu: _string(row, 'name_ru'),
       nameEn: _string(row, 'name_en'),
+      nameLa: _string(row, 'name_la'),
       vascularClass: vascularClass,
       circuits: classes,
       region: region,
       positionRu: _string(row, 'position_ru'),
+      positionEn: _string(row, 'position_en'),
       functionRu: _string(row, 'function_ru'),
+      functionEn: _string(row, 'function_en'),
       factRu: _string(fact, 'text_ru'),
+      factEn: _string(fact, 'text_en'),
       sourceIds: _strings(row['source_ids']),
     );
   }
@@ -138,9 +151,25 @@ List<StudyFact> vascularStudyFacts(
   Map<String, VascularSource> sources = const {},
 ]) => [
   for (final record in records) ...[
-    _fact(record, sources, 'position', 'Расположение', record.positionRu),
-    _fact(record, sources, 'function', 'Роль', record.functionRu),
-    _fact(record, sources, 'fact', 'Факт', record.factRu),
+    for (final (field, ru, en, valueRu, valueEn) in [
+      (
+        'name_la',
+        'Латинское название',
+        'Latin name',
+        record.nameLa,
+        record.nameLa,
+      ),
+      (
+        'position',
+        'Расположение',
+        'Position',
+        record.positionRu,
+        record.positionEn,
+      ),
+      ('function', 'Роль', 'Role', record.functionRu, record.functionEn),
+      ('fact', 'Факт', 'Fact', record.factRu, record.factEn),
+    ])
+      _fact(record, sources, field, (ru, en), (valueRu, valueEn)),
   ],
 ];
 
@@ -148,8 +177,8 @@ StudyFact _fact(
   VascularRecord record,
   Map<String, VascularSource> sources,
   String field,
-  String label,
-  String value,
+  (String, String) label,
+  (String, String) value,
 ) => StudyFact(
   id: 'vascular:${record.id}:$field',
   scope: 'vascular',
@@ -157,10 +186,10 @@ StudyFact _fact(
   nameRu: record.nameRu,
   nameEn: record.nameEn,
   fieldPath: field,
-  fieldRu: label,
-  fieldEn: label,
-  valueRu: value,
-  valueEn: value,
+  fieldRu: label.$1,
+  fieldEn: label.$2,
+  valueRu: value.$1,
+  valueEn: value.$2,
   sources: [
     for (final id in record.sourceIds)
       if (sources[id] case final source?)
@@ -194,13 +223,21 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Основные сосуды')),
+    appBar: AppBar(
+      title: Text(localText(context, 'Основные сосуды', 'Major blood vessels')),
+    ),
     body: FutureBuilder<VascularAtlas>(
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const Center(
-            child: Text('Не удалось загрузить атлас сосудов.'),
+          return Center(
+            child: Text(
+              localText(
+                context,
+                'Не удалось загрузить атлас сосудов.',
+                'The vessel atlas could not load.',
+              ),
+            ),
           );
         }
         if (!snapshot.hasData) {
@@ -220,35 +257,53 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              'Учебный маршрут из ${atlas.records.length} крупных сосудов, не полный перечень сосудов человека.',
+              localText(
+                context,
+                'Учебный маршрут из ${atlas.records.length} крупных сосудов, не полный перечень сосудов человека.',
+                'A study route through ${atlas.records.length} large vessels, not a complete list of human vessels.',
+              ),
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 12),
             Text(
-              'Выберите область; схема упрощена и не задаёт точные точки сосудов.',
+              localText(
+                context,
+                'Выберите область; схема упрощена и не задаёт точные точки сосудов.',
+                'Choose a region; the diagram is simplified and does not mark exact vessel positions.',
+              ),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             AnatomyScene(
               asset: 'assets/quizipedia/vascular-display.png',
               aspectRatio: 500 / 1107,
-              markers: const [
-                AnatomySceneMarker(id: 'neck', label: 'Шея', x: .55, y: .17),
+              markers: [
+                AnatomySceneMarker(
+                  id: 'neck',
+                  label: localText(context, 'Шея', 'Neck'),
+                  x: .55,
+                  y: .17,
+                ),
                 AnatomySceneMarker(
                   id: 'thorax',
-                  label: 'Грудная клетка',
+                  label: localText(context, 'Грудная клетка', 'Chest'),
                   x: .55,
                   y: .28,
                 ),
                 AnatomySceneMarker(
                   id: 'abdomen',
-                  label: 'Живот',
+                  label: localText(context, 'Живот', 'Abdomen'),
                   x: .56,
                   y: .39,
                 ),
-                AnatomySceneMarker(id: 'pelvis', label: 'Таз', x: .56, y: .48),
+                AnatomySceneMarker(
+                  id: 'pelvis',
+                  label: localText(context, 'Таз', 'Pelvis'),
+                  x: .56,
+                  y: .48,
+                ),
                 AnatomySceneMarker(
                   id: 'lower_limb',
-                  label: 'Ноги',
+                  label: localText(context, 'Ноги', 'Legs'),
                   x: .47,
                   y: .68,
                 ),
@@ -260,19 +315,33 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
               ),
               onMarkerTap: (marker) =>
                   setState(() => _regionFilter = marker.id),
-              zoomInLabel: 'Увеличить',
-              zoomOutLabel: 'Уменьшить',
-              resetLabel: 'Вся схема',
-              creditLabel: 'Источник изображения',
-              hideMarkersLabel: 'Скрыть метки',
-              showMarkersLabel: 'Показать метки',
+              zoomInLabel: localText(context, 'Увеличить', 'Zoom in'),
+              zoomOutLabel: localText(context, 'Уменьшить', 'Zoom out'),
+              resetLabel: localText(context, 'Вся схема', 'Whole diagram'),
+              creditLabel: localText(
+                context,
+                'Источник изображения',
+                'Image source',
+              ),
+              hideMarkersLabel: localText(context, 'Скрыть метки', 'Hide pins'),
+              showMarkersLabel: localText(
+                context,
+                'Показать метки',
+                'Show pins',
+              ),
             ),
             if (_regionFilter != null)
               TextButton.icon(
                 key: const Key('vascular-region-reset'),
                 onPressed: () => setState(() => _regionFilter = null),
                 icon: const Icon(Icons.clear),
-                label: const Text('Показать все области'),
+                label: Text(
+                  localText(
+                    context,
+                    'Показать все области',
+                    'Show all regions',
+                  ),
+                ),
               ),
             const SizedBox(height: 12),
             _RouteDiagram(
@@ -286,25 +355,40 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
               key: const Key('vascular-search'),
               controller: _search,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                labelText: 'Найти сосуд',
+              decoration: InputDecoration(
+                labelText: localText(context, 'Найти сосуд', 'Find a vessel'),
                 prefixIcon: Icon(Icons.search),
               ),
             ),
             const SizedBox(height: 12),
             _FilterChips(
-              label: 'Тип',
-              values: const {'artery': 'Артерии', 'vein': 'Вены'},
+              label: localText(context, 'Тип', 'Type'),
+              values: {
+                'artery': localText(context, 'Артерии', 'Arteries'),
+                'vein': localText(context, 'Вены', 'Veins'),
+              },
               selected: _classFilter,
               onSelected: (value) => setState(() => _classFilter = value),
             ),
             const SizedBox(height: 8),
             _FilterChips(
-              label: 'Маршрут',
-              values: const {
-                'systemic': 'Большой круг',
-                'pulmonary': 'Малый круг',
-                'portal': 'Воротная система',
+              label: localText(context, 'Маршрут', 'Route'),
+              values: {
+                'systemic': localText(
+                  context,
+                  'Большой круг',
+                  'Systemic circuit',
+                ),
+                'pulmonary': localText(
+                  context,
+                  'Малый круг',
+                  'Pulmonary circuit',
+                ),
+                'portal': localText(
+                  context,
+                  'Воротная система',
+                  'Portal system',
+                ),
               },
               selected: _circuitFilter,
               onSelected: (value) => setState(() => _circuitFilter = value),
@@ -322,10 +406,22 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
                 ),
               ),
               icon: const Icon(Icons.fact_check_outlined),
-              label: Text('Тренировка · сосудов: ${records.length}'),
+              label: Text(
+                localText(
+                  context,
+                  'Тренировка · сосудов: ${records.length}',
+                  'Practice · vessels: ${records.length}',
+                ),
+              ),
             ),
             const SizedBox(height: 8),
-            Text('Найдено: ${records.length}'),
+            Text(
+              localText(
+                context,
+                'Найдено: ${records.length}',
+                'Found: ${records.length}',
+              ),
+            ),
             for (final record in records)
               Card(
                 child: ListTile(
@@ -338,9 +434,9 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
                         ? Colors.red.shade700
                         : Colors.blue.shade700,
                   ),
-                  title: Text(record.nameRu),
+                  title: Text(localText(context, record.nameRu, record.nameEn)),
                   subtitle: Text(
-                    '${_classLabel(record.vascularClass)} · ${record.circuits.map(_circuitLabel).join(', ')}',
+                    '${_classLabel(context, record.vascularClass)} · ${record.circuits.map((c) => _circuitLabel(context, c)).join(', ')}',
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => setState(() => _selected = record),
@@ -360,11 +456,13 @@ class _VascularAtlasPageState extends State<VascularAtlasPage> {
   );
 }
 
-String _classLabel(String value) => value == 'artery' ? 'Артерия' : 'Вена';
-String _circuitLabel(String value) => switch (value) {
-  'systemic' => 'Большой круг',
-  'pulmonary' => 'Малый круг',
-  _ => 'Воротная система',
+String _classLabel(BuildContext context, String value) => value == 'artery'
+    ? localText(context, 'Артерия', 'Artery')
+    : localText(context, 'Вена', 'Vein');
+String _circuitLabel(BuildContext context, String value) => switch (value) {
+  'systemic' => localText(context, 'Большой круг', 'Systemic circuit'),
+  'pulmonary' => localText(context, 'Малый круг', 'Pulmonary circuit'),
+  _ => localText(context, 'Воротная система', 'Portal system'),
 };
 
 class _FilterChips extends StatelessWidget {
@@ -384,7 +482,7 @@ class _FilterChips extends StatelessWidget {
     runSpacing: 8,
     children: [
       ChoiceChip(
-        label: Text('$label: все'),
+        label: Text(localText(context, '$label: все', '$label: all')),
         selected: selected == null,
         onSelected: (_) => onSelected(null),
       ),
@@ -404,7 +502,11 @@ class _RouteDiagram extends StatelessWidget {
   final void Function(String vascularClass, String circuit) onNode;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Маршруты большого и малого кругов кровообращения. Выберите группу сосудов.',
+    label: localText(
+      context,
+      'Маршруты большого и малого кругов кровообращения. Выберите группу сосудов.',
+      'Routes of the systemic and pulmonary circuits. Choose a group of vessels.',
+    ),
     child: Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -412,32 +514,48 @@ class _RouteDiagram extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Схема маршрутов',
+              localText(context, 'Схема маршрутов', 'Route diagram'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
             _RouteLine(
               key: const Key('vascular-route-systemic-veins'),
               color: Colors.blue,
-              label: 'Системные вены → правое сердце',
+              label: localText(
+                context,
+                'Системные вены › правое сердце',
+                'Systemic veins › right heart',
+              ),
               onTap: () => onNode('vein', 'systemic'),
             ),
             _RouteLine(
               key: const Key('vascular-route-pulmonary-arteries'),
               color: Colors.blue,
-              label: 'Лёгочный ствол → лёгочные артерии',
+              label: localText(
+                context,
+                'Лёгочный ствол › лёгочные артерии',
+                'Pulmonary trunk › pulmonary arteries',
+              ),
               onTap: () => onNode('artery', 'pulmonary'),
             ),
             _RouteLine(
               key: const Key('vascular-route-pulmonary-veins'),
               color: Colors.red,
-              label: 'Лёгочные вены → левое сердце',
+              label: localText(
+                context,
+                'Лёгочные вены › левое сердце',
+                'Pulmonary veins › left heart',
+              ),
               onTap: () => onNode('vein', 'pulmonary'),
             ),
             _RouteLine(
               key: const Key('vascular-route-systemic-arteries'),
               color: Colors.red,
-              label: 'Аорта → крупные артерии',
+              label: localText(
+                context,
+                'Аорта › крупные артерии',
+                'Aorta › large arteries',
+              ),
               onTap: () => onNode('artery', 'systemic'),
             ),
           ],
@@ -497,19 +615,19 @@ class _VesselDetails extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    record.nameRu,
+                    localText(context, record.nameRu, record.nameEn),
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Закрыть',
+                  tooltip: localText(context, 'Закрыть', 'Close'),
                   onPressed: onClose,
                   icon: const Icon(Icons.close),
                 ),
               ],
             ),
             Text(
-              '${_classLabel(record.vascularClass)} · ${record.circuits.map(_circuitLabel).join(', ')}',
+              '${_classLabel(context, record.vascularClass)} · ${record.circuits.map((c) => _circuitLabel(context, c)).join(', ')}',
             ),
             const SizedBox(height: 12),
             AtlasMedia(
@@ -518,9 +636,18 @@ class _VesselDetails extends StatelessWidget {
               hideWhenMissing: true,
             ),
             const SizedBox(height: 12),
-            _DetailRow('Расположение', record.positionRu),
-            _DetailRow('Роль', record.functionRu),
-            _DetailRow('Факт', record.factRu),
+            _DetailRow(
+              localText(context, 'Расположение', 'Position'),
+              localText(context, record.positionRu, record.positionEn),
+            ),
+            _DetailRow(
+              localText(context, 'Роль', 'Role'),
+              localText(context, record.functionRu, record.functionEn),
+            ),
+            _DetailRow(
+              localText(context, 'Факт', 'Fact'),
+              localText(context, record.factRu, record.factEn),
+            ),
             FutureBuilder<VascularAtlas>(
               future: atlas,
               builder: (context, snapshot) {

@@ -48,7 +48,7 @@ The earlier Go test run passed; an earlier Flutter test run hung and was interru
 
 ## 3. Team and model routing
 
-There are twelve logical roles, but **at most three spawned agents plus the lead** may be active. Usually use two implementers and reserve a slot for review. Roles are reused across waves, not twelve permanent conversations. Agent lifecycle is managed by Codex; durable communication uses the existing shared agent-hub (see `HUB_PROTOCOL_EN.md`).
+There are twelve logical roles, but **at most three spawned agents plus the lead** may be active. Usually use two implementers and reserve a slot for review. Roles are reused across waves, not twelve permanent conversations. Agent lifecycle is managed by Codex; durable communication uses Beads and the assigned reports.
 
 | Role / agent profile | Default model / effort | Main responsibility | Required skill set |
 |---|---|---|---|
@@ -121,9 +121,9 @@ These are proposed directories, not a requirement to generate empty scaffolding.
 | QA | Assigned tests/evidence paths only | Does not patch production code while verifying |
 | Reviewer | Read-only; returns review to lead | No edits, commits or fixes; lead stores verdict |
 | Mechanical | Exact file list only | Never overlaps another active writer |
-| Advisor | Assigned decision memo/report only; hub advice | Lead accepts proposals before they change scope or contracts |
+| Advisor | Assigned decision memo/report only | Lead accepts proposals before they change scope or contracts |
 | Quiz writer | A leased `next/content/drafts/<batch>/**` subtree | Content agent yields that subtree for the task; drafts cannot publish |
-| Fact checker | Assigned editorial report only; hub findings | Reads drafts and sources; does not edit the writer's batch |
+| Fact checker | Assigned editorial report only | Reads drafts and sources; does not edit the writer's batch |
 
 Shared Go manifests, Flutter pubspec/lock files, code generation, root CI and API contracts require a recorded owner. Other agents request the change from that owner. Nobody runs `git add .`, commits, rebases, pushes, stashes, cleans or changes branches while workers are editing. Lead integrates at a quiet boundary with workers stopped.
 
@@ -274,13 +274,13 @@ For missing context, provide the missing schema/file. For repeatable test failur
 ## 11. Lead execution loop and recovery
 
 1. Read applicable AGENTS instructions and run `bd onboard`. Capture existing dirty state and remote; preserve existing work.
-2. Read this plan once and `HUB_PROTOCOL_EN.md`. Read the lead hub inbox; create a short STATUS recovery file and Beads mapping. Use the actual Beads CLI help for version-specific commands. Use real Beads IDs for hub tasks, and reconcile both at every gate.
+2. Read this plan once; create a short STATUS recovery file and Beads mapping. Use the actual Beads CLI help for version-specific commands. Reconcile both at every gate.
 3. Choose ready tasks with disjoint ownership. Issue task packets from `TASK_PACKET_EN.md`, binding the source revision, contracts, exact paths and acceptance.
-4. Add/assign the ready task in the hub and dispatch explicitly named roles/models with minimum context. Workers take it with their own unique hub label. Workers never spawn their own teams. Record Codex identity, hub label and ownership before dispatch. Only accepted prerequisites are schedulable, even though the hub itself also permits done dependencies.
+4. Assign the ready task in Beads and dispatch explicitly named roles/models with minimum context. Workers never spawn their own teams. Record Codex identity and ownership before dispatch. Only accepted prerequisites are schedulable.
 5. While workers run, resolve upcoming contracts, prepare fixtures/review packets and inspect accepted integration. Do not duplicate their implementation.
-6. Collect the READY hub message/report, inspect actual changed/new files, freeze the reviewed paths and request independent review at the risk-appropriate model. Advice and creative content use directed hub messages and problem threads; a reviewer receives an explicit handoff.
+6. Collect the READY report, inspect actual changed/new files, freeze the reviewed paths and request independent review at the risk-appropriate model. Advice and creative content go through the assigned reports; a reviewer receives an explicit handoff.
 7. Route concrete findings to the owner. Re-review the changed scope; preserve already valid evidence. Never suppress a finding merely because the plan proposed the design.
-8. At a gate, stop writers, integrate and run required combined checks. After the real scoped commit exists, record hub done and the independent review/accept event, then update Beads/STATUS and post a hub sync. If a commit is blocked, keep READY with the blocker; never fabricate a commit to satisfy hub done. Claim completion only from inspected evidence.
+8. At a gate, stop writers, integrate and run required combined checks. After the real scoped commit exists, record the independent acceptance and update Beads/STATUS. If a commit is blocked, keep READY with the blocker; never fabricate a commit to close an issue. Claim completion only from inspected evidence.
 9. Follow applicable repository commit/sync/push rules for authorized new work, checking the exact staged diff. Do not include old report/issue changes accidentally or retry a previously denied publication under a new route. If external publication remains blocked, preserve the deliverable locally and report that the repository handoff gate is incomplete.
 10. Resume from Beads, STATUS and git/evidence, not conversation recollection. Do not re-dispatch completed tasks after compaction. Continue independent ready work around a real blocker.
 

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../ui_text.dart';
+
 const double historyPinTarget = 44;
 
 typedef HistoryEventPin = ({
@@ -39,14 +41,14 @@ bool historyEventMatchesCategory(Map event, String category) =>
 
 String historyEventCategoryLabel(String category, {required bool russian}) =>
     switch (category) {
-      'conflict' => russian ? 'Войны и договоры' : 'Wars & treaties',
-      'independence' => russian ? 'Независимость' : 'Independence',
-      'science' => russian ? 'Наука и культура' : 'Science & culture',
-      'exploration' => russian ? 'Экспедиции' : 'Expeditions',
-      'health' => russian ? 'Эпидемии и здоровье' : 'Health & epidemics',
-      'disaster' => russian ? 'Катастрофы' : 'Disasters',
-      'other' => russian ? 'Другое' : 'Other',
-      _ => russian ? 'Все события' : 'All events',
+      'conflict' => russian ? 'Войны и договоры' : 'Wars & treaties'.tr,
+      'independence' => russian ? 'Независимость' : 'Independence'.tr,
+      'science' => russian ? 'Наука и культура' : 'Science & culture'.tr,
+      'exploration' => russian ? 'Экспедиции' : 'Expeditions'.tr,
+      'health' => russian ? 'Эпидемии и здоровье' : 'Health & epidemics'.tr,
+      'disaster' => russian ? 'Катастрофы' : 'Disasters'.tr,
+      'other' => russian ? 'Другое' : 'Other'.tr,
+      _ => russian ? 'Все события' : 'All events'.tr,
     };
 
 class HistoryEventStyle {

@@ -9,9 +9,10 @@ import 'package:flutter/services.dart' show KeyUpEvent, LogicalKeyboardKey;
 
 import 'map_interaction.dart';
 import 'waterways_models.dart';
+import 'ui_text.dart';
 
 String _t(BuildContext context, String en, String ru) =>
-    Localizations.localeOf(context).languageCode == 'ru' ? ru : en;
+    Localizations.localeOf(context).languageCode == 'ru' ? ru : en.tr;
 
 class QuizipediaPoint {
   const QuizipediaPoint(this.x, this.y);
@@ -570,6 +571,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
               text: TextSpan(
                 text: widget.capitalLabels[id],
                 style: const TextStyle(
+                  fontFamily: 'Nunito',
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -950,7 +952,11 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
           final textPainter = TextPainter(
             text: TextSpan(
               text: selectedCapitalLabel,
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             textDirection: Directionality.of(context),
             textScaler: MediaQuery.textScalerOf(context),
@@ -1068,7 +1074,7 @@ class _QuizipediaWorldMapState extends State<QuizipediaWorldMap>
                 : _t(context, 'Choose an answer below', 'Выберите ответ ниже'))
           : (Localizations.localeOf(context).languageCode == 'ru'
                 ? selected.nameRu
-                : selected.nameEn);
+                : selected.nameEn.tr);
       // The map can be compact even on a tall phone page.  Its own bounds,
       // not the outer MediaQuery, decide whether a four-button vertical rail
       // would be clipped.
@@ -1748,6 +1754,7 @@ class _MapPainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
+            fontFamily: 'Nunito',
             color: dark ? Colors.white : const Color(0xff102a43),
             fontSize: 10 / sceneScale,
             fontWeight: id == selected ? FontWeight.w700 : FontWeight.w600,
@@ -1860,6 +1867,7 @@ class _MapPainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
+            fontFamily: 'Nunito',
             fontSize: 12 / sceneScale,
             fontWeight: FontWeight.bold,
           ),
@@ -1940,6 +1948,7 @@ void paintMapLabel(
     text: TextSpan(
       text: text,
       style: TextStyle(
+        fontFamily: 'Nunito',
         color: foreground,
         fontSize: 12,
         fontWeight: FontWeight.bold,

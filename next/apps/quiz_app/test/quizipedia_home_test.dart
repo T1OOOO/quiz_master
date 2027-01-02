@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/organ_atlas_models.dart';
 import 'package:quiz_app/quizipedia.dart';
@@ -189,6 +190,9 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ru'),
+        supportedLocales: const [Locale('ru'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: QuizipediaPage(
           simpleHome: true,
           bundle: _AnimalsBundle(json!),
@@ -211,7 +215,8 @@ void main() {
       expect(find.byType(TextField), findsOneWidget);
       expect(find.text('Найдено: $count'), findsOneWidget);
       expect(find.textContaining('Не удалось'), findsNothing);
-      await tester.pageBack();
+      // The Russian back button is not found by pageBack's English tooltip.
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
     }
   });
@@ -305,6 +310,34 @@ void main() {
       await tester.scrollUntilVisible(result, 140);
       expect(result, findsOneWidget);
     }
+  });
+
+  testWidgets('editorial home lists every atlas as a tile', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizipediaPage(simpleHome: true, onOpenMap: () {}, onExit: () {}),
+      ),
+    );
+    for (final id in [
+      'body',
+      'sky',
+      'history',
+      'landmarks',
+      'food',
+      'brands',
+      'religions',
+      'greek',
+      'people',
+    ]) {
+      final tile = find.byKey(Key('home-$id-atlas'));
+      expect(tile, findsOneWidget, reason: id);
+      await Scrollable.ensureVisible(tester.element(tile), alignment: .5);
+      await tester.pumpAndSettle();
+      expect(tile.hitTestable(), findsOneWidget, reason: id);
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('editorial home gives access to the full topic catalogue', (

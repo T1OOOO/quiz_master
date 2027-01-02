@@ -4,7 +4,7 @@ String _continent(PictureEntry e) => e.region == 'Americas'
     ? (e.comparisonGroup == 'South America' ? 'South America' : 'North America')
     : e.region;
 String _continentTitle(String key, bool ru) => key.isEmpty
-    ? (ru ? 'Все' : 'All')
+    ? (ru ? 'Все' : 'All'.tr)
     : !ru
     ? key
     : const {
@@ -88,7 +88,7 @@ class _CollectionRoundState extends State<_CollectionRound> {
               children: [
                 if (current == null) ...[
                   Text(
-                    ru ? 'Результат' : 'Result',
+                    ru ? 'Результат' : 'Result'.tr,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   Text(
@@ -102,7 +102,7 @@ class _CollectionRoundState extends State<_CollectionRound> {
                       chosen = null;
                       options = choices();
                     }),
-                    child: Text(ru ? 'Ещё раз' : 'Again'),
+                    child: Text(ru ? 'Ещё раз' : 'Again'.tr),
                   ),
                 ] else ...[
                   LinearProgressIndicator(value: (step + 1) / limit),
@@ -149,17 +149,17 @@ class _CollectionRoundState extends State<_CollectionRound> {
                         ? (widget.item.slug == 'cocktails'
                               ? (ru
                                     ? 'Какой это коктейль?'
-                                    : 'Which cocktail is this?')
+                                    : 'Which cocktail is this?'.tr)
                               : (ru
                                     ? (widget.item.slug == 'sauces'
                                           ? 'Какой это соус?'
                                           : 'Какое это блюдо?')
                                     : 'Which dish is this?'))
                         : widget.item.slug == 'flags'
-                        ? (ru ? 'Чей это флаг?' : 'Whose flag is this?')
+                        ? (ru ? 'Чей это флаг?' : 'Whose flag is this?'.tr)
                         : widget.item.slug == 'cars'
-                        ? (ru ? 'Какая это марка?' : 'Which make is this?')
-                        : (ru ? 'Что на фото?' : 'What is pictured?'),
+                        ? (ru ? 'Какая это марка?' : 'Which make is this?'.tr)
+                        : (ru ? 'Что на фото?' : 'What is pictured?'.tr),
                     style: Theme.of(context).textTheme.titleLarge,
                     textAlign: TextAlign.center,
                   ),
@@ -247,8 +247,8 @@ class _CollectionRoundState extends State<_CollectionRound> {
                         const SizedBox(height: 16),
                         Text(
                           (chosen == current
-                                  ? (ru ? 'Верно! ' : 'Correct! ')
-                                  : (ru ? 'Ответ — ' : 'Answer — ')) +
+                                  ? (ru ? 'Верно! ' : 'Correct! '.tr)
+                                  : (ru ? 'Ответ — ' : 'Answer — '.tr)) +
                               current.entry.name,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
@@ -265,8 +265,8 @@ class _CollectionRoundState extends State<_CollectionRound> {
                           },
                           child: Text(
                             step + 1 == limit
-                                ? (ru ? 'Итог' : 'Results')
-                                : (ru ? 'Дальше' : 'Next'),
+                                ? (ru ? 'Итог' : 'Results'.tr)
+                                : (ru ? 'Дальше' : 'Next'.tr),
                           ),
                         ),
                       ],

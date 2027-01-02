@@ -9,6 +9,6 @@ Focus on observable behavior: correct nonzero imported answer, forged-score reje
 
 Use Flutter integration tests/Dart MCP for app internals and the selected browser tool for visible Web flows. Inspect screenshots; do not merely generate them. A server test passing does not establish client behavior. Reuse fresh valid evidence on unchanged code rather than rerunning every suite for every handoff.
 
-When a check fails, preserve the first relevant error and a minimal reproduction. Read enough source to distinguish setup failure from a regression, then send a hub problem to the owner. Do not fix production code while acting as the independent verifier. Test additions need explicitly owned paths to avoid collisions with implementers.
+When a check fails, preserve the first relevant error and a minimal reproduction. Read enough source to distinguish setup failure from a regression, then report the problem to the owner through the lead. Do not fix production code while acting as the independent verifier. Test additions need explicitly owned paths to avoid collisions with implementers.
 
 If the specified task requires new design or broad debugging, request Terra or a narrower reproduction task; Luna is the default executor, not the final judge of distributed correctness.

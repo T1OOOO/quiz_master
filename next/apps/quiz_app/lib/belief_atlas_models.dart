@@ -2,6 +2,19 @@ import 'dart:math';
 
 const beliefAtlasAsset = 'assets/quizipedia/belief_atlas.json';
 
+const beliefSections = <String, (String, String)>{
+  'greek': ('Greek gods', 'Греческие боги'),
+  'norse': ('Norse gods', 'Скандинавские боги'),
+  'egypt': ('Egyptian gods', 'Боги Египта'),
+  'mesopotamia': ('Gods of Mesopotamia', 'Боги Месопотамии'),
+  'slavic': ('Slavic myths', 'Славянские мифы'),
+  'celtic': ('Celtic myths', 'Кельтские мифы'),
+  'japan': ('Japanese myths', 'Японские мифы'),
+  'india': ('Hindu gods and heroes', 'Боги и герои Индии'),
+  'mesoamerica': ('Aztec and Maya gods', 'Боги ацтеков и майя'),
+  'religions': ('Religions', 'Религии'),
+};
+
 String _string(Map<String, dynamic> row, String key, {bool empty = false}) {
   final value = row[key];
   if (value is! String || (!empty && value.trim().isEmpty)) {
@@ -92,6 +105,7 @@ class BeliefNode {
     required this.noteRu,
     required this.noteEn,
     required this.sourceIds,
+    this.genitiveRu = '',
   });
   final String id,
       section,
@@ -106,7 +120,8 @@ class BeliefNode {
       symbolsRu,
       symbolsEn,
       noteRu,
-      noteEn;
+      noteEn,
+      genitiveRu;
   final List<BeliefFact> facts;
   final List<String> sourceIds;
   factory BeliefNode.fromJson(Map<String, dynamic> r) => BeliefNode(
@@ -129,6 +144,7 @@ class BeliefNode {
     noteRu: _string(r, 'variant_note_ru', empty: true),
     noteEn: _string(r, 'variant_note_en', empty: true),
     sourceIds: _ids(r['source_ids'], 'node source'),
+    genitiveRu: r['genitive_ru'] as String? ?? '',
   );
 }
 
@@ -230,10 +246,8 @@ class BeliefAtlas {
         sourceIds.length != sources.length ||
         edgeIds.length != edges.length ||
         questionIds.length != questions.length ||
-        nodes.any((n) => n.section != 'greek' && n.section != 'religions') ||
-        questions.any(
-          (q) => q.section != 'greek' && q.section != 'religions',
-        )) {
+        nodes.any((n) => !beliefSections.containsKey(n.section)) ||
+        questions.any((q) => !beliefSections.containsKey(q.section))) {
       throw FormatException('unique ids/section');
     }
     bool refs(List<String> v) => v.every(sourceIds.contains);

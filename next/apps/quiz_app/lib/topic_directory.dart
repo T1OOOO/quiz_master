@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'ui_text.dart';
+
 typedef TopicLink = (String, IconData, String, String, String, String);
 
 class TopicDirectory extends StatelessWidget {
@@ -25,7 +27,7 @@ class TopicDirectory extends StatelessWidget {
     final thumbnailPixels = (56 * MediaQuery.devicePixelRatioOf(context))
         .ceil();
     return Scaffold(
-      appBar: AppBar(title: Text(russian ? title.$1 : title.$2)),
+      appBar: AppBar(title: Text(russian ? title.$1 : title.$2.tr)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -71,7 +73,7 @@ class TopicDirectory extends StatelessWidget {
                           child: Icon(icon),
                         ),
                       },
-                      title: Text(russian ? ru : en),
+                      title: Text(russian ? ru : en.tr),
                       subtitle: Text(russian ? detailRu : detailEn),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push(path),

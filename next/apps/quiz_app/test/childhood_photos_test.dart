@@ -104,6 +104,16 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Guess from a childhood photo'));
+      await tester.pump();
+      // The people index is a large real file; let its decoding finish.
+      final loading = find.byType(CircularProgressIndicator);
+      for (var i = 0; i < 50; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        if (loading.evaluate().isEmpty) break;
+      }
       await tester.pumpAndSettle();
 
       Finder asset(String name) => find.byWidgetPredicate(
@@ -122,16 +132,22 @@ void main() {
       final first = currentPerson();
       final adult = asset(first['adult']['asset'] as String);
       expect(adult, findsNothing);
-      expect(find.byType(OutlinedButton), findsNWidgets(4));
+      expect(find.byType(OutlinedButton), findsNWidgets(6));
       final correct = find.widgetWithText(
         OutlinedButton,
         first['name_en'] as String,
       );
       final wrong = find
-          .byWidgetPredicate(
-            (widget) =>
-                widget is OutlinedButton &&
-                (widget.child as Text?)?.data != first['name_en'],
+          .byElementPredicate(
+            (element) =>
+                element.widget is OutlinedButton &&
+                find
+                    .descendant(
+                      of: find.byElementPredicate((e) => e == element),
+                      matching: find.text(first['name_en'] as String),
+                    )
+                    .evaluate()
+                    .isEmpty,
           )
           .first;
       await tester.ensureVisible(wrong);
@@ -160,6 +176,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(secondCorrect);
       await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: secondCorrect,
+          matching: find.byIcon(Icons.check_circle_rounded),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Correct!'), findsOneWidget);
       expect(secondAdult, findsOneWidget);
     });

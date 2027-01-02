@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'glass.dart';
+import 'quiz_theme.dart' show BackGlyph;
+import 'ui_text.dart';
 
 class ContentsLayout extends StatefulWidget {
   const ContentsLayout({
@@ -51,7 +53,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
       final glass = Glass.of(context);
       final label = Localizations.localeOf(context).languageCode == 'ru'
           ? 'Оглавление'
-          : 'Contents';
+          : 'Contents'.tr;
       Widget panel(VoidCallback close) => SafeArea(
         child: Column(
           children: [
@@ -132,7 +134,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
                       onPressed: wide
                           ? (widget.onBack ?? () => context.pop())
                           : close,
-                      icon: const Icon(Icons.arrow_back_rounded),
+                      icon: const BackGlyph(icon: Icons.arrow_back_rounded),
                       label: Text(
                         MaterialLocalizations.of(context).backButtonTooltip,
                       ),

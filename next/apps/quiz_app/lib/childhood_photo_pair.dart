@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 class ChildhoodPhotoPairPage extends StatelessWidget {
   const ChildhoodPhotoPairPage({super.key, required this.entry});
 
@@ -30,8 +32,8 @@ class ChildhoodPhotoPairPage extends StatelessWidget {
                     runSpacing: 12,
                     children: [
                       for (final (key, title) in [
-                        ('child', ru ? 'В детстве' : 'Childhood'),
-                        ('adult', ru ? 'Во взрослом возрасте' : 'Adulthood'),
+                        ('child', ru ? 'В детстве' : 'Childhood'.tr),
+                        ('adult', ru ? 'Во взрослом возрасте' : 'Adulthood'.tr),
                       ])
                         SizedBox(
                           width: stack ? width : (width - 12) / 2,
