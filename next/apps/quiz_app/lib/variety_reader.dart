@@ -91,7 +91,7 @@ const _titlesEn = {
   'artists': 'Artists',
   'arms': 'Arms and armour',
   'masterworks': 'Books, plays and operas',
-  'aristocracy': 'British high society',
+  'aristocracy': 'Aristocracy and high society',
   'kitchenware': 'Kitchenware',
   'orders': 'Knightly and secret orders',
   'architecture': 'Architecture',

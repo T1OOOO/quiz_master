@@ -793,7 +793,7 @@ const turkishText = <String, String>{
   'Rocks': 'Kayaçlar',
   'Arms and armour': 'Silahlar ve zırhlar',
   'Books, plays and operas': 'Kitaplar, oyunlar ve operalar',
-  'British high society': 'İngiliz aristokrasisi',
+  'Aristocracy and high society': 'Aristokrasi ve sosyete',
   'Kitchenware': 'Mutfak gereçleri',
   'Knightly and secret orders': 'Şövalye ve gizli tarikatlar',
   'Colours and shades': 'Renkler ve tonlar',

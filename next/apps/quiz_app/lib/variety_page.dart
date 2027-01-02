@@ -1145,7 +1145,7 @@ const _varietyItems = <_VarietyItem>[
   ),
   _VarietyItem.guide(
     id: 'aristocracy',
-    title: 'Британская аристократия',
+    title: 'Аристократия и высший свет',
     description: 'Титулы, короны, балы, слуги и загородные дома',
     section: 'Люди',
     icon: Icons.diamond_outlined,
