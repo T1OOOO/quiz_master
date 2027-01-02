@@ -1241,8 +1241,8 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                         ),
                         fit: BoxFit.cover,
                         opacity: Theme.of(context).brightness == Brightness.dark
-                            ? .26
-                            : .16,
+                            ? .13
+                            : .1,
                       ),
                     ),
                     child: layout,

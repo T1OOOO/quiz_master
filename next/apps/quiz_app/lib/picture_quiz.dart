@@ -22,6 +22,7 @@ import 'animal_atlas.dart';
 import 'childhood_photo_pair.dart';
 import 'learning_topic.dart';
 import 'playable_counts.dart';
+import 'glass.dart';
 
 part 'landmark_reader.dart';
 
@@ -2031,12 +2032,14 @@ class _QuestionColumns extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       if (box.maxWidth < 840)
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [prompt, choices],
+        return GlassPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [prompt, choices],
+          ),
         );
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+      return GlassPanel(
+        padding: const EdgeInsets.all(18),
         child: Row(
           children: [
             Expanded(child: prompt),
@@ -2240,10 +2243,14 @@ class _PictureRoundState extends State<_PictureRound> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          Icons.emoji_events_rounded,
-                          size: 48,
-                          color: Theme.of(context).colorScheme.primary,
+                        ClipOval(
+                          child: Image.asset(
+                            'assets/categories/cat-atlas/${_score * 2 >= round.length ? 'holiday' : 'preparation'}.webp',
+                            width: 150,
+                            height: 150,
+                            cacheWidth: 450,
+                            excludeFromSemantics: true,
+                          ),
                         ),
                         const SizedBox(height: 8),
                         Text(
@@ -2611,7 +2618,8 @@ class _PictureRoundState extends State<_PictureRound> {
                                     return Wrap(
                                       spacing: 8,
                                       children: [
-                                        for (final option in question.options)
+                                        for (final (place, option)
+                                            in question.options.indexed)
                                           SizedBox(
                                             width: paired
                                                 ? (box.maxWidth - 8) / 2
@@ -2688,6 +2696,10 @@ class _PictureRoundState extends State<_PictureRound> {
                                                       ),
                                                 child: Row(
                                                   children: [
+                                                    if (!paired) ...[
+                                                      GlassLetter(place),
+                                                      const SizedBox(width: 12),
+                                                    ],
                                                     Expanded(
                                                       child: Text(option),
                                                     ),

@@ -1503,17 +1503,13 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     final topics = widget.simpleHome && widget.onOpenMap != null
         ? <String, (String, List<Widget>)>{}
         : _homeTopics(context);
-    final background = Theme.of(context).colorScheme.surface;
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         return Scaffold(
-          backgroundColor: background,
           appBar: AppBar(
             automaticallyImplyLeading: false,
             centerTitle: false,
-            backgroundColor: background,
-            scrolledUnderElevation: 0,
             title: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

@@ -859,7 +859,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final hasContents =
             current == null || sections.isNotEmpty || topicItems.isNotEmpty;
         final side = hasContents && box.maxWidth >= 660;
-        final available = box.maxWidth - (side ? 258 : 0);
+        final available = box.maxWidth - (side ? 270 : 0);
         final margin = max(16.0, (available - (overview ? 1240 : 1580)) / 2);
         final width = available - 2 * margin;
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
@@ -898,20 +898,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           Icons.interests_outlined,
           other,
         ));
-        String scene(IconData icon) =>
-            'assets/quizipedia/scene-${icon == Icons.palette_outlined
-                ? 'culture'
-                : icon == Icons.interests_outlined
-                ? 'studio'
-                : 'world'}.webp';
-        final backdrop = scene(
-          shelves
-              .firstWhere(
-                (s) => s.$3.contains(current),
-                orElse: () => shelves.last,
-              )
-              .$2,
-        );
         final offsets = <String, double>{};
         double preceding = 0;
         Widget shortcut(String topic, VoidCallback close) {
@@ -954,41 +940,47 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             expanded: overview ? null : _branch == topic,
             onTap: choose,
             excludeSemantics: true,
-            child: ListTile(
-              dense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-              leading: ClipRRect(
-                borderRadius: BorderRadius.circular(9),
-                child: Image.asset(
-                  catThemeArtAsset(topic),
-                  width: 32,
-                  height: 32,
-                  fit: BoxFit.contain,
-                  cacheWidth: 80,
-                ),
-              ),
-              title: Text(
-                label(topic),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('$n'),
-                  Icon(
-                    overview
-                        ? Icons.arrow_downward_rounded
-                        : _branch == topic
-                        ? Icons.expand_less
-                        : Icons.expand_more,
-                    size: 18,
+            child: _ContentsRow(
+              child: ListTile(
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(9),
+                  child: ColoredBox(
+                    color: const Color(0xff12243b),
+                    child: Image.asset(
+                      catThemeArtAsset(topic),
+                      width: 36,
+                      height: 36,
+                      fit: BoxFit.contain,
+                      cacheWidth: 108,
+                    ),
                   ),
-                ],
+                ),
+                title: Text(
+                  label(topic),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('$n'),
+                    Icon(
+                      overview
+                          ? Icons.arrow_downward_rounded
+                          : _branch == topic
+                          ? Icons.expand_less
+                          : Icons.expand_more,
+                      size: 18,
+                      color: colors.primary,
+                    ),
+                  ],
+                ),
+                onTap: choose,
               ),
-              onTap: choose,
             ),
           );
         }
@@ -1013,7 +1005,6 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                     },
                   ),
             filled: true,
-            fillColor: colors.surfaceContainerLow,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(18),
               borderSide: BorderSide.none,
@@ -1338,10 +1329,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             key: ValueKey(card.path),
             title: card.title,
             visitKey: _visitKeys(Uri.parse(card.path)).lastOrNull,
-            art: ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: _chapterCover(card),
-            ),
+            art: _chapterCover(card),
             details: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -1400,13 +1388,14 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             width,
           ) as SliverGridDelegateWithFixedCrossAxisCount;
           final columns = layout.crossAxisCount;
-          final w = (width - 12 * (columns - 1)) / columns;
-          final h = layout.mainAxisExtent! + 24;
-          final headings = <int, String>{};
+          final w = (width - 24 - 12 * (columns - 1)) / columns;
+          final h = layout.mainAxisExtent!;
+          final headings = <int, (String, int)>{};
           final firstHeaders = <int>{};
           final rows = <({String topic, List<_Leaf> cards})>[];
           final seen = <String>{};
-          final headingHeight = 32.0 + 46 * max(scale, 1.0);
+          final bar = 48.0 * max(scale, 1.0);
+          final headingHeight = 30 + bar;
           var offset = 0.0;
           for (final topic in categories) {
             final cards = <_Leaf>[];
@@ -1437,11 +1426,13 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
             firstHeaders.add(rows.length);
             final shelvesOfCards = _shelvesOfTen(cards);
             for (final batch in shelvesOfCards) {
-              headings[rows.length] =
-                  firstHeaders.contains(rows.length) &&
-                      label(topic) != batch.first.shelf
-                  ? '${label(topic)} · ${batch.first.shelf}'
-                  : batch.first.shelf;
+              headings[rows.length] = (
+                firstHeaders.contains(rows.length) &&
+                        label(topic) != batch.first.shelf
+                    ? '${label(topic)} · ${batch.first.shelf}'
+                    : batch.first.shelf,
+                batch.length,
+              );
               rows.add((topic: topic, cards: const <_Leaf>[]));
               offset += headingHeight;
               for (var i = 0; i < batch.length; i += columns) {
@@ -1468,66 +1459,73 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   itemBuilder: (context, i) {
                     final row = rows[i];
                     if (row.cards.isEmpty) {
-                      final icon = shelves
-                          .firstWhere(
-                            (s) => s.$3.contains(row.topic),
-                            orElse: () => shelves.last,
-                          )
-                          .$2;
+                      final (heading, count) = headings[i]!;
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              Image.asset(
-                                scene(icon),
-                                fit: BoxFit.cover,
-                                excludeFromSemantics: true,
-                              ),
-                              ColoredBox(
-                                color: const Color(0x99081830),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                  ),
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Semantics(
-                                      header: true,
-                                      child: Text(
-                                        headings[i]!,
-                                        key: ValueKey(
-                                          firstHeaders.contains(i)
-                                              ? 'shelf-${row.topic}'
-                                              : 'shelf-${row.topic}-$i',
+                        padding: const EdgeInsets.only(top: 18),
+                        child: GlassSlice(
+                          first: true,
+                          child: Align(
+                            alignment: Alignment.topCenter,
+                            child: SizedBox(
+                              height: bar,
+                              child: GlassHeader(
+                                title: Row(
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(9),
+                                      child: ColoredBox(
+                                        color: const Color(0xff12243b),
+                                        child: Image.asset(
+                                          catThemeArtAsset(row.topic),
+                                          width: 34,
+                                          height: 34,
+                                          cacheWidth: 102,
+                                          excludeFromSemantics: true,
                                         ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.titleMedium
-                                            ?.copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                            ),
                                       ),
                                     ),
-                                  ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Semantics(
+                                        header: true,
+                                        child: Text(
+                                          heading,
+                                          key: ValueKey(
+                                            firstHeaders.contains(i)
+                                                ? 'shelf-${row.topic}'
+                                                : 'shelf-${row.topic}-$i',
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(height: 1.1),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                  ],
                                 ),
+                                trailing: GlassCount('$count'),
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       );
                     }
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final (index, card) in row.cards.indexed) ...[
-                          if (index != 0) const SizedBox(width: 12),
-                          leafTile(card, w, h, true),
-                        ],
-                      ],
+                    return GlassSlice(
+                      last: i + 1 == rows.length || rows[i + 1].cards.isEmpty,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final (index, card) in row.cards.indexed) ...[
+                              if (index != 0) const SizedBox(width: 12),
+                              leafTile(card, w, h, true),
+                            ],
+                          ],
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -1565,36 +1563,37 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
                   width,
                 ) as SliverGridDelegateWithFixedCrossAxisCount;
                 final columns = layout.crossAxisCount;
-                final w = (width - 12 * (columns - 1)) / columns;
-                final heading = cards.first.shelf;
+                final w = (width - 24 - 12 * (columns - 1)) / columns;
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Text(
-                          heading,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
+                  padding: const EdgeInsets.only(bottom: 22),
+                  child: GlassPanel(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        GlassHeader(
+                          title: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Text(
+                              cards.first.shelf,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                          trailing: GlassCount('${cards.length}'),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              for (final card in cards)
+                                leafTile(card, w, layout.mainAxisExtent!, true),
+                            ],
                           ),
                         ),
-                      ),
-                      Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
-                        children: [
-                          for (final card in cards)
-                            leafTile(
-                              card,
-                              w,
-                              layout.mainAxisExtent! + 24,
-                              true,
-                            ),
-                        ],
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 );
               },
@@ -1721,220 +1720,235 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(margin, 12, margin, 12),
+              padding: EdgeInsets.fromLTRB(margin, 18, margin, 12),
               sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (packs.isLoading || modules.isLoading)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              strings.uiLoadingMoreTopics,
-                              style: theme.textTheme.bodySmall,
-                            ),
-                            const SizedBox(height: 6),
-                            LinearProgressIndicator(
-                              minHeight: 6,
-                              borderRadius: BorderRadius.circular(12),
-                              value: packs.hasValue || modules.hasValue
-                                  ? .5
-                                  : null,
-                            ),
-                          ],
-                        ),
-                      ),
-                    if (current != null)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          IconButton(
-                            tooltip: strings.uiAllTopics,
-                            icon: const Icon(Icons.arrow_back_rounded),
-                            onPressed: () => context.canPop()
-                                ? context.pop()
-                                : context.go('/quizipedia'),
-                          ),
-                          Expanded(child: header),
-                          if (switch (current) {
-                                'Спорт' => 'athletes',
-                                'Кино' => 'films',
-                                'Люди' => 'notablePeople',
-                                'Еда' || 'Гастрономия' => 'worldDishes',
-                                _ => null,
-                              }
-                              case final collection?)
-                            TextButton.icon(
-                              icon: const Icon(Icons.tune_rounded),
-                              label: Text(strings.uiTags),
-                              onPressed: () =>
-                                  open(catalogTagsRoute(collection)),
-                            ),
-                        ],
-                      ),
-                    if (current != null) const SizedBox(height: 6),
-                    if (current != null &&
-                        widget.atlasCards.isNotEmpty &&
-                        _query.trim().isEmpty &&
-                        selectedSection == null)
-                      _TopicAtlases(
-                        cards: widget.atlasCards,
-
-                        width: width,
-                        scale: scale,
-                      ),
-                    if (!overview && current == null) ...[
-                      header,
-                      const SizedBox(height: 8),
-                    ],
-                    if (current != null) const SizedBox(height: 10),
-                    if (!short || current != null) searchBox,
-                    if (compact) const MidnightBanner(),
-                    if (countryFilters.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        children: [
-                          for (final option in countryFilters)
-                            FilterChip(
-                              key: ValueKey('country-filter/$option'),
-                              label: Text(option),
-                              selected: option == filter,
-                              onSelected: (v) => setState(
-                                () => _countryFilter = v ? option : null,
+                child: GlassPanel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (packs.isLoading || modules.isLoading)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                strings.uiLoadingMoreTopics,
+                                style: theme.textTheme.bodySmall,
                               ),
-                            ),
-                        ],
-                      ),
-                    ],
-                    if (!overview) const SizedBox(height: 12),
-                    if (overview || (short && current == null)) ...[
-                      SizedBox(height: short ? 4 : 8),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: short
-                                ? searchBox
-                                : Text(
-                                    strings.uiChooseATopic,
-                                    style: theme.textTheme.titleLarge?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                          ),
-                          if (overview)
-                            IconButton(
-                              key: const Key('world-atlas-preview'),
-                              tooltip: t('Карта мира', 'World map'),
-                              onPressed: () => open('/atlas/map-preview'),
-                              icon: const Icon(Icons.public_rounded),
-                            ),
-                          PopupMenuButton<String>(
-                            tooltip: t('Меню', 'Menu'),
-                            icon: const Icon(Icons.menu_rounded),
-                            onSelected: (path) {
-                              if (path == 'updates') {
-                                WebUpdateGate.showVersion(context);
-                              } else if (path == 'appearance') {
-                                showAppearanceSheet(context);
-                              } else {
-                                open(path);
-                              }
-                            },
-                            itemBuilder: (_) => [
-                              PopupMenuItem(
-                                value: '/downloads',
-                                child: Text(
-                                  t('Скачать приложение', 'Download app'),
-                                ),
-                              ),
-                              PopupMenuItem(
-                                value: 'updates',
-                                child: Text(
-                                  t(
-                                    'Версия и обновления',
-                                    'Version and updates',
-                                  ),
-                                ),
-                              ),
-                              PopupMenuItem(
-                                value: 'appearance',
-                                child: Text(strings.uiLanguageAndTheme),
-                              ),
-                              PopupMenuItem(
-                                value: '/quizipedia/tags',
-                                child: Text(strings.uiQuizByTags),
-                              ),
-                              PopupMenuItem(
-                                value: '/library?browse=1',
-                                child: Text(strings.uiCatalogFilters),
-                              ),
-                              PopupMenuItem(
-                                value: '/session',
-                                child: Text(strings.uiSessionAndSettings),
+                              const SizedBox(height: 6),
+                              LinearProgressIndicator(
+                                minHeight: 6,
+                                borderRadius: BorderRadius.circular(12),
+                                value: packs.hasValue || modules.hasValue
+                                    ? .5
+                                    : null,
                               ),
                             ],
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                    if (natureDirectory)
-                      _NatureDirectory(
-                        sections: sections,
-                        label: sectionName,
-                        summary: (s) {
-                          final rows = itemsIn(s);
-                          final n = rows.fold<int>(
-                            0,
-                            (sum, item) => sum + item.questionCount,
-                          );
-                          return [
-                            if (rows.length > 1)
-                              t(
-                                'Тем: ${rows.length}',
-                                'Topics: ${rows.length}',
+                        ),
+                      if (current != null)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IconButton(
+                              tooltip: strings.uiAllTopics,
+                              icon: const Icon(Icons.arrow_back_rounded),
+                              onPressed: () => context.canPop()
+                                  ? context.pop()
+                                  : context.go('/quizipedia'),
+                            ),
+                            Expanded(child: header),
+                            if (switch (current) {
+                                  'Спорт' => 'athletes',
+                                  'Кино' => 'films',
+                                  'Люди' => 'notablePeople',
+                                  'Еда' || 'Гастрономия' => 'worldDishes',
+                                  _ => null,
+                                }
+                                case final collection?)
+                              TextButton.icon(
+                                icon: const Icon(Icons.tune_rounded),
+                                label: Text(strings.uiTags),
+                                onPressed: () =>
+                                    open(catalogTagsRoute(collection)),
                               ),
-                            if (n > 0) strings.uiQuestionsCount(n),
-                            if (rows.length == 1 &&
-                                articleLabels.containsKey(rows.first.path))
-                              articleLabels[rows.first.path]!,
-                          ].join(' · ');
-                        },
-                        onSelect: (s) {
-                          final items = itemsIn(s);
-                          if (items.length == 1) {
-                            enterTopic(items.single);
-                          } else {
-                            setSection(s);
-                          }
-                        },
-                      ),
+                          ],
+                        ),
+                      if (current != null) const SizedBox(height: 6),
+                      if (current != null &&
+                          widget.atlasCards.isNotEmpty &&
+                          _query.trim().isEmpty &&
+                          selectedSection == null)
+                        _TopicAtlases(
+                          cards: widget.atlasCards,
 
-                    if (packs.hasError || modules.hasError)
-                      TextButton.icon(
-                        icon: const Icon(Icons.refresh),
-                        label: Text(strings.uiRetryLoadingMoreQuizzes),
-                        onPressed: () {
-                          if (packs.hasError)
-                            ref.invalidate(discoveryCatalogProvider);
-                          if (modules.hasError)
-                            ref.invalidate(studyModulesProvider);
-                        },
-                      ),
-                    if (!overview &&
-                        results.isEmpty &&
-                        !packs.isLoading &&
-                        !modules.isLoading)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: Text(strings.uiNoGamesMatchYourSearch),
-                      ),
-                  ],
+                          width: width,
+                          scale: scale,
+                        ),
+                      if (!overview && current == null) ...[
+                        header,
+                        const SizedBox(height: 8),
+                      ],
+                      if (current != null) const SizedBox(height: 10),
+                      if (!short || current != null) searchBox,
+                      if (compact) const MidnightBanner(),
+                      if (countryFilters.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            for (final option in countryFilters)
+                              FilterChip(
+                                key: ValueKey('country-filter/$option'),
+                                label: Text(option),
+                                selected: option == filter,
+                                onSelected: (v) => setState(
+                                  () => _countryFilter = v ? option : null,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                      if (!overview) const SizedBox(height: 12),
+                      if (overview || (short && current == null)) ...[
+                        SizedBox(height: short ? 4 : 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: short
+                                  ? searchBox
+                                  : Text(
+                                      strings.uiChooseATopic,
+                                      style: theme.textTheme.titleLarge
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                    ),
+                            ),
+                            if (overview && kIsWeb)
+                              TextButton.icon(
+                                key: const Key('vr-quiz'),
+                                onPressed: () => launchUrl(
+                                  Uri.base.resolve(
+                                    'vr.html?lang=${ru ? 'ru' : 'en'}',
+                                  ),
+                                  webOnlyWindowName: '_self',
+                                ),
+                                icon: const Icon(Icons.view_in_ar_rounded),
+                                label: const Text('VR'),
+                              ),
+                            if (overview)
+                              IconButton(
+                                key: const Key('world-atlas-preview'),
+                                tooltip: t('Карта мира', 'World map'),
+                                onPressed: () => open('/atlas/map-preview'),
+                                icon: const Icon(Icons.public_rounded),
+                              ),
+                            PopupMenuButton<String>(
+                              tooltip: t('Меню', 'Menu'),
+                              icon: const Icon(Icons.menu_rounded),
+                              onSelected: (path) {
+                                if (path == 'updates') {
+                                  WebUpdateGate.showVersion(context);
+                                } else if (path == 'appearance') {
+                                  showAppearanceSheet(context);
+                                } else {
+                                  open(path);
+                                }
+                              },
+                              itemBuilder: (_) => [
+                                PopupMenuItem(
+                                  value: '/downloads',
+                                  child: Text(
+                                    t('Скачать приложение', 'Download app'),
+                                  ),
+                                ),
+                                PopupMenuItem(
+                                  value: 'updates',
+                                  child: Text(
+                                    t(
+                                      'Версия и обновления',
+                                      'Version and updates',
+                                    ),
+                                  ),
+                                ),
+                                PopupMenuItem(
+                                  value: 'appearance',
+                                  child: Text(strings.uiLanguageAndTheme),
+                                ),
+                                PopupMenuItem(
+                                  value: '/quizipedia/tags',
+                                  child: Text(strings.uiQuizByTags),
+                                ),
+                                PopupMenuItem(
+                                  value: '/library?browse=1',
+                                  child: Text(strings.uiCatalogFilters),
+                                ),
+                                PopupMenuItem(
+                                  value: '/session',
+                                  child: Text(strings.uiSessionAndSettings),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      if (natureDirectory)
+                        _NatureDirectory(
+                          sections: sections,
+                          label: sectionName,
+                          summary: (s) {
+                            final rows = itemsIn(s);
+                            final n = rows.fold<int>(
+                              0,
+                              (sum, item) => sum + item.questionCount,
+                            );
+                            return [
+                              if (rows.length > 1)
+                                t(
+                                  'Тем: ${rows.length}',
+                                  'Topics: ${rows.length}',
+                                ),
+                              if (n > 0) strings.uiQuestionsCount(n),
+                              if (rows.length == 1 &&
+                                  articleLabels.containsKey(rows.first.path))
+                                articleLabels[rows.first.path]!,
+                            ].join(' · ');
+                          },
+                          onSelect: (s) {
+                            final items = itemsIn(s);
+                            if (items.length == 1) {
+                              enterTopic(items.single);
+                            } else {
+                              setSection(s);
+                            }
+                          },
+                        ),
+
+                      if (packs.hasError || modules.hasError)
+                        TextButton.icon(
+                          icon: const Icon(Icons.refresh),
+                          label: Text(strings.uiRetryLoadingMoreQuizzes),
+                          onPressed: () {
+                            if (packs.hasError)
+                              ref.invalidate(discoveryCatalogProvider);
+                            if (modules.hasError)
+                              ref.invalidate(studyModulesProvider);
+                          },
+                        ),
+                      if (!overview &&
+                          results.isEmpty &&
+                          !packs.isLoading &&
+                          !modules.isLoading)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          child: Text(strings.uiNoGamesMatchYourSearch),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1956,19 +1970,7 @@ class _PlayHomeState extends ConsumerState<_PlayHome> {
         final content = !hasContents
             ? grid
             : _ContentsLayout(title: heading, entries: contents, body: grid);
-        if (current == null && !short) return content;
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(
-                current == null ? scene(Icons.public_rounded) : backdrop,
-              ),
-              fit: BoxFit.cover,
-              opacity: theme.brightness == Brightness.dark ? .26 : .16,
-            ),
-          ),
-          child: content,
-        );
+        return content;
       },
     );
   }
@@ -1980,16 +1982,19 @@ SliverGridDelegate _topicGrid(
   bool practice = false,
 }) {
   final scale = max(1.0, MediaQuery.textScalerOf(context).scale(16) / 16);
-  final columns = ((width + 12) / (330 * scale)).floor().clamp(1, 5);
-  final narrow = (width - (columns - 1) * 12) / columns < 310 * scale;
+  final inner = width - 24;
+  final columns = ((inner + 12) / (164 * scale)).floor().clamp(1, 6);
+  final tile = (inner - (columns - 1) * 12) / columns;
   return SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: columns,
     crossAxisSpacing: 12,
     mainAxisSpacing: 12,
-    mainAxisExtent: 18 + scale * (narrow ? 151 : 125) + (practice ? 32 : 0),
+    mainAxisExtent:
+        scale * 126 + (tile * .74).clamp(104.0, 168.0) + (practice ? 40 : 0),
   );
 }
 
+/// A tile of the catalogue: blue title bar, picture, facts under it.
 class _TopicTile extends StatelessWidget {
   const _TopicTile({
     super.key,
@@ -2008,48 +2013,81 @@ class _TopicTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      margin: EdgeInsets.zero,
+    final glass = Glass.of(context);
+    final scale = max(1.0, MediaQuery.textScalerOf(context).scale(16) / 16);
+    final long = title.length > 32;
+    return Material(
+      color: glass.tile,
       clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: glass.border),
+      ),
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(9),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final size = min(box.maxHeight, min(126.0, box.maxWidth * .36));
-              return Row(
-                children: [
-                  SizedBox.square(dimension: size, child: art),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            title,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              height: 1.14,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 5),
-                        Flexible(child: details),
-                        if (visitKey != null) _VisitLine(visitKey!),
-                        if (actions != null) actions!,
-                      ],
-                    ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Ink(
+              height: 46 * scale,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              color: glass.title,
+              child: Center(
+                child: Text(
+                  title,
+                  maxLines: long ? 3 : 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontSize: long ? 12.5 : 15,
+                    height: 1.12,
+                    fontWeight: FontWeight.w800,
                   ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Ink(
+                // The covers are painted on this night blue.
+                color: const Color(0xff12243b),
+                child: SizedBox.expand(child: art),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 6, 4, 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  details,
+                  if (visitKey != null) _VisitLine(visitKey!),
+                  ?actions,
                 ],
-              );
-            },
-          ),
+              ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+/// A framed row of the contents panel.
+class _ContentsRow extends StatelessWidget {
+  const _ContentsRow({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final glass = Glass.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Material(
+        color: glass.tile,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: glass.border),
+        ),
+        child: child,
       ),
     );
   }
@@ -2122,30 +2160,12 @@ Widget _chapterCover(_Leaf card) {
   final custom = _geographyCovers['$id/$field'];
   if (custom != null) return _PackedPhoto(custom);
   final asset = _chapterCoverAsset(card);
-  // The travel shelf uses a few older square illustrations.  Giving them a
-  // small, solid frame prevents the subject at the edge of the illustration
-  // from looking like it was cut off by the card, while retaining a consistent
-  // blue surface behind every cover.
-  if (card.shelf == 'Вокруг света') {
-    return ColoredBox(
-      color: const Color(0xff102c45),
-      child: Padding(
-        padding: const EdgeInsets.all(5),
-        child: Image.asset(
-          asset,
-          cacheWidth: 288,
-          fit: BoxFit.contain,
-          excludeFromSemantics: true,
-          errorBuilder: (_, _, _) =>
-              _categoryCat(card.topic, card.path, card.title),
-        ),
-      ),
-    );
-  }
   return Image.asset(
     asset,
-    cacheWidth: 288,
+    cacheWidth: 400,
     fit: BoxFit.cover,
+    // Faces sit in the upper half of these square pictures.
+    alignment: const Alignment(0, -.4),
     excludeFromSemantics: true,
     errorBuilder: (_, _, _) => _categoryCat(card.topic, card.path, card.title),
   );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'glass.dart';
 import 'topic_essay.dart';
 
 class LearningTopicPage extends StatelessWidget {
@@ -136,7 +137,7 @@ class LessonNavigation extends StatelessWidget {
       ),
     );
     return Material(
-      color: colors.surface,
+      color: Glass.of(context).core,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),

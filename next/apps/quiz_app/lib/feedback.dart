@@ -40,6 +40,7 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
   bool _opening = false;
 
   Future<Uint8List?> _capture() async {
+    final ground = Theme.of(context).colorScheme.surface;
     try {
       final boundary = _boundary.currentContext?.findRenderObject();
       if (boundary is! RenderRepaintBoundary || boundary.debugNeedsPaint) {
@@ -52,7 +53,17 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         MediaQuery.devicePixelRatioOf(context),
         min(1.5, sqrt(2200000 / area)),
       );
-      final shot = await boundary.toImage(pixelRatio: ratio);
+      final page = await boundary.toImage(pixelRatio: ratio);
+      // The sky behind the page is outside the boundary: lay the page on a
+      // plain ground, or its light text would sit on transparent pixels.
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder)
+        ..drawColor(ground, BlendMode.src)
+        ..drawImage(page, Offset.zero, Paint());
+      final picture = recorder.endRecording();
+      final shot = await picture.toImage(page.width, page.height);
+      picture.dispose();
+      page.dispose();
       try {
         final bytes = await shot.toByteData(format: ui.ImageByteFormat.png);
         if (bytes == null || bytes.lengthInBytes > 2 * 1024 * 1024) return null;
@@ -307,15 +318,11 @@ class _GlobalFeedbackDialogState extends State<_GlobalFeedbackDialog> {
   Widget build(BuildContext context) {
     final labels = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
-    final surface = dark ? const Color(0xff202b25) : const Color(0xfffcf8ef);
-    final ink = dark ? const Color(0xffe2efe5) : const Color(0xff233b31);
-    final accent = dark ? const Color(0xffb4d4bd) : const Color(0xff315644);
-    final field = dark ? const Color(0xff2b3a31) : const Color(0xfff1eee3);
-    final border = dark ? const Color(0xff53665a) : const Color(0xffd7d9ca);
+    final glass = Glass.of(context);
+    final surface = glass.core, ink = glass.text, accent = glass.accent;
+    final field = glass.tile, border = glass.border;
     final colors = theme.colorScheme.copyWith(
       primary: accent,
-      onPrimary: dark ? const Color(0xff173323) : Colors.white,
       surface: surface,
       onSurface: ink,
       onSurfaceVariant: ink,

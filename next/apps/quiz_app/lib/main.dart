@@ -11,6 +11,7 @@ import 'team_profile.dart';
 import 'catalog_tags.dart';
 import 'downloads.dart';
 import 'album_frame.dart';
+import 'glass.dart';
 import 'quiz_theme.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -577,7 +578,10 @@ class _MainNavigation extends StatelessWidget {
   final String path;
   final Widget child;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => NightBackdrop(child: _page(context));
+
+  Widget _page(BuildContext context) {
+    final glass = Glass.of(context);
     final strings = AppLocalizations.of(context)!;
     final map = path.startsWith('/atlas/');
     final body = _FeedbackOverlay(
@@ -619,19 +623,26 @@ class _MainNavigation extends StatelessWidget {
       _ => 0,
     };
     final sections = [
-      ('/quizipedia', 'lesson-cat-globe.webp', strings.uiTopics),
-      ('/study', 'lesson-cat-book.webp', ru ? 'Библиотека' : 'Library'),
-      ('/varieties', 'lesson-cat-pasta.webp', ru ? 'Виды' : 'Varieties'),
+      ('/quizipedia', 'quizipedia/lesson-cat-globe', strings.uiTopics),
+      ('/study', 'quizipedia/lesson-cat-book', ru ? 'Библиотека' : 'Library'),
+      ('/varieties', 'quizipedia/lesson-cat-pasta', ru ? 'Виды' : 'Varieties'),
     ];
-    Widget navigationArt(String file, double size) => ClipRRect(
-      borderRadius: BorderRadius.circular(size * .32),
+    Widget navigationArt(String art, double size) => ClipRRect(
+      borderRadius: BorderRadius.circular(size * .28),
       child: Image.asset(
-        'assets/quizipedia/small-$file',
+        'assets/$art.webp',
         width: size,
         height: size,
-        fit: BoxFit.contain,
+        fit: BoxFit.cover,
+        cacheWidth: (size * 3).round(),
         excludeFromSemantics: true,
       ),
+    );
+    final shortcutStyle = TextButton.styleFrom(
+      minimumSize: const Size(88, 0),
+      visualDensity: VisualDensity.standard,
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     );
     void select(int index) {
       resetPages();
@@ -659,22 +670,17 @@ class _MainNavigation extends StatelessWidget {
             SafeArea(
               right: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
+                padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
                 child: Material(
                   clipBehavior: Clip.antiAlias,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(22),
-                    side: BorderSide(
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                    ),
-                  ),
+                  color: glass.core,
+                  shape: GlassBorder.of(glass),
                   child: NavigationRail(
-                    indicatorShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                    backgroundColor: glass.core,
+                    useIndicator: false,
                     labelType: NavigationRailLabelType.all,
                     groupAlignment: -1,
-                    minWidth: 88,
+                    minWidth: 96,
                     scrollable: true,
                     selectedIndex: selected,
                     onDestinationSelected: select,
@@ -684,99 +690,87 @@ class _MainNavigation extends StatelessWidget {
                         for (final (url, art, label) in [
                           (
                             '/atlas/map-preview',
-                            'lesson-cat-map.webp',
+                            'categories/cat-atlas/geography',
                             strings.uiMap,
                           ),
                           (
                             '/atlases/anatomy',
-                            'home-anatomy.webp',
+                            'categories/cat-atlas/biology',
                             ru ? 'Анатомия' : 'Anatomy',
                           ),
                           (
                             '/play/greek-family',
-                            'tree',
+                            'categories/cat-atlas/mythology',
                             ru ? 'Боги\nДревней Греции' : 'Greek gods',
                           ),
                           (
                             '/varieties/beef?trainer=1',
-                            'beef',
+                            'quizipedia/lesson-cat-pan',
                             ru ? 'Разделка' : 'Meat cuts',
                           ),
                           (
                             '/atlases/elements',
-                            'home-chemistry.webp',
+                            'categories/cat-atlas/science',
                             ru ? 'Элементы' : 'Elements',
                           ),
                         ])
-                          TextButton(
-                            style:
-                                path == url ||
-                                    (art == 'beef' &&
-                                        const {
-                                          '/varieties/beef',
-                                          '/varieties/pork',
-                                        }.contains(path) &&
-                                        GoRouter.of(context)
-                                                .routeInformationProvider
-                                                .value
-                                                .uri
-                                                .queryParameters['trainer'] ==
-                                            '1') ||
-                                    (map && url == '/atlas/map-preview')
-                                ? TextButton.styleFrom(
-                                    backgroundColor: Theme.of(context)
-                                        .colorScheme
-                                        .primaryContainer,
-                                    foregroundColor: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimaryContainer,
-                                  )
-                                : null,
-                            onPressed: () {
-                              if (path == url) return;
-                              // Only one interactive scene should own the canvas or iframe.
-                              if (map || inAtlases) {
-                                if (context.canPop()) {
-                                  context.pushReplacement(url);
-                                } else {
-                                  context.go(url);
-                                }
-                              } else {
-                                context.push(url);
-                              }
-                            },
-                            child: Column(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: switch (art) {
-                                    'tree' => const Icon(
-                                      Icons.account_tree_rounded,
-                                      size: 30,
-                                    ),
-                                    'pork' => const Text(
-                                      '🐖',
-                                      style: TextStyle(fontSize: 25),
-                                    ),
-                                    'beef' => const Text(
-                                      '🐂',
-                                      style: TextStyle(fontSize: 25),
-                                    ),
-                                    _ => navigationArt(art, 32),
-                                  },
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  label,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.labelMedium
-                                      ?.copyWith(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onSurface,
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: TextButton(
+                              style:
+                                  path == url ||
+                                      (art == 'quizipedia/lesson-cat-pan' &&
+                                          const {
+                                            '/varieties/beef',
+                                            '/varieties/pork',
+                                          }.contains(path) &&
+                                          GoRouter.of(context)
+                                                  .routeInformationProvider
+                                                  .value
+                                                  .uri
+                                                  .queryParameters['trainer'] ==
+                                              '1') ||
+                                      (map && url == '/atlas/map-preview')
+                                  ? shortcutStyle.copyWith(
+                                      backgroundColor: WidgetStatePropertyAll(
+                                        glass.header,
                                       ),
-                                ),
-                              ],
+                                      side: WidgetStatePropertyAll(
+                                        BorderSide(color: glass.accent),
+                                      ),
+                                    )
+                                  : shortcutStyle,
+                              onPressed: () {
+                                if (path == url) return;
+                                // Only one interactive scene should own the canvas or iframe.
+                                if (map || inAtlases) {
+                                  if (context.canPop()) {
+                                    context.pushReplacement(url);
+                                  } else {
+                                    context.go(url);
+                                  }
+                                } else {
+                                  context.push(url);
+                                }
+                              },
+                              child: Column(
+                                children: [
+                                  navigationArt(art, 36),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    label,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                          height: 1.1,
+                                          fontWeight: FontWeight.w700,
+                                          color: glass.text,
+                                        ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                       ],
@@ -784,7 +778,22 @@ class _MainNavigation extends StatelessWidget {
                     destinations: [
                       for (final (_, art, label) in sections)
                         NavigationRailDestination(
-                          icon: navigationArt(art, 36),
+                          icon: Padding(
+                            padding: const EdgeInsets.all(5.5),
+                            child: navigationArt(art, 44),
+                          ),
+                          selectedIcon: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: glass.header,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: glass.accent,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: navigationArt(art, 44),
+                          ),
                           label: Text(label),
                         ),
                     ],
@@ -810,7 +819,7 @@ class _MainNavigation extends StatelessWidget {
               destinations: [
                 for (final (_, art, label) in sections)
                   NavigationDestination(
-                    icon: navigationArt(art, 30),
+                    icon: navigationArt(art, 32),
                     label: label,
                   ),
               ],
@@ -1011,73 +1020,96 @@ class _QuestionCardState extends State<QuestionCard> {
     final disabled = _disabled;
     final compact = MediaQuery.sizeOf(context).width < 600;
     final questionImage = _imageMedia(widget.question.media);
-    final choices = widget.question.options
-        .map(
-          (option) => switch (widget.question.kind) {
-            AnswerKind.singleChoice => _ChoiceControl(
-              label: option.text,
-              stableId: option.id,
-              selected: single == option.id,
-              disabled: disabled,
-              correct: widget.reveal?.correctOptionIds.contains(option.id),
-              onActivate: () => _selectSingle(option.id),
-              child: RadioListTile<String>(
-                dense: compact,
-                visualDensity: compact
-                    ? const VisualDensity(vertical: -1)
-                    : null,
-                contentPadding: compact
-                    ? const EdgeInsets.symmetric(horizontal: 8)
-                    : null,
-                value: option.id,
-                groupValue: single,
-                onChanged: disabled ? null : (id) => _selectSingle(id!),
-                title: Text(
-                  option.text,
-                  style: TextStyle(
-                    fontSize: compact ? 16 : null,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ),
+    final glass = Glass.of(context);
+    // Six answers must fit a small phone without scrolling.
+    final tight = compact && widget.question.options.length > 4;
+    final density = VisualDensity(
+      vertical: tight
+          ? -4
+          : compact
+          ? -1
+          : 0,
+    );
+    Widget answer(int index, String text) => Row(
+      children: [
+        GlassLetter(index, size: tight ? 28 : 36),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 16,
+              height: 1.25,
+              fontWeight: FontWeight.w700,
+              color: glass.text,
             ),
-            AnswerKind.multipleChoice => _ChoiceControl(
-              label: option.text,
-              stableId: option.id,
-              selected: multiple.contains(option.id),
-              disabled: disabled,
-              correct: widget.reveal?.correctOptionIds.contains(option.id),
-              onActivate: () => _toggleMultiple(option.id),
-              child: CheckboxListTile(
-                dense: compact,
-                visualDensity: compact
-                    ? const VisualDensity(vertical: -1)
-                    : null,
-                contentPadding: compact
-                    ? const EdgeInsets.symmetric(horizontal: 8)
-                    : null,
-                value: multiple.contains(option.id),
-                onChanged: disabled ? null : (_) => _toggleMultiple(option.id),
-                title: Text(
-                  option.text,
-                  style: TextStyle(
-                    fontSize: compact ? 16 : null,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ),
+          ),
+        ),
+      ],
+    );
+    final choices = widget.question.options.indexed.map((
+      (int, PublicOption) row,
+    ) {
+      final (index, option) = row;
+      return switch (widget.question.kind) {
+        AnswerKind.singleChoice => _ChoiceControl(
+          label: option.text,
+          stableId: option.id,
+          selected: single == option.id,
+          disabled: disabled,
+          correct: widget.reveal?.correctOptionIds.contains(option.id),
+          onActivate: () => _selectSingle(option.id),
+          child: RadioListTile<String>(
+            dense: compact,
+            visualDensity: density,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+            value: option.id,
+            groupValue: single,
+            onChanged: disabled ? null : (id) => _selectSingle(id!),
+            controlAffinity: ListTileControlAffinity.trailing,
+            title: answer(index, option.text),
+          ),
+        ),
+        AnswerKind.multipleChoice => _ChoiceControl(
+          label: option.text,
+          stableId: option.id,
+          selected: multiple.contains(option.id),
+          disabled: disabled,
+          correct: widget.reveal?.correctOptionIds.contains(option.id),
+          onActivate: () => _toggleMultiple(option.id),
+          child: CheckboxListTile(
+            dense: compact,
+            visualDensity: density,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+            value: multiple.contains(option.id),
+            onChanged: disabled ? null : (_) => _toggleMultiple(option.id),
+            controlAffinity: ListTileControlAffinity.trailing,
+            title: answer(index, option.text),
+          ),
+        ),
+        AnswerKind.normalizedText => const SizedBox.shrink(),
+      };
+    }).toList();
+    final inset = tight
+        ? 8.0
+        : compact
+        ? 12.0
+        : 18.0;
+    return GlassPanel(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: inset + 4,
+              vertical: tight ? 4 : inset,
             ),
-            AnswerKind.normalizedText => const SizedBox.shrink(),
-          },
-        )
-        .toList();
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(compact ? 14 : 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SelectionArea(
+            decoration: BoxDecoration(
+              color: glass.header,
+              border: Border(bottom: BorderSide(color: glass.border)),
+            ),
+            child: SelectionArea(
               child: MarkdownBody(
                 data: widget.question.stem,
                 imageBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -1093,44 +1125,58 @@ class _QuestionCardState extends State<QuestionCard> {
                     ),
               ),
             ),
-            if (questionImage != null) ...[
-              const SizedBox(height: 12),
-              _QuestionMedia(media: questionImage),
-            ],
-            ?widget.answerFeedback,
-            if (widget.question.kind == AnswerKind.normalizedText)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextField(
-                    controller: text,
-                    enabled: !disabled,
-                    textInputAction: TextInputAction.done,
-                    onChanged: (_) => setState(() {}),
-                    onSubmitted: disabled ? null : (_) => _submitText(),
-                    decoration: InputDecoration(
-                      labelText: AppLocalizations.of(context)!.yourAnswer,
-                    ),
-                  ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(inset),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (questionImage != null) ...[
                   const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: disabled || _normalize(text.text).isEmpty
-                        ? null
-                        : _submitText,
-                    child: Text(AppLocalizations.of(context)!.submitAnswer),
-                  ),
+                  _QuestionMedia(media: questionImage),
                 ],
-              )
-            else
-              for (final choice in choices)
-                Padding(
-                  padding: EdgeInsets.only(top: compact ? 1 : 8),
-                  child: choice,
-                ),
-            if (widget.reveal != null && widget.showExplanation)
-              ExplanationPanel(reveal: widget.reveal!),
-          ],
-        ),
+                ?widget.answerFeedback,
+                if (widget.question.kind == AnswerKind.normalizedText)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextField(
+                        controller: text,
+                        enabled: !disabled,
+                        textInputAction: TextInputAction.done,
+                        onChanged: (_) => setState(() {}),
+                        onSubmitted: disabled ? null : (_) => _submitText(),
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(context)!.yourAnswer,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton(
+                        onPressed: disabled || _normalize(text.text).isEmpty
+                            ? null
+                            : _submitText,
+                        child: Text(AppLocalizations.of(context)!.submitAnswer),
+                      ),
+                    ],
+                  )
+                else
+                  for (final choice in choices)
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: tight
+                            ? 2
+                            : compact
+                            ? 6
+                            : 9,
+                      ),
+                      child: choice,
+                    ),
+                if (widget.reveal != null && widget.showExplanation)
+                  ExplanationPanel(reveal: widget.reveal!),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1270,7 +1316,7 @@ class _ChoiceControlState extends State<_ChoiceControl> {
               ? Theme.of(context).colorScheme.tertiaryContainer
               : widget.correct == false && widget.selected
               ? Theme.of(context).colorScheme.errorContainer
-              : Theme.of(context).colorScheme.surfaceContainerLow,
+              : Glass.of(context).tile,
           border: Border.all(
             color: widget.correct == true
                 ? Theme.of(context).colorScheme.tertiary
@@ -1278,8 +1324,8 @@ class _ChoiceControlState extends State<_ChoiceControl> {
                 ? Theme.of(context).colorScheme.error
                 : _focused || widget.selected
                 ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.outlineVariant,
-            width: 1.2,
+                : Glass.of(context).border,
+            width: widget.selected || widget.correct == true ? 2 : 1.2,
           ),
           borderRadius: BorderRadius.circular(16),
         ),

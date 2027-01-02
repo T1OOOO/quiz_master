@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'album_frame.dart';
+import 'glass.dart';
+import 'quiz_theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -66,8 +68,15 @@ class MidnightBanner extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12, bottom: 6),
       child: Material(
         color: _panel,
+        textStyle: const TextStyle(
+          fontFamily: 'Nunito',
+          color: Color(0xfff3f8ff),
+        ),
         clipBehavior: Clip.antiAlias,
-        borderRadius: BorderRadius.circular(20),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: _gold, width: 1.5),
+        ),
         child: InkWell(
           onTap: intro ? null : () => context.push('/after-midnight'),
           child: Row(
@@ -249,151 +258,160 @@ class _PartyState extends State<MidnightParty> {
       onPopInvokedWithResult: (popped, _) {
         if (!popped && selected != null) menu();
       },
-      child: Scaffold(
-        appBar: AppBar(
-          leading: BackButton(
-            onPressed: () {
-              if (round != null) {
-                menu();
-                return;
-              }
-              if (context.canPop()) {
-                context.pop();
-              } else {
-                context.go('/quizipedia');
-              }
-            },
+      // A night party keeps the night palette in the light theme too.
+      child: Theme(
+        data: quizTheme(Brightness.dark),
+        child: Scaffold(
+          appBar: AppBar(
+            leading: BackButton(
+              onPressed: () {
+                if (round != null) {
+                  menu();
+                  return;
+                }
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go('/quizipedia');
+                }
+              },
+            ),
+            title: Text(
+              round == null
+                  ? t('Новогодние квизы', 'New Year quizzes')
+                  : ru
+                  ? round.ru
+                  : round.en,
+            ),
           ),
-          title: Text(
-            round == null
-                ? t('Новогодние квизы', 'New Year quizzes')
-                : ru
-                ? round.ru
-                : round.en,
-          ),
-        ),
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 640),
-              child: SingleChildScrollView(
-                controller: scroll,
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: round == null
-                      ? [
-                          const MidnightBanner(intro: true),
-                          const SizedBox(height: 12),
-                          SegmentedButton<bool>(
-                            showSelectedIcon: false,
-                            segments: [
-                              ButtonSegment(
-                                value: false,
-                                icon: const Icon(Icons.person_outline),
-                                label: Text(t('В одиночку', 'Solo')),
+          body: SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: SingleChildScrollView(
+                  controller: scroll,
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
+                  child: GlassPanel(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: round == null
+                          ? [
+                              const MidnightBanner(intro: true),
+                              const SizedBox(height: 12),
+                              SegmentedButton<bool>(
+                                showSelectedIcon: false,
+                                segments: [
+                                  ButtonSegment(
+                                    value: false,
+                                    icon: const Icon(Icons.person_outline),
+                                    label: Text(t('В одиночку', 'Solo')),
+                                  ),
+                                  ButtonSegment(
+                                    value: true,
+                                    icon: const Icon(Icons.groups_outlined),
+                                    label: Text(t('Две команды', 'Two teams')),
+                                  ),
+                                ],
+                                selected: {teams},
+                                onSelectionChanged: (s) =>
+                                    setState(() => teams = s.single),
                               ),
-                              ButtonSegment(
-                                value: true,
-                                icon: const Icon(Icons.groups_outlined),
-                                label: Text(t('Две команды', 'Two teams')),
-                              ),
-                            ],
-                            selected: {teams},
-                            onSelectionChanged: (s) =>
-                                setState(() => teams = s.single),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            child: Text(
-                              teams
-                                  ? t(
-                                      'Читайте вслух и передавайте телефон после каждого ответа. По 10 ходов на команду.',
-                                      'Read aloud and pass the phone after each answer. Ten turns per team.',
-                                    )
-                                  : t(
-                                      'По 20 вопросов без таймера. После каждого ответа — шутка от кота.',
-                                      'Twenty questions each. No timer. The cat gets the last word.',
-                                    ),
-                            ),
-                          ),
-                          for (final (i, r) in midnightRounds.indexed) ...[
-                            if (i == 0 ||
-                                r.contest != midnightRounds[i - 1].contest)
                               Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 6,
-                                  bottom: 10,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 16,
                                 ),
-                                child: title(
-                                  r.contest
+                                child: Text(
+                                  teams
                                       ? t(
-                                          'Конкурсы для компании',
-                                          'Party contests',
+                                          'Читайте вслух и передавайте телефон после каждого ответа. По 10 ходов на команду.',
+                                          'Read aloud and pass the phone after each answer. Ten turns per team.',
                                         )
-                                      : t('Квизы', 'Quizzes'),
+                                      : t(
+                                          'По 20 вопросов без таймера. После каждого ответа — шутка от кота.',
+                                          'Twenty questions each. No timer. The cat gets the last word.',
+                                        ),
                                 ),
                               ),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: Material(
-                                borderRadius: BorderRadius.circular(18),
-                                color: _panel,
-                                clipBehavior: Clip.antiAlias,
-                                child: ListTile(
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 6,
-                                  ),
-                                  leading: Icon(
-                                    [
-                                      Icons.accessibility_new_rounded,
-                                      Icons.edit_note_rounded,
-                                      Icons.sign_language_outlined,
-                                      Icons.movie_outlined,
-                                      Icons.bug_report_outlined,
-                                      Icons.celebration_outlined,
-                                      Icons.smart_toy_outlined,
-                                      Icons.menu_book_outlined,
-                                      Icons.music_note_outlined,
-                                      Icons.face_outlined,
-                                      Icons.photo_camera_outlined,
-                                      Icons.theater_comedy_outlined,
-                                      Icons.forum_outlined,
-                                      Icons.sports_score_rounded,
-                                      Icons.translate_rounded,
-                                      Icons.graphic_eq_rounded,
-                                      Icons.search,
-                                      Icons.public,
-                                      Icons.record_voice_over_outlined,
-                                      Icons.work_outline,
-                                      Icons.headset_mic_outlined,
-                                      Icons.edit_outlined,
-                                    ][i],
-                                    color: _gold,
-                                  ),
-                                  title: Text(
-                                    ru ? r.ru : r.en,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
+                              for (final (i, r) in midnightRounds.indexed) ...[
+                                if (i == 0 ||
+                                    r.contest != midnightRounds[i - 1].contest)
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: 6,
+                                      bottom: 10,
+                                    ),
+                                    child: title(
+                                      r.contest
+                                          ? t(
+                                              'Конкурсы для компании',
+                                              'Party contests',
+                                            )
+                                          : t('Квизы', 'Quizzes'),
                                     ),
                                   ),
-                                  subtitle: Text(ru ? r.hintRu : r.hintEn),
-                                  trailing: Icon(
-                                    played.contains(i)
-                                        ? Icons.check_circle_outline
-                                        : Icons.chevron_right,
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: Material(
+                                    borderRadius: BorderRadius.circular(18),
+                                    color: _panel,
+                                    clipBehavior: Clip.antiAlias,
+                                    child: ListTile(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: 14,
+                                            vertical: 6,
+                                          ),
+                                      leading: Icon(
+                                        [
+                                          Icons.accessibility_new_rounded,
+                                          Icons.edit_note_rounded,
+                                          Icons.sign_language_outlined,
+                                          Icons.movie_outlined,
+                                          Icons.bug_report_outlined,
+                                          Icons.celebration_outlined,
+                                          Icons.smart_toy_outlined,
+                                          Icons.menu_book_outlined,
+                                          Icons.music_note_outlined,
+                                          Icons.face_outlined,
+                                          Icons.photo_camera_outlined,
+                                          Icons.theater_comedy_outlined,
+                                          Icons.forum_outlined,
+                                          Icons.sports_score_rounded,
+                                          Icons.translate_rounded,
+                                          Icons.graphic_eq_rounded,
+                                          Icons.search,
+                                          Icons.public,
+                                          Icons.record_voice_over_outlined,
+                                          Icons.work_outline,
+                                          Icons.headset_mic_outlined,
+                                          Icons.edit_outlined,
+                                        ][i],
+                                        color: _gold,
+                                      ),
+                                      title: Text(
+                                        ru ? r.ru : r.en,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      subtitle: Text(ru ? r.hintRu : r.hintEn),
+                                      trailing: Icon(
+                                        played.contains(i)
+                                            ? Icons.check_circle_outline
+                                            : Icons.chevron_right,
+                                      ),
+                                      onTap: () => start(i),
+                                    ),
                                   ),
-                                  onTap: () => start(i),
                                 ),
-                              ),
-                            ),
-                          ],
-                        ]
-                      : turn == deck.length
-                      ? results()
-                      : question(),
+                              ],
+                            ]
+                          : turn == deck.length
+                          ? results()
+                          : question(),
+                    ),
+                  ),
                 ),
               ),
             ),

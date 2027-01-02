@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'glass.dart';
+
 ThemeData quizTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   Color tone(int light, int night) => Color(dark ? night : light);
+  final glass = Glass.forBrightness(brightness);
   final primary = tone(0xff105e98, 0xff87caff);
   final colors =
       ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
@@ -24,6 +27,9 @@ ThemeData quizTheme(Brightness brightness) {
         onSurface: tone(0xff102038, 0xfff3f8ff),
         onSurfaceVariant: tone(0xff415c79, 0xffbed1e9),
         outlineVariant: tone(0xffcddcec, 0xff395574),
+        // A wrong answer is a hint, not an alarm.
+        errorContainer: tone(0xffffdad6, 0xff713543),
+        onErrorContainer: tone(0xff5c1620, 0xffffe4e6),
       );
   final base = ThemeData(
     useMaterial3: true,
@@ -53,11 +59,24 @@ ThemeData quizTheme(Brightness brightness) {
         fontWeight: FontWeight.w500,
       ),
     ),
-    scaffoldBackgroundColor: colors.surface,
+    // Every page lies on the shared sky, see NightBackdrop.
+    scaffoldBackgroundColor: Colors.transparent,
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: {
+        for (final platform in TargetPlatform.values)
+          platform: const _InstantPages(),
+      },
+    ),
     appBarTheme: AppBarTheme(
-      backgroundColor: colors.surface,
+      backgroundColor: glass.core,
       surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+        side: BorderSide(color: glass.border),
+      ),
       titleTextStyle: text.titleLarge!.copyWith(
+        color: glass.text,
         fontWeight: FontWeight.w800,
         fontSize: 21,
       ),
@@ -67,8 +86,8 @@ ThemeData quizTheme(Brightness brightness) {
       elevation: 0,
       color: colors.surfaceContainerLow,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colors.outlineVariant),
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: glass.border),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
@@ -119,6 +138,33 @@ ThemeData quizTheme(Brightness brightness) {
       labelType: NavigationRailLabelType.all,
     ),
     dividerTheme: DividerThemeData(color: colors.outlineVariant),
+    dialogTheme: DialogThemeData(
+      backgroundColor: glass.core,
+      shape: GlassBorder.of(glass),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: glass.core,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        side: BorderSide(color: glass.border),
+      ),
+    ),
+    drawerTheme: DrawerThemeData(backgroundColor: glass.core),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: glass.tile,
+      contentTextStyle: TextStyle(color: glass.text, fontFamily: 'Nunito'),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: glass.border),
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: primary,
+      unselectedLabelColor: glass.muted,
+      indicatorColor: primary,
+      dividerColor: glass.border,
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 48),
@@ -131,4 +177,21 @@ ThemeData quizTheme(Brightness brightness) {
       ),
     ),
   );
+}
+
+/// Pages are see-through, so two of them must never overlap in a transition.
+class _InstantPages extends PageTransitionsBuilder {
+  const _InstantPages();
+  @override
+  Duration get transitionDuration => Duration.zero;
+  @override
+  Duration get reverseTransitionDuration => Duration.zero;
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => child;
 }

@@ -69,7 +69,8 @@ void main() {
     expect(find.text('1 / 1'), findsOneWidget);
     final question = tester.widget<QuestionCard>(find.byType(QuestionCard));
     expect(question.question.stem, contains('Отдельный вопрос 0'));
-    await tester.tap(find.text('A'));
+    // The badge of the first answer is "A" too.
+    await tester.tap(find.text('A').last);
     await tester.pumpAndSettle();
     expect(find.text('Источник 0'), findsOneWidget);
   });

@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'glass.dart';
+
 class ContentsLayout extends StatefulWidget {
   const ContentsLayout({
     required this.title,
@@ -46,7 +48,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final wide = box.maxWidth >= widget.breakpoint;
-      final colors = Theme.of(context).colorScheme;
+      final glass = Glass.of(context);
       final label = Localizations.localeOf(context).languageCode == 'ru'
           ? 'Оглавление'
           : 'Contents';
@@ -55,13 +57,14 @@ class _ContentsLayoutState extends State<ContentsLayout> {
           children: [
             if (box.maxHeight >= 64)
               Material(
-                color: colors.primaryContainer,
+                color: glass.title,
+                shape: Border(bottom: BorderSide(color: glass.border)),
                 child: Row(
                   children: [
                     const SizedBox(width: 12),
                     Icon(
                       Icons.format_list_bulleted_rounded,
-                      color: colors.onPrimaryContainer,
+                      color: glass.accent,
                     ),
                     const SizedBox(width: 8),
                     if (wide &&
@@ -83,7 +86,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
                           widget.title,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
-                                color: colors.onPrimaryContainer,
+                                color: glass.text,
                                 fontWeight: FontWeight.w800,
                               ),
                         ),
@@ -123,6 +126,9 @@ class _ContentsLayoutState extends State<ContentsLayout> {
                     width: double.infinity,
                     child: FilledButton.tonalIcon(
                       key: const Key('contents-back'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 46),
+                      ),
                       onPressed: wide
                           ? (widget.onBack ?? () => context.pop())
                           : close,
@@ -144,15 +150,12 @@ class _ContentsLayoutState extends State<ContentsLayout> {
             Expanded(child: widget.body),
             if (_sideOpen)
               Padding(
-                padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
+                padding: const EdgeInsets.fromLTRB(8, 14, 14, 14),
                 child: Material(
                   key: const Key('contents-side'),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                    side: BorderSide(color: colors.outlineVariant),
-                  ),
+                  shape: GlassBorder.of(glass),
                   clipBehavior: Clip.antiAlias,
-                  color: colors.surfaceContainerLow,
+                  color: glass.core,
                   child: SizedBox(
                     width: widget.detailPane == null
                         ? 248
@@ -163,7 +166,7 @@ class _ContentsLayoutState extends State<ContentsLayout> {
               )
             else
               Padding(
-                padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
+                padding: const EdgeInsets.fromLTRB(8, 14, 14, 14),
                 child: Center(
                   child: widget.showContentsLabel
                       ? RotatedBox(
