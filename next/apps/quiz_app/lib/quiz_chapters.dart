@@ -30,6 +30,7 @@ int topicChapterCount(String id, int n) => switch (id) {
   'hits' ||
   'elements' ||
   'name-element' => n < 40 ? 1 : (n + 29) ~/ 30,
+  'animals' => 2,
   'flags' => 7,
   'rarePlants' => 4,
   _ => chapterCount(n),

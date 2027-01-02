@@ -19,7 +19,9 @@ void main() {
   testWidgets('theory fact picture is a third of a wide card, full width on a '
       'narrow one', (tester) async {
     // A real id from assets/study/question-art.json (a drawn diagram).
-    const id = 'science-physics-1';
+    const id = 'science-biology-1';
+    // Its photograph is more than twice as tall as it is wide.
+    const tall = 'library-medicine-0d5dd5c2fc7604';
     final module = StudyModule(
       id: moduleFixture.id,
       title: moduleFixture.title,
@@ -37,6 +39,14 @@ void main() {
           options: ['Left', 'Right'],
           correctAnswer: 1,
           explanation: 'The larger force wins.',
+          sourceRefs: ['src'],
+        ),
+        StudyQuestion(
+          id: tall,
+          text: 'Whose temple was it?',
+          options: ['Zeus', 'Asclepius'],
+          correctAnswer: 1,
+          explanation: 'Pilgrims slept there.',
           sourceRefs: ['src'],
         ),
       ],
@@ -73,6 +83,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.getSize(art).width, tester.getSize(heading).width);
     expect(tester.getTopLeft(art).dy, lessThan(tester.getTopLeft(heading).dy));
+
+    // A tall portrait must stay inside its frame, above the heading.
+    final portrait = find.descendant(
+      of: find.byKey(const ValueKey('study-fact-art-$tall')),
+      matching: find.byType(RawImage),
+    );
+    bool loaded() =>
+        portrait.evaluate().isNotEmpty &&
+        tester.widget<RawImage>(portrait).image != null;
+    for (var i = 0; i < 100 && !loaded(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(loaded(), isTrue);
+    expect(tester.getSize(portrait).height, inInclusiveRange(200, 312));
+    expect(
+      tester.getBottomLeft(portrait).dy,
+      lessThan(
+        tester
+            .getTopLeft(find.byKey(const ValueKey('study-fact-heading-$tall')))
+            .dy,
+      ),
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -323,7 +358,8 @@ void main() {
         } else {
           expect(
             module.questions.length,
-            greaterThanOrEqualTo(50),
+            // Party quizzes are one short round each.
+            greaterThanOrEqualTo(module.id.startsWith('fun-') ? 20 : 50),
             reason: module.id,
           );
         }
@@ -378,7 +414,7 @@ void main() {
           isTrue,
         );
         final image = await tester.runAsync(
-          () => rootBundle.load('assets/study/${module.id}-hero.png'),
+          () => rootBundle.load('assets/study/${module.id}-hero.webp'),
         );
         expect(image!.lengthInBytes, greaterThan(0));
       }
@@ -419,6 +455,52 @@ void main() {
       expect(find.byKey(const Key('study-feedback-inline')), findsNothing);
     },
   );
+
+  testWidgets('practice shows the picture its question is about', (
+    tester,
+  ) async {
+    const path = 'assets/quizipedia/world-dish-arancini.webp';
+    final module = StudyModule(
+      id: 'study-world-dishes',
+      title: 'Dishes',
+      description: 'Dishes',
+      category: 'food',
+      readingMinutesEstimate: 1,
+      articleMarkdown: '# Dishes',
+      objectives: const [],
+      sourceQuizIds: const [],
+      sources: const [],
+      questions: const [
+        StudyQuestion(
+          id: 'pictured',
+          text: 'What does the shape evoke?',
+          options: ['Etna', 'A dome', 'A shell', 'A hat'],
+          correctAnswer: 0,
+          explanation: 'The cone recalls the volcano.',
+          sourceRefs: [],
+          illustrationAsset: path,
+        ),
+      ],
+    );
+    await _pump(
+      tester,
+      StudyPracticePage(moduleId: module.id, localModule: module),
+    );
+    expect(find.byType(QuestionCard), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) => switch (widget) {
+          Image(
+            image: ResizeImage(imageProvider: AssetImage(assetName: path)),
+          ) =>
+            true,
+          Image(image: AssetImage(assetName: path)) => true,
+          _ => false,
+        },
+      ),
+      findsOneWidget,
+    );
+  });
 
   testWidgets(
     'study practice deep link opens the same article and has shared navigation',

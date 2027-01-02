@@ -38,6 +38,7 @@ import 'geography_lines.dart';
 import 'practice_hints.dart';
 import 'thematic_legend.dart';
 import 'history_map.dart';
+import '../ui_text.dart';
 
 const _majorCityBands = [
   ('major-city-pins', 1.5, 0, 1),
@@ -314,8 +315,8 @@ String thematicNumberLabel(
   required bool russian,
   required bool area,
 }) {
-  if (value == null) return russian ? 'Нет данных' : 'No data';
-  return '${formatCountryNumber(value, russian: russian)}${area ? (russian ? ' км²' : ' km²') : ''}';
+  if (value == null) return russian ? 'Нет данных' : 'No data'.tr;
+  return '${formatCountryNumber(value, russian: russian)}${area ? (russian ? ' км²' : ' km²'.tr) : ''}';
 }
 
 @visibleForTesting
@@ -428,9 +429,9 @@ String? countryThematicDatum(
   return switch (mode) {
     'capital' => capitalThematicLabel(country, russian: russian),
     'population' when population != null => number(population),
-    'area' when area != null => '${number(area)} ${russian ? 'км²' : 'km²'}',
+    'area' when area != null => '${number(area)} ${russian ? 'км²' : 'km²'.tr}',
     'density' when area != null && area > 0 && population != null =>
-      '${number(population / area)} ${russian ? 'чел./км²' : 'people/km²'}',
+      '${number(population / area)} ${russian ? 'чел./км²' : 'people/km²'.tr}',
     'region' when region != null =>
       russian ? (regionRu[region] ?? region) : region,
     'currency' => compact(country.currencies, 2),
@@ -439,7 +440,7 @@ String? countryThematicDatum(
       '${country.neighbors.toSet().length}',
     'neighbors' when border['total_known'] == true && borderKm == 0 => '0',
     'borders' when border['total_known'] == true && borderKm is num =>
-      '${number(borderKm)} ${russian ? 'км' : 'km'}',
+      '${number(borderKm)} ${russian ? 'км' : 'km'.tr}',
     'waters' => compact(
       waters
           .whereType<Map>()
@@ -809,7 +810,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
       items: [
         PopupMenuItem<int>(
           enabled: false,
-          child: Text(ru ? country.nameRu : country.nameEn),
+          child: Text(ru ? country.nameRu : country.nameEn.tr),
         ),
         PopupMenuItem(value: 0, child: Text(tr('Country details', 'О стране'))),
         PopupMenuItem(
@@ -855,7 +856,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
   bool practiceFinished = false;
   int practiceHintLevel = 0;
   bool get ru => Localizations.localeOf(context).languageCode == 'ru';
-  String tr(String en, String russian) => ru ? russian : en;
+  String tr(String en, String russian) => ru ? russian : en.tr;
 
   @override
   void initState() {
@@ -2619,7 +2620,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
           final marker = await renderCountryMarker(
             name: mapCountryName(
               id,
-              ru ? country.nameRu : country.nameEn,
+              ru ? country.nameRu : country.nameEn.tr,
               russian: ru,
             ),
             flagBytes: encoded == null ? null : flagImageBytes(encoded),
@@ -3629,8 +3630,8 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   .where((country) => ids.contains(country.id))
                   .toList()
                 ..sort(
-                  (a, b) => (ru ? a.nameRu : a.nameEn).compareTo(
-                    ru ? b.nameRu : b.nameEn,
+                  (a, b) => (ru ? a.nameRu : a.nameEn.tr).compareTo(
+                    ru ? b.nameRu : b.nameEn.tr,
                   ),
                 );
           if (!mounted) return;
@@ -3669,7 +3670,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                         children: [
                           for (final country in options)
                             ListTile(
-                              title: Text(ru ? country.nameRu : country.nameEn),
+                              title: Text(
+                                ru ? country.nameRu : country.nameEn.tr,
+                              ),
                               onTap: () => Navigator.pop(context, country.id),
                             ),
                         ],
@@ -4921,7 +4924,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
         AtlasSearchEntry(
           kind: 'country',
           id: country.id,
-          name: ru ? country.nameRu : country.nameEn,
+          name: ru ? country.nameRu : country.nameEn.tr,
           detail: tr('Country', 'Страна'),
           searchTerms: [ru ? country.nameEn : country.nameRu],
         ),
@@ -5238,7 +5241,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                   .cast<Map<String, dynamic>>(),
           names: {
             for (final country in state!.countries)
-              country.id: ru ? country.nameRu : country.nameEn,
+              country.id: ru ? country.nameRu : country.nameEn.tr,
           },
         ),
       ),
@@ -6008,7 +6011,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          ru ? country.nameRu : country.nameEn,
+                          ru ? country.nameRu : country.nameEn.tr,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -6309,14 +6312,15 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
     final selectedCapital = capitalThematicLabel(selected, russian: ru);
     final visibleSorted = [...visible]
       ..sort(
-        (a, b) =>
-            (ru ? a.nameRu : a.nameEn).compareTo(ru ? b.nameRu : b.nameEn),
+        (a, b) => (ru ? a.nameRu : a.nameEn.tr).compareTo(
+          ru ? b.nameRu : b.nameEn.tr,
+        ),
       );
     final feature = selectedFeature;
     final featureKind = selectedFeatureKind;
     String countryName(String id) {
       final country = state?.countries.where((c) => c.id == id).firstOrNull;
-      return country == null ? id : (ru ? country.nameRu : country.nameEn);
+      return country == null ? id : (ru ? country.nameRu : country.nameEn.tr);
     }
 
     final unsupported =
@@ -6579,7 +6583,9 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                       ),
                                       child: Text(
                                         [
-                                          ru ? country.nameRu : country.nameEn,
+                                          ru
+                                              ? country.nameRu
+                                              : country.nameEn.tr,
                                           ?capitalThematicLabel(
                                             country,
                                             russian: ru,
@@ -6771,7 +6777,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                                           title: Text(
                                             ru
                                                 ? country.nameRu
-                                                : country.nameEn,
+                                                : country.nameEn.tr,
                                           ),
                                           onTap: () {
                                             setState(() => visibleOpen = false);
@@ -7457,7 +7463,7 @@ class _KnowledgeMapPageState extends State<KnowledgeMapPage> {
                           child: _detailCard(
                             countryPanel: true,
                             viewport: viewport,
-                            title: ru ? selected.nameRu : selected.nameEn,
+                            title: ru ? selected.nameRu : selected.nameEn.tr,
                             headerAction: FilledButton.tonalIcon(
                               key: const ValueKey('country-connections'),
                               style: FilledButton.styleFrom(

@@ -63,7 +63,7 @@ void main() {
             .where((fact) => fact.scope == 'music')
             .map((fact) => fact.entityId)
             .toSet(),
-        hasLength(96),
+        hasLength(215),
       );
       expect(
         facts
@@ -118,7 +118,8 @@ void main() {
       }
       expect(
         facts.where(
-          (fact) => fact.scope == 'sky' && fact.fieldPath.contains('stars.'),
+          (fact) =>
+              fact.scope == 'sky' && fact.fieldPath.startsWith('star_home.'),
         ),
         isNotEmpty,
       );
@@ -165,14 +166,17 @@ void main() {
         ),
         isTrue,
       );
+      // A star is asked about by its proper name, never by a bare number or
+      // a designation that already spells out the constellation.
+      final stars = facts.where(
+        (fact) => fact.fieldPath.startsWith('star_home.'),
+      );
+      expect(stars.length, greaterThan(200));
+      expect(stars.every((f) => isProperStarName(f.nameRu, f.nameEn)), isTrue);
+      expect(stars.map((f) => f.nameEn).toSet(), hasLength(stars.length));
       expect(
-        facts.any(
-          (fact) =>
-              fact.fieldPath.contains('stars.') &&
-              fact.fieldPath.endsWith('.magnitude') &&
-              fact.fieldRu.contains('звезды'),
-        ),
-        isTrue,
+        stars.singleWhere((f) => f.nameEn == 'Betelgeuse').valueRu,
+        'Орион',
       );
       expect(
         facts.any(

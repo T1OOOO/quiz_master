@@ -1,4 +1,5 @@
 import 'fact_practice_models.dart';
+import 'ui_text.dart';
 
 /// Join both directions of an atlas relation by country, type and object ID.
 class CountryReadingIndex {
@@ -95,7 +96,7 @@ class CountryReadingIndex {
       }
       if (examples.isNotEmpty)
         result.add(
-          (ru ? 'Для сравнения' : 'Compare') + '\n' + examples.join('\n'),
+          (ru ? 'Для сравнения' : 'Compare'.tr) + '\n' + examples.join('\n'),
         );
     }
     if (region.isNotEmpty) line(name(f), region);
@@ -112,7 +113,9 @@ class CountryReadingIndex {
         final a = values(code, 'capital'), b = values(other, 'capital');
         if (a.isNotEmpty && b.isNotEmpty)
           line(
-            ru ? 'Столицы по обе стороны границы' : 'Capitals on either side',
+            ru
+                ? 'Столицы по обе стороны границы'
+                : 'Capitals on either side'.tr,
             '$a · $b',
           );
         final adjacent = (_places[other] ?? const <StudyFact>[])
@@ -120,7 +123,7 @@ class CountryReadingIndex {
             .map((x) => x.valueEn)
             .toSet();
         line(
-          ru ? 'Общие соседи' : 'Shared neighbours',
+          ru ? 'Общие соседи' : 'Shared neighbours'.tr,
           (_places[code] ?? const <StudyFact>[])
               .where(
                 (x) =>
@@ -135,8 +138,8 @@ class CountryReadingIndex {
     if (kind == 'population' || kind == 'area_km2') {
       final area = values(code, 'area_km2'),
           people = values(code, 'population');
-      line(ru ? 'Площадь' : 'Area', area);
-      line(ru ? 'Население' : 'Population', people);
+      line(ru ? 'Площадь' : 'Area'.tr, area);
+      line(ru ? 'Население' : 'Population'.tr, people);
       double? number(String text) => double.tryParse(
         text.split('(').first.replaceAll(RegExp(r'\s|,|км²|km²'), ''),
       );
@@ -146,7 +149,10 @@ class CountryReadingIndex {
         result.add(
           ru
               ? 'Если разделить число жителей на площадь страны, получится в среднем ${density.replaceAll(".", ",")} человека на км². Это среднее по всей территории, включая незаселённые районы.'
-              : 'Dividing the population by the area gives an average of $density people per km², including uninhabited areas.',
+              : uiText(
+                  'Dividing the population by the area gives an average of {0} people per km², including uninhabited areas.',
+                  [density],
+                ),
         );
       }
     }
@@ -154,10 +160,13 @@ class CountryReadingIndex {
         kind == 'official_languages' ||
         kind == 'capital') {
       line(
-        ru ? 'Официальные языки' : 'Official languages',
+        ru ? 'Официальные языки' : 'Official languages'.tr,
         values(code, 'official_languages'),
       );
-      line(ru ? 'Языки страны' : 'Languages spoken', values(code, 'languages'));
+      line(
+        ru ? 'Языки страны' : 'Languages spoken'.tr,
+        values(code, 'languages'),
+      );
     }
     if (kind == 'religion_shares') {
       for (final x in _places[code]!.where(
@@ -167,7 +176,7 @@ class CountryReadingIndex {
       }
     }
     if (kind != 'capital' && kind != 'neighbors')
-      line(ru ? 'Столица' : 'Capital', values(code, 'capital'));
+      line(ru ? 'Столица' : 'Capital'.tr, values(code, 'capital'));
     if (item != null) {
       final peers = _shared['$kind/${item.valueEn}'] ?? const <StudyFact>[];
       final others = peers
@@ -178,15 +187,15 @@ class CountryReadingIndex {
         line(
           ru
               ? 'Где ещё встречается «${value(item)}»'
-              : 'Also associated with ${value(item)}',
+              : uiText('Also associated with {0}', [value(item)]),
           others.take(5).join(', '),
         );
     }
     if (!pair && kind != 'population' && kind != 'area_km2') {
       line(
         kind == 'neighbors'
-            ? (ru ? 'Другие соседи' : 'Other neighbours')
-            : (ru ? 'Сухопутные границы' : 'Land borders'),
+            ? (ru ? 'Другие соседи' : 'Other neighbours'.tr)
+            : (ru ? 'Сухопутные границы' : 'Land borders'.tr),
         values(
           code,
           'neighbors',

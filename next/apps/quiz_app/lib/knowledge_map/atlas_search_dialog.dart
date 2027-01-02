@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../ui_text.dart';
+
 class AtlasSearchEntry {
   const AtlasSearchEntry({
     required this.kind,
@@ -82,13 +84,13 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20),
                     child: Text(
-                      widget.russian ? 'Поиск на карте' : 'Search the map',
+                      widget.russian ? 'Поиск на карте' : 'Search the map'.tr,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: widget.russian ? 'Закрыть' : 'Close',
+                  tooltip: widget.russian ? 'Закрыть' : 'Close'.tr,
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
                 ),
@@ -103,7 +105,7 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
                   prefixIcon: const Icon(Icons.search),
                   hintText: widget.russian
                       ? 'Страна, столица, место или водоём'
-                      : 'Country, capital, place or waterway',
+                      : 'Country, capital, place or waterway'.tr,
                 ),
               ),
             ),
@@ -115,10 +117,10 @@ class _AtlasSearchDialogState extends State<_AtlasSearchDialog> {
                         needle.isEmpty
                             ? (widget.russian
                                   ? 'Начните вводить название'
-                                  : 'Start typing a name')
+                                  : 'Start typing a name'.tr)
                             : (widget.russian
                                   ? 'Ничего не найдено'
-                                  : 'No results found'),
+                                  : 'No results found'.tr),
                       ),
                     )
                   : ListView.builder(

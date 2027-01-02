@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 const questionArticlesAsset = 'assets/study/question-articles.json';
 
 class QuestionArticle {
@@ -177,7 +179,7 @@ class _QuestionArticleLinkState extends State<QuestionArticleLink> {
           key: ValueKey('article-link-${article.id}'),
           style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
           icon: const Icon(Icons.menu_book_outlined),
-          label: Text(_ru ? 'Узнать больше' : 'Read more (Russian)'),
+          label: Text(_ru ? 'Узнать больше' : 'Read more (Russian)'.tr),
           onPressed: () {
             widget.onBeforeOpen?.call();
             showModalBottomSheet<void>(
@@ -228,7 +230,7 @@ class QuestionArticleReader extends StatelessWidget {
                       ),
                     ),
                     IconButton(
-                      tooltip: ru ? 'Закрыть статью' : 'Close article',
+                      tooltip: ru ? 'Закрыть статью' : 'Close article'.tr,
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.close),
                     ),
@@ -263,7 +265,7 @@ class QuestionArticleReader extends StatelessWidget {
                         title: Text(
                           ru
                               ? 'Источники и дальнейшее чтение'
-                              : 'Sources and further reading',
+                              : 'Sources and further reading'.tr,
                           style: theme.textTheme.titleMedium,
                         ),
                         children: [

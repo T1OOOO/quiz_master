@@ -6,6 +6,7 @@ import '../country_labels_ru.dart';
 import 'country_number_format.dart';
 import 'country_fact_reader.dart';
 import 'map_state.dart';
+import '../ui_text.dart';
 
 class CountriesBrowser extends StatefulWidget {
   const CountriesBrowser({
@@ -41,8 +42,8 @@ class _CountriesBrowserState extends State<CountriesBrowser> {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    String tr(String en, String russian) => ru ? russian : en;
-    String name(MapCountry c) => ru ? c.nameRu : c.nameEn;
+    String tr(String en, String russian) => ru ? russian : en.tr;
+    String name(MapCountry c) => ru ? c.nameRu : c.nameEn.tr;
     String number(num? value) => formatCountryNumber(value, russian: ru);
     String capital(MapCountry c) => c.capital == null
         ? '—'

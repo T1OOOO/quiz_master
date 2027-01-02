@@ -104,7 +104,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('catalogue-contents')),
-          matching: find.text('География'),
+          matching: find.text('Природа'),
         ),
         findsOneWidget,
       );
@@ -112,12 +112,12 @@ void main() {
       await tester.pumpAndSettle();
       tester.view.physicalSize = const Size(844, 390);
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('shelf-Миксы')), findsOneWidget);
+      expect(find.byKey(const ValueKey('shelf-Новый Год')), findsOneWidget);
       expect(
-        find.byKey(const ValueKey('/series/study/mix-world?part=0')),
+        find.byKey(const ValueKey('/series/study/fun-rebus?part=0')),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey('block:Миксы')), findsNothing);
+      expect(find.byKey(const ValueKey('block:Новый Год')), findsNothing);
     },
   );
 
@@ -159,7 +159,7 @@ void main() {
           expect(
             find.descendant(
               of: find.byKey(const Key('catalogue-contents')),
-              matching: find.text('География'),
+              matching: find.text('Природа'),
             ),
             findsOneWidget,
           );
@@ -431,7 +431,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final name in ['География', 'Миксы']) {
+    for (final name in ['Новый год', 'Миксы']) {
       expect(
         find
             .descendant(
@@ -484,6 +484,17 @@ void main() {
       final topic = find.descendant(
         of: find.byKey(const Key('catalogue-contents')),
         matching: find.text('География'),
+      );
+      // Countries and flags close the contents, below the general topics.
+      await tester.scrollUntilVisible(
+        topic,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('catalogue-contents')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.ensureVisible(topic);
       await tester.tap(topic);
@@ -717,7 +728,8 @@ void main() {
             greaterThan(0),
             reason: label,
           );
-          seen.add(match[1]!);
+          // The category id is capitalised; readers see the usual spelling.
+          seen.add(match[1] == 'Новый год' ? 'Новый Год' : match[1]!);
         }
         await tester.drag(list, const Offset(0, -270));
         await tester.pumpAndSettle();

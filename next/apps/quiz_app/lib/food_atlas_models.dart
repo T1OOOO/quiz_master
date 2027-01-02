@@ -223,6 +223,13 @@ class FoodDish {
   }
 }
 
+const _westAfrica = {'West Africa', 'Ghana', 'Nigeria', 'Senegal', 'Cameroon'};
+
+/// Tokyo is also Japan, so one of them is never a wrong answer to the other.
+bool _sameOrigin(FoodDish a, FoodDish b) =>
+    a.countryEn == b.countryEn ||
+    (_westAfrica.contains(a.countryEn) && _westAfrica.contains(b.countryEn));
+
 enum FoodQuestionKind { origin, composition }
 
 class FoodQuestion {
@@ -366,6 +373,7 @@ class FoodAtlas {
         : dish.nameRu;
     final candidates = kind == FoodQuestionKind.origin
         ? dishes
+              .where((item) => !_sameOrigin(item, dish))
               .map((item) => (en: item.regionEn, ru: item.regionRu))
               .where((item) => item.en != answerEn)
               .toSet()

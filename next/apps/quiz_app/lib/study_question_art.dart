@@ -73,9 +73,8 @@ class StudyArtPicture extends StatelessWidget {
 }
 
 class _QuestionArt extends StatelessWidget {
-  const _QuestionArt({required this.question, this.compact = false});
+  const _QuestionArt({required this.question});
   final StudyQuestion question;
-  final bool compact;
   @override
   Widget build(BuildContext context) => FutureBuilder<_StudyArtIndex>(
     future: _StudyArtIndex.instance,
@@ -84,20 +83,12 @@ class _QuestionArt extends StatelessWidget {
       final item = (index?.rows[question.id] as List?)?.cast<String>();
       if (index == null || item == null) return const SizedBox.shrink();
       final ru = Localizations.localeOf(context).languageCode == 'ru';
-      Widget frame(Widget child) => compact
-          ? Padding(
-              padding: const EdgeInsets.only(left: 10),
-              child: SizedBox(width: 100, height: 78, child: child),
-            )
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: 500,
-                  maxHeight: 312,
-                ),
-                child: child,
-              ),
-            );
+      Widget frame(Widget child) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 500, maxHeight: 312),
+          child: child,
+        ),
+      );
       if (item.first == 'pair') {
         return frame(
           Row(
@@ -106,7 +97,7 @@ class _QuestionArt extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: _ReadingImage(path: path, compact: compact),
+                    child: _ReadingImage(path: path, maxHeight: 312),
                   ),
                 ),
             ],
@@ -199,8 +190,8 @@ class _QuestionArt extends StatelessWidget {
                 return const Center(child: CircularProgressIndicator());
               return _ReadingImage(
                 path: item[1],
+                maxHeight: 312,
                 bytes: data.data,
-                compact: compact,
                 credit: item.length > 4 ? item.sublist(4) : null,
               );
             },
@@ -211,7 +202,7 @@ class _QuestionArt extends StatelessWidget {
         return frame(
           _ReadingImage(
             path: item[1],
-            compact: compact,
+            maxHeight: 312,
             credit: item.length > 2 ? item.sublist(2) : null,
           ),
         );
@@ -253,45 +244,11 @@ class _QuestionArt extends StatelessWidget {
           ),
         ),
       );
-      Widget expanded() => frameForDetail(diagram());
-      if (!compact) return expanded();
-      return frame(
-        Semantics(
-          button: true,
-          label: ru ? 'Увеличить иллюстрацию' : 'Enlarge illustration',
-          child: InkWell(
-            onTap: () => showDialog<void>(
-              context: context,
-              builder: (ctx) => Dialog(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: CloseButton(
-                            onPressed: () => Navigator.pop(ctx),
-                          ),
-                        ),
-                        expanded(),
-                        Text(question.text),
-                        const SizedBox(height: 12),
-                        Text(
-                          question.options[question.correctAnswer],
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            child: diagram(),
-          ),
-        ),
+      Widget expanded() => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [frameForDetail(diagram())],
       );
+      return expanded();
     },
   );
   Widget frameForDetail(Widget child) => Center(
@@ -332,6 +289,7 @@ class _QuestionDiagram extends CustomPainter {
         text: TextSpan(
           text: label,
           style: TextStyle(
+            fontFamily: 'Nunito',
             color: color,
             fontSize: font,
             fontWeight: FontWeight.w700,

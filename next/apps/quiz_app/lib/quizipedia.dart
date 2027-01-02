@@ -23,9 +23,11 @@ import 'topic_collections.dart';
 import 'country_learning.dart';
 import 'country_labels_ru.dart';
 import 'map_interaction.dart';
+import 'quiz_theme.dart' show BackGlyph;
 import 'world_map.dart';
 import 'constellation_atlas.dart';
 import 'knowledge_atlas.dart';
+import 'atlas_facts.dart';
 import 'atlas_search.dart';
 import 'brand_atlas.dart';
 import 'food_atlas.dart';
@@ -35,6 +37,7 @@ import 'music_learning.dart';
 import 'animal_atlas.dart';
 import 'periodic_table.dart';
 import 'picture_quiz.dart';
+import 'ui_text.dart';
 
 export 'world_map.dart';
 
@@ -442,7 +445,7 @@ Map<String, Offset> projectConstellation(
 String _t(BuildContext context, String en, String ru) =>
     Localizations.localeOf(context).languageCode == 'ru'
     ? russianLearningText(ru)
-    : en;
+    : en.tr;
 
 String _localized(
   BuildContext context,
@@ -574,7 +577,11 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     children: [
                       Positioned.fill(
                         child: Ink.image(
-                          image: AssetImage('assets/quizipedia/$image'),
+                          image: AssetImage(
+                            image.contains('/')
+                                ? image
+                                : 'assets/quizipedia/$image',
+                          ),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -699,7 +706,26 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               _t(context, 'Atlases', 'Атласы'),
               theme.textTheme.titleLarge,
             ),
-            const SizedBox(height: 12),
+            Wrap(
+              spacing: 16,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                TextButton(
+                  key: const Key('home-all-atlases'),
+                  onPressed: _openAtlasDirectory,
+                  child: Text(
+                    _t(context, 'All atlases and topics', 'Все атласы и темы'),
+                  ),
+                ),
+                TextButton.icon(
+                  key: const Key('home-science'),
+                  onPressed: _openScience,
+                  icon: const Icon(Icons.science_outlined),
+                  label: Text(_t(context, 'Science', 'Наука')),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
             Wrap(
               spacing: gap,
               runSpacing: gap,
@@ -740,25 +766,102 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                     AnimalsPage(bundle: widget.bundle, breeds: BreedAtlas.dogs),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 16,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                TextButton(
-                  key: const Key('home-all-atlases'),
-                  onPressed: _openAtlasDirectory,
-                  child: Text(
-                    _t(context, 'All atlases and topics', 'Все атласы и темы'),
+                cover(
+                  'home-sky-atlas',
+                  _t(context, 'Constellations', 'Созвездия'),
+                  'assets/quizipedia/preview-cat-science.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openModule(_Module.sky),
+                ),
+                cover(
+                  'home-history-atlas',
+                  _t(context, 'World history', 'История'),
+                  'preview-history.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('history'),
+                ),
+                cover(
+                  'home-landmarks-atlas',
+                  _t(context, 'Landmarks', 'Места мира'),
+                  'preview-landmarks.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openModule(_Module.landmarks),
+                ),
+                cover(
+                  'home-music-atlas',
+                  _t(context, 'Music', 'Музыка'),
+                  'preview-music.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => open(
+                    MusicLearningPage(
+                      bundle: widget.bundle,
+                      training: _challenge,
+                    ),
                   ),
                 ),
-                TextButton.icon(
-                  key: const Key('home-science'),
-                  onPressed: _openScience,
-                  icon: const Icon(Icons.science_outlined),
-                  label: Text(_t(context, 'Science', 'Наука')),
+                cover(
+                  'home-food-atlas',
+                  _t(context, 'World cuisines', 'Кухни мира'),
+                  'preview-food.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('food'),
+                ),
+                cover(
+                  'home-brands-atlas',
+                  _t(context, 'Brands', 'Бренды'),
+                  'assets/quizipedia/preview-cat-technology.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('brands'),
+                ),
+                cover(
+                  'home-religions-atlas',
+                  _t(context, 'Religions', 'Религии'),
+                  'assets/quizipedia/preview-cat-mythology.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('religions'),
+                ),
+                cover(
+                  'home-greek-atlas',
+                  _t(context, 'Myths of the world', 'Мифы народов мира'),
+                  'preview-mythology-greece-cover.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('greek'),
+                ),
+                cover(
+                  'home-people-atlas',
+                  _t(context, 'Famous people', 'Знаменитые люди'),
+                  'assets/quizipedia/preview-cat-people.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('people'),
+                ),
+                cover(
+                  'home-works-atlas',
+                  _t(
+                    context,
+                    'Works and discoveries',
+                    'Произведения и открытия',
+                  ),
+                  'assets/quizipedia/preview-cinema.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('culture'),
+                ),
+                cover(
+                  'home-notions-atlas',
+                  _t(context, 'Styles and genres', 'Стили и жанры'),
+                  'assets/quizipedia/preview-styles.webp',
+                  atlasWidth,
+                  atlasHeight,
+                  () => _openSection('notions'),
                 ),
               ],
             ),
@@ -791,9 +894,11 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           ),
           body: LayoutBuilder(
             builder: (context, box) => ListView(
-              padding: EdgeInsets.symmetric(
-                horizontal: math.max(16.0, (box.maxWidth - 1120) / 2),
-                vertical: 16,
+              padding: EdgeInsets.fromLTRB(
+                math.max(16.0, (box.maxWidth - 1120) / 2),
+                16,
+                math.max(16.0, (box.maxWidth - 1120) / 2),
+                96,
               ),
               children: [
                 for (final (title, cards) in topics.values)
@@ -1207,39 +1312,80 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
     image: switch (module) {
       _Module.map => 'assets/quizipedia/preview-geography-countries-hero.webp',
       _Module.anatomy => 'assets/quizipedia/preview-endocrine.webp',
-      _Module.landmarks => 'assets/quizipedia/preview-eiffel.webp',
-      _Module.sky => 'assets/categories/cat-atlas/science.webp',
+      _Module.landmarks => 'assets/quizipedia/preview-landmarks.webp',
+      _Module.sky => 'assets/quizipedia/preview-cat-science.webp',
     },
-    onTap: () => Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => _CatalogModulePage(
-          load: _load,
-          builder: (catalog) => module == _Module.map
-              ? CountryAtlasPage(
+    onTap: () => _openModule(module),
+  );
+
+  void _openModule(_Module module) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => _CatalogModulePage(
+        load: _load,
+        builder: (catalog) => module == _Module.map
+            ? CountryAtlasPage(
+                catalog: catalog,
+                challenge: _challenge,
+                locationTrainingBuilder: (_, facts) =>
+                    quizipediaLocationTraining(catalog, countryFacts: facts),
+              )
+            : module == _Module.sky
+            ? ConstellationAtlasPage(
+                catalog: catalog,
+                challenge: _challenge,
+                trainingBuilder: (_) => _QuizGame(
                   catalog: catalog,
-                  challenge: _challenge,
-                  locationTrainingBuilder: (_, facts) =>
-                      quizipediaLocationTraining(catalog, countryFacts: facts),
-                )
-              : module == _Module.sky
-              ? ConstellationAtlasPage(
-                  catalog: catalog,
-                  challenge: _challenge,
-                  trainingBuilder: (_) => _QuizGame(
-                    catalog: catalog,
-                    module: _Module.sky,
-                    challenge: true,
-                    bundle: widget.bundle ?? rootBundle,
-                  ),
-                )
-              : _QuizGame(
-                  catalog: catalog,
-                  module: module,
-                  challenge: _challenge,
+                  module: _Module.sky,
+                  challenge: true,
                   bundle: widget.bundle ?? rootBundle,
                 ),
-        ),
+              )
+            : _QuizGame(
+                catalog: catalog,
+                module: module,
+                challenge: _challenge,
+                bundle: widget.bundle ?? rootBundle,
+              ),
       ),
+    ),
+  );
+
+  void _openSection(String section) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => switch (section) {
+        'brands' => BrandAtlasPage(bundle: widget.bundle),
+        'food' => FoodAtlasPage(bundle: widget.bundle),
+        'greek' ||
+        'norse' ||
+        'egypt' ||
+        'mesopotamia' ||
+        'slavic' ||
+        'celtic' ||
+        'japan' ||
+        'india' ||
+        'mesoamerica' ||
+        'religions' => BeliefAtlasPage(
+          bundle: widget.bundle,
+          initialSection: section,
+        ),
+        _ => KnowledgeAtlasPage(
+          section: section,
+          bundle: widget.bundle,
+          historyEventMapBuilder: section == 'history'
+              ? (
+                  context, {
+                  required countryIds,
+                  required selectedCountryId,
+                  required onCountrySelected,
+                }) => _LazyHistoryEventMap(
+                  load: _load,
+                  countryIds: countryIds,
+                  selectedCountryId: selectedCountryId,
+                  onCountrySelected: onCountrySelected,
+                )
+              : null,
+        ),
+      },
     ),
   );
 
@@ -1315,16 +1461,25 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         for (final section in [
           'history',
           'culture',
+          'notions',
           'people',
           'brands',
           'food',
           'greek',
+          'norse',
+          'egypt',
+          'mesopotamia',
+          'slavic',
+          'celtic',
+          'japan',
+          'india',
+          'mesoamerica',
           'religions',
         ])
           if (subject == null ||
               switch (section) {
                 'history' => subject == 'История',
-                'culture' => const {
+                'culture' || 'notions' => const {
                   'Кино',
                   'Литература',
                   'Искусство',
@@ -1332,7 +1487,16 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 'people' => subject == 'Люди',
                 'brands' => subject == 'Техника',
                 'food' => subject == 'Гастрономия',
-                'greek' || 'religions' => subject == 'Мифология',
+                'greek' ||
+                'norse' ||
+                'egypt' ||
+                'mesopotamia' ||
+                'slavic' ||
+                'celtic' ||
+                'japan' ||
+                'india' ||
+                'mesoamerica' ||
+                'religions' => subject == 'Мифология',
                 _ => false,
               })
             _themeCard(
@@ -1340,20 +1504,41 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
               icon: switch (section) {
                 'history' => Icons.timeline,
                 'culture' => Icons.theaters,
+                'notions' => Icons.style,
                 'brands' => Icons.business,
                 'food' => Icons.restaurant_menu,
-                'greek' => Icons.account_tree,
+                'greek' ||
+                'norse' ||
+                'egypt' ||
+                'mesopotamia' ||
+                'slavic' ||
+                'celtic' ||
+                'japan' ||
+                'india' ||
+                'mesoamerica' => Icons.account_tree,
                 'religions' => Icons.public,
                 _ => Icons.people,
               },
               image: switch (section) {
                 'history' => 'assets/quizipedia/preview-history.webp',
-                'culture' ||
-                'people' => 'assets/quizipedia/preview-cinema.webp',
-                'brands' => 'assets/quizipedia/preview-history.webp',
+                'culture' => 'assets/quizipedia/preview-cinema.webp',
+                'notions' => 'assets/quizipedia/preview-styles.webp',
+                'people' => 'assets/quizipedia/preview-cat-people.webp',
+                'brands' => 'assets/quizipedia/preview-cat-technology.webp',
                 'food' => 'assets/quizipedia/preview-food.webp',
-                'greek' || 'religions' =>
+                'greek' =>
                   'assets/quizipedia/preview-mythology-greece-cover.webp',
+                'norse' => 'assets/quizipedia/preview-norse.webp',
+                'egypt' => 'assets/quizipedia/preview-egypt.webp',
+                'mesopotamia' =>
+                  'assets/quizipedia/preview-myth-mesopotamia.webp',
+                'slavic' => 'assets/quizipedia/preview-myth-slavic.webp',
+                'celtic' => 'assets/quizipedia/preview-myth-celtic.webp',
+                'japan' => 'assets/quizipedia/preview-myth-japan.webp',
+                'india' => 'assets/quizipedia/preview-myth-india.webp',
+                'mesoamerica' =>
+                  'assets/quizipedia/preview-myth-mesoamerica.webp',
+                'religions' => 'assets/quizipedia/preview-cat-mythology.webp',
                 _ => null,
               },
               title: switch (section) {
@@ -1364,8 +1549,13 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                 ),
                 'culture' => _t(
                   context,
-                  'Films, books and opera',
-                  'Фильмы, книги и опера',
+                  'Works and discoveries',
+                  'Произведения и открытия',
+                ),
+                'notions' => _t(
+                  context,
+                  'Styles, genres and techniques',
+                  'Стили, жанры и приёмы',
                 ),
                 'brands' => _t(
                   context,
@@ -1373,6 +1563,26 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   'Бренды и компании',
                 ),
                 'greek' => _t(context, 'Greek gods', 'Древнегреческие боги'),
+                'norse' => _t(context, 'Norse gods', 'Скандинавские боги'),
+                'egypt' => _t(context, 'Egyptian gods', 'Боги Египта'),
+                'mesopotamia' => _t(
+                  context,
+                  'Gods of Mesopotamia',
+                  'Боги Месопотамии',
+                ),
+                'slavic' => _t(context, 'Slavic myths', 'Славянские мифы'),
+                'celtic' => _t(context, 'Celtic myths', 'Кельтские мифы'),
+                'japan' => _t(context, 'Japanese myths', 'Японские мифы'),
+                'india' => _t(
+                  context,
+                  'Hindu gods and heroes',
+                  'Боги и герои Индии',
+                ),
+                'mesoamerica' => _t(
+                  context,
+                  'Aztec and Maya gods',
+                  'Боги ацтеков и майя',
+                ),
                 'religions' => _t(
                   context,
                   'Religions and traditions',
@@ -1389,35 +1599,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
                   'Люди и их произведения',
                 ),
               },
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => switch (section) {
-                    'brands' => BrandAtlasPage(bundle: widget.bundle),
-                    'food' => FoodAtlasPage(bundle: widget.bundle),
-                    'greek' || 'religions' => BeliefAtlasPage(
-                      bundle: widget.bundle,
-                      initialSection: section,
-                    ),
-                    _ => KnowledgeAtlasPage(
-                      section: section,
-                      bundle: widget.bundle,
-                      historyEventMapBuilder: section == 'history'
-                          ? (
-                              context, {
-                              required countryIds,
-                              required selectedCountryId,
-                              required onCountrySelected,
-                            }) => _LazyHistoryEventMap(
-                              load: _load,
-                              countryIds: countryIds,
-                              selectedCountryId: selectedCountryId,
-                              onCountrySelected: onCountrySelected,
-                            )
-                          : null,
-                    ),
-                  },
-                ),
-              ),
+              onTap: () => _openSection(section),
             ),
       ],
     ),
@@ -1427,7 +1609,7 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
         if (subject == null || subject == 'Наука')
           _themeCard(
             icon: Icons.biotech_outlined,
-            image: 'assets/quizipedia/home-anatomy.webp',
+            image: 'assets/quizipedia/preview-cat-biology.webp',
             title: _t(context, 'Science disciplines', 'Области науки'),
             subtitle: _t(
               context,
@@ -1511,6 +1693,17 @@ class _QuizipediaPageState extends State<QuizipediaPage> {
           backgroundColor: background,
           appBar: AppBar(
             automaticallyImplyLeading: false,
+            // The atlas hub is a pushed page without the bottom bar, so it
+            // needs its own way back.
+            leading: widget.simpleHome && widget.onExit != null
+                ? IconButton(
+                    key: const Key('atlases-back'),
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
+                    onPressed: widget.onExit,
+                    icon: const BackGlyph(),
+                  )
+                : null,
             centerTitle: false,
             backgroundColor: background,
             scrolledUnderElevation: 0,
@@ -1762,7 +1955,7 @@ class _LazyHistoryEventMapState extends State<_LazyHistoryEventMap> {
               if (selectableIds.contains(country.id))
                 country.id: Localizations.localeOf(context).languageCode == 'ru'
                     ? country.nameRu
-                    : country.nameEn,
+                    : country.nameEn.tr,
           },
           onSelect: (id) => widget.onCountrySelected(
             id != null && selectableIds.contains(id) ? id : null,
@@ -2094,7 +2287,7 @@ class _QuizGameState extends State<_QuizGame> {
       appBar: AppBar(
         title: Text(
           widget.module == _Module.landmarks
-              ? _t(context, 'Photo catalog', 'Фотокаталог')
+              ? _t(context, 'Places of the world', 'Места мира')
               : _moduleTitle(context, widget.module),
         ),
         actions: [
@@ -2570,17 +2763,8 @@ class _QuizGameState extends State<_QuizGame> {
 
   Widget _landmarkCatalogPage() {
     String normal(String value) => value.toLowerCase().replaceAll('ё', 'е');
-    String topicOf(Map<String, dynamic> row) {
-      final tags = row['tag_ids'];
-      if (tags is List) {
-        final topic = tags
-            .whereType<String>()
-            .where((tag) => tag.startsWith('topic:'))
-            .firstOrNull;
-        return topic?.substring('topic:'.length) ?? '';
-      }
-      return tags is Map ? tags['topic'] as String? ?? '' : '';
-    }
+    String topicOf(Map<String, dynamic> row) =>
+        row['kind_en'] is String ? _localized(context, row, 'kind') : '';
 
     final topics =
         _targets
@@ -2603,7 +2787,9 @@ class _QuizGameState extends State<_QuizGame> {
           (_landmarkTopic.isEmpty || topic == _landmarkTopic);
     }).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(_t(context, 'Photo catalog', 'Фотокаталог'))),
+      appBar: AppBar(
+        title: Text(_t(context, 'Places of the world', 'Места мира')),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -2668,11 +2854,7 @@ class _QuizGameState extends State<_QuizGame> {
                       padding: const EdgeInsetsDirectional.only(start: 6),
                       child: ChoiceChip(
                         key: Key('landmark-topic-$topic'),
-                        label: Text(
-                          topic == 'architecture'
-                              ? _t(context, 'Architecture', 'Архитектура')
-                              : russianLearningText(topic),
-                        ),
+                        label: Text(topic),
                         selected: _landmarkTopic == topic,
                         onSelected: (_) =>
                             setState(() => _landmarkTopic = topic),
@@ -2721,7 +2903,7 @@ class _QuizGameState extends State<_QuizGame> {
                                         ? Image.asset(
                                             row['thumbnail_asset'] as String,
                                             bundle: widget.bundle,
-                                            fit: BoxFit.contain,
+                                            fit: BoxFit.cover,
                                             cacheWidth: _thumbnailDecodeWidth(
                                               context,
                                               (MediaQuery.sizeOf(context)
@@ -2807,7 +2989,7 @@ class _QuizGameState extends State<_QuizGame> {
                         children: [
                           Expanded(
                             child: Text(
-                              _t(context, 'Photo catalog', 'Фотокаталог'),
+                              _t(context, 'Places of the world', 'Места мира'),
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                           ),
@@ -2979,9 +3161,22 @@ class _QuizGameState extends State<_QuizGame> {
   Widget _exploreControls() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      // Paging stays right under the photo, however long the text below is.
+      if (widget.module == _Module.landmarks) ...[
+        _landmarkControls(),
+        const SizedBox(height: 8),
+      ],
       Text(_name(_currentId), style: Theme.of(context).textTheme.titleMedium),
       const SizedBox(height: 8),
       Text(_localized(context, _current, 'explanation')),
+      if (atlasFacts(
+            _current,
+            russian: Localizations.localeOf(context).languageCode == 'ru',
+          )
+          case final facts when facts.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        AtlasFactList(facts),
+      ],
       _articleLink(),
       if (widget.module == _Module.landmarks)
         Text(
@@ -2993,8 +3188,6 @@ class _QuizGameState extends State<_QuizGame> {
         ),
       const SizedBox(height: 8),
       if (widget.module == _Module.landmarks) ...[
-        _landmarkControls(),
-        const SizedBox(height: 8),
         FilledButton.icon(
           key: const Key('landmark-photo-training'),
           onPressed: () => Navigator.of(context).push(

@@ -1,18 +1,21 @@
 /// A small, source-linked atlas for unranked history and culture practice.
 library;
 
-import 'fact_practice.dart';
-import 'chronology_timeline.dart';
-import 'atlas_media.dart';
-
-import 'russian_learning_text.dart';
-
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'atlas_facts.dart';
+import 'fact_practice_models.dart' show bornInEnglish, namedAfter;
+import 'atlas_media.dart';
+import 'chronology_timeline.dart';
+import 'fact_practice.dart';
+import 'quiz_theme.dart';
+import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 const _knowledgeAsset = 'assets/quizipedia/knowledge_atlas.json';
 
@@ -34,7 +37,7 @@ List<Map<String, dynamic>> _rows(Object? value, String name) {
       .toList(growable: false);
 }
 
-enum KnowledgeQuestionKind { date, order, creator, credit }
+enum KnowledgeQuestionKind { date, order, creator, credit, notion }
 
 class AtlasEvent {
   const AtlasEvent({
@@ -145,7 +148,6 @@ class AtlasWork {
     final creatorIds = row['creator_ids'];
     if (year is! int ||
         creatorIds is! List ||
-        creatorIds.isEmpty ||
         creatorIds.any((v) => v is! String)) {
       throw const FormatException('work fields');
     }
@@ -207,7 +209,10 @@ class AtlasPerson {
     required this.bioEn,
     required this.sourceUrl,
     required this.creditWorkIds,
+    this.factsRu = const [],
+    this.factsEn = const [],
   });
+  final List<String> factsRu, factsEn;
   final String id, nameRu, nameEn, born, bioRu, bioEn, sourceUrl;
   final List<String> roles, creditWorkIds;
   factory AtlasPerson.fromJson(Map<String, dynamic> row) {
@@ -235,6 +240,69 @@ class AtlasPerson {
       bioEn: _required(row, 'bio_en'),
       sourceUrl: source,
       creditWorkIds: List.unmodifiable(credits.cast<String>()),
+      factsRu: atlasFacts(row, russian: true),
+      factsEn: atlasFacts(row, russian: false),
+    );
+  }
+}
+
+/// A movement, genre, form or technique that ties several works together.
+class AtlasNotion {
+  const AtlasNotion({
+    required this.id,
+    required this.group,
+    required this.titleRu,
+    required this.titleEn,
+    required this.whenRu,
+    required this.whenEn,
+    required this.summaryRu,
+    required this.summaryEn,
+    required this.signsRu,
+    required this.signsEn,
+    required this.factRu,
+    required this.factEn,
+    required this.sourceUrl,
+    required this.workIds,
+  });
+  final String id, group, titleRu, titleEn, whenRu, whenEn;
+  final String summaryRu, summaryEn, signsRu, signsEn, factRu, factEn;
+  final String sourceUrl;
+  final List<String> workIds;
+
+  static const groups = [
+    'movement',
+    'technique',
+    'architecture',
+    'music_form',
+    'music_genre',
+    'literary',
+    'cinema',
+  ];
+
+  factory AtlasNotion.fromJson(Map<String, dynamic> row) {
+    final source = _required(row, 'source_url');
+    final workIds = row['work_ids'];
+    if (!source.startsWith('https://') ||
+        !groups.contains(row['group']) ||
+        workIds is! List ||
+        workIds.any((value) => value is! String)) {
+      throw const FormatException('notion fields');
+    }
+    return AtlasNotion(
+      id: _required(row, 'id'),
+      group: _required(row, 'group'),
+      titleRu: _required(row, 'title_ru'),
+      titleEn: _required(row, 'title_en'),
+      whenRu: _required(row, 'when_ru'),
+      whenEn: _required(row, 'when_en'),
+      summaryRu: _required(row, 'summary_ru'),
+      summaryEn: _required(row, 'summary_en'),
+      signsRu: _required(row, 'signs_ru'),
+      signsEn: _required(row, 'signs_en'),
+      factRu: _required(row, 'fact_ru'),
+      factEn: _required(row, 'fact_en'),
+      sourceUrl: source,
+      workIds: List.unmodifiable(workIds.cast<String>()),
     );
   }
 }
@@ -252,6 +320,7 @@ class KnowledgeQuestion {
     this.eventIds = const [],
     this.workId,
     this.personId,
+    this.notionId,
   });
   final KnowledgeQuestionKind kind;
   final String promptRu,
@@ -262,18 +331,34 @@ class KnowledgeQuestion {
       sourceUrl;
   final List<String> options;
   final List<String> eventIds;
-  final String? workId, personId;
+  final String? workId, personId, notionId;
 }
 
 class KnowledgeAtlas {
-  const KnowledgeAtlas({
+  KnowledgeAtlas({
     required this.events,
     required this.works,
     required this.people,
+    this.notions = const [],
   });
   final List<AtlasEvent> events;
   final List<AtlasWork> works;
   final List<AtlasPerson> people;
+  final List<AtlasNotion> notions;
+
+  late final Map<String, AtlasWork> worksById = {
+    for (final work in works) work.id: work,
+  };
+  late final Map<String, AtlasPerson> peopleById = {
+    for (final person in people) person.id: person,
+  };
+
+  /// The person's own works first, then the roles they played.
+  Iterable<AtlasWork> worksOf(String personId) sync* {
+    final all = peopleById[personId]!.creditWorkIds.map((id) => worksById[id]!);
+    yield* all.where((work) => work.creatorIds.contains(personId));
+    yield* all.where((work) => !work.creatorIds.contains(personId));
+  }
 
   factory KnowledgeAtlas.fromJson(Map<String, dynamic> json) {
     if (json['schema_version'] != 'qm-knowledge-atlas/v1') {
@@ -287,6 +372,11 @@ class KnowledgeAtlas {
     final people =
         _rows(json['people'], 'people').map(AtlasPerson.fromJson).toList()
           ..sort((a, b) => a.nameEn.compareTo(b.nameEn));
+    // Kept in the order of the file: each group runs from old to new.
+    final notions = _rows(
+      json['notions'] ?? const [],
+      'notions',
+    ).map(AtlasNotion.fromJson).toList();
     void unique(Iterable<String> ids, String label) {
       if (ids.toSet().length != ids.length) {
         throw FormatException('duplicate $label');
@@ -296,11 +386,17 @@ class KnowledgeAtlas {
     unique(events.map((value) => value.id), 'event');
     unique(works.map((value) => value.id), 'work');
     unique(people.map((value) => value.id), 'person');
-    final personIds = people.map((value) => value.id).toSet();
-    final workIds = works.map((value) => value.id).toSet();
+    unique(notions.map((value) => value.id), 'notion');
+    final personIds = {for (final person in people) person.id: person};
+    final workIds = {for (final work in works) work.id: work};
+    if (!notions.every((n) => n.workIds.every(workIds.containsKey))) {
+      throw const FormatException('notion work relation');
+    }
     for (final work in works) {
-      if (!work.creatorIds.every(personIds.contains) ||
-          !work.cast.every((credit) => personIds.contains(credit.personId))) {
+      if (!work.creatorIds.every(personIds.containsKey) ||
+          !work.cast.every(
+            (credit) => personIds.containsKey(credit.personId),
+          )) {
         throw const FormatException('work person relation');
       }
       final creditedPeople = [
@@ -308,20 +404,17 @@ class KnowledgeAtlas {
         ...work.cast.map((credit) => credit.personId),
       ];
       if (!creditedPeople.every(
-        (id) => people
-            .firstWhere((person) => person.id == id)
-            .creditWorkIds
-            .contains(work.id),
+        (id) => personIds[id]!.creditWorkIds.contains(work.id),
       )) {
         throw const FormatException('missing reciprocal credit');
       }
     }
     for (final person in people) {
-      if (!person.creditWorkIds.every(workIds.contains)) {
+      if (!person.creditWorkIds.every(workIds.containsKey)) {
         throw const FormatException('person work relation');
       }
       if (!person.creditWorkIds.every((workId) {
-        final work = works.firstWhere((candidate) => candidate.id == workId);
+        final work = workIds[workId]!;
         return work.creatorIds.contains(person.id) ||
             work.cast.any((credit) => credit.personId == person.id);
       })) {
@@ -332,6 +425,7 @@ class KnowledgeAtlas {
       events: List.unmodifiable(events),
       works: List.unmodifiable(works),
       people: List.unmodifiable(people),
+      notions: List.unmodifiable(notions),
     );
   }
 
@@ -415,20 +509,45 @@ class KnowledgeAtlas {
       );
     }
     final peopleById = {for (final person in people) person.id: person};
+    final yearOf = {for (final work in works) work.id: work.year};
+    final firstWork = {
+      for (final person in people)
+        if (person.creditWorkIds.isNotEmpty)
+          person.id: person.creditWorkIds.map((id) => yearOf[id]!).reduce(min),
+    };
     for (final work in works) {
+      if (work.creatorIds.isEmpty) continue;
       final creator = peopleById[work.creatorIds.first]!;
-      final distractors = people
-          .where((person) => !work.creatorIds.contains(person.id))
-          .take(5)
-          .map((person) => person.nameEn)
-          .toList();
-      if (distractors.length == 5) {
+      // Wrong answers share the craft and lived as close to the work as
+      // possible; the title must not name its author.
+      final peers =
+          people
+              .where((person) => !work.creatorIds.contains(person.id))
+              .where((person) => person.roles.any(creator.roles.contains))
+              .where((person) => person.creditWorkIds.isNotEmpty)
+              .toList()
+            ..sort(
+              (a, b) => (firstWork[a.id]! - work.year).abs().compareTo(
+                (firstWork[b.id]! - work.year).abs(),
+              ),
+            );
+      final distractors =
+          (peers.take(12).toList()..shuffle(Random(work.titleEn.hashCode)))
+              .take(5)
+              .map((person) => person.nameEn)
+              .toList();
+      if (distractors.length == 5 &&
+          !namedAfter(creator.nameRu, work.titleRu) &&
+          !namedAfter(creator.nameEn, work.titleEn)) {
         result.add(
           KnowledgeQuestion(
             kind: KnowledgeQuestionKind.creator,
-            promptRu:
-                'Кто создал произведение ${_quotedRuWorkTitle(work.titleRu)}?',
-            promptEn: 'Who created “${work.titleEn}”?',
+            promptRu: const {'discovery', 'journey'}.contains(work.type)
+                ? 'С чьим именем связано: ${_quotedRuWorkTitle(work.titleRu)}?'
+                : 'Кто создал произведение ${_quotedRuWorkTitle(work.titleRu)}?',
+            promptEn: work.type == 'journey'
+                ? 'Whose journey is this: “${work.titleEn}”?'
+                : 'Who created “${work.titleEn}”?',
             answer: creator.nameEn,
             options: [creator.nameEn, ...distractors],
             explanationRu:
@@ -469,6 +588,41 @@ class KnowledgeAtlas {
         }
       }
     }
+    final workById = {for (final work in works) work.id: work};
+    for (final notion in notions) {
+      for (final id in notion.workIds) {
+        final work = workById[id]!;
+        final distractors =
+            notions
+                .where((other) => other.group == notion.group)
+                .where((other) => !other.workIds.contains(id))
+                .map((other) => other.titleEn)
+                .toList()
+              ..shuffle(Random('$id ${notion.id}'.hashCode));
+        if (distractors.length < 5) continue;
+        final (askRu, askEn) = switch (notion.group) {
+          'movement' => ('К какому направлению относится', 'Which movement'),
+          'technique' => ('Какой приём виден здесь:', 'Which technique'),
+          'architecture' => ('Что видно в постройке', 'Which style or element'),
+          'cinema' => ('К какому направлению относится', 'Which film movement'),
+          _ => ('К какому жанру или форме относится', 'Which genre or form'),
+        };
+        result.add(
+          KnowledgeQuestion(
+            kind: KnowledgeQuestionKind.notion,
+            promptRu: '$askRu ${_quotedRuWorkTitle(work.titleRu)}?',
+            promptEn: '$askEn does “${work.titleEn}” show?',
+            answer: notion.titleEn,
+            options: [notion.titleEn, ...distractors.take(5)],
+            explanationRu: '${notion.titleRu}. ${notion.signsRu}',
+            explanationEn: '${notion.titleEn}. ${notion.signsEn}',
+            sourceUrl: notion.sourceUrl,
+            workId: id,
+            notionId: notion.id,
+          ),
+        );
+      }
+    }
     return result
         .map(
           (question) => KnowledgeQuestion(
@@ -484,6 +638,7 @@ class KnowledgeAtlas {
             eventIds: question.eventIds,
             workId: question.workId,
             personId: question.personId,
+            notionId: question.notionId,
           ),
         )
         .toList(growable: false);
@@ -493,13 +648,17 @@ class KnowledgeAtlas {
 String dateLabel(int year, {int? endYear, bool approximate = false}) {
   final mark = approximate ? '≈ ' : '';
   String one(int value) => value < 0 ? '${-value} BCE' : '$value';
-  return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
+  // Both ends BCE: name the era once, "9600–8200 BCE".
+  final start = year < 0 && (endYear ?? 0) < 0 ? '${-year}' : one(year);
+  return '$mark$start${endYear == null ? '' : '–${one(endYear)}'}';
 }
 
 String dateLabelRu(int year, {int? endYear, bool approximate = false}) {
-  final mark = approximate ? 'около ' : '';
-  String one(int value) => value < 0 ? '${-value} до н. э.' : '$value';
-  return '$mark${one(year)}${endYear == null ? '' : '–${one(endYear)}'}';
+  final mark = approximate ? 'около ' : ''.tr;
+  String one(int value) =>
+      value < 0 ? '${-value} до н. э.' : uiText('{0}', [value]);
+  final start = year < 0 && (endYear ?? 0) < 0 ? '${-year}' : one(year);
+  return '$mark$start${endYear == null ? '' : '–${one(endYear)}'}';
 }
 
 String _quotedRuWorkTitle(String title) =>
@@ -531,7 +690,13 @@ class KnowledgeAtlasPage extends StatefulWidget {
 
 class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   late Future<KnowledgeAtlas> _future = _load();
-  String? _era, _type, _query, _selectedEvent, _selectedWork, _selectedPerson;
+  String? _era,
+      _type,
+      _role,
+      _query,
+      _selectedEvent,
+      _selectedWork,
+      _selectedPerson;
   String? _historyMapCountryId;
   bool _historyMap = false;
   List<KnowledgeQuestion>? _questions;
@@ -549,11 +714,13 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _text(String en, String ru) => _ru ? russianLearningText(ru) : en;
+  String _text(String en, String ru) => _ru ? russianLearningText(ru) : en.tr;
   String _eventName(AtlasEvent event) =>
       _ru ? russianLearningText(event.titleRu) : event.titleEn;
   String _workName(AtlasWork work) =>
       _ru ? russianLearningText(work.titleRu) : work.titleEn;
+  String _notionName(AtlasNotion notion) =>
+      _ru ? russianLearningText(notion.titleRu) : notion.titleEn;
   String _personName(AtlasPerson person) =>
       _ru ? russianLearningText(person.nameRu) : person.nameEn;
 
@@ -566,10 +733,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           appBar: AppBar(
             title: Text(_title),
             actions: [
-              FactPracticeAction(
-                scope: widget.section == 'culture' ? 'works' : widget.section,
-                bundle: widget.bundle,
-              ),
+              FactPracticeAction(scope: _practiceScope, bundle: widget.bundle),
             ],
           ),
           body: Center(
@@ -586,10 +750,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           appBar: AppBar(
             title: Text(_title),
             actions: [
-              FactPracticeAction(
-                scope: widget.section == 'culture' ? 'works' : widget.section,
-                bundle: widget.bundle,
-              ),
+              FactPracticeAction(scope: _practiceScope, bundle: widget.bundle),
             ],
           ),
           body: const Center(child: CircularProgressIndicator()),
@@ -599,10 +760,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         appBar: AppBar(
           title: Text(_title),
           actions: [
-            FactPracticeAction(
-              scope: widget.section == 'culture' ? 'works' : widget.section,
-              bundle: widget.bundle,
-            ),
+            FactPracticeAction(scope: _practiceScope, bundle: widget.bundle),
           ],
         ),
         body: _build(snapshot.data!),
@@ -610,30 +768,28 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     },
   );
 
+  late bool _showNotions = widget.section == 'notions';
+  String? _group;
+
+  String get _practiceScope => switch (widget.section) {
+    'history' || 'people' => widget.section,
+    _ => _showNotions ? 'notions' : 'works',
+  };
+
   String get _title => switch (widget.section) {
     'history' => _text('Human history', 'История человечества'),
-    'people' => _text('People of culture', 'Люди культуры'),
+    'people' => _text('Famous people', 'Знаменитые люди'),
     _ => _text('Culture atlas', 'Атлас культуры'),
   };
 
   Widget _build(KnowledgeAtlas atlas) => SafeArea(
     child: Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Text(
-            _text(
-              'Local practice · sources open in the browser',
-              'Локальная тренировка · источники открываются в браузере',
-            ),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
         Expanded(
           child: switch (widget.section) {
             'history' => _history(atlas),
             'people' => _people(atlas),
-            _ => _culture(atlas),
+            _ => _showNotions ? _notions(atlas) : _culture(atlas),
           },
         ),
       ],
@@ -759,27 +915,50 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     );
   }
 
+  /// Events in order, with each era named once above its own group.
   List<Widget> _historyEventRows(
     KnowledgeAtlas atlas,
     List<AtlasEvent> events,
-  ) => events
-      .map(
-        (event) => Card(
-          child: ListTile(
-            key: Key('knowledge-event-${event.id}'),
-            leading: _yearPill(
+  ) => [
+    for (final (index, event) in events.indexed) ...[
+      if (index == 0 || events[index - 1].era != event.era)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+          child: Text(
+            _eraLabel(event.era),
+            key: Key('knowledge-era-${event.era}'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+      Card(
+        child: ListTile(
+          key: Key('knowledge-event-${event.id}'),
+          leading: AtlasMedia(
+            scope: 'history',
+            entityId: event.id,
+            compact: true,
+            placeholder: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Center(child: Icon(Icons.history_edu)),
+            ),
+          ),
+          title: Text(_eventName(event)),
+          subtitle: Text(
+            _date(
               event.year,
               endYear: event.endYear,
               approximate: event.approximate,
             ),
-            title: Text(_eventName(event)),
-            subtitle: Text(_eraLabel(event.era)),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showEvent(atlas, event, events),
           ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _showEvent(atlas, event, events),
         ),
-      )
-      .toList(growable: false);
+      ),
+    ],
+  ];
 
   Widget _historyMapView(
     KnowledgeAtlas atlas,
@@ -847,19 +1026,27 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   Widget _culture(KnowledgeAtlas atlas) {
     final types = [
-      'film',
+      'art',
+      'sculpture',
+      'building',
       'book',
-      'opera',
-      'oratorio',
-      'ballet',
+      'poem',
       'play',
       'music',
+      'song',
+      'opera',
+      'ballet',
+      'oratorio',
+      'film',
+      'discovery',
+      'journey',
     ];
+    final people = {for (final person in atlas.people) person.id: person};
     final works = atlas.works
         .where((work) => _type == null || work.type == _type)
         .where(
           (work) => _match(
-            '${work.titleRu} ${work.titleEn} ${_typeLabel(work.type)} ${atlas.people.where((p) => work.creatorIds.contains(p.id) || work.cast.any((c) => c.personId == p.id)).map((p) => '${p.nameRu} ${p.nameEn}').join(' ')}',
+            '${work.titleRu} ${work.titleEn} ${_typeLabel(work.type)} ${[...work.creatorIds, ...work.cast.map((c) => c.personId)].map((id) => people[id]!).map((p) => '${p.nameRu} ${p.nameEn}').join(' ')}',
             _query,
           ),
         )
@@ -870,25 +1057,23 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
       children: [
+        _notionSwitch(atlas),
         _quizButton(atlas, workIds: works.map((work) => work.id).toSet()),
         _search(),
-        Wrap(
-          spacing: 6,
-          children: [
-            ChoiceChip(
-              label: Text(_text('Everything', 'Всё')),
-              selected: _type == null,
-              onSelected: (_) => setState(() => _type = null),
+        _chipRow([
+          ChoiceChip(
+            label: Text(_text('Everything', 'Всё')),
+            selected: _type == null,
+            onSelected: (_) => setState(() => _type = null),
+          ),
+          ...types.map(
+            (type) => ChoiceChip(
+              label: Text(_typeLabel(type)),
+              selected: _type == type,
+              onSelected: (_) => setState(() => _type = type),
             ),
-            ...types.map(
-              (type) => ChoiceChip(
-                label: Text(_typeLabel(type)),
-                selected: _type == type,
-                onSelected: (_) => setState(() => _type = type),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ]),
         const SizedBox(height: 12),
         ChronologyTimeline(
           entries: works
@@ -909,35 +1094,337 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           onSelected: (id) =>
               _showWork(atlas, works.firstWhere((work) => work.id == id)),
         ),
-        ...works.map(
-          (work) => Card(
-            child: ListTile(
-              key: Key('knowledge-work-${work.id}'),
-              leading: _yearPill(
-                work.year,
-                endYear: work.endYear,
-                approximate: work.approximate,
+        ...works.map((work) => _workRow(atlas, work, people)),
+      ],
+    );
+  }
+
+  Widget _workRow(
+    KnowledgeAtlas atlas,
+    AtlasWork work,
+    Map<String, AtlasPerson> people,
+  ) => Card(
+    child: ListTile(
+      key: Key('knowledge-work-${work.id}'),
+      leading: _workPicture(
+        atlas,
+        work,
+        compact: true,
+        last: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Center(
+            child: Icon(switch (work.type) {
+              'film' => Icons.movie_outlined,
+              'book' => Icons.menu_book_outlined,
+              'play' => Icons.theater_comedy_outlined,
+              'poem' => Icons.history_edu_outlined,
+              'sculpture' => Icons.accessibility_new,
+              'building' => Icons.account_balance_outlined,
+              'art' => Icons.palette_outlined,
+              'discovery' => Icons.lightbulb_outline,
+              'journey' => Icons.sailing_outlined,
+              _ => Icons.music_note_outlined,
+            }),
+          ),
+        ),
+      ),
+      title: Text(_workName(work)),
+      subtitle: Text(
+        '${_date(work.year, endYear: work.endYear, approximate: work.approximate)} · ${work.creatorIds.isEmpty ? _typeLabel(work.type) : work.creatorIds.map((id) => _personName(people[id]!)).join(', ')}',
+      ),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => _showWork(atlas, work),
+    ),
+  );
+
+  Widget _notionSwitch(KnowledgeAtlas atlas) => atlas.notions.isEmpty
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: SegmentedButton<bool>(
+            key: const Key('knowledge-notion-toggle'),
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text(_text('Works', 'Произведения')),
               ),
-              title: Text(_workName(work)),
-              subtitle: Text(_typeLabel(work.type)),
+              ButtonSegment(
+                value: true,
+                label: Text(_text('Styles and genres', 'Стили и жанры')),
+              ),
+            ],
+            selected: {_showNotions},
+            onSelectionChanged: (value) =>
+                setState(() => _showNotions = value.single),
+          ),
+        );
+
+  Widget _notions(KnowledgeAtlas atlas) {
+    final works = {for (final work in atlas.works) work.id: work};
+    final notions = atlas.notions
+        .where((notion) => _group == null || notion.group == _group)
+        .where(
+          (notion) => _match(
+            '${notion.titleRu} ${notion.titleEn} ${notion.whenRu} '
+            '${notion.whenEn} ${_groupLabel(notion.group)} '
+            '${notion.workIds.map((id) => '${works[id]!.titleRu} ${works[id]!.titleEn}').join(' ')}',
+            _query,
+          ),
+        )
+        .toList();
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+      children: [
+        _notionSwitch(atlas),
+        _quizButton(atlas, notionIds: notions.map((n) => n.id).toSet()),
+        _search(),
+        _chipRow([
+          for (final group in <String?>[null, ...AtlasNotion.groups])
+            ChoiceChip(
+              key: Key('knowledge-group-${group ?? 'all'}'),
+              label: Text(
+                group == null ? _text('Everything', 'Всё') : _groupLabel(group),
+              ),
+              selected: _group == group,
+              onSelected: (_) => setState(() => _group = group),
+            ),
+        ]),
+        const SizedBox(height: 8),
+        for (final (index, notion) in notions.indexed) ...[
+          if (_group == null &&
+              (index == 0 || notions[index - 1].group != notion.group))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+              child: Text(
+                _groupLabel(notion.group),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          Card(
+            child: ListTile(
+              key: Key('knowledge-notion-${notion.id}'),
+              leading: _notionPicture(atlas, notion, compact: true),
+              title: Text(_notionName(notion)),
+              subtitle: Text(_ru ? notion.whenRu : notion.whenEn),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => _showWork(atlas, work),
+              onTap: () => _showNotion(atlas, notion),
             ),
           ),
+        ],
+      ],
+    );
+  }
+
+  /// Its own picture, or the first work that shows it.
+  /// Shows the first picture that exists: the subject's own one, then its
+  /// stand-ins in order, each with a caption that says what it is.
+  Widget _picture(
+    List<({String scope, String id, String? caption})> choices, {
+    required bool compact,
+    Widget? last,
+  }) => choices.reversed.fold<Widget?>(
+    last,
+    (next, choice) => AtlasMedia(
+      scope: choice.scope,
+      entityId: choice.id,
+      compact: compact,
+      caption: choice.caption,
+      placeholder: next,
+    ),
+  )!;
+
+  Widget _personPicture(
+    KnowledgeAtlas atlas,
+    AtlasPerson person, {
+    required bool compact,
+    Widget? last,
+  }) => _picture(
+    [
+      (scope: 'people', id: person.id, caption: null),
+      for (final work in atlas.worksOf(person.id).take(8))
+        (scope: 'works', id: work.id, caption: _workName(work)),
+    ],
+    compact: compact,
+    last: last,
+  );
+
+  Widget _workPicture(
+    KnowledgeAtlas atlas,
+    AtlasWork work, {
+    required bool compact,
+    Widget? last,
+  }) => _picture(
+    [
+      (scope: 'works', id: work.id, caption: null),
+      // Many covers are not free to use: show who made the work instead.
+      for (final id in work.creatorIds)
+        (scope: 'people', id: id, caption: _personName(atlas.peopleById[id]!)),
+      for (final id in work.creatorIds)
+        for (final other in atlas.worksOf(id).take(8))
+          if (other.id != work.id)
+            (scope: 'works', id: other.id, caption: _workName(other)),
+    ],
+    compact: compact,
+    last: last,
+  );
+
+  Widget _notionPicture(
+    KnowledgeAtlas atlas,
+    AtlasNotion notion, {
+    required bool compact,
+  }) {
+    final works = [for (final id in notion.workIds) atlas.worksById[id]!];
+    return _picture([
+      (scope: 'notions', id: notion.id, caption: null),
+      for (final work in works)
+        (scope: 'works', id: work.id, caption: _workName(work)),
+      for (final work in works)
+        for (final id in work.creatorIds)
+          (
+            scope: 'people',
+            id: id,
+            caption: _personName(atlas.peopleById[id]!),
+          ),
+    ], compact: compact);
+  }
+
+  Widget _notionCard(KnowledgeAtlas atlas, AtlasNotion notion) {
+    final works = {for (final work in atlas.works) work.id: work};
+    final people = {for (final person in atlas.people) person.id: person};
+    final creators = {
+      for (final id in notion.workIds) ...works[id]!.creatorIds,
+    };
+    return Material(
+      type: MaterialType.transparency,
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${_ru ? notion.whenRu : notion.whenEn} · ${_groupLabel(notion.group)}',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            Text(
+              _notionName(notion),
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 8),
+            DefaultAssetBundle(
+              bundle: widget.bundle ?? rootBundle,
+              child: _notionPicture(atlas, notion, compact: false),
+            ),
+            _labelled(
+              _text('What it is', 'Что это'),
+              _ru ? russianLearningText(notion.summaryRu) : notion.summaryEn,
+            ),
+            _labelled(
+              _text('How to recognise it', 'Как узнать'),
+              _ru ? russianLearningText(notion.signsRu) : notion.signsEn,
+            ),
+            _labelled(
+              _text('Fact', 'Факт'),
+              _ru ? russianLearningText(notion.factRu) : notion.factEn,
+            ),
+            if (notion.workIds.isNotEmpty) ...[
+              Text(
+                _text('Works', 'Произведения'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final id in notion.workIds)
+                    ActionChip(
+                      label: Text(_workName(works[id]!)),
+                      onPressed: () => _showWork(atlas, works[id]!),
+                    ),
+                ],
+              ),
+            ],
+            if (creators.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                _text('People', 'Люди'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final id in creators) _personButton(atlas, people[id]!),
+                ],
+              ),
+            ],
+            _sourceButton(notion.sourceUrl),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _notionLinks(KnowledgeAtlas atlas, bool Function(String) has) {
+    final notions = atlas.notions.where((n) => n.workIds.any(has)).toList();
+    if (notions.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Text(
+          _text('Styles and genres', 'Стили и жанры'),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final notion in notions)
+              ActionChip(
+                key: Key('knowledge-notion-link-${notion.id}'),
+                label: Text(_notionName(notion)),
+                onPressed: () => _showNotion(atlas, notion),
+              ),
+          ],
         ),
       ],
     );
   }
 
+  void _showNotion(KnowledgeAtlas atlas, AtlasNotion notion) =>
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (sheetContext) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: _notionCard(atlas, notion),
+          ),
+        ),
+      );
+
+  // One scrolling row keeps the list itself on the first screen.
+  Widget _chipRow(List<Widget> chips) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(spacing: 6, children: chips),
+  );
+
   Widget _people(KnowledgeAtlas atlas) {
     final people = atlas.people
+        .where((person) => _role == null || person.roles.contains(_role))
         .where(
           (person) => _match(
-            '${person.nameRu} ${person.nameEn} ${person.roles.join(' ')}',
+            '${person.nameRu} ${person.nameEn} ${person.roles.join(' ')} '
+            '${person.roles.map(_roleLabel).join(' ')}',
             _query,
           ),
         )
         .toList();
+    if (_ru) {
+      String key(AtlasPerson p) => p.nameRu.replaceAll('ё', 'е');
+      people.sort((a, b) => key(a).compareTo(key(b)));
+    }
     final selected = people
         .where((person) => person.id == _selectedPerson)
         .firstOrNull;
@@ -949,19 +1436,61 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
           personIds: people.map((person) => person.id).toSet(),
         ),
         _search(),
-        if (selected != null) _personCard(atlas, selected),
+        _chipRow([
+          for (final role in <String?>[
+            null,
+            'author',
+            'artist',
+            'scientist',
+            'explorer',
+            'composer',
+            'musician',
+            'sculptor',
+            'architect',
+            'director',
+            'actor',
+          ])
+            ChoiceChip(
+              key: Key('knowledge-role-${role ?? 'all'}'),
+              label: Text(
+                role == null ? _text('Everything', 'Всё') : _craftLabel(role),
+              ),
+              selected: _role == role,
+              onSelected: (_) => setState(() => _role = role),
+            ),
+        ]),
+        const SizedBox(height: 8),
+        if (selected != null)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: _personCard(atlas, selected),
+            ),
+          ),
         ...people.map(
           (person) => Card(
             child: ListTile(
               key: Key('knowledge-person-${person.id}'),
-              leading: AtlasMedia(
-                scope: 'people',
-                entityId: person.id,
+              leading: _personPicture(
+                atlas,
+                person,
                 compact: true,
+                last: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Center(
+                    child: Text(
+                      _personName(person).characters.first.toUpperCase(),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ),
               ),
               title: Text(_personName(person)),
               subtitle: Text(
-                '${person.born} · ${person.roles.map(_roleLabel).join(', ')}',
+                '${_born(person)} · ${person.roles.map(_roleLabel).join(', ')}',
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _showPerson(atlas, person),
@@ -993,6 +1522,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     Set<String>? eventIds,
     Set<String>? workIds,
     Set<String>? personIds,
+    Set<String>? notionIds,
   }) => (_questions ??= atlas.questions)
       .where((question) {
         if (eventIds != null) {
@@ -1001,6 +1531,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         }
         if (workIds != null) return workIds.contains(question.workId);
         if (personIds != null) return personIds.contains(question.personId);
+        if (notionIds != null) return notionIds.contains(question.notionId);
         return false;
       })
       .toList(growable: false);
@@ -1010,12 +1541,14 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     Set<String>? eventIds,
     Set<String>? workIds,
     Set<String>? personIds,
+    Set<String>? notionIds,
   }) {
     final questions = _scopedQuestions(
       atlas,
       eventIds: eventIds,
       workIds: workIds,
       personIds: personIds,
+      notionIds: notionIds,
     );
     return Align(
       alignment: Alignment.centerLeft,
@@ -1047,10 +1580,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     ValueChanged<AtlasEvent> onSelectEvent,
   ) {
     final index = visible.indexOf(event);
-    return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1067,7 +1600,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                   onPressed: index > 0
                       ? () => onSelectEvent(visible[index - 1])
                       : null,
-                  icon: const Icon(Icons.arrow_back),
+                  icon: const BackGlyph(),
                 ),
                 IconButton(
                   tooltip: _text('Next event', 'Следующее событие'),
@@ -1115,10 +1648,10 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   Widget _workCard(KnowledgeAtlas atlas, AtlasWork work) {
     final people = {for (final person in atlas.people) person.id: person};
-    return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1133,7 +1666,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
             const SizedBox(height: 8),
             DefaultAssetBundle(
               bundle: widget.bundle ?? rootBundle,
-              child: AtlasMedia(scope: 'works', entityId: work.id),
+              child: _workPicture(atlas, work, compact: false),
             ),
             _labelled(
               _text('Briefly', 'Кратко'),
@@ -1143,10 +1676,11 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
               _text('Fact', 'Факт'),
               _ru ? russianLearningText(work.factRu) : work.factEn,
             ),
-            Text(
-              _text('Creator', 'Создатель'),
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
+            if (work.creatorIds.isNotEmpty)
+              Text(
+                _text('Creator', 'Создатель'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             Wrap(
               spacing: 6,
               children: work.creatorIds
@@ -1168,6 +1702,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                 ),
               ),
             ],
+            _notionLinks(atlas, (id) => id == work.id),
             _sourceButton(work.sourceUrl),
           ],
         ),
@@ -1177,21 +1712,27 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   Widget _personCard(KnowledgeAtlas atlas, AtlasPerson person) {
     final works = {for (final work in atlas.works) work.id: work};
-    return Card(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+    return Material(
+      type: MaterialType.transparency,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AtlasMedia(scope: 'people', entityId: person.id),
+            _personPicture(atlas, person, compact: false),
             Text(
               _personName(person),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            Text('${person.born} · ${person.roles.map(_roleLabel).join(', ')}'),
+            Text(
+              '${_born(person)} · ${person.roles.map(_roleLabel).join(', ')}',
+            ),
             const SizedBox(height: 8),
             Text(_ru ? russianLearningText(person.bioRu) : person.bioEn),
+            if (person.factsRu.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              AtlasFactList(_ru ? person.factsRu : person.factsEn),
+            ],
             const SizedBox(height: 8),
             Text(
               _text('Works and participation', 'Произведения и участие'),
@@ -1208,6 +1749,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
                   )
                   .toList(),
             ),
+            _notionLinks(atlas, person.creditWorkIds.contains),
             _sourceButton(person.sourceUrl),
           ],
         ),
@@ -1237,7 +1779,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         return StatefulBuilder(
           builder: (context, setSheetState) => SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: _eventCard(atlas, current, visible, (next) {
                 setSheetState(() => current = next);
                 setState(() => _selectedEvent = next.id);
@@ -1255,7 +1797,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         isScrollControlled: true,
         builder: (sheetContext) => SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: _workCard(atlas, work),
           ),
         ),
@@ -1267,7 +1809,7 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
         isScrollControlled: true,
         builder: (sheetContext) => SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             child: _personCard(atlas, person),
           ),
         ),
@@ -1288,15 +1830,6 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     icon: const Icon(Icons.open_in_new, size: 16),
     label: Text(_text('Source', 'Источник')),
   );
-  Widget _yearPill(int year, {int? endYear, bool approximate = false}) =>
-      SizedBox(
-        width: 62,
-        child: Text(
-          _date(year, endYear: endYear, approximate: approximate),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.labelSmall,
-        ),
-      );
   bool _match(String value, String? query) =>
       query == null ||
       query.trim().isEmpty ||
@@ -1304,7 +1837,11 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
 
   String _date(int year, {int? endYear, bool approximate = false}) => _ru
       ? dateLabelRu(year, endYear: endYear, approximate: approximate)
-      : dateLabel(year, endYear: endYear, approximate: approximate);
+      : dateLabel(
+          year,
+          endYear: endYear,
+          approximate: approximate,
+        ).replaceAll('BCE', 'BCE'.tr);
 
   void _showQuiz(KnowledgeAtlas atlas, List<KnowledgeQuestion> questions) {
     if (questions.isEmpty) return;
@@ -1493,6 +2030,16 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     String option,
     int index,
   ) {
+    if (question.kind == KnowledgeQuestionKind.notion) {
+      final notion = atlas.notions.firstWhere((n) => n.titleEn == option);
+      return ListTile(
+        key: Key('knowledge-choice-explanation-$index'),
+        title: Text(_notionName(notion)),
+        subtitle: Text(
+          _ru ? russianLearningText(notion.summaryRu) : notion.summaryEn,
+        ),
+      );
+    }
     final eventQuestion =
         question.kind == KnowledgeQuestionKind.date ||
         question.kind == KnowledgeQuestionKind.order;
@@ -1561,12 +2108,48 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     'oratorio' => _text('Oratorio', 'Оратория'),
     'ballet' => _text('Ballet', 'Балет'),
     'play' => _text('Plays', 'Пьесы'),
+    'art' => _text('Paintings', 'Живопись'),
+    'sculpture' => _text('Sculpture', 'Скульптура'),
+    'building' => _text('Architecture', 'Архитектура'),
+    'poem' => _text('Poetry', 'Поэзия'),
+    'song' => _text('Songs', 'Песни'),
+    'discovery' => _text('Discoveries', 'Открытия'),
+    'journey' => _text('Journeys', 'Путешествия'),
     _ => _text('Music', 'Музыка'),
+  };
+  String _groupLabel(String group) => switch (group) {
+    'movement' => _text('Art movements', 'Направления в искусстве'),
+    'technique' => _text('Techniques', 'Техники и приёмы'),
+    'architecture' => _text('Architecture', 'Архитектура'),
+    'music_form' => _text('Musical forms', 'Музыкальные формы'),
+    'music_genre' => _text('Popular music', 'Популярная музыка'),
+    'literary' => _text('Literature and theatre', 'Литература и театр'),
+    _ => _text('Cinema', 'Кино'),
+  };
+  String _born(AtlasPerson person) =>
+      _ru ? person.born : bornInEnglish(person.born);
+  String _craftLabel(String role) => switch (role) {
+    'actor' => _text('Actors', 'Актёры'),
+    'director' => _text('Directors', 'Режиссёры'),
+    'composer' => _text('Composers', 'Композиторы'),
+    'artist' => _text('Artists', 'Художники'),
+    'musician' => _text('Musicians', 'Музыканты'),
+    'sculptor' => _text('Sculptors', 'Скульпторы'),
+    'architect' => _text('Architects', 'Архитекторы'),
+    'scientist' => _text('Scientists', 'Учёные'),
+    'explorer' => _text('Explorers', 'Путешественники'),
+    _ => _text('Writers', 'Писатели'),
   };
   String _roleLabel(String role) => switch (role) {
     'actor' => _text('actor', 'актёр'),
     'director' => _text('director', 'режиссёр'),
     'composer' => _text('composer', 'композитор'),
+    'artist' => _text('artist', 'художник'),
+    'musician' => _text('musician', 'музыкант'),
+    'sculptor' => _text('sculptor', 'скульптор'),
+    'architect' => _text('architect', 'архитектор'),
+    'scientist' => _text('scientist', 'учёный'),
+    'explorer' => _text('explorer', 'путешественник'),
     _ => _text('author', 'автор'),
   };
 
@@ -1577,6 +2160,9 @@ class _KnowledgeAtlasPageState extends State<KnowledgeAtlasPage> {
     }
     for (final event in atlas.events) {
       if (event.titleEn == value) return event.titleRu;
+    }
+    for (final notion in atlas.notions) {
+      if (notion.titleEn == value) return notion.titleRu;
     }
     return value
         .replaceAll('BCE', 'до н. э.')

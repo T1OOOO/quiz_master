@@ -8,6 +8,7 @@ import 'photo_study_directory.dart';
 import 'adult_performer_catalog.dart';
 import 'picture_quiz.dart';
 import 'topic_directory.dart';
+import 'ui_text.dart';
 
 class TopicCollections extends StatelessWidget {
   const TopicCollections({super.key, this.collection});
@@ -1437,14 +1438,14 @@ class TopicCollections extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  ru ? 'Музыкальный фрагмент' : 'Music excerpt',
+                  ru ? 'Музыкальный фрагмент' : 'Music excerpt'.tr,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   ru
                       ? '«Волшебная флейта» — из классической подборки'
-                      : 'The Magic Flute — from the classical collection',
+                      : 'The Magic Flute — from the classical collection'.tr,
                 ),
                 const SizedBox(height: 12),
                 if (ModalRoute.isCurrentOf(context) != false)
@@ -1476,8 +1477,8 @@ class TopicCollections extends StatelessWidget {
               group.$1 == 'paintings'
                   ? (ru
                         ? 'Каталог работ, художников и галерей'
-                        : 'Artworks, artists and galleries')
-                  : (ru ? 'Музыкальный каталог' : 'Music catalogue'),
+                        : 'Artworks, artists and galleries'.tr)
+                  : (ru ? 'Музыкальный каталог' : 'Music catalogue'.tr),
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(switch (group.$1) {
@@ -1497,7 +1498,9 @@ class TopicCollections extends StatelessWidget {
         'salads' => Card(
           child: ListTile(
             leading: const Icon(Icons.quiz_outlined),
-            title: Text(ru ? 'Фотокаталог и квиз' : 'Photo catalogue and quiz'),
+            title: Text(
+              ru ? 'Фотокаталог и квиз' : 'Photo catalogue and quiz'.tr,
+            ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/topics/salad-varieties'),
           ),
@@ -1513,13 +1516,13 @@ class TopicCollections extends StatelessWidget {
                   ),
                   title: Text(
                     performer
-                        ? (ru ? 'Угадай исполнителя' : 'Name the performer')
-                        : (ru ? 'Угадай песню' : 'Name the song'),
+                        ? (ru ? 'Угадай исполнителя' : 'Name the performer'.tr)
+                        : (ru ? 'Угадай песню' : 'Name the song'.tr),
                   ),
                   subtitle: Text(
                     ru
                         ? '8 вопросов по аудиофрагментам'
-                        : '8 listening questions',
+                        : '8 listening questions'.tr,
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(
@@ -1542,13 +1545,14 @@ class TopicCollections extends StatelessWidget {
                 leading: const Icon(Icons.quiz_outlined),
                 title: Text(switch (group.$1) {
                   'arias' =>
-                    ru ? 'Угадай арию по записи' : 'Name the aria by ear',
+                    ru ? 'Угадай арию по записи' : 'Name the aria by ear'.tr,
                   'classical' =>
                     ru
                         ? 'Угадай произведение по записи'
-                        : 'Name the work by ear',
-                  'paintings' => ru ? 'Угадай картину' : 'Name the artwork',
-                  _ => ru ? 'Угадай назначение' : 'Guess the device’s purpose',
+                        : 'Name the work by ear'.tr,
+                  'paintings' => ru ? 'Угадай картину' : 'Name the artwork'.tr,
+                  _ =>
+                    ru ? 'Угадай назначение' : 'Guess the device’s purpose'.tr,
                 }),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
@@ -1568,8 +1572,8 @@ class TopicCollections extends StatelessWidget {
           leading: const Icon(Icons.quiz_outlined),
           title: Text(
             group.$1 == 'opera'
-                ? (ru ? 'Большой квиз по операм' : 'Opera quiz')
-                : (ru ? 'Большой квиз по балету' : 'Ballet quiz'),
+                ? (ru ? 'Большой квиз по операм' : 'Opera quiz'.tr)
+                : (ru ? 'Большой квиз по балету' : 'Ballet quiz'.tr),
           ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => Navigator.of(context).push(

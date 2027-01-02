@@ -7,6 +7,58 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/knowledge_atlas.dart';
 
 void main() {
+  testWidgets('a missing portrait or cover gives way to a captioned stand-in', (
+    tester,
+  ) async {
+    late KnowledgeAtlas atlas;
+    late Set<String> own;
+    await tester.runAsync(() async {
+      atlas = KnowledgeAtlas.fromJson(
+        jsonDecode(
+          await File('assets/quizipedia/knowledge_atlas.json').readAsString(),
+        ),
+      );
+      own = {
+        for (final row in jsonDecode(
+          await File('assets/quizipedia/atlas_media.json').readAsString(),
+        ))
+          // Shared text sheets and stock cards are never shown as a picture.
+          if (!'${row['asset']}'.startsWith('assets/quizipedia/media-atlas-') &&
+              !'${row['attribution']}'.startsWith('Иллюстративная карточка'))
+            '${row['scope']}/${row['id']}',
+      };
+    });
+    bool event(AtlasEvent e) => own.contains('history/${e.id}');
+    bool hasWork(AtlasWork work) => own.contains('works/${work.id}');
+    bool person(String id) =>
+        own.contains('people/$id') || atlas.worksOf(id).take(8).any(hasWork);
+    // Only lower these numbers: they are what still has no free picture.
+    expect(atlas.events.where((e) => !event(e)).length, lessThanOrEqualTo(4));
+    expect(
+      atlas.people.where((p) => !person(p.id)).length,
+      lessThanOrEqualTo(1),
+    );
+    expect(
+      atlas.works.where((w) => !hasWork(w) && !w.creatorIds.any(person)).length,
+      lessThanOrEqualTo(1),
+    );
+    expect(
+      atlas.notions
+          .where(
+            (n) =>
+                !own.contains('notions/${n.id}') &&
+                !n.workIds.any(
+                  (id) =>
+                      hasWork(atlas.worksById[id]!) ||
+                      atlas.worksById[id]!.creatorIds.any(
+                        (p) => own.contains('people/$p'),
+                      ),
+                ),
+          )
+          .length,
+      lessThanOrEqualTo(3),
+    );
+  });
   testWidgets('empty valid atlas disables connection practice', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -201,7 +253,19 @@ void main() {
         atlas.events.every((event) => event.sourceUrl.startsWith('https://')),
         isTrue,
       );
-      expect(atlas.works.every((work) => work.creatorIds.isNotEmpty), isTrue);
+      // Only old books, sculptures and buildings may have an unknown author.
+      expect(
+        atlas.works
+            .where((work) => work.creatorIds.isEmpty)
+            .map((work) => work.type)
+            .toSet(),
+        {'book', 'sculpture', 'building'},
+      );
+      expect(atlas.notions.length, greaterThanOrEqualTo(100));
+      expect(
+        atlas.notions.map((notion) => notion.group).toSet(),
+        AtlasNotion.groups.toSet(),
+      );
       expect(
         atlas.people.every((person) => person.creditWorkIds.isNotEmpty),
         isTrue,
@@ -243,6 +307,42 @@ void main() {
       ),
       isNotEmpty,
     );
+  });
+
+  testWidgets('works lead to their movement and back', (tester) async {
+    late String source;
+    await tester.runAsync(() async {
+      source = await rootBundle.loadString(
+        'assets/quizipedia/knowledge_atlas.json',
+      );
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: KnowledgeAtlasPage(
+          section: 'notions',
+          bundle: _LoadedKnowledgeBundle(source),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('knowledge-search')),
+      'Suprematism',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('knowledge-notion-suprematism')));
+    await tester.pumpAndSettle();
+    expect(find.text('How to recognise it'), findsOneWidget);
+    final work = find.widgetWithText(ActionChip, 'Black Square');
+    await tester.ensureVisible(work);
+    await tester.tap(work);
+    await tester.pumpAndSettle();
+    final back = find.byKey(const Key('knowledge-notion-link-suprematism'));
+    await tester.ensureVisible(back);
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.text('How to recognise it'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

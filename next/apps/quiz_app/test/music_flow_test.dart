@@ -249,6 +249,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('music-topic-notation')),
+        180,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('music-topic-notation')));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(

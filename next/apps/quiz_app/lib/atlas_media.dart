@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'russian_learning_text.dart';
+import 'ui_text.dart';
 
 bool _textSheet(Object? path) =>
     path is String &&
@@ -47,11 +48,19 @@ class AtlasMedia extends StatelessWidget {
     this.preferFullAsset = false,
     this.hideWhenMissing = false,
     this.imageOnly = false,
+    this.placeholder,
+    this.caption,
   });
   final String scope, entityId;
   final String? fieldPath;
   final bool compact, preferFullAsset, hideWhenMissing, imageOnly;
   final double thumbnailSize;
+
+  /// Shown instead when the entry has no picture.
+  final Widget? placeholder;
+
+  /// Says what a stand-in picture shows; a caption of the picture itself wins.
+  final String? caption;
 
   Map<String, dynamic>? _resolveRow(Map<String, Map<String, dynamic>>? data) {
     if (data == null) return null;
@@ -148,7 +157,13 @@ class AtlasMedia extends StatelessWidget {
       cacheHeight: compact && preferFullAsset
           ? (thumbnailSize * MediaQuery.devicePixelRatioOf(context)).ceil()
           : null,
-      fit: BoxFit.contain,
+      // List pictures fill their square; logos and emblems stay whole.
+      fit:
+          compact &&
+              const {'history', 'people', 'works', 'notions'}.contains(scope)
+          ? BoxFit.cover
+          : BoxFit.contain,
+      alignment: scope == 'people' ? Alignment.topCenter : Alignment.center,
       errorBuilder: (context, error, stack) => fallback(),
     );
   }
@@ -163,9 +178,9 @@ class AtlasMedia extends StatelessWidget {
       Widget fallback() => compact && !hideWhenMissing
           ? SizedBox.square(
               dimension: thumbnailSize,
-              child: const Icon(Icons.image_outlined),
+              child: placeholder ?? const Icon(Icons.image_outlined),
             )
-          : const SizedBox.shrink();
+          : (hideWhenMissing ? null : placeholder) ?? const SizedBox.shrink();
       if (row == null) return fallback();
       final useThumbnail =
           compact && !preferFullAsset && !entityId.startsWith('coat_of_arms_');
@@ -202,21 +217,38 @@ class AtlasMedia extends StatelessWidget {
       final rawTitle = (row['atlas_title_ru'] ?? row['atlas_title']) as String?;
       final atlasTitle = rawTitle?.trim().isNotEmpty == true
           ? rawTitle!.trim()
-          : 'Визуальный атлас';
+          : localText(context, 'Визуальный атлас', 'Visual atlas');
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           displayImage,
+          if ((localText(
+                context,
+                '${row['caption_ru'] ?? ''}',
+                '${row['caption_en'] ?? ''}',
+              ))
+              case final own when own.isNotEmpty || caption != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                own.isNotEmpty ? own : caption!,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
           Wrap(
             spacing: 8,
             children: [
               TextButton.icon(
                 icon: const Icon(Icons.info_outline, size: 16),
-                label: const Text('Изображение и автор'),
+                label: Text(
+                  localText(context, 'Изображение и автор', 'Image and author'),
+                ),
                 onPressed: () => showDialog<void>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
-                    title: const Text('Об изображении'),
+                    title: Text(
+                      localText(context, 'Об изображении', 'About the image'),
+                    ),
                     content: SingleChildScrollView(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -227,11 +259,23 @@ class AtlasMedia extends StatelessWidget {
                           ),
                           TextButton(
                             onPressed: () => _open(row['source_url']),
-                            child: const Text('Источник изображения'),
+                            child: Text(
+                              localText(
+                                context,
+                                'Источник изображения',
+                                'Image source',
+                              ),
+                            ),
                           ),
                           TextButton(
                             onPressed: () => _open(row['license_url']),
-                            child: const Text('Условия использования'),
+                            child: Text(
+                              localText(
+                                context,
+                                'Условия использования',
+                                'Terms of use',
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -239,7 +283,7 @@ class AtlasMedia extends StatelessWidget {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(dialogContext),
-                        child: const Text('Закрыть'),
+                        child: Text(localText(context, 'Закрыть', 'Close')),
                       ),
                     ],
                   ),
@@ -248,7 +292,9 @@ class AtlasMedia extends StatelessWidget {
               if (atlasAsset != null)
                 TextButton.icon(
                   icon: const Icon(Icons.grid_view_outlined, size: 16),
-                  label: const Text('Визуальный атлас'),
+                  label: Text(
+                    localText(context, 'Визуальный атлас', 'Visual atlas'),
+                  ),
                   onPressed: () => showDialog<void>(
                     context: context,
                     builder: (dialogContext) => AlertDialog(
@@ -270,7 +316,7 @@ class AtlasMedia extends StatelessWidget {
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(dialogContext),
-                          child: const Text('Закрыть'),
+                          child: Text(localText(context, 'Закрыть', 'Close')),
                         ),
                       ],
                     ),

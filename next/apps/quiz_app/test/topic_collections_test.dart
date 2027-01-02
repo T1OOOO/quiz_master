@@ -11,10 +11,13 @@ void main() {
       const MaterialApp(locale: Locale('ru'), home: TopicCollections()),
     );
 
-    expect(find.byKey(const Key('topic-cover-world-dishes')), findsOneWidget);
     expect(find.byKey(const Key('topic-audio-preview')), findsOneWidget);
     expect(find.byType(AudioExcerptPlayer), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('topic-cover-world-dishes')),
+      240,
+    );
     await tester.scrollUntilVisible(
       find.byKey(const Key('topic-cover-rare-plants')),
       240,

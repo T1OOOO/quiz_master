@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'knowledge_map/android_install.dart';
+import 'ui_text.dart';
 
 class DownloadsPage extends StatefulWidget {
   const DownloadsPage({super.key});
@@ -20,7 +21,7 @@ class _DownloadsPageState extends State<DownloadsPage> {
   @override
   Widget build(BuildContext context) {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
-    String t(String r, String e) => ru ? r : e;
+    String t(String r, String e) => ru ? r : e.tr;
     void notice(String message) {
       if (mounted)
         ScaffoldMessenger.of(context)

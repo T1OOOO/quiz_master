@@ -121,7 +121,8 @@ void main() {
       await tester.pumpAndSettle();
       for (final name in [
         'World history',
-        'Films, books and opera',
+        'Works and discoveries',
+        'Styles, genres and techniques',
         'People and their works',
         'Brands and companies',
         'Food and regional cuisines',

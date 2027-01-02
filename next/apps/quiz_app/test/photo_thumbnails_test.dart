@@ -22,12 +22,12 @@ void main() {
       expect(() => PhotoThumbnails.fromJson(value), throwsFormatException);
     }
   });
-  test('all46 photos have crisp individually bounded local previews', () async {
+  test('all photos have crisp individually bounded local previews', () async {
     final data = jsonDecode(
       await rootBundle.loadString('assets/quizipedia/catalog.json'),
     ) as Map;
     final rows = data['landmarks'] as List;
-    expect(rows, hasLength(46));
+    expect(rows, hasLength(134));
     var totalBytes = 0;
     var initialGridBytes = 0;
     for (final row in rows) {
@@ -44,7 +44,7 @@ void main() {
       image.dispose();
       codec.dispose();
     }
-    expect(totalBytes, lessThan(1536 * 1024));
+    expect(totalBytes, lessThan(rows.length * 34 * 1024));
     expect(initialGridBytes, lessThan(128 * 1024));
   });
   test('legacy preview bundle remains decodable', () async {

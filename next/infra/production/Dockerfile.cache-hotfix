@@ -3,3 +3,6 @@
 ARG BASE_IMAGE
 FROM ${BASE_IMAGE}
 COPY nginx.conf /etc/nginx/nginx.conf
+# A release-wide validator: its digest changes whenever any published file changes.
+RUN cd /usr/share/nginx/html && digest=$(find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-32) \
+  && printf 'set $quiz_etag '"'"'W/"%s"'"'"';\n' "$digest" > /etc/nginx/quiz-release.conf && nginx -t

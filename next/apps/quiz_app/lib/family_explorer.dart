@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_text.dart';
+
 // Photos shared with the belief atlas (scope `greek` in atlas_media.json).
 const _greekPortraits = <String, _PackedGreekPortrait>{
   'zeus': _PackedGreekPortrait(
@@ -631,11 +633,11 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
               segments: [
                 ButtonSegment(
                   value: false,
-                  label: Text(ru ? 'Родословная' : 'Family tree'),
+                  label: Text(ru ? 'Родословная' : 'Family tree'.tr),
                 ),
                 ButtonSegment(
                   value: true,
-                  label: Text(ru ? 'Тренировка' : 'Practice'),
+                  label: Text(ru ? 'Тренировка' : 'Practice'.tr),
                 ),
               ],
               selected: {_training},
@@ -651,11 +653,11 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
               segments: [
                 ButtonSegment(
                   value: false,
-                  label: Text(ru ? 'Ближайшие' : 'Nearby'),
+                  label: Text(ru ? 'Ближайшие' : 'Nearby'.tr),
                 ),
                 ButtonSegment(
                   value: true,
-                  label: Text(ru ? 'Всё дерево' : 'Whole tree'),
+                  label: Text(ru ? 'Всё дерево' : 'Whole tree'.tr),
                 ),
               ],
               selected: {_globalTree},
@@ -683,7 +685,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                 prefixIcon: const Icon(Icons.search),
                 hintText: ru
                     ? 'Найти имя или династию'
-                    : 'Find a name or dynasty',
+                    : 'Find a name or dynasty'.tr,
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -714,7 +716,7 @@ class _FamilyExplorerState extends State<FamilyExplorer> {
                             label: Text(
                               ru
                                   ? 'О персонаже · ${person.ru}'
-                                  : 'Read about ${person.en}',
+                                  : uiText('Read about {0}', [person.en]),
                             ),
                             onPressed: () => showModalBottomSheet<void>(
                               context: context,
@@ -805,7 +807,9 @@ class _Diagram extends StatelessWidget {
       (groups[m.group] ??= []).add(m);
     }
     return Semantics(
-      label: ru ? 'Интерактивная схема родства' : 'Interactive family diagram',
+      label: ru
+          ? 'Интерактивная схема родства'
+          : 'Interactive family diagram'.tr,
       child: ListView(
         children: [
           if (selected != null &&
@@ -815,7 +819,8 @@ class _Diagram extends StatelessWidget {
               child: Text(
                 ru
                     ? 'Выбранное божество скрыто фильтром. Очистите поиск, чтобы увидеть его связи.'
-                    : 'The selected deity is hidden by the filter. Clear search to see its connections.',
+                    : 'The selected deity is hidden by the filter. Clear search to see its connections.'
+                          .tr,
               ),
             ),
           if (all.where((member) => member.id == selected).firstOrNull
@@ -828,7 +833,9 @@ class _Diagram extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              ru ? 'Все фигуры в родословной' : 'All figures in the genealogy',
+              ru
+                  ? 'Все фигуры в родословной'
+                  : 'All figures in the genealogy'.tr,
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ],
@@ -939,12 +946,12 @@ class _LocalFamilyGraphState extends State<_LocalFamilyGraph> {
       return Semantics(
         label: widget.ru
             ? 'Ближайшие родственные связи'
-            : 'Nearby family links',
+            : 'Nearby family links'.tr,
         child: ListView(
           padding: const EdgeInsets.all(8),
           children: [
             Text(
-              widget.ru ? 'Родители' : 'Parents',
+              widget.ru ? 'Родители' : 'Parents'.tr,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.labelLarge,
             ),
@@ -953,7 +960,7 @@ class _LocalFamilyGraphState extends State<_LocalFamilyGraph> {
               Text(
                 widget.ru
                     ? 'В этой версии мифа не указаны'
-                    : 'Not specified in this version',
+                    : 'Not specified in this version'.tr,
                 textAlign: TextAlign.center,
               )
             else
@@ -978,20 +985,20 @@ class _LocalFamilyGraphState extends State<_LocalFamilyGraph> {
               children: [
                 Expanded(
                   child: Text(
-                    widget.ru ? 'Дети' : 'Children',
+                    widget.ru ? 'Дети' : 'Children'.tr,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                 ),
                 if (pages > 1) ...[
                   IconButton(
-                    tooltip: widget.ru ? 'Предыдущие' : 'Previous',
+                    tooltip: widget.ru ? 'Предыдущие' : 'Previous'.tr,
                     onPressed: page == 0 ? null : () => setState(() => page--),
                     icon: const Icon(Icons.chevron_left),
                   ),
                   Text('${page + 1}/$pages · ${children.length}'),
                   IconButton(
-                    tooltip: widget.ru ? 'Следующие' : 'Next',
+                    tooltip: widget.ru ? 'Следующие' : 'Next'.tr,
                     onPressed: page == pages - 1
                         ? null
                         : () => setState(() => page++),
@@ -1003,7 +1010,7 @@ class _LocalFamilyGraphState extends State<_LocalFamilyGraph> {
             const SizedBox(height: 6),
             if (shownChildren.isEmpty)
               Text(
-                widget.ru ? 'Нет в этой выборке' : 'None in this selection',
+                widget.ru ? 'Нет в этой выборке' : 'None in this selection'.tr,
                 textAlign: TextAlign.center,
               )
             else
@@ -1210,7 +1217,9 @@ class _FamilyGraphState extends State<_FamilyGraph> {
                 ),
                 icon: const Icon(Icons.format_list_bulleted_rounded),
                 label: Text(
-                  ru ? 'Все · ${members.length}' : 'All · ${members.length}',
+                  ru
+                      ? 'Все · ${members.length}'
+                      : uiText('All · {0}', [members.length]),
                 ),
                 onPressed: () async {
                   final sorted = [...members]
@@ -1229,7 +1238,7 @@ class _FamilyGraphState extends State<_FamilyGraph> {
                           Text(
                             ru
                                 ? 'Персонажи и их родители'
-                                : 'People and their parents',
+                                : 'People and their parents'.tr,
                             style: Theme.of(sheet).textTheme.titleMedium,
                           ),
                           Expanded(
@@ -1275,7 +1284,7 @@ class _FamilyGraphState extends State<_FamilyGraph> {
               child: FilledButton.tonalIcon(
                 icon: const Icon(Icons.fit_screen),
                 onPressed: () => _center(size),
-                label: Text(ru ? 'Вписать' : 'Fit'),
+                label: Text(ru ? 'Вписать' : 'Fit'.tr),
               ),
             ),
             Positioned(
@@ -1301,13 +1310,13 @@ class _FamilyGraphState extends State<_FamilyGraph> {
                           height: 2.5,
                           color: scheme.tertiary,
                         ),
-                        Text(ru ? ' пара   ' : ' couple   '),
+                        Text(ru ? ' пара   ' : ' couple   '.tr),
                         Container(
                           width: 18,
                           height: 1.5,
                           color: scheme.outline,
                         ),
-                        Text(ru ? ' их дети' : ' their children'),
+                        Text(ru ? ' их дети' : ' their children'.tr),
                       ],
                     ),
                   ),
@@ -1558,7 +1567,7 @@ class _RelationshipGraph extends StatelessWidget {
     return Semantics(
       label: ru
           ? 'Граф родства выбранного божества'
-          : 'Relationship graph for the selected deity',
+          : 'Relationship graph for the selected deity'.tr,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
@@ -1570,7 +1579,9 @@ class _RelationshipGraph extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                ru ? 'Связи выбранного божества' : 'Selected deity connections',
+                ru
+                    ? 'Связи выбранного божества'
+                    : 'Selected deity connections'.tr,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
               const SizedBox(height: 6),
@@ -1580,7 +1591,7 @@ class _RelationshipGraph extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   children: [
                     _GraphPeople(
-                      label: ru ? 'Родители' : 'Parents',
+                      label: ru ? 'Родители' : 'Parents'.tr,
                       people: parents,
                       ru: ru,
                       onPick: onPick,
@@ -1595,7 +1606,7 @@ class _RelationshipGraph extends StatelessWidget {
                     ),
                     const _GraphArrow(),
                     _GraphPeople(
-                      label: ru ? 'Дети' : 'Children',
+                      label: ru ? 'Дети' : 'Children'.tr,
                       people: children,
                       ru: ru,
                       onPick: onPick,
@@ -1643,7 +1654,7 @@ class _GraphPeople extends StatelessWidget {
           SizedBox(
             width: 112,
             child: Text(
-              ru ? 'Не указаны' : 'Not specified',
+              ru ? 'Не указаны' : 'Not specified'.tr,
               textAlign: TextAlign.center,
             ),
           ),
@@ -1823,7 +1834,8 @@ class _Details extends StatelessWidget {
         child: Text(
           ru
               ? 'Выберите человека или божество на схеме. У карточки показаны родители и дети.'
-              : 'Choose a person or deity. The card shows parents and children.',
+              : 'Choose a person or deity. The card shows parents and children.'
+                    .tr,
           textAlign: TextAlign.center,
         ),
       );
@@ -1860,20 +1872,22 @@ class _Details extends StatelessWidget {
           ),
         if (!royal) const SizedBox(height: 12),
         _Links(
-          title: ru ? 'Родители в этой версии мифа' : 'Parents in this version',
+          title: ru
+              ? 'Родители в этой версии мифа'
+              : 'Parents in this version'.tr,
           items: parents,
           ru: ru,
           onPick: onPick,
         ),
         _Links(
-          title: ru ? 'Дети в этой версии мифа' : 'Children in this version',
+          title: ru ? 'Дети в этой версии мифа' : 'Children in this version'.tr,
           items: children,
           ru: ru,
           onPick: onPick,
         ),
         const SizedBox(height: 10),
         Text(
-          ru ? 'Источник' : 'Source',
+          ru ? 'Источник' : 'Source'.tr,
           style: Theme.of(context).textTheme.labelLarge,
         ),
         TextButton.icon(
@@ -1910,7 +1924,7 @@ class _Details extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.photo_camera_outlined, size: 16),
                   label: Text(
-                    '${ru ? 'Изображение' : 'Image'}: ${credit.artist} · ${credit.license}',
+                    '${ru ? 'Изображение' : 'Image'.tr}: ${credit.artist} · ${credit.license}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -1924,7 +1938,8 @@ class _Details extends StatelessWidget {
             child: Text(
               ru
                   ? 'Связи в мифах могут различаться по авторам; эта схема следует выбранной учебной традиции.'
-                  : 'Mythic relationships vary by author; this diagram follows the named teaching tradition.',
+                  : 'Mythic relationships vary by author; this diagram follows the named teaching tradition.'
+                        .tr,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -1952,7 +1967,7 @@ class _Links extends StatelessWidget {
       children: [
         Text(title, style: Theme.of(context).textTheme.labelLarge),
         if (items.isEmpty)
-          Text(ru ? 'Нет связи в этой выборке' : 'No link in this selection')
+          Text(ru ? 'Нет связи в этой выборке' : 'No link in this selection'.tr)
         else
           Wrap(
             spacing: 4,
@@ -2021,7 +2036,11 @@ class _DivinePracticeState extends State<_DivinePractice> {
         Text(
           ru
               ? 'Вопрос ${step + 1} из ${deck.length}   ·   Верно $score'
-              : '${step + 1} / ${deck.length}   ·   Correct $score',
+              : uiText('{0} / {1}   ·   Correct {2}', [
+                  step + 1,
+                  deck.length,
+                  score,
+                ]),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 10),
@@ -2033,7 +2052,7 @@ class _DivinePracticeState extends State<_DivinePractice> {
         Text(
           ru
               ? 'Кто из этих древнегреческих персонажей — один из родителей по этой родословной?'
-              : 'Which of these figures is a parent in this family tree?',
+              : 'Which of these figures is a parent in this family tree?'.tr,
           textAlign: TextAlign.center,
         ),
         for (final c in choices)
@@ -2069,8 +2088,8 @@ class _DivinePracticeState extends State<_DivinePractice> {
           const SizedBox(height: 8),
           Text(
             (child.parents.contains(picked)
-                    ? (ru ? 'Верно! ' : 'Correct! ')
-                    : (ru ? 'Ответ: ' : 'Answer: ')) +
+                    ? (ru ? 'Верно! ' : 'Correct! '.tr)
+                    : (ru ? 'Ответ: ' : 'Answer: '.tr)) +
                 greekFamily
                     .where((p) => child.parents.contains(p.id))
                     .map(name)
@@ -2089,7 +2108,9 @@ class _DivinePracticeState extends State<_DivinePractice> {
               deal();
             }),
             child: Text(
-              last ? (ru ? 'Ещё раз' : 'Again') : (ru ? 'Дальше' : 'Next'),
+              last
+                  ? (ru ? 'Ещё раз' : 'Again'.tr)
+                  : (ru ? 'Дальше' : 'Next'.tr),
             ),
           ),
         ],

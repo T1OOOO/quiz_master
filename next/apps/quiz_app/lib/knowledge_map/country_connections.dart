@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'country_number_format.dart';
 import 'map_state.dart';
+import '../ui_text.dart';
 
 Future<String?> showCountryConnections(
   BuildContext context, {
@@ -38,8 +39,8 @@ class _Connections extends StatelessWidget {
   final Map borders, waters;
   final bool ru;
 
-  String tr(String en, String russian) => ru ? russian : en;
-  String name(MapCountry row) => ru ? row.nameRu : row.nameEn;
+  String tr(String en, String russian) => ru ? russian : en.tr;
+  String name(MapCountry row) => ru ? row.nameRu : row.nameEn.tr;
   List<Map> waterRows(String id) => (waters[id] as List? ?? const [])
       .whereType<Map>()
       .where((row) => row['id'] is String && row['id'] != '')

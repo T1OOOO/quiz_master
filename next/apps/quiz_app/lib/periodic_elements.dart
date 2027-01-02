@@ -6,6 +6,7 @@ library;
 import 'dart:math';
 
 import 'periodic_data.dart';
+import 'ui_text.dart';
 
 enum ElementBlock { s, p, d, f }
 
@@ -196,21 +197,21 @@ List<(String, String)> legendEntries(
     for (final f in elementFamilies) (f, familyLabel(f, russian: russian)),
   ],
   ElementColorMode.state => [
-    ('solid', russian ? 'Твёрдое' : 'Solid'),
-    ('liquid', russian ? 'Жидкое' : 'Liquid'),
-    ('gas', russian ? 'Газ' : 'Gas'),
-    ('unknown', russian ? 'Неизвестно' : 'Unknown'),
+    ('solid', russian ? 'Твёрдое' : 'Solid'.tr),
+    ('liquid', russian ? 'Жидкое' : 'Liquid'.tr),
+    ('gas', russian ? 'Газ' : 'Gas'.tr),
+    ('unknown', russian ? 'Неизвестно' : 'Unknown'.tr),
   ],
   ElementColorMode.block => [
-    ('s', russian ? 's-блок' : 's-block'),
-    ('p', russian ? 'p-блок' : 'p-block'),
-    ('d', russian ? 'd-блок' : 'd-block'),
-    ('f', russian ? 'f-блок' : 'f-block'),
+    ('s', russian ? 's-блок' : 's-block'.tr),
+    ('p', russian ? 'p-блок' : 'p-block'.tr),
+    ('d', russian ? 'd-блок' : 'd-block'.tr),
+    ('f', russian ? 'f-блок' : 'f-block'.tr),
   ],
   ElementColorMode.metal => [
-    ('metal', russian ? 'Металлы' : 'Metals'),
-    ('metalloid', russian ? 'Металлоиды' : 'Metalloids'),
-    ('nonmetal', russian ? 'Неметаллы' : 'Nonmetals'),
+    ('metal', russian ? 'Металлы' : 'Metals'.tr),
+    ('metalloid', russian ? 'Металлоиды' : 'Metalloids'.tr),
+    ('nonmetal', russian ? 'Неметаллы' : 'Nonmetals'.tr),
   ],
 };
 

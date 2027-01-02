@@ -223,7 +223,7 @@ class _FeedbackAdminPageState extends ConsumerState<FeedbackAdminPage> {
     appBar: AppBar(
       leading: IconButton(
         tooltip: AppLocalizations.of(context)!.feedbackAllQuizzes,
-        icon: const Icon(Icons.arrow_back),
+        icon: const BackGlyph(),
         onPressed: () => context.go('/library'),
       ),
       title: Text(AppLocalizations.of(context)!.feedbackReports),

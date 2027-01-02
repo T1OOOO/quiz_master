@@ -36,7 +36,17 @@ class _FeedbackOverlay extends ConsumerStatefulWidget {
 }
 
 class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
+  /// The page being read downwards: the button steps aside so that it does not
+  /// cover the text, and returns on the way up.
+  final _reading = ValueNotifier<String?>(null);
   final _boundary = GlobalKey();
+
+  @override
+  void dispose() {
+    _reading.dispose();
+    super.dispose();
+  }
+
   bool _opening = false;
 
   Future<Uint8List?> _capture() async {
@@ -209,7 +219,18 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
         final game = route.startsWith('/series/') || route.startsWith('/play/');
         return Stack(
           children: [
-            RepaintBoundary(key: _boundary, child: widget.child),
+            NotificationListener<UserScrollNotification>(
+              onNotification: (scroll) {
+                if (scroll.metrics.axis == Axis.vertical &&
+                    scroll.direction != ScrollDirection.idle) {
+                  _reading.value = scroll.direction == ScrollDirection.reverse
+                      ? route
+                      : null;
+                }
+                return false;
+              },
+              child: RepaintBoundary(key: _boundary, child: widget.child),
+            ),
             if (show)
               PositionedDirectional(
                 start: anatomy ? 12 : null,
@@ -231,7 +252,18 @@ class _FeedbackOverlayState extends ConsumerState<_FeedbackOverlay> {
                               color: Theme.of(context).colorScheme.primary,
                             ),
                           )
-                        : button,
+                        : ValueListenableBuilder(
+                            valueListenable: _reading,
+                            builder: (context, reading, child) => IgnorePointer(
+                              ignoring: reading == route,
+                              child: AnimatedSlide(
+                                offset: Offset(reading == route ? 2 : 0, 0),
+                                duration: const Duration(milliseconds: 180),
+                                child: child,
+                              ),
+                            ),
+                            child: button,
+                          ),
                   ),
                 ),
               ),

@@ -1,3 +1,8 @@
+import 'belief_sources.g.dart';
+import 'brand_names.g.dart';
+import 'food_sources.g.dart';
+import 'music_sources.g.dart';
+
 /// Russian presentation labels. Canonical facts, symbols, IDs and URLs are unchanged.
 const russianLearningTerms = <String, String>{
   "Société Française de Teintures Inoffensives pour Cheveux":
@@ -292,17 +297,28 @@ const russianLearningTerms = <String, String>{
 };
 
 const russianSourceTitles = <String, String>{
-  'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов': 'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов',
-  'Издатель «ОпенСтакс»: пути кровообращения': 'Издатель «ОпенСтакс»: пути кровообращения',
-  'Издатель «ОпенСтакс»: строение почки': 'Издатель «ОпенСтакс»: строение почки',
-  'Даосизм — Гарвардский проект Pluralism': 'Гарвардский проект религиозного многообразия: даосизм',
-  'Четверокнижие — Гарвардский проект Pluralism': 'Гарвардский проект религиозного многообразия: Четверокнижие',
+  ...foodSourceTitles,
+  ...musicSourceTitles,
+  ...brandSourceTitles,
+  ...beliefSourceTitles,
+  'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов':
+      'Издатель «ОпенСтакс»: строение и функции кровеносных сосудов',
+  'Издатель «ОпенСтакс»: пути кровообращения':
+      'Издатель «ОпенСтакс»: пути кровообращения',
+  'Издатель «ОпенСтакс»: строение почки':
+      'Издатель «ОпенСтакс»: строение почки',
+  'Даосизм — Гарвардский проект Pluralism':
+      'Гарвардский проект религиозного многообразия: даосизм',
+  'Четверокнижие — Гарвардский проект Pluralism':
+      'Гарвардский проект религиозного многообразия: Четверокнижие',
   'Зороастризм: краткий обзор FEZANA': 'Федерация зороастрийских ассоциаций Северной Америки: краткий обзор зороастризма',
   'ЮНЕСКО: фадо, городская песенная традиция Португалии':
       'ЮНЕСКО: фадо, городская песенная традиция Португалии',
   'OpenStax Anatomy and Physiology 2e, 13.2: центральная нервная система': 'Издатель «ОпенСтакс»: анатомия и физиология, центральная нервная система',
   'FIPAT Terminologia Anatomica 2, официальный просмотрщик':
       'ФИПАТ: анатомическая терминология, второе издание',
+  'OpenStax Anatomy and Physiology 2e, peripheral nervous system': 'Издатель «ОпенСтакс»: анатомия и физиология, периферическая нервная система',
+  'OpenStax Anatomy and Physiology 2e, skeletal-muscle interactions and tendons': 'Издатель «ОпенСтакс»: анатомия и физиология, взаимодействие скелетных мышц и сухожилия',
   'OpenStax: череп': 'Издатель «ОпенСтакс»: череп',
   'OpenStax: позвоночный столб': 'Издатель «ОпенСтакс»: позвоночный столб',
   'OpenStax: грудная клетка': 'Издатель «ОпенСтакс»: грудная клетка',
@@ -491,6 +507,7 @@ const russianSourceTitles = <String, String>{
 };
 
 String russianLearningText(String value) {
+  if (brandRussianNames[value] case final name?) return name;
   var result = value;
   for (final entry in russianLearningTerms.entries) {
     result = result.replaceAll(entry.key, entry.value);

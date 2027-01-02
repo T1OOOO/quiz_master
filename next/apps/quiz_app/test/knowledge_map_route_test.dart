@@ -23,6 +23,13 @@ void main() {
     await tester.tap(find.byTooltip('На главную'));
     await tester.pumpAndSettle();
     expect(find.byType(QuizipediaPage), findsOneWidget);
+    // Let the bounded map reads end after the page is gone.
+    for (var i = 0; i < 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump(const Duration(seconds: 13));
+    }
     debugDefaultTargetPlatformOverride = null;
   });
 

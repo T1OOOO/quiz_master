@@ -54,6 +54,7 @@ Future<Uint8List> renderCountryMarker({
         text: TextSpan(
           text: name,
           style: TextStyle(
+            fontFamily: 'Nunito',
             fontSize: capital || water
                 ? 13
                 : landmark

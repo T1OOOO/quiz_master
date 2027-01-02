@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 
+import '../ui_text.dart';
+
 String formatCountryNumber(num? value, {required bool russian}) {
   if (value == null || !value.isFinite) return '—';
   if (value == 0) return '0';
@@ -19,11 +21,11 @@ String formatCountryNumber(num? value, {required bool russian}) {
       ? 1000
       : 1;
   final suffix = divisor == 1000000000
-      ? (russian ? ' млрд' : ' billion')
+      ? (russian ? ' млрд' : ' billion'.tr)
       : divisor == 1000000
-      ? (russian ? ' млн' : ' million')
+      ? (russian ? ' млн' : ' million'.tr)
       : divisor == 1000
-      ? (russian ? ' тыс.' : ' thousand')
+      ? (russian ? ' тыс.' : ' thousand'.tr)
       : '';
   final formatted = NumberFormat.decimalPattern(russian ? 'ru' : 'en')
     ..maximumFractionDigits = abs < 1

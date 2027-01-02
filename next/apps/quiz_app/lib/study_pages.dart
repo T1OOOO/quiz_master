@@ -342,6 +342,20 @@ class StudyQuestion {
 
   /// A short, source-backed fact that extends (rather than repeats) the answer.
   final String? additionalFact;
+
+  /// [row] is the translated text, options, explanation and fact.
+  StudyQuestion translated(List<dynamic> row) => StudyQuestion(
+    id: id,
+    text: row[0] as String,
+    options: List<String>.from(row[1] as List),
+    correctAnswer: correctAnswer,
+    explanation: row[2] as String,
+    sourceRefs: sourceRefs,
+    illustrationAsset: illustrationAsset,
+    secondIllustrationAsset: secondIllustrationAsset,
+    citedSources: citedSources,
+    additionalFact: row[3] as String?,
+  );
 }
 
 class StudyModule {
@@ -422,9 +436,53 @@ class StudyModule {
         ),
       )
       .toList(growable: false);
+
+  /// This topic for a reader of [language], who does not read Russian.
+  /// [english] holds the translated texts; a topic without them keeps its
+  /// Russian ones under a translated name.
+  StudyModule translated(Map<String, dynamic>? english, String language) {
+    String localized(String text) =>
+        language == 'tr' ? turkishText[text] ?? text : text;
+    final title = studyTitlesEn[id] ?? english?['title'] as String?;
+    if (title == null) return this;
+    final rows = english?['questions'] as Map<String, dynamic>?;
+    final reviews = english?['review'] as Map<String, dynamic>?;
+    List<StudyQuestion> read(
+      List<StudyQuestion> all,
+      Map<String, dynamic>? by,
+    ) => [
+      for (final question in all)
+        switch (by?[question.id]) {
+          final List row => question.translated(row),
+          _ => question,
+        },
+    ];
+    return StudyModule(
+      id: id,
+      title: localized(title),
+      description: english?['description'] as String? ?? description,
+      category: category,
+      readingMinutesEstimate: readingMinutesEstimate,
+      articleMarkdown: english?['article'] as String? ?? articleMarkdown,
+      objectives: List<String>.from(
+        english?['objectives'] as List? ?? objectives,
+      ),
+      sourceQuizIds: sourceQuizIds,
+      sources: sources,
+      questions: read(questions, rows),
+      chapterTitles: [
+        for (final row in homeChapterIndex['study/$id'] ?? const <List>[])
+          localized(row[1] as String),
+      ],
+      practiceId: practiceId,
+      relatedIds: relatedIds,
+      review: read(review, reviews),
+    );
+  }
 }
 
 final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
+  final language = ref.watch(localeProvider)?.languageCode ?? uiLanguage;
   final files = await Future.wait(
     [
       'catalog',
@@ -453,7 +511,14 @@ final studyModulesProvider = FutureProvider<List<StudyModule>>((ref) async {
       throw FormatException('Invalid practice link for ${article.id}');
     }
   }
-  return modules;
+  if (language == 'ru') return modules;
+  final english = jsonDecode(
+    await rootBundle.loadString('assets/study/english.json'),
+  ) as Map<String, dynamic>;
+  return [
+    for (final m in modules)
+      m.translated(english[m.id] as Map<String, dynamic>?, language),
+  ];
 });
 
 String _studyLibraryFolder(String category) => switch (category) {
@@ -467,8 +532,12 @@ String _studyLibraryFolder(String category) => switch (category) {
   'Виды салатов' => 'Гастрономия/$category',
   'Языковые термины' ||
   'Поговорки и крылатые фразы' ||
-  'Популярные стихи' => 'Филология/$category',
-  'Видеоигры' => 'Игры/$category',
+  'Популярные стихи' ||
+  'Происхождение слов' ||
+  'Шифры и знаки' ||
+  'Жизнь книги' ||
+  'Чудовища и приметы' => 'Филология/$category',
+  'Видеоигры' || 'Игры и игрушки' => 'Игры/$category',
   'Мультфильмы' ||
   'Аниме' ||
   'Культовые фильмы' ||
@@ -476,14 +545,48 @@ String _studyLibraryFolder(String category) => switch (category) {
   'Телепередачи' => 'Кино/$category',
   'История техники' ||
   'Исторические судебные процессы' ||
-  'Политические деятели прошлого' => 'История/$category',
-  'Редкие растения' || 'Экология' => 'Природа/$category',
+  'Политические деятели прошлого' ||
+  'Деньги и торговля' ||
+  'История вещей' ||
+  'Мода' ||
+  'Праздники' ||
+  'Почта и связь' ||
+  'Пираты и мореплавание' ||
+  'Рыцари и замки' ||
+  'Древний Египет' ||
+  'Древний Рим' ||
+  'Викинги' ||
+  'Железные дороги' => 'История/$category',
+  'Редкие растения' ||
+  'Экология' ||
+  'Океан' ||
+  'Погода' ||
+  'Ум животных' ||
+  'Динозавры и ископаемые' ||
+  'Вулканы и землетрясения' ||
+  'Пещеры, горы, полюса' ||
+  'Насекомые и пауки' => 'Природа/$category',
   'Известные спортсмены' || 'Команды и клубы' => 'Спорт/$category',
   'Астрономия' ||
   'Космические миссии' ||
   'Космонавты и астронавты' => 'Наука/Астрономия',
-  'Физика' || 'Химия' || 'Геология' => 'Наука/$category',
-  'Живопись' => 'Искусство/Живопись',
+  'Физика' ||
+  'Химия' ||
+  'Геология' ||
+  'Математика' ||
+  'Меры и единицы' ||
+  'Законы и парадоксы' ||
+  'Человек и тело' ||
+  'Авиация' ||
+  'История медицины' ||
+  'Криминалистика' ||
+  'Компьютеры и роботы' ||
+  'Сны и иллюзии' => 'Наука/$category',
+  'Живопись' ||
+  'Театр и цирк' ||
+  'Архитектура' ||
+  'Фотография' ||
+  'Цвет и краски' => 'Искусство/$category',
   'География и страны' => 'География/Страны и флаги',
   _ => category,
 };
@@ -505,7 +608,7 @@ String _studyCover(StudyModule module) {
     'nature',
     'nature-evolution',
   }.contains(module.id)) {
-    return 'assets/study/${module.id}-hero.png';
+    return 'assets/study/${module.id}-hero.webp';
   }
   return _studyIllustration(module) ??
       switch (module.category) {
@@ -528,16 +631,16 @@ String _studyCover(StudyModule module) {
         'Культовые сериалы' => categoryCoverAsset('Кино'),
         'Исторические судебные процессы' ||
         'Политические деятели прошлого' => categoryCoverAsset('История'),
-        _ => categoryCoverAsset(module.category),
+        _ => categoryCoverAsset(_studyLibraryFolder(module.category)),
       };
 }
 
 String _referenceKind(String category, bool ru) => switch (category) {
   'Известные спортсмены' ||
   'Политические деятели прошлого' ||
-  'Космонавты и астронавты' => ru ? 'Биография' : 'Biography',
-  'Команды и клубы' => ru ? 'Профиль команды' : 'Team profile',
-  _ => ru ? 'Статья' : 'Article',
+  'Космонавты и астронавты' => ru ? 'Биография' : 'Biography'.tr,
+  'Команды и клубы' => ru ? 'Профиль команды' : 'Team profile'.tr,
+  _ => ru ? 'Статья' : 'Article'.tr,
 };
 
 String _studyLibraryGroup(StudyModule module) {
@@ -807,7 +910,9 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     final category = widget.category;
     return SourceScaffold(
-      title: category ?? l10n.studyLibrary,
+      title: category == null
+          ? l10n.studyLibrary
+          : categoryLabel(context, category),
       backLocation: category == null ? '/quizipedia' : '/study',
       body: ref
           .watch(studyModulesProvider)
@@ -827,7 +932,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               final groups = <String, List<StudyModule>>{};
               for (final m in modules) {
                 if (category != null && category != m.category) continue;
-                if (!'${m.title} ${m.category} ${m.description}'
+                if (!'${m.title} ${m.category} ${categoryLabel(context, m.category)} ${m.description}'
                     .toLowerCase()
                     .replaceAll('ё', 'е')
                     .contains(_query))
@@ -836,9 +941,13 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
               }
               final names = groups.keys.toList()
                 ..sort((a, b) {
-                  final byCategory = groups[a]!.first.category.compareTo(
-                    groups[b]!.first.category,
-                  );
+                  final byCategory =
+                      categoryLabel(
+                        context,
+                        groups[a]!.first.category,
+                      ).compareTo(
+                        categoryLabel(context, groups[b]!.first.category),
+                      );
                   return byCategory == 0 ? a.compareTo(b) : byCategory;
                 });
               for (final group in groups.values) {
@@ -960,7 +1069,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                   final layout = _ContentsLayout(
                     title: !showSideArticle || selected == null
                         ? l10n.studyContents
-                        : (ru ? 'Статья' : 'Article'),
+                        : (ru ? 'Статья' : 'Article'.tr),
                     breakpoint: 1000,
                     showContentsLabel: true,
                     onShowContents: () =>
@@ -988,7 +1097,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               ListTile(
                                 dense: true,
                                 leading: Icon(item.$4, size: 18),
-                                title: Text(ru ? item.$1 : item.$2),
+                                title: Text(ru ? item.$1 : item.$2.tr),
                                 onTap: () {
                                   close();
                                   context.push(item.$3);
@@ -1001,7 +1110,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                   horizontal: 8,
                                 ),
                                 title: Text(
-                                  name,
+                                  categoryLabel(context, name),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -1042,7 +1151,9 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                               );
                             },
                             decoration: InputDecoration(
-                              hintText: ru ? 'Найти статью' : 'Find an article',
+                              hintText: ru
+                                  ? 'Найти статью'
+                                  : 'Find an article'.tr,
                               prefixIcon: const Icon(Icons.search),
                               filled: true,
                               border: OutlineInputBorder(
@@ -1095,7 +1206,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                                   context.push(item.$3),
                                               icon: Icon(item.$4),
                                               label: Text(
-                                                ru ? item.$1 : item.$2,
+                                                ru ? item.$1 : item.$2.tr,
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -1138,7 +1249,7 @@ class _StudyLibraryPageState extends ConsumerState<StudyLibraryPage> {
                                               ),
                                               Expanded(
                                                 child: Text(
-                                                  name,
+                                                  categoryLabel(context, name),
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .titleMedium
@@ -1319,14 +1430,6 @@ class StudyArticlePage extends ConsumerWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (practice.isNotEmpty)
-                              _StudyPracticeGuide(
-                                questions: practice,
-                                russian:
-                                    Localizations.localeOf(context)
-                                        .languageCode ==
-                                    'ru',
-                              ),
                             _StudyArticleCard(
                               child: Padding(
                                 padding: const EdgeInsets.all(20),
@@ -1360,7 +1463,7 @@ class StudyArticlePage extends ConsumerWidget {
                                         const SizedBox(height: 6),
                                       ],
                                       Text(
-                                        '${Localizations.localeOf(context).languageCode == "ru" ? "Практика" : "Practice"} · $count',
+                                        '${Localizations.localeOf(context).languageCode == "ru" ? "Практика" : "Practice".tr} · $count',
                                         style: Theme.of(context)
                                             .textTheme
                                             .labelLarge
@@ -1395,6 +1498,14 @@ class StudyArticlePage extends ConsumerWidget {
                               ),
                             if (module.articleMarkdown.trim().isNotEmpty)
                               article,
+                            if (practice.isNotEmpty)
+                              _StudyPracticeGuide(
+                                questions: practice,
+                                russian:
+                                    Localizations.localeOf(context)
+                                        .languageCode ==
+                                    'ru',
+                              ),
                             if (_studyCaseStudies[module.id]
                                 case final String caseStudy)
                               _StudySubjectCaseStudy(markdown: caseStudy),
@@ -1534,12 +1645,14 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
         title: Text(
           widget.russian
               ? 'Полный разбор практики · ${widget.questions.length}'
-              : 'Complete practice guide · ${widget.questions.length}',
+              : uiText('Complete practice guide · {0}', [
+                  widget.questions.length,
+                ]),
         ),
         subtitle: Text(
           widget.russian
               ? 'Факты и подробности к вопросам практики'
-              : 'Facts and details behind the practice questions',
+              : 'Facts and details behind the practice questions'.tr,
         ),
         children: [
           Padding(
@@ -1551,7 +1664,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                 prefixIcon: const Icon(Icons.search),
                 labelText: widget.russian
                     ? 'Найти в разборе'
-                    : 'Search the guide',
+                    : 'Search the guide'.tr,
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -1559,21 +1672,28 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
           if (visible.isEmpty)
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(widget.russian ? 'Ничего не найдено' : 'No matches'),
+              child: Text(
+                widget.russian ? 'Ничего не найдено' : 'No matches'.tr,
+              ),
             ),
           for (final question in visible)
             Card(
               key: ValueKey(question.id),
-              margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              // The guide already has a frame of its own.
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // The card states the fact: the subject first, then the
-                    // explanation and the extra detail. The practice question
-                    // is only a small reference line, and the picture takes a
-                    // third of a wide card or the full width of a narrow one.
+                    // The card states the fact: the subject in large type, then
+                    // the explanation and the extra detail. The practice
+                    // question is a quiet line below it, since many answers
+                    // make little sense alone. The picture takes a third of a wide
+                    // card or the full width of a narrow one.
                     FutureBuilder<_StudyArtIndex>(
                       future: _StudyArtIndex.instance,
                       builder: (context, art) => LayoutBuilder(
@@ -1591,6 +1711,13 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${widget.russian ? 'Вопрос' : 'Question'.tr}: ${question.text}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
                               const SizedBox(height: 8),
                               Text(
                                 question.explanation,
@@ -1599,13 +1726,6 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                 ),
                               ),
                               _StudyExtraFact(question.additionalFact),
-                              const SizedBox(height: 8),
-                              Text(
-                                '${widget.russian ? 'Вопрос' : 'Question'}: ${question.text}',
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
                             ],
                           );
                           if (art.data?.rows[question.id] == null) return text;
@@ -1639,7 +1759,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                       child: TextButton.icon(
                         icon: const Icon(Icons.open_in_new_rounded),
                         label: Text(
-                          widget.russian ? 'Открыть статью' : 'Open article',
+                          widget.russian ? 'Открыть статью' : 'Open article'.tr,
                         ),
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
@@ -1683,7 +1803,7 @@ class _StudyPracticeGuideState extends State<_StudyPracticeGuide> {
                                         ),
                                         const SizedBox(height: 8),
                                         Text(
-                                          '${widget.russian ? 'Вопрос' : 'Question'}: ${question.text}',
+                                          '${widget.russian ? 'Вопрос' : 'Question'.tr}: ${question.text}',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall,
@@ -1735,7 +1855,7 @@ class _StudyExtraFact extends StatelessWidget {
             color: accent,
             semanticLabel: Localizations.localeOf(context).languageCode == 'ru'
                 ? 'Дополнительный факт'
-                : 'Related fact',
+                : 'Related fact'.tr,
           ),
           const SizedBox(width: 8),
           Expanded(child: Text(fact, style: theme.textTheme.bodyMedium)),
@@ -1838,7 +1958,9 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
                     key: const Key('study-library-open-page'),
                     onPressed: () => context.push(route),
                     icon: const Icon(Icons.open_in_new_rounded),
-                    label: Text(ru ? 'Открыть целиком' : 'Open full article'),
+                    label: Text(
+                      ru ? 'Открыть целиком' : 'Open full article'.tr,
+                    ),
                   ),
                   if (module.questions.isNotEmpty ||
                       module.review.isNotEmpty ||
@@ -1847,7 +1969,7 @@ class _StudyLibraryDetailState extends State<_StudyLibraryDetail> {
                       key: const Key('study-library-open-practice'),
                       onPressed: () => context.push('$route/practice'),
                       icon: const Icon(Icons.quiz_outlined),
-                      label: Text(ru ? 'Практика' : 'Practice'),
+                      label: Text(ru ? 'Практика' : 'Practice'.tr),
                     ),
                 ],
               ),
@@ -1890,7 +2012,7 @@ class _StudyArticleNavigation extends StatelessWidget {
                     },
                   ).toString(),
                 ),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const BackGlyph(icon: Icons.arrow_back_rounded),
           label: Text(_atlasQuizLabel(context, 'Back', 'Назад')),
         ),
       ),
@@ -2421,53 +2543,32 @@ class _StudyPracticePageState extends ConsumerState<StudyPracticePage>
                 : null;
             final size = MediaQuery.sizeOf(context);
             final compact = size.height < 500;
-            final showPhoto =
-                const {
-                  'guinea-pigs',
-                  'library-film',
-                  'library-teams',
-                }.contains(module.id) &&
-                question.illustrationAsset != null;
-            final illustration = showPhoto
-                ? Row(
+            // Only questions written around a picture carry one; a picture
+            // that would give the answer away stays in the theory.
+            final pictures = [
+              question.illustrationAsset,
+              question.secondIllustrationAsset,
+            ].whereType<String>().toList();
+            final illustration = pictures.isEmpty
+                ? null
+                : Row(
                     children: [
-                      for (final path in [
-                        question.illustrationAsset,
-                        question.secondIllustrationAsset,
-                      ].whereType<String>())
+                      for (final path in pictures)
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.all(3),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image(
-                                image: AssetImage(path),
-                                height: compact ? 108 : 154,
-                                loadingBuilder: (context, child, event) =>
-                                    event == null
-                                    ? child
-                                    : SizedBox(
-                                        height: compact ? 108 : 154,
-                                        child: Center(
-                                          child: LinearProgressIndicator(
-                                            value:
-                                                (event.expectedTotalBytes ??
-                                                        0) >
-                                                    0
-                                                ? event.cumulativeBytesLoaded /
-                                                      event.expectedTotalBytes!
-                                                : null,
-                                          ),
-                                        ),
-                                      ),
-                                fit: BoxFit.contain,
-                              ),
+                            child: _ReadingImage(
+                              path: path,
+                              maxHeight: compact
+                                  ? 108
+                                  : pictures.length > 1
+                                  ? 154
+                                  : (size.height * .27).clamp(154.0, 320.0),
                             ),
                           ),
                         ),
                     ],
-                  )
-                : null;
+                  );
             final card = QuestionCard(
               key: ValueKey(question.id),
               question: publicQuestion,
@@ -2710,6 +2811,7 @@ class _ReadingImage extends StatelessWidget {
     required this.path,
     this.caption,
     this.compact = false,
+    this.maxHeight,
     this.credit,
     this.bytes,
   });
@@ -2717,6 +2819,7 @@ class _ReadingImage extends StatelessWidget {
   final List<String>? credit;
   final Uint8List? bytes;
   final bool compact;
+  final double? maxHeight;
   final String path;
   final String? caption;
 
@@ -2730,12 +2833,13 @@ class _ReadingImage extends StatelessWidget {
         bytes == null ? child : ColoredBox(color: Colors.white, child: child);
     final ru = Localizations.localeOf(context).languageCode == 'ru';
     return Center(
+      heightFactor: 1,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Semantics(
             button: true,
-            label: ru ? 'Увеличить изображение' : 'Enlarge image',
+            label: ru ? 'Увеличить изображение' : 'Enlarge image'.tr,
             child: GestureDetector(
               onTap: () => showDialog<void>(
                 context: context,
@@ -2813,15 +2917,17 @@ class _ReadingImage extends StatelessWidget {
               ),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxHeight: compact
-                      ? (MediaQuery.sizeOf(context).height * .19).clamp(
-                          108.0,
-                          164.0,
-                        )
-                      : (MediaQuery.sizeOf(context).height * .52).clamp(
-                          210.0,
-                          460.0,
-                        ),
+                  maxHeight:
+                      maxHeight ??
+                      (compact
+                          ? (MediaQuery.sizeOf(context).height * .19).clamp(
+                              108.0,
+                              164.0,
+                            )
+                          : (MediaQuery.sizeOf(context).height * .52).clamp(
+                              210.0,
+                              460.0,
+                            )),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),

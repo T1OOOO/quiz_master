@@ -11,4 +11,4 @@ Critical cases include nonzero answer mapping, shuffled option IDs, public DTO l
 
 A prior valid test need not be rerun unchanged just to generate another log. New code or invalidated evidence does need verification. Read-only reviewers return the verdict to the lead; they do not patch, commit or edit another agent's report. A fix is re-reviewed only over its changed scope unless it invalidates a wider guarantee.
 
-Use a fresh reviewer instance. Critical design receives Sol review/adjudication; a lead who wrote the code cannot count itself as independent. Follow the hub acceptance sequence after the real commit. Minor deferred work is visible in Beads, never silently discarded.
+Use a fresh reviewer instance. Critical design receives Sol review/adjudication; a lead who wrote the code cannot count itself as independent. Record acceptance in Beads after the real commit. Minor deferred work is visible in Beads, never silently discarded.

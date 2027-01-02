@@ -18,6 +18,7 @@ import 'organ_atlas.dart';
 import 'organ_atlas_models.dart';
 import 'russian_learning_text.dart';
 import 'vascular_atlas.dart';
+import 'ui_text.dart';
 
 export 'body_scene_geometry.dart' show BodyLayer;
 
@@ -797,7 +798,7 @@ class _BodyAtlasPageState extends State<BodyAtlasPage> {
   }
 
   bool get _ru => Localizations.localeOf(context).languageCode == 'ru';
-  String _t(String en, String ru) => _ru ? ru : en;
+  String _t(String en, String ru) => _ru ? ru : en.tr;
 
   String _layerName(BodyLayer layer) => switch (layer) {
     BodyLayer.skeleton => _t('Skeleton', 'Скелет'),
@@ -1502,7 +1503,7 @@ class _StructurePanel extends StatelessWidget {
   final VoidCallback onClose, onPractice;
   final VoidCallback? onShow;
 
-  String _t(String en, String ru) => russian ? ru : en;
+  String _t(String en, String ru) => russian ? ru : en.tr;
   String _v(String en, String ru) => russian ? russianLearningText(ru) : en;
 
   @override

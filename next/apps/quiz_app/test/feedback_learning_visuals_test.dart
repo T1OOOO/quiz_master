@@ -65,6 +65,11 @@ void main() {
         find.descendant(of: note, matching: find.byType(MusicVisual)),
         findsOneWidget,
       );
+      // The notation font arrives from a real file and lays text out again.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await tester.pumpAndSettle();
     },
   );
 

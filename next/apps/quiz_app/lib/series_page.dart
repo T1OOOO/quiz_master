@@ -198,12 +198,12 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
       });
       return (
         original: original,
-        title: ru ? section.$1 : section.$2,
+        title: ru ? section.$1 : section.$2.tr,
         topic: _factTopic(scope),
         parts: [
           for (final rows in shortQuizGroups(questions))
             QuizChapter(
-              '${rows.map(subject).where((s) => s.isNotEmpty).toSet().take(2).join(ru ? ' и ' : ' and ')} · ${chapterRange(name(rows.first), name(rows.last))}',
+              '${rows.map(subject).where((s) => s.isNotEmpty).toSet().take(2).join(ru ? ' и ' : ' and '.tr)} · ${chapterRange(name(rows.first), name(rows.last))}',
               rows.length,
               const {
                     'capital',
@@ -230,7 +230,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
         'elements' || 'name-element' => [
           for (final rows in shortQuizGroups(periodicElements))
             QuizChapter(
-              '${ru ? "Элементы" : "Elements"} ${rows.first.number}–${rows.last.number} · ${rows.first.symbol}–${rows.last.symbol}',
+              '${ru ? "Элементы" : "Elements".tr} ${rows.first.number}–${rows.last.number} · ${rows.first.symbol}–${rows.last.symbol}',
               rows.length,
               rows.first.number < 25
                   ? 1
@@ -319,7 +319,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
               child: FilledButton.icon(
                 onPressed: () => setState(() => showReading = false),
                 icon: const Icon(Icons.quiz_outlined),
-                label: Text(ru ? 'К вопросам' : 'Go to questions'),
+                label: Text(ru ? 'К вопросам' : 'Go to questions'.tr),
               ),
             ),
           ),
@@ -385,7 +385,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                                 label: Text(
                                   ru
                                       ? 'Теория по всей теме'
-                                      : 'Read the full topic',
+                                      : 'Read the full topic'.tr,
                                 ),
                                 onPressed: () {
                                   if (reading.isEmpty && fullArticle != null) {
@@ -399,7 +399,7 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    ru ? 'Выберите тему' : 'Choose a topic',
+                                    ru ? 'Выберите тему' : 'Choose a topic'.tr,
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleLarge,
@@ -484,14 +484,14 @@ class _ChapterPageState extends ConsumerState<_ChapterPage> {
                                     key: Key('chapter-read-$i'),
                                     tooltip: ru
                                         ? 'Читать: ${chapterTitle(i, chapter)}'
-                                        : 'Read: ${chapter.name}',
+                                        : uiText('Read: {0}', [chapter.name]),
                                     onPressed: () =>
                                         _openReader(context, chapter, i),
                                     icon: const Icon(Icons.menu_book_rounded),
                                   ),
                                 IconButton(
                                   key: Key('chapter-play-$i'),
-                                  tooltip: ru ? 'Играть' : 'Play',
+                                  tooltip: ru ? 'Играть' : 'Play'.tr,
                                   onPressed: () =>
                                       _openPlay(context, chapter, i),
                                   icon: Icon(
@@ -620,8 +620,10 @@ class _QuizMeta extends StatelessWidget {
           Text(
             overview
                 ? (topicCount == null
-                      ? (ru ? 'Квиз' : 'Quiz')
-                      : (ru ? 'Тем: $topicCount' : 'Topics: $topicCount'))
+                      ? (ru ? 'Квиз' : 'Quiz'.tr)
+                      : (ru
+                            ? 'Тем: $topicCount'
+                            : uiText('Topics: {0}', [topicCount])))
                 : strings.uiQuestionsCount(count),
             style: theme.textTheme.bodySmall,
           ),
@@ -667,7 +669,7 @@ Future<List<QuizChapter>> _musicChapters(bool ru, String title) async {
   return [
     for (final rows in shortQuizGroups(songs))
       QuizChapter(
-        '${ru ? "Хиты" : "Hits"} · ${chapterRange('${rows.first.year}', '${rows.last.year}')}',
+        '${ru ? "Хиты" : "Hits".tr} · ${chapterRange('${rows.first.year}', '${rows.last.year}')}',
         rows.length,
         rows.last.year < 1980
             ? 3
@@ -730,7 +732,7 @@ String _studyChapterName(String id, int i, bool ru) {
   final names = titles[id];
   return ru && names != null && i < names.length
       ? names[i]
-      : '${ru ? "Часть" : "Part"} ${i + 1}';
+      : '${ru ? "Часть" : "Part".tr} ${i + 1}';
 }
 
 // Each title names three examples in the server's fixed question slice.
@@ -914,14 +916,14 @@ String _packChapterName(String id, int i, bool ru, int start) {
     'phobias-general': ['Повседневные страхи', 'Эмоции', 'Предметы и образы'],
   };
   final example = _geographyExamples[id]?.elementAtOrNull(i);
-  if (example != null) return ru ? example.$1 : example.$2;
+  if (example != null) return ru ? example.$1 : example.$2.tr;
   final values = names[id];
   if (ru && values != null && i < values.length) return values[i];
   if (ru) {
     final name = _roundHeadings[id]?.elementAtOrNull(i);
     if (name != null) return name;
   }
-  return '${ru ? "Вопросы с №" : "Questions from #"}$start';
+  return '${ru ? "Вопросы с №" : "Questions from #".tr}$start';
 }
 
 String _levelLabel(AppLocalizations strings, int level) => switch (level) {

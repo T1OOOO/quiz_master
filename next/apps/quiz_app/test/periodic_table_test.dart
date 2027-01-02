@@ -340,6 +340,26 @@ void main() {
       expect(chip.selected, isTrue);
     });
 
+    testWidgets(
+      'phone shows the colour key under the table and filters by it',
+      (tester) async {
+        await pumpTable(tester, size: const Size(375, 812));
+        expect(find.byKey(const Key('inline-legend')), findsOneWidget);
+        final gas = find.byKey(const Key('inline-legend-Noble gas'));
+        await tester.ensureVisible(gas);
+        await tester.tap(gas);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Filters active'));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<FilterChip>(find.byKey(const Key('legend-Noble gas')))
+              .selected,
+          isTrue,
+        );
+      },
+    );
+
     testWidgets('phone opens a bottom sheet and steps between elements', (
       tester,
     ) async {
